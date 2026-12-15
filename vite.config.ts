@@ -175,7 +175,12 @@ export default defineConfig(({ mode }) => {
       react(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['icons/icon.svg', 'icons/apple-touch-icon.png'],
+        includeAssets: [
+          'icons/favicon-16.png',
+          'icons/favicon-32.png',
+          'icons/favicon-48.png',
+          'icons/apple-touch-icon.png',
+        ],
         manifest: {
           // La identidad de la app instalada: la misma que tenía sin `id` (la dirección de inicio), explícita para
           // que cambiar `start_url` algún día no la convierta en otra app (Docs/Doc_Instalar.md).

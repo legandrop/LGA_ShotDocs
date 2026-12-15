@@ -1,5 +1,16 @@
 # Changelog — LGA Shot Docs
 
+v0.337 :
+
+Lega pidió cambiar el ícono de la app por la claqueta de color de la familia LGA. El anterior era un anotador con una
+franja de claqueta arriba, dibujado dos veces: como `icon.svg` para la pestaña y como componente para el login, la
+bienvenida y los carteles de instalar. Ahora la pestaña usa la claqueta sola, sin fondo, en tres PNG (16, 32 y 48 px)
+armados para cada tamaño, porque achicada de un solo dibujo las planchas de color se empastan. La app instalada
+(192, 512, *maskable* y el de 180 px del iPhone) lleva la claqueta sobre un cuadro oscuro; en el *maskable* el dibujo
+queda dentro de la zona segura. Dentro de la app, `AppIcon` deja de redibujar el ícono y muestra el mismo archivo que
+queda instalado, así los dos no se pueden separar. Se borra `icon.svg`. Tipos, pruebas y build pasan; el login se miró
+con el build servido. [ v0.337: Ícono nuevo - la claqueta de color en la pestaña, en la app instalada y dentro de la app ]
+
 v0.336 :
 
 Lega pidió que buscar en todo el proyecto esté a la vista (D856). El buscador existía (Ctrl/⌘+K, la lupa chica de

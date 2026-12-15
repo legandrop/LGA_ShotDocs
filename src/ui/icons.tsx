@@ -1,4 +1,4 @@
-import { useId, type SVGProps } from 'react';
+import { type SVGProps } from 'react';
 
 // Íconos de la interfaz: grilla de 20 px, trazo de 1.5.
 function icon(d: string, extra: SVGProps<SVGSVGElement> = {}) {
@@ -157,39 +157,19 @@ export const MoreIcon = ({ size = 18 }: { size?: number }) => (
   </svg>
 );
 
-// Ícono de la app: un anotador con una claqueta arriba. Mismo dibujo que public/icons/icon.svg.
-const STRIPES = [-3, 5, 13, 21, 29];
-
+// Ícono de la app: la claqueta sobre el cuadro oscuro. Es el mismo archivo que queda en la pantalla de
+// inicio al instalarla (public/icons/icon-192.png), para que el dibujo de acá y el instalado no se separen.
 export function AppIcon({ size = 26 }: { size?: number }) {
-  const id = useId().replace(/:/g, '');
   return (
-    <svg width={size} height={size} viewBox="0 0 36 36" aria-hidden="true" className="app-icon">
-      <defs>
-        <clipPath id={`${id}-c`}>
-          <rect width="36" height="36" rx="8.5" />
-        </clipPath>
-        <linearGradient id={`${id}-s`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#000" stopOpacity="0.22" />
-          <stop offset="1" stopColor="#000" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <g clipPath={`url(#${id}-c)`}>
-        <rect width="36" height="36" fill="#FFFFFF" />
-        <rect y="8.58" width="36" height="2.2" fill={`url(#${id}-s)`} />
-        <rect width="36" height="8.58" fill="#FBFAF8" />
-        <rect width="36" height="4.29" fill="#1B1A17" />
-        {STRIPES.map((x) => (
-          <path key={`t${x}`} d={`M${x} 0h4l1.95 4.29h-4z`} fill="#FBFAF8" />
-        ))}
-        <rect y="4.59" width="36" height="3.99" fill="#1B1A17" />
-        {STRIPES.map((x) => (
-          <path key={`b${x}`} d={`M${x} 8.58l1.95-3.99h4l-1.95 3.99z`} fill="#FBFAF8" />
-        ))}
-        <rect y="8.58" width="36" height="0.45" fill="#8A857B" />
-        <path d="M7 14.88h22M7 19.38h22M7 23.88h22M7 28.38h14" stroke="#D2CCC0" strokeWidth="1.4" strokeLinecap="round" />
-      </g>
-      <rect x="0.5" y="0.5" width="35" height="35" rx="8" fill="none" stroke="#DDD8CE" />
-    </svg>
+    <img
+      src="/icons/icon-192.png"
+      width={size}
+      height={size}
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+      className="app-icon"
+    />
   );
 }
 
