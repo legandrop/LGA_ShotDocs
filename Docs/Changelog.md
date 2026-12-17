@@ -1,5 +1,16 @@
 # Changelog — LGA Shot Docs
 
+v0.339 :
+
+El ícono de la v0.338, el palo de claqueta con cuatro renglones finos, no se leía en la pestaña del navegador: a 16 px
+las rayas del palo y los renglones caen por debajo del píxel y queda una mancha de bordes de color, sobre todo en una
+barra de pestañas oscura. Lega pidió usar ahí la variante de tres renglones. Los tres archivos de la pestaña
+(`favicon-16`, `favicon-32` y `favicon-48`) pasan a ese dibujo: tres renglones gruesos y el palo con menos rayas y más
+anchas, con el mismo encuadre y sin fondo. El resto no cambia: la app instalada, el ícono del iPhone, el *maskable* y
+la marca del login siguen con los cuatro renglones, que a esos tamaños sí se distinguen. Es solo un cambio de
+archivos; el build pasa y los tres tamaños se compararon lado a lado sobre fondo claro y oscuro antes de aplicarlos.
+[ v0.339: Ícono de la pestaña - tres renglones gruesos y rayas anchas para que se lea a 16 px ]
+
 v0.338 :
 
 Lega pidió un ícono con la claqueta cerrada y renglones, que diga «app de notas», y un login como el de las otras apps
