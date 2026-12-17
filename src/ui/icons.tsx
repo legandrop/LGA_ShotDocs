@@ -157,8 +157,8 @@ export const MoreIcon = ({ size = 18 }: { size?: number }) => (
   </svg>
 );
 
-// Ícono de la app: la claqueta sobre el cuadro oscuro. Es el mismo archivo que queda en la pantalla de
-// inicio al instalarla (public/icons/icon-192.png), para que el dibujo de acá y el instalado no se separen.
+// Ícono de la app: el palo de la claqueta y los renglones, sin fondo. Es el mismo archivo que queda en la pantalla
+// de inicio al instalarla (public/icons/icon-192.png), para que el dibujo de acá y el instalado no se separen.
 export function AppIcon({ size = 26 }: { size?: number }) {
   return (
     <img
@@ -170,18 +170,6 @@ export function AppIcon({ size = 26 }: { size?: number }) {
       draggable={false}
       className="app-icon"
     />
-  );
-}
-
-/** La franja de la claqueta: dos palos con rayas cruzadas, blanco y negro. */
-export function SlateBand({ height = 12 }: { height?: number }) {
-  return (
-    <div className="slate-band" style={{ ['--band-h' as string]: `${height}px` }} aria-hidden="true">
-      <div className="stick top" />
-      <div className="line" />
-      <div className="stick bottom" />
-      <div className="line" />
-    </div>
   );
 }
 

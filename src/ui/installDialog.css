@@ -425,6 +425,12 @@
   background: var(--border);
 }
 
+/* En la pantalla de inicio del iPhone el ícono instalado lleva su cuadro oscuro. */
+.fig-tile-app .app-icon {
+  border-radius: 6px;
+  background: #2d2d2d;
+}
+
 .fig-tile-app {
   display: grid;
   justify-items: center;

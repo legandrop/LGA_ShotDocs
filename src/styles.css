@@ -350,31 +350,6 @@ code {
   color: var(--muted-2);
 }
 
-/* --- Claqueta -------------------------------------------------------------------------------------- */
-
-.slate-band {
-  display: flex;
-  flex-direction: column;
-  flex: none;
-}
-
-.slate-band .stick {
-  height: var(--band-h);
-}
-
-.slate-band .stick.top {
-  background: repeating-linear-gradient(60deg, #1b1a17 0 16px, #f4f2ee 16px 32px);
-}
-
-.slate-band .stick.bottom {
-  background: repeating-linear-gradient(120deg, #1b1a17 0 16px, #f4f2ee 16px 32px);
-}
-
-.slate-band .line {
-  height: 0.5px;
-  background: #9a958b;
-}
-
 /* --- Pantallas centradas (carga, errores) ---------------------------------------------------------- */
 
 .center-screen {
@@ -416,27 +391,23 @@ code {
   display: flex;
 }
 
-.login-hero {
-  width: min(560px, 44vw);
+/* La marca (ui/Brand.tsx): un SVG con el ícono, la firma y el nombre en trazos. */
+.brand-lockup {
+  display: block;
   flex: none;
-  display: flex;
-  flex-direction: column;
-  background: #1b1a17;
-  color: #ece9e2;
+  overflow: visible;
+  margin-bottom: 4px;
 }
 
-:root[data-theme='dark'] .login-hero {
-  background: #121211;
-  border-right: 1px solid var(--border);
+.brand-wordmark {
+  fill: var(--text);
 }
 
-.login-hero-body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 48px;
-  padding: 56px 64px 48px;
+.brand-signature {
+  font-family: var(--font);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  fill: var(--muted);
 }
 
 .brand-row {
@@ -448,48 +419,16 @@ code {
   letter-spacing: 0.01em;
 }
 
-.login-hero h1 {
-  margin: 0 0 24px;
-  font-size: clamp(36px, 4vw, 52px);
-  line-height: 1.06;
-  letter-spacing: -0.025em;
-  font-weight: 700;
-}
-
-.login-hero h1 span {
-  display: block;
-  font-weight: 500;
-  color: #a29d93;
-}
-
-.login-hero p {
-  margin: 0;
-  max-width: 400px;
-  font-size: 16px;
-  line-height: 1.6;
-  color: #b8b3a8;
-}
-
-.login-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 28px;
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #8a857b;
-}
-
 .login-panel {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  padding: 40px 56px;
+  padding: 36px 48px;
 }
 
-.login-panel .mobile-only {
+/* El consejo del iPhone: solo en pantallas chicas. */
+.hint.login-phone-hint {
   display: none;
 }
 
@@ -500,22 +439,22 @@ code {
 }
 
 .login-form {
-  width: min(380px, 100%);
+  width: min(390px, 100%);
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 22px;
 }
 
 .login-form h2 {
-  margin: 0 0 10px;
-  font-size: 28px;
+  margin: 0 0 8px;
+  font-size: 26px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
 .login-form .lead {
   margin: 0;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.55;
   color: var(--muted);
 }
@@ -607,15 +546,67 @@ code {
 }
 
 .login-footer {
+  width: min(390px, 100%);
+  margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  gap: 8px 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-soft);
+  font-size: 12px;
   color: var(--faint);
+}
+
+.login-host-meta,
+.login-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.login-host-meta {
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Una dirección larga se corta con puntos antes que desbordar el pie en un teléfono angosto. */
+.login-host-meta > :first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* En una computadora el formulario es compacto, como el resto de la familia; en el teléfono los campos y los
+   botones conservan el alto que pide el dedo (las reglas de más arriba). */
+@media (min-width: 901px) {
+  .login-form .field {
+    gap: 7px;
+  }
+
+  .login-form .field label {
+    font-size: 12px;
+  }
+
+  .login-form .field input:not(.code) {
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 7px;
+    font-size: 14px;
+  }
+
+  .login-form .login-actions {
+    gap: 10px;
+  }
+
+  .login-form .login-actions .primary,
+  .login-form .login-actions .secondary {
+    height: 34px;
+    border-radius: 5px;
+    font-size: 13px;
+  }
 }
 
 /* --- Estructura ---------------------------------------------------------------------------------- */
@@ -2627,37 +2618,12 @@ code {
 /* --- Móvil --------------------------------------------------------------------------------------- */
 
 @media (max-width: 900px) {
-  .login-hero {
-    display: none;
-  }
-
-  .login-screen {
-    flex-direction: column;
-  }
-
-  .login-panel .mobile-only {
-    display: flex;
-  }
-
-  .login-panel .band-wrap {
-    display: block;
-  }
-
   .login-panel {
-    padding: 0;
+    padding: 28px 24px calc(20px + env(safe-area-inset-bottom));
   }
 
-  .login-panel .brand-row {
-    padding: 32px 24px 0;
-  }
-
-  .login-form-wrap {
-    place-items: start center;
-    padding: 40px 24px 32px;
-  }
-
-  .login-footer {
-    padding: 0 24px calc(20px + env(safe-area-inset-bottom));
+  .hint.login-phone-hint {
+    display: flex;
   }
 }
 
@@ -8664,8 +8630,9 @@ button.primary.danger:hover:not(:disabled) {
 }
 
 .login-footer .legal-links {
+  font-family: inherit;
   font-size: inherit;
-  letter-spacing: inherit;
+  letter-spacing: 0;
   color: inherit;
 }
 
@@ -10589,8 +10556,6 @@ button.folder-row-main:hover {
   border: none;
   padding: 2px 0;
   font: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
   color: inherit;
 }
 

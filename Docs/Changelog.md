@@ -1,5 +1,17 @@
 # Changelog — LGA Shot Docs
 
+v0.338 :
+
+Lega pidió un ícono con la claqueta cerrada y renglones, que diga «app de notas», y un login como el de las otras apps
+de la familia. El ícono pasa a ser el palo rayado de la claqueta con cuatro renglones debajo, sin cuadro de fondo: los
+de la pestaña, el de 192 y el de 512 son transparentes; el *maskable* y el del iPhone conservan el fondo oscuro, porque
+ahí el sistema recorta o rellena. El login deja las dos columnas: se van el texto de presentación, la franja de
+claqueta en blanco y negro (`SlateBand`) y el lema del pie. Queda una columna centrada con la marca arriba
+(`BrandLockup`: el ícono, la firma «LGA» y «Shot Docs» en trazos, sin servir la fuente), el formulario más compacto en
+computadora y el pie con la dirección, la versión y los links. El consejo del iPhone sale solo en pantallas chicas.
+Tipos, pruebas del login y build pasan; se miró con el build servido, en claro, oscuro y teléfono.
+[ v0.338: Ícono y login nuevos - el palo de claqueta con renglones sin fondo y el login en una columna con la marca ]
+
 v0.337 :
 
 Lega pidió cambiar el ícono de la app por la claqueta de color de la familia LGA. El anterior era un anotador con una

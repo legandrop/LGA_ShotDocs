@@ -23,15 +23,6 @@ export const login = {
     en: "You are offline. Signing in needs an internet connection.",
     es: "Estás sin conexión. Para entrar hace falta internet.",
   },
-  'login.hero.title': { en: "Notes for every shot.", es: "Notas para cada plano." },
-  'login.hero.subtitle': { en: "On set, offline, in sync.", es: "En el set, sin señal, sincronizadas." },
-  'login.hero.text': {
-    en: "Pre-production notes and on-set reports in one tree of pages. Every edit is saved on your device first, and nothing is lost when the signal drops.",
-    es: "Notas de preproducción e informes de rodaje en un solo árbol de páginas. Cada cambio se guarda primero en tu dispositivo, y no se pierde nada cuando se corta la señal.",
-  },
-  'login.tag.scenes': { en: "Scene notes", es: "Notas de escena" },
-  'login.tag.reports': { en: "On-set reports", es: "Informes de rodaje" },
-  'login.tag.breakdowns': { en: "Shot breakdowns", es: "Desgloses de planos" },
   'login.title': { en: "Sign in", es: "Entrar" },
   'login.lead': {
     en: "Enter your email and we will send you a sign-in link. No password to remember.",
@@ -62,8 +53,4 @@ export const login = {
   'login.checking': { en: "Checking…", es: "Revisando…" },
   'login.resend': { en: "Send the email again", es: "Mandar el correo de nuevo" },
   'login.otherEmail': { en: "Use another email", es: "Usar otro correo" },
-  'login.footer': {
-    en: "Self-hosted · your data, your database",
-    es: "En tus servidores · tus datos, tu base de datos",
-  },
 } satisfies Dict;

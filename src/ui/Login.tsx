@@ -3,7 +3,8 @@ import { t, useT } from '../i18n';
 import { inviteArrival, takeArrivalNotice } from '../invite';
 import { useWorkspace } from '../workspace';
 import { useRoute } from '../router';
-import { AppIcon, ArrowLeftIcon, ArrowRightIcon, MailIcon, SlateBand } from './icons';
+import { BrandLockup } from './Brand';
+import { ArrowLeftIcon, MailIcon } from './icons';
 import { LegalLinks } from './Legal';
 import { openInstallDialog, useInstallState } from './install';
 import { InstallHost } from './InstallBanner';
@@ -93,41 +94,13 @@ export function Login({ consent }: { consent?: { notice: string; returnTo: strin
   };
 
   return (
+    // Una sola columna centrada: la marca arriba del formulario y el pie con la dirección y la versión.
     <main className="login-screen">
-      <aside className="login-hero">
-        <SlateBand height={12} />
-        <div className="login-hero-body">
-          <div className="brand-row">
-            <AppIcon size={36} />
-            <span>LGA Shot Docs</span>
-          </div>
-          <div>
-            <h1>
-              {tr('login.hero.title')}
-              <span>{tr('login.hero.subtitle')}</span>
-            </h1>
-            <p>{tr('login.hero.text')}</p>
-          </div>
-          <div className="login-tags">
-            <span>{tr('login.tag.scenes')}</span>
-            <span>{tr('login.tag.reports')}</span>
-            <span>{tr('login.tag.breakdowns')}</span>
-          </div>
-        </div>
-      </aside>
-
       <section className="login-panel">
-        <div className="mobile-only band-wrap">
-          <SlateBand height={9} />
-        </div>
-        <div className="brand-row mobile-only">
-          <AppIcon size={32} />
-          <span>LGA Shot Docs</span>
-        </div>
-
         <div className="login-form-wrap">
           {step.name === 'email' ? (
             <form className="login-form" onSubmit={sendEmail}>
+              <BrandLockup />
               <div>
                 <h2>{tr('login.title')}</h2>
                 <p className="lead">{tr('login.lead')}</p>
@@ -158,7 +131,6 @@ export function Login({ consent }: { consent?: { notice: string; returnTo: strin
               <div className="login-actions">
                 <button className="primary" disabled={busy}>
                   {busy ? tr('login.sending') : tr('login.continue')}
-                  {!busy && <ArrowRightIcon />}
                 </button>
                 <button
                   type="button"
@@ -174,13 +146,15 @@ export function Login({ consent }: { consent?: { notice: string; returnTo: strin
               </div>
               {error && <p className="login-error">{error}</p>}
               {error && fileRoute && error === t('login.error.noAccount') && <p className="muted">{tr('file.askInvite')}</p>}
-              <div className="hint">
+              {/* Solo en pantallas chicas: en una computadora el consejo del iPhone no le sirve a nadie. */}
+              <div className="hint login-phone-hint">
                 <MailIcon />
                 <span>{tr('login.iphoneHint')}</span>
               </div>
             </form>
           ) : (
             <form className="login-form" onSubmit={verify}>
+              <BrandLockup />
               <button type="button" className="icon-button" aria-label={tr('common.back')} onClick={back}>
                 <ArrowLeftIcon size={20} />
               </button>
@@ -222,15 +196,22 @@ export function Login({ consent }: { consent?: { notice: string; returnTo: strin
         </div>
 
         <footer className="login-footer">
-          <span>{tr('login.footer')}</span>
-          <LegalLinks />
-          {/* Instalar antes de entrar: en el iPhone la app instalada guarda su sesión aparte de Safari. */}
-          {!installed && (
-            <button type="button" className="login-install" onClick={openInstallDialog}>
-              {tr('install.menu')}
-            </button>
-          )}
-          {__APP_VERSION__ && <span>v{__APP_VERSION__}</span>}
+          <span className="login-host-meta">
+            <span>{location.host}</span>
+            {__APP_VERSION__ && <span>v{__APP_VERSION__}</span>}
+          </span>
+          <span className="login-links">
+            <LegalLinks />
+            {/* Instalar antes de entrar: en el iPhone la app instalada guarda su sesión aparte de Safari. */}
+            {!installed && (
+              <>
+                <span aria-hidden="true">·</span>
+                <button type="button" className="login-install" onClick={openInstallDialog}>
+                  {tr('install.menu')}
+                </button>
+              </>
+            )}
+          </span>
         </footer>
         <InstallHost />
       </section>
