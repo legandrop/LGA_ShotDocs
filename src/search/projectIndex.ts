@@ -546,7 +546,8 @@ export class ProjectIndex {
   /** Lo que la persona ve de verdad, ahora (corrección 15): está en el árbol, en ese proyecto y no en la papelera. */
   private visible(pageId: string, projectId: string): boolean {
     const row = this.tree.get(pageId);
-    return !!row && row.workspace_id === projectId && !this.tree.isTrashed(pageId);
+    // Una sección (D857) no es una página de la persona: no se busca, no se lee y no entra a las relaciones.
+    return !!row && !row.skeleton && row.workspace_id === projectId && !this.tree.isTrashed(pageId);
   }
 
   info(projectId: string): IndexInfo {

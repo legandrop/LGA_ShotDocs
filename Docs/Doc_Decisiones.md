@@ -2985,3 +2985,30 @@ nada (el .xlsx se lee en el dispositivo, solo el índice del zip y las hojas: la
 miniaturas); en vez de recordar los nombres unidos, cada importación los vuelve a proponer por la escritura parecida (sin
 tabla nueva en la base); un vendor nuevo se crea aunque la planilla no le deje ninguna escena con página. Detalle:
 `Doc_Compartir_Escenas.md`, sección 13.
+
+### D857 · Un vendor ve lo relacionado con sus escenas y las secciones del proyecto (2026-12-21)
+**Pedido de Lega**, al compartirle VLLF a una persona como vendor (40 escenas), que veía una lista plana de escenas:
+«debería tener solo acceso a los reportes que tienen que ver con los shots asignados a ese vendor. Las jornadas que
+incluyen a esos shots. Lo mismo con preproducción, lo mismo con scouting, lo mismo con pruebas. Si en pruebas no tienen
+nada asignado, no se mostrará esa sección para no mostrar una sección vacía, pero sí tiene que ver todas las secciones
+con todo el contenido que tenga que ver con los shots que tiene asignados el vendor». **Decidido con Lega:** (1) de cada
+día, plan, scouting o prueba que nombra una escena suya, el vendor ve **la página entera**, también lo que dice de otras
+escenas: reemplaza, para estas páginas, el «compartir algo nunca puede dejar ver otra cosa» y el «no ve la locación ni
+los días de sus escenas» de D843; (2) ve también **las locaciones y los decorados** de sus escenas; (3) ve **las
+secciones** (las carpetas de arriba, solo su título) y **ninguna sección vacía**. **Decidido por la coordinación
+(reversible):** en la base un vendor tiene escenas, no planos, así que «los shots del vendor» son sus escenas; lo
+relacionado se da siempre con **Ver**, aunque el vendor tenga Comentar sobre sus escenas; la relación entre una escena y
+sus páginas la **publica sola** la app de quien edita el proyecto entero, nadie la elige a mano. **Decidido en la
+implementación:** la base filtra lo que la app propone (nunca una escena ni una carpeta; al principio tampoco una página con una escena
+adentro, que desde A1 ya no hace falta frenar); la app publica solo con el índice del proyecto completo, compara una huella como mucho cada 10 minutos y manda
+solo las escenas que cambiaron; las secciones se guardan aparte de las páginas, se reemplazan enteras, no se abren y no
+se escriben nunca; una app o una base anterior ven lo de antes. **Después de la auditoría (2026-12-21):** (A1) un permiso
+de página relacionada vale **solo para esa página, no para lo de abajo**: un decorado adentro de una locación se ve solo
+si él mismo es de una escena del vendor, nada que se cree o se mueva adentro de una página relacionada queda a la vista,
+y la locación de un decorado suyo que no es suya sale como sección; (A2) una escena que va a la papelera o vuelve rearma
+lo relacionado en ese mismo cambio; (A4) **quien edita el proyecto entero puede hacer que una página quede relacionada
+con una escena** (escribir el código de una escena en un día ya lo hace, y la base no puede comprobar que la relación
+exista): queda así, dicho en la ayuda de quien comparte, y el ojo del árbol lo muestra; (A5) la app nunca publica con
+una foto del índice anterior al último cambio que conoce el dispositivo; (A6) las secciones valen para cualquiera que ve
+un proyecto en parte, también por *Share* de una página; (A7) si otro dispositivo publica distinto una escena, la app
+deja de mandarla por una hora en vez de pisarse. Detalle: `Doc_Compartir_Escenas.md`, secciones 4 y 14.

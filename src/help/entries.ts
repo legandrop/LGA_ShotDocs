@@ -1060,8 +1060,9 @@ export const HELP_ENTRIES: HelpEntry[] = [
     title: 'help.shareScenes.title',
     text: 'help.shareScenes.text',
     words: ['vendor', 'escenas', 'scenes', 'share scenes', 'compartir escenas', 'guest', 'invitado', 'ojo', 'eye', 'afuera', 'outside', 'nda', 'ordenar', 'sort', 'decorado', 'locación'],
-    // Sin `when`: el ojo y los avisos les llegan también a quienes solo editan.
-    since: '0.323',
+    // Sin `when`: el ojo y los avisos les llegan también a quienes solo editan. Sube con lo relacionado y las secciones
+    // (D857): quien publica pone el número.
+    since: '0.340',
   },
   // El equipo de un vendor y sus artistas (Doc_Compartir_Escenas.md, sección 12, D854).
   {

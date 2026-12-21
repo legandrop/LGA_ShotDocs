@@ -33,6 +33,23 @@ export interface PageRow {
   deleted_at: string | null;
   created_at: string;
   updated_at: string;
+  /**
+   * Una **sección** (D857, Docs/Doc_Compartir_Escenas.md, sección 14): una carpeta de arriba de lo que la persona ve, que
+   * ella no ve. Llega de `visible_skeleton` solo con su título, su lugar y `holds`, `dayReports` y `graph` de sus
+   * ajustes, para colgar cada página de su padre real. No es una fila de `pages` del dispositivo: nunca se escribe, no se
+   * abre, no tiene contenido y no recibe acciones (`PageTree.setSkeleton`).
+   */
+  skeleton?: true;
+}
+
+/** Una fila de `visible_skeleton` (la base 33): una sección, con lo único que la base deja ver de ella. */
+export interface SkeletonRow {
+  id: string;
+  parent_id: string | null;
+  title: string;
+  icon: string | null;
+  sort_key: string;
+  settings: Pick<PageSettings, 'holds' | 'dayReports' | 'graph'>;
 }
 
 /**

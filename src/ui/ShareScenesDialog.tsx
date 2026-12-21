@@ -28,6 +28,7 @@ import {
 import { ImportVendorsDialog, type ImportResult } from './ImportVendorsDialog';
 import { inviteAndCopy, useInviteLink } from './MembersDialog';
 import { outsideReadersStore } from './outsideReaders';
+import { publishSceneLinksNow } from './sceneLinksUi';
 import { loadRecentColors, PROJECT_PRESETS, rememberRecentColor } from './projectColor';
 import { isMarkedScene, markScenes as markAndWait, MARKS_PENDING, projectSceneItems, type SceneItem } from './projectScenes';
 import { existingRelationsSession } from './relationsUi';
@@ -612,6 +613,8 @@ export function ShareScenesDialog({ projectId, onClose, artists = false }: { pro
         setDone({ pending: invites > 0 && !manual ? pending : 0 });
         if (editor && result.reset.length > 0) gate.after({ pageIds: result.reset }, true, projectName);
         if (!artists) void outsideReadersStore(services)?.invalidate(projectId);
+        // Las relaciones de las escenas (D857): se publican ya, sin esperar los 10 minutos, si esta app las publica.
+        void publishSceneLinksNow(services, projectId);
         keepSelected.current = sel.startsWith('new:') ? (result.keys[sel] ?? null) : sel;
         setImported(null);
         setReload((n) => n + 1);
@@ -1046,6 +1049,13 @@ export function ShareScenesDialog({ projectId, onClose, artists = false }: { pro
                   <p className="share-vendor-hint">
                     <InfoIcon size={14} />
                     <span>{tr('scenes.share.noEmail')}</span>
+                  </p>
+                )}
+                {/* Lo relacionado con sus escenas que la base le da además (D857): solo con correos, que es cuando alguien lo ve. */}
+                {!artists && current.id && origEmails(current).length > 0 && (orig.get(current.id)?.related ?? 0) > 0 && (
+                  <p className="share-vendor-hint related">
+                    <InfoIcon size={14} />
+                    <span>{tr('scenes.share.related', { count: orig.get(current.id)?.related ?? 0 })}</span>
                   </p>
                 )}
                 {artistsBlock}

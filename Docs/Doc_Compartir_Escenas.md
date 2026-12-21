@@ -10,12 +10,22 @@ la privacidad de lo borrado (D14) está prendida, así que *Share scenes* y dar 
 probarlo con una persona real (sección 9). **Desde la v0.331 (D852) se comparte con vendors** (sección 11): cada
 proyecto tiene sus vendors, con correos y escenas asignadas, y la casilla *Can share scenes* deja hacerlo a un productor.
 Lo que las secciones 2 a 9 dicen de «elegir una persona» es la ventana de la v0.323 a la v0.330; la base de entonces
-(`set_page_shares`, `project_page_shares`) sigue andando, pero la ventana ya no la usa.
+(`set_page_shares`, `project_page_shares`) sigue andando, pero la ventana ya no la usa. **Con D857 (sección 14) un
+vendor ve además lo relacionado con sus escenas y las secciones del proyecto**: la sección 4 está reescrita, y lo que las
+secciones 1 a 13 dicen de «solo sus escenas y nada más» vale para las escenas, no para lo relacionado.
 
 Pedido de Lega (2026-11-05): dentro de un proyecto, además de *Share “<proyecto>”*, **«Share scenes of “<proyecto>”»**.
 Un vendor tiene asignadas algunas escenas: se elige a quién, aparecen las escenas con las que ya tiene marcadas, se marcan
 o desmarcan, y al entrar al proyecto **solo ve lo de sus escenas**, en el Panorama y en todo lo demás. **Seguridad máxima
 (material con NDA): compartir algo nunca puede dejar ver otra cosa.**
+
+**Matiz de D857 (Lega, 2026-12-21):** esa frase sigue valiendo para todo **menos** para lo relacionado con las escenas de
+un vendor. De cada día, plan, scouting o prueba que nombra una escena suya, y de las locaciones y los decorados de sus
+escenas, el vendor ve **la página entera**, también lo que esa página dice de otras escenas; y ve el **título** de las
+carpetas de arriba (las secciones). Es una decisión de Lega, no una fuga: lo que nunca se da sigue siendo otra escena, una
+carpeta con su contenido o lo de adentro de una página relacionada (sección 14). **Y de una página relacionada ve solo esa
+página, no lo de abajo** (decisión A1 de la auditoría): un decorado adentro de una locación suya se ve solo si él mismo
+es de una escena suya.
 
 ## 1. El modelo: una escena compartida es un permiso por página
 
@@ -202,10 +212,24 @@ andando (un movimiento que el trigger rechaza queda en sus cambios que no subier
 ## 4. Qué ve quien recibe
 
 - **El proyecto aparece** en su lista (pasa con cualquier página compartida: se ve el nombre del proyecto).
-- **La barra lateral** muestra sus escenas como raíces, con lo de adentro; **el Panorama** solo esas escenas y lo que esas
-  páginas dicen (la marca de escena que se escribió antes de compartir es la que hace que el registro las reconozca sin la
-  carpeta). **No ve la locación ni los días de sus escenas** (un día nombra otras escenas): es el límite dicho en la
-  ayuda (M8). La cabecera viva de la escena tampoco los nombra.
+- **Sus escenas, con lo de adentro**, con el nivel del vendor (Ver o Comentar).
+- **Lo relacionado con sus escenas, con Ver** (D857, sección 14): los días de rodaje y los planes que las nombran, sus
+  scoutings y sus pruebas, y sus locaciones y decorados. De cada una ve **la página entera**, también lo que dice de
+  otras escenas (decisión de Lega: reemplaza el «no ve la locación ni los días de sus escenas» de la v0.323 a la v0.339).
+  Siempre con Ver, aunque sobre sus escenas tenga Comentar.
+- **De una página relacionada ve solo esa página, no lo de abajo**: los decorados de adentro de una locación suya que no
+  son de sus escenas no los ve, ni nada que se cree o se mueva adentro de un día, un plan o una locación relacionados. Si
+  un decorado es suyo y su locación no, la locación aparece como sección (solo el título).
+- **Las secciones**: las carpetas de arriba de todo eso (`1 | Preproducción`, `1.1 | Escenas`, `4 | Rodaje`, una
+  «Semana»…), **solo con su título** y en el orden del proyecto. Una sección se pliega y se despliega; no se abre, no tiene
+  contenido y no ofrece ninguna acción. **Una sección sin nada suyo no aparece.**
+- **La barra lateral** ya no es una lista plana: cada página cuelga de su sección real. **El Panorama** arma *Scenes*,
+  *Locations*, *Sets* y *Shoot days* con lo suyo (el tipo de cada página sale de su sección, como en el proyecto entero),
+  y la cabecera viva de la escena nombra su locación, su decorado, su plan y su día, con links que le abren.
+- **Lo que no ve nunca:** las otras escenas, lo demás de cada carpeta (los otros días, las otras locaciones), el
+  contenido de una carpeta, ni lo de adentro de una página relacionada.
+- Con una base anterior a la 33 o una app anterior a esta versión, ve lo de antes: sus escenas en una lista plana (y, con
+  la base nueva y la app vieja, las páginas relacionadas sueltas en la raíz).
 - Lo que está escrito en la escena se ve: el texto de un link a otra página y los correos de quienes comentaron. Lo que
   ya bajó puede quedar en su dispositivo si se le saca una escena. Las dos cosas van en la ayuda.
 
@@ -826,3 +850,258 @@ guardar. Escape cierra solo la importación.
 - No recuerda los nombres unidos de una importación a la otra: los vuelve a proponer por la escritura. Si un nombre no se
   parece (por ejemplo «NFX» para *Net-Fx* sin código NFX), hay que unirlo a mano.
 - No crea páginas de escenas para las que no tienen: se listan y se importan de nuevo cuando existan.
+
+## 14. Lo relacionado con las escenas de un vendor y las secciones (D857)
+
+Pedido de Lega (2026-12-21), al compartirle VLLF a una persona como vendor: veía en *Pages* una lista plana de escenas.
+«Debería tener solo acceso a los reportes que tienen que ver con los shots asignados a ese vendor. Las jornadas que
+incluyen a esos shots. Lo mismo con preproducción, lo mismo con scouting, lo mismo con pruebas. Si en pruebas no tienen
+nada asignado, no se mostrará esa sección para no mostrar una sección vacía, pero sí tiene que ver todas las secciones
+con todo el contenido que tenga que ver con los shots que tiene asignados el vendor.»
+
+### 14.1 El modelo
+
+- **Lo relacionado con una escena** son seis tipos de página: el **día** de rodaje (`day`) y el **plan** (`plan`) que la
+  nombran, su **scouting** y su **prueba**, su **locación** y su **decorado**. En la base un vendor tiene escenas, no
+  planos: «los shots del vendor» son las escenas del vendor.
+- **La relación solo existe en el dispositivo** (`src/relations/*`, `Doc_Relaciones.md`): la arma el índice con lo que
+  dicen las páginas. Para que la base pueda dar permisos, **la app de quien edita el proyecto entero la publica sola**
+  (14.3); nadie la elige a mano. La base **filtra** lo que le llega: el dispositivo propone y la base decide.
+- **Lo que ve el vendor** es un permiso `view` sobre cada página relacionada (con `vendor_id` y
+  `grants.related = true`), que la base pone y saca sola con las mismas reglas que las escenas. Siempre **Ver**, aunque
+  el vendor tenga Comentar. Vale igual para los artistas, con las escenas que les repartieron.
+- **Ese permiso vale solo para esa página, no para lo de abajo** (decisión A1 de la auditoría, 2026-12-21): es el único
+  permiso que no se hereda. En los proyectos reales los decorados cuelgan de su locación; con herencia, un vendor con
+  una escena en una locación veía todos sus decorados. Ahora un decorado se ve solo si él mismo es de una escena del
+  vendor; nada que se cree o se mueva adentro de una página relacionada queda a la vista; y la locación de un decorado
+  suyo que no es suya llega como sección. No hay ningún trigger que cuide el árbol: la regla de lectura alcanza.
+- **La papelera** (A2): una escena (o algo de arriba) que va a la papelera o vuelve rearma lo relacionado de sus vendors
+  en ese mismo cambio, sin esperar a que alguien publique. El número de *Share scenes* es lo que el vendor ve.
+- **Quien edita el proyecto entero puede hacer que una página quede relacionada con una escena** (A4, queda así):
+  escribir el código de una escena en un día ya lo hace, y la base no puede comprobar que la relación exista (solo que
+  la página sea de uno de los seis tipos). No hace falta poder compartir. Lo dice la ayuda de quien comparte, y **el ojo
+  del árbol lo muestra**: una página que ve un vendor lleva la marca, como cualquier otra que ven personas de afuera.
+- **Las secciones** no son permisos: son una lista aparte (`visible_skeleton`) con los ancestros que la persona no ve de
+  las páginas que sí ve, y de cada uno solo el título, el ícono, el orden y lo que hace falta para saber el tipo de lo de
+  adentro (`holds`, `dayReports`, `graph`). El contenido, los archivos y los comentarios de esas carpetas siguen cerrados
+  por la RLS de siempre. Una sección sin nada visible abajo no viene, así que **no hay secciones vacías**.
+- **Lo que la app nunca publica:** una escena, una carpeta (`holds` o `dayReports`), un grupo sin tipo (una «Semana»),
+  una página con una escena adentro, ni una locación o un decorado **sin marca propia que tiene subpáginas sin marca**
+  (para la base son de su mismo tipo de carpeta: un grupo «Zona Sur» con locaciones adentro). La app no distingue ese
+  grupo de una locación con sus fichas, así que no manda ninguna de las dos: para que se comparta, se le pone su marca
+  (*Type*). Con A1 ninguna de estas dejaría ver otra página; se siguen sin mandar porque no son «lo relacionado».
+
+### 14.2 La base (`20261221120000_vendor_relacionadas.sql`, versión 33)
+
+**La regla que manda:** un permiso relacionado (`grants.related`) vale **solo para su página**, nunca para lo de abajo.
+Los demás permisos siguen valiendo para la página y todo lo de adentro. De una locación relacionada el vendor ve la
+locación y no los decorados que cuelgan de ella, salvo los que son, ellos mismos, una relación de una escena suya; y
+nada que se mueva o se cree adentro de una página relacionada queda a la vista.
+
+- **La regla de lectura** (`private.user_page_level` y `private.can_view_page_row`, redefinidas desde
+  `20261009120000_papelera_lectores.sql` con un solo cambio): un permiso con `related` cuenta únicamente cuando es
+  sobre la página misma, no sobre una de arriba. De `user_page_level` salen `page_level`, `can_view_page`,
+  `can_edit_page` y todo lo que las usa (contenido, comentarios, archivos, miniaturas, historial, menciones,
+  `has_plain_readers`, el «ya ve» de los vendors); `can_view_page_row` es la política de lectura de `pages`. La consulta
+  es la misma (la cadena hacia arriba una vez y los permisos de la persona por su índice): se suma una condición sobre
+  filas que ya se leían. También lo respetan `list_access` (quién tiene acceso a una página no nombra un permiso
+  relacionado de una de arriba) y `chain_outside_readers` (de ahí `page_has_outside_readers`: lo de adentro de una
+  página relacionada no figura como visto de afuera; `private.page_outside_readers_below`).
+- **`scene_links`** (cerrada: RLS sin políticas ni permisos, como las tres de vendors): `project_id`, `scene_id`,
+  `page_id`, `kind` (`day`, `plan`, `scouting`, `test`, `location`, `set`), `reported_by`, `reported_at`; clave
+  `(scene_id, page_id)`. Es lo que dice la app de quien edita; lo que se comparte sale de ahí **y** de lo que la base
+  vuelve a mirar.
+- **`grants.related`** (`boolean`, falso por defecto): el permiso es de una página relacionada con una escena del
+  vendor. Siempre con `vendor_id` y nivel `view`. `grants_vendor_guard` lo apaga junto con el `vendor_id` cuando otro
+  camino toca el permiso (*Share* lo sube, lo revoca o lo revive): pasa a ser un permiso propio de la persona, que vale
+  para lo de adentro como cualquier otro.
+- **`set_scene_links(p_project, p_scenes, p_links)`**: reemplaza las relaciones de las escenas de `p_scenes` por las de
+  `p_links` (`[{"scene", "page", "kind"}]`), todo o nada. Devuelve `{"ok": true, "added", "removed", "skipped"}` o
+  `{"error": …}` sin escribir nada:
+  - `forbidden`: quien llama no es un miembro activo **no invitado** con **Editar o más sobre el proyecto entero**
+    (`private.scene_links_writer`);
+  - `clean_off`: el interruptor de lo borrado apagado (como `save_scene_vendors`);
+  - `invalid`: la forma (no es una lista, un elemento sin `scene`, `page` o `kind`, un uuid mal escrito, un nulo en
+    `p_scenes`, una `scene` que no está en `p_scenes`);
+  - `too_many`: más de 300 escenas o de 6000 relaciones.
+
+  **La base filtra; el dispositivo no decide qué se comparte.** Una relación entra solo si la escena es del proyecto,
+  está viva y tiene la marca de escena, y la página es del proyecto y pasa `private.scene_link_page_ok`: viva; no es una
+  escena; no es una carpeta (`holds` o `dayReports`); y su tipo real (`private.scene_link_kind`: la marca propia o, sin
+  ella, lo más cercano hacia arriba: carpeta de reportes del día, carpeta marcada, o un scouting, una prueba o un plan
+  marcado) es uno de los seis y coincide con `kind`. Una página sin marca bajo una carpeta de reportes vale como `day` o
+  como `plan` (se guarda el que manda la app). «None of these», lo que es parte de una locación o de un día, y lo que
+  no tiene tipo, no entran. Lo que tiene adentro no importa: el permiso no lo alcanza. Lo descartado se cuenta en
+  `skipped` (también lo repetido) y no falla. Una escena que ya no existe, que está en la papelera o que es de otro
+  proyecto se acepta en `p_scenes` solo para borrar, y solo lo de este proyecto. Toma el candado del proyecto (el de
+  `save_scene_vendors`) y después arma lo relacionado de cada correo de los vendors y artistas vivos que tienen alguna
+  de esas escenas (`private.vendor_related_sync`). **Ese armado solo toca a miembros activos: no crea ni renueva
+  invitaciones** (las relaciones las publica sola la app de cualquiera que edite; invitar es de quien maneja los
+  vendors).
+
+  **Quien edita el proyecto entero decide, con esto, qué páginas quedan relacionadas** (escribir el código de una
+  escena en un día ya lo hace): la base no puede comprobar que la relación exista. Queda `reported_by` como rastro y el
+  ojo del árbol lo muestra (D857).
+- **`scene_links_digest(p_project)`** y **`scene_links_list(p_project)`**: para el mismo que publica (si no, `null`).
+  El resumen es el `md5` de `scene_id|page_id|kind` de cada relación, ordenadas por `scene_id, page_id` y unidas con un
+  salto de línea (sin relaciones, `md5('')`); la lista, `[{"scene", "page", "kind"}]` en ese orden.
+- **Lo que ve un vendor o un artista** (`private.vendor_related_pages`): las páginas relacionadas con sus escenas que
+  hoy se le pueden dar (`vendor_scene_ok`: vivas) y que hoy pasan `scene_link_page_ok`. `vendor_sync_email` (miembros) y
+  `accept_invitations` (al entrar) las dan con `view`, `vendor_id` y `related`:
+  - **nada a quien ya ve la página con Ver o más** por otro camino, y un permiso vivo propio no se toca;
+  - se sacan cuando la relación desaparece, la escena sale del vendor o deja de poder darse, el correo sale del vendor,
+    el vendor se borra, o la página deja de poder ser relacionada (`private.vendor_related_revoke`, que corre **antes**
+    de mirar las escenas);
+  - lo de las escenas no las toca: ni las saca por «no es una escena del vendor» ni les pone el nivel del vendor;
+  - lo que empieza a verse se reinicia (`clean_reset`), como al compartir.
+- **La papelera** (trigger `pages_trash_related`, sobre `pages.deleted_at`): cuando una escena, o una página de arriba,
+  va a la papelera o vuelve, lo relacionado de sus vendors y artistas se rearma **en ese mismo cambio** (miembros
+  activos, sin candado, sin error para quien borra o restaura). Así `scene_vendors_list.related` coincide con lo que el
+  vendor ve. Una página relacionada que va ella misma a la papelera deja de verse y de contarse, y vuelve sola.
+  `pages_scene_share_guard` no cambia.
+- **`visible_skeleton(p_project)`**: las secciones. De las páginas **de arriba** de las que quien llama ve, las que no
+  ve y están vivas: `[{"id", "parent_id", "title", "icon", "sort_key", "settings"}]`, con `settings` reducido a `holds`,
+  `dayReports` y `graph`. Sale de sus permisos por página: nunca una hermana, nunca algo de abajo de una sección, nunca
+  contenido. La locación ajena de un decorado propio sale como sección (no se ve; solo su título). No da ningún
+  permiso: `pages`, `page_updates`, archivos y comentarios de esas páginas siguen cerrados por la RLS de siempre. Quien
+  ve el proyecto entero, o nada: `[]`. Vale para cualquiera que ve un proyecto en parte, también por *Share* de una
+  página.
+- **`scene_vendors_list`** suma `related` en cada vendor: cuántas páginas relacionadas distintas ve.
+  **`project_page_shares`** (la ventana de la v0.330 y anteriores) no trae las filas `related`.
+  `pages_with_outside_readers` las cuenta: son permisos, y el ojo aparece solo en esa página.
+- **Pruebas** (`supabase/tests/vendor_relacionadas_permisos.sql`, en una transacción que se deshace): las puertas;
+  quién publica y quién lee el resumen y la lista; la forma del pedido y los topes; el filtro, página por página; el
+  vendor ve la relacionada y no la hermana, ni la carpeta, ni su contenido; las secciones; sacar la relación, la escena
+  o el correo; artistas; una invitación que se acepta; quien ya ve más; un permiso relacionado que *Share* toca; **lo
+  relacionado vale solo para su página** (el decorado ajeno adentro de una locación relacionada; una escena, una
+  locación, una carpeta y un día movidos adentro; una página creada adentro; su contenido, comentarios y archivos;
+  `list_access` y el ojo); una página que pasa a ser carpeta; y **la papelera** (la escena y una de arriba, ida y
+  vuelta, con la cuenta de la lista igual a lo que se ve). Corrió contra la base real con la migración adelante: `ok`,
+  igual que **todas** las pruebas de `supabase/tests` (cambia la regla de lectura). Cada chequeo nuevo se probó
+  sacándolo en una copia de la migración: la prueba cae.
+- **Lo que queda:**
+  - El tipo por carpeta de la base es más simple que el de la app (no mira títulos ni grupos): un grupo sin marca bajo
+    una carpeta marcada lo aceptaría con el tipo de la carpeta. Ya no es un riesgo (se vería esa página sola), y la app
+    no manda páginas que tienen subpáginas de su mismo tipo.
+  - Una locación o un día que además es carpeta (`holds` en la misma página) no se comparte como relacionada.
+  - Una página relacionada que pasa a ser carpeta o escena sigue viéndose (ella sola) hasta el próximo armado.
+  - La app marca con el ojo todo lo de abajo de una página que ven de afuera; debajo de una relacionada marca de más
+    (`pages_with_outside_readers` no dice cuáles son solo relacionadas). `clean_work` también arma bases limpias de lo de
+    abajo de una relacionada: trabajo de más, sin exponer nada.
+  - `private.user_page_level_any` (solo mira si quien invitó tenía 4 sobre lo que invita) no cambia: un permiso
+    relacionado es Ver y nunca llega a 4.
+  - `set_page_shares` (la ventana vieja) sigue contando en `pages` todos los permisos por página de la persona, también
+    los relacionados.
+  - El trigger de la papelera no toma candados: si a la vez alguien acepta una invitación de ese vendor, lo relacionado
+    de esa persona queda como estaba antes del cambio hasta el próximo armado.
+
+### 14.3 La app
+
+**Las secciones** (para quien ve el proyecto en parte):
+
+- `remote.fetchSkeleton(projectId)` llama a `visible_skeleton`; `parseSkeletonRow` (`src/sync/skeleton.ts`) acepta
+  solo la forma esperada y de los ajustes deja `holds`, `dayReports` y `graph`.
+- **Cuándo se piden** (`engine.ts`): con la base en la 33 o más (`SCENE_LINKS_SCHEMA_VERSION`, en `remote.ts`), solo para los proyectos de
+  los que la persona no ve todo (nivel de proyecto 0) y con la cadencia de las listas (en el primer ciclo, cada 60 s y
+  con `syncNow()`; `Doc_Sincronizacion.md`, «El ciclo en reposo»), no en cada ciclo. Sin red, con una base anterior o
+  si el pedido falla, el árbol queda como estaba.
+- **El árbol** (`tree.ts`): las guarda en `meta` (no en `pages`: no son páginas del dispositivo, y una app anterior que
+  abra la misma base local no las confunde con páginas) y las **reemplaza enteras** con cada respuesta: la que deja de
+  venir, se va. Al armar la vista suma una fila `skeleton: true` por cada sección que tiene algo abajo y cuelga cada
+  página de su padre real. **Si la página real llega** (la persona pasa a verla), gana la real y la fila de sección
+  desaparece. Una sección nunca entra a la cola de salida: renombrar, mover, borrar, cambiar ajustes, crear o mover
+  adentro tiran `SECTION_READ_ONLY` antes de escribir. No se les pide contenido, no se buscan, no se indexan, no entran a
+  `pagesOf` ni a lo que se guarda para usar sin red, y `Permissions` les da nivel 0 (así *Move to…* no las ofrece).
+- **La barra lateral** (`Sidebar.tsx`): una sección se dibuja como una carpeta con su triángulo; el clic la pliega o la
+  despliega y nada más (sin «+», sin ⋯, sin menú contextual, sin arrastrar, y nada se puede soltar encima). Arrancan
+  desplegadas; lo que la persona pliega se recuerda en el dispositivo. Abrir una página despliega sus secciones.
+- **El breadcrumb** (`Workspace.tsx`) y la línea de arriba del título (`PageView.tsx`) las nombran como texto, sin link.
+  La dirección de una sección no abre nada: vuelve al inicio del proyecto, y no se recuerda como última página.
+- **Las relaciones** (`register.ts`): una sección no tiene papel, pero se recorre, así lo de adentro toma de ella su tipo
+  por carpeta y su `graph: false`. Por eso el Panorama del vendor arma *Locations*, *Sets* y *Shoot days* con lo suyo.
+  Las partes sin nada siguen sin mostrarse (`partial` en `OverviewNav.tsx` y `MapView.tsx`, que no cambiaron).
+- Una app anterior no llama a la función: ve la lista plana y las páginas relacionadas sueltas. No rompe nada.
+
+**El publicador de relaciones** (`src/relations/sceneLinksPublisher.ts`, conectado en `src/ui/sceneLinksUi.ts`):
+
+- **Quién:** la app de un miembro no invitado con Editar o más sobre el proyecto entero, con red, base 33 o más y sin
+  estar desactualizada. Con un link público, nunca.
+- **Qué publica** (`collectSceneLinks`): de cada página con la marca de escena, las páginas que la nombran (en el texto,
+  en un link o en el título de una sección), cada una por lo que es: el día entero si la nombra algo de adentro de un día,
+  el plan, el documento de más arriba de un scouting o una prueba, la locación o el decorado; más las locaciones que
+  nombra el desglose de la escena y sus decorados (`setIndex`). Lo que la nombra desde otra escena o desde una página
+  sin tipo no sale. Una carpeta, un grupo sin tipo, una escena o una página con una escena adentro no se mandan nunca.
+- **Solo con el índice completo** (`snap.complete`: todas las páginas leídas): un índice a medias diría que faltan
+  relaciones que existen, y publicarlo se las sacaría a los vendors. Tampoco borra todo de una vez si acá no hay ninguna
+  escena y la base tiene relaciones.
+- **Cuándo:** compara su huella (`sceneLinksDigest`, el mismo md5 que `scene_links_digest`) con la de la base como mucho
+  cada 10 minutos por proyecto (`SCENE_LINKS_EVERY_MS`), y enseguida después de guardar en *Share scenes*. Si coincide,
+  no manda nada. Si difiere, pide `scene_links_list` y manda con `set_scene_links` **solo las escenas que cambiaron**, en
+  tandas dentro de los topes (300 escenas, 6000 relaciones).
+- **Lo que la base descarta no se reenvía:** si la base tiene un subconjunto de lo que ya se le mandó igual, esa escena
+  no se vuelve a mandar, y si las dos huellas se repiten ni se pide la lista. Lo ya mandado **queda en el dispositivo**
+  (una marca corta por escena, por persona y por proyecto, en `localStorage`), así que al recargar la app tampoco se
+  reenvía: se mira la lista una vez y nada más. Si esa memoria se pierde, cuesta un envío de más.
+- **Nunca con una foto vieja** (A5): el publicador usa la foto del índice solo si se armó **después** de la última
+  sincronización y del último cambio del árbol que conoce el dispositivo, y nunca antes del primer ciclo de la sesión.
+  `RelationsRunner` abre el índice con una marca (`relationsStamp`: la última sincronización y la revisión del árbol);
+  la sesión anota cuándo terminó de leer y de reconocer con esa marca (`RelationsSession.caughtUp`, que además pide que
+  no quede nada escrito por releer, ninguna pasada en curso y nada por leer ni por bajar), y recién ahí avisa al
+  publicador. Una foto anterior puede decir «completa» y no tener lo que acaba de bajar: publicarla le sacaría páginas
+  a un vendor que otro editor acababa de darle.
+- **Dos dispositivos que no coinciden** (A7): si la base vuelve a tener otra cosa en una escena que este dispositivo ya
+  mandó tal cual (y no es un recorte de lo mandado), la publica distinto otro dispositivo. En vez de pisarse cada 10
+  minutos, este deja de mandar esa escena por una hora (`SCENE_LINKS_PAUSE_MS`); después prueba una vez más.
+- Una página que dejó de ser escena se manda sin relaciones, para que la base borre las suyas.
+- Sin ruido: los errores van al log de debug (`[relaciones publicadas]`) y se reintenta a los 10 minutos.
+
+**Share scenes** (`ShareScenesDialog.tsx`): debajo de los correos de un vendor, «Also sees N related pages (shoot days,
+plans, scoutings, tests, locations and sets of these scenes)», con el `related` de `scene_vendors_list`; solo con correos
+cargados y N mayor que cero. Al guardar, publica las relaciones sin esperar los 10 minutos.
+
+### 14.4 Pruebas
+
+- `src/sync/testing.ts` copia la base (tabla, las tres funciones de relaciones, lo que ve un vendor y las secciones), con
+  un mutante por chequeo (`SCENE_LINK_MUTANTS`). Los de la auditoría: `relatedOwnPage` (un permiso relacionado no se
+  hereda: ni en el nivel de una página, ni en lo que ve quien comparte una página de adentro, ni en los lectores de
+  afuera de lo de abajo) y `relatedTrash` (la papelera rearma lo relacionado, como el trigger `pages_trash_related`:
+  para los vendors y artistas con una escena en la rama que entró o salió). Como en la base, `set_scene_links` acepta
+  una página con una escena adentro (se ve ella sola) y sigue descartando escenas, carpetas y tipos que no son.
+- Casos de la auditoría en `sceneLinks.test.ts`: un decorado ajeno adentro de una locación relacionada no se ve; algo
+  creado o movido adentro de una página relacionada no se ve; la locación de un decorado suyo que no es suya sale como
+  sección; la escena a la papelera y de vuelta; un grupo sin marca no se publica; el publicador con dos dispositivos
+  (no manda nada hasta que su índice releyó lo que bajó, ni con un cambio del árbol que la foto no vio: sin la guarda,
+  la prueba cae); y la pausa de una hora. En `sidebarSections.test.tsx`: una página relacionada con algo adentro que el
+  vendor no ve no tiene triángulo ni «+».
+- `src/relations/sceneLinks.test.ts`: cada mutante hace fallar su caso; la huella; `related` en la lista de vendors; lo
+  que ve un vendor en un proyecto con la forma de VLLF (cada sección con lo suyo, ninguna vacía, ni una hermana ni el
+  contenido de una carpeta); sacar la escena o borrar el vendor; un artista; el Panorama del vendor; el árbol con
+  secciones (no se escriben, se guardan sin red, se reemplazan enteras, gana la página real, base anterior); y el
+  publicador (índice a medias, sin cambios, solo lo que cambió, lo descartado, también al recargar, la seguridad, la escena que dejó de serlo,
+  cuándo no corre, quién publica, las tandas).
+- `src/ui/sidebarSections.test.tsx`: la barra de un vendor (las secciones a la vista y en orden, ninguna vacía; una
+  sección no se abre ni ofrece acciones; el breadcrumb sin link; la dirección de una sección no abre nada).
+- A mano, con clics, en el arnés sin red (`src/dev/barra-lateral.html?vendor`): un proyecto con la forma de VLLF y un
+  vendor con tres escenas, en escritorio y en teléfono.
+
+### 14.5 Lo que queda
+
+- **Probarlo con una persona real** y con el proyecto real: hasta entonces vale lo del servidor en memoria y las
+  pruebas de la base.
+- **La demora:** lo relacionado aparece cuando la app de alguien que edita el proyecto entero estuvo abierta con el
+  índice completo (hasta 10 minutos después de un cambio, o al guardar en *Share scenes*). Si nadie así abre el proyecto,
+  las relaciones quedan como estaban.
+- **Una página relacionada se ve entera**: un día nombra otras escenas. Es la decisión 1 de D857; si un proyecto necesita
+  más reserva, hoy la única forma es no asignar esa escena.
+- **Sin paso en los recorridos:** hace falta un segundo usuario y la base 33; lo explica la ayuda (*Share scenes with
+  vendors*).
+- Favoritos e historial de quien ve en parte: una sección no se puede marcar ni abrir, así que no entra.
+- **Límite conocido, el ojo en lo de abajo de una página relacionada (no es una fuga):** la app marca más tenue lo de
+  adentro de toda página que ven de afuera. Debajo de una página que se ve de afuera **solo** como relacionada eso marca
+  de más: el vendor no ve lo de adentro. `pages_with_outside_readers` devuelve la página y cuántos la ven, sin decir si
+  son solo relacionados, así que la app no puede distinguirlo; arreglarlo pide una columna nueva en esa función. Hasta
+  entonces el aviso peca de prudente, no de corto. (`page_has_outside_readers`, la pregunta por una página sola, sí lo
+  distingue: lo de adentro de una relacionada no figura.)
+- **Una locación sin marca con subpáginas sin marca no se publica** (arriba, «lo que la app nunca publica»): si pasa en
+  un proyecto real, se le pone *Type › Location* a la locación.
+- **La pausa de A7 es de la sesión**: al recargar la app se prueba una vez más.

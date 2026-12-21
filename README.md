@@ -66,8 +66,10 @@ The app runs at **[shotdocs.lega.com.ar](https://shotdocs.lega.com.ar)**. Each t
 - Roles (owner, admin, member, guest) and four permissions (view, comment, edit, edit and create pages) on a
   project or a page. A permission covers everything below and nothing above.
 - *Share scenes* with vendors: each project has its vendors (name, code, color, view or comment, one or more
-  emails), you assign them scenes before they have an email, and each email sees only its vendor's scenes and the
-  pages inside them, never the locations, shoot days or other scenes. *Can share scenes* lets a producer do it too.
+  emails), you assign them scenes before they have an email, and each email sees its vendor's scenes, the
+  pages inside them and the pages related to them (shoot days, plans, scoutings, tests, locations and sets; each
+  page alone, not what is inside it), under
+  the project's sections, never the other scenes. *Can share scenes* lets a producer do it too.
   An eye in the page tree marks what people outside the team can see.
 - A vendor's team adds people who see all its scenes and splits them among its artists, each seeing only theirs;
   the project sees and can remove everything set up under each vendor.

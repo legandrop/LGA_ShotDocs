@@ -7,6 +7,7 @@ import { THUMB_MAX_BYTES } from '../media/probe';
 import { CLEAN_SCHEMA_VERSION } from './clean';
 import { MAX_FILE_BYTES } from './files';
 import { parseAccess, type AccessSnapshot, type GrantLevel, type Role } from './access';
+import { parseSkeletonRow } from './skeleton';
 import { afterPair, COUNTED, CountChoice, KeyedList, repeatedRow, wholeList } from './listPages';
 import {
   REQUEST_TIMEOUT,
@@ -17,6 +18,7 @@ import {
   type PageRow,
   type PageSettings,
   type ProjectRow,
+  type SkeletonRow,
   type DueFileRow,
   type MediaFileRow,
   type PageUseRow,
@@ -224,6 +226,66 @@ export const VENDORS_SCHEMA_VERSION = 31;
 /** La versión de la base con el equipo de un vendor y sus artistas (20261122120000_vendor_artistas.sql, D854). */
 export const VENDOR_TEAM_SCHEMA_VERSION = 32;
 
+/**
+ * La versión de la base con las secciones para quien ve un proyecto en parte y lo relacionado con las escenas de un
+ * vendor (20261221120000_vendor_relacionadas.sql, D857): `visible_skeleton`, `scene_links` y sus tres funciones.
+ */
+export const SCENE_LINKS_SCHEMA_VERSION = 33;
+
+/** Qué es una página relacionada con una escena (`scene_links.kind`). */
+export type SceneLinkKind = 'day' | 'plan' | 'scouting' | 'test' | 'location' | 'set';
+export const SCENE_LINK_KINDS: readonly SceneLinkKind[] = ['day', 'plan', 'scouting', 'test', 'location', 'set'];
+
+/** Una relación escena ↔ página (`scene_links`): la publica sola la app de quien edita el proyecto entero. */
+export interface SceneLink {
+  scene: string;
+  page: string;
+  kind: SceneLinkKind;
+}
+
+/** Lo que devuelve `set_scene_links`: cuántas sumó, sacó y descartó (la base filtra lo que no se puede dar). */
+export interface SceneLinksResult {
+  added: number;
+  removed: number;
+  skipped: number;
+}
+
+/** Los topes de `set_scene_links` por llamada. */
+export const SCENE_LINKS_MAX_SCENES = 300;
+export const SCENE_LINKS_MAX_LINKS = 6000;
+
+/** Las funciones de las relaciones publicadas (D857). Solo con red. */
+export interface SceneLinksRemote {
+  /** Las secciones de un proyecto que la sesión ve en parte (`visible_skeleton`); sin permiso sobre nada, vacío. */
+  fetchSkeleton(projectId: string): Promise<SkeletonRow[]>;
+  /** El `md5` de las relaciones del proyecto, o `null` si la sesión no las puede publicar. */
+  sceneLinksDigest(projectId: string): Promise<string | null>;
+  /** Todas las relaciones del proyecto (para mandar solo las escenas que cambiaron). */
+  sceneLinksList(projectId: string): Promise<SceneLink[]>;
+  /** Reemplaza las relaciones de `scenes` por `links`, todo o nada. */
+  setSceneLinks(projectId: string, scenes: string[], links: SceneLink[]): Promise<SceneLinksResult>;
+}
+
+/** Las relaciones de una respuesta de `scene_links_list`: lo que no tiene la forma esperada se saltea. */
+export function parseSceneLinks(data: unknown): SceneLink[] {
+  if (!Array.isArray(data)) throw new RemoteError(`scene_links_list: unexpected answer ${JSON.stringify(data)?.slice(0, 200)}`, true);
+  const out: SceneLink[] = [];
+  for (const raw of data as Record<string, unknown>[]) {
+    if (!raw || typeof raw.scene !== 'string' || typeof raw.page !== 'string') continue;
+    if (!(SCENE_LINK_KINDS as readonly unknown[]).includes(raw.kind)) continue;
+    out.push({ scene: raw.scene.toLowerCase(), page: raw.page.toLowerCase(), kind: raw.kind as SceneLinkKind });
+  }
+  return out;
+}
+
+/** La respuesta de `set_scene_links`, comprobada (un `{"error": …}` de la base es un rechazo). */
+export function parseSceneLinksResult(data: unknown): SceneLinksResult {
+  const row = data && typeof data === 'object' ? (data as Record<string, unknown>) : null;
+  if (row && typeof row.error === 'string') throw new RemoteError(row.error, true);
+  if (!row || row.ok !== true) throw new RemoteError(`set_scene_links: unexpected answer ${JSON.stringify(data)?.slice(0, 200)}`, true);
+  return { added: Number(row.added) || 0, removed: Number(row.removed) || 0, skipped: Number(row.skipped) || 0 };
+}
+
 /** El nivel de un vendor: siempre Ver o Comentar. */
 export type VendorLevel = 'view' | 'comment';
 
@@ -251,6 +313,11 @@ export interface SceneVendor {
   scenes: { page_id: string; alive: boolean; ok: boolean }[];
   /** Sus artistas (base 32; un artista no tiene). Los arma el equipo del vendor; el proyecto los ve y los puede sacar. */
   artists?: SceneVendor[];
+  /**
+   * Cuántas páginas relacionadas con sus escenas ve además (base 33, D857): días, planes, scoutings, pruebas,
+   * locaciones y decorados. Ausente con una base anterior.
+   */
+  related?: number;
 }
 
 /** Lo que devuelve `vendor_team_get`: el vendor del que la sesión es del equipo, y sus artistas. */
@@ -353,6 +420,7 @@ function parseVendor(raw: Record<string, unknown> | null | undefined, withArtist
       .map((x) => ({ page_id: x.page_id as string, alive: x.alive !== false, ok: x.ok !== false })),
   };
   if (withArtists && Array.isArray(raw.artists)) vendor.artists = parseVendors(raw.artists, false);
+  if (typeof raw.related === 'number' && Number.isInteger(raw.related) && raw.related >= 0) vendor.related = raw.related;
   return vendor;
 }
 
@@ -1153,7 +1221,7 @@ export function parseProjectSize(row: Record<string, unknown>): ProjectSizeRow {
 }
 
 export class SupabaseRemote
-  implements Remote, MediaRemote, TeamRemote, SceneSharesRemote, SizesRemote, TrashAllRemote, FilesBySizeRemote, ProjectStatesRemote, HistoryRemote, NamedVersionsRemote, SnapshotsRemote
+  implements Remote, MediaRemote, TeamRemote, SceneSharesRemote, SceneLinksRemote, SizesRemote, TrashAllRemote, FilesBySizeRemote, ProjectStatesRemote, HistoryRemote, NamedVersionsRemote, SnapshotsRemote
 {
   /** Desde cuándo la base no tiene `pages.settings`; se vuelve a probar cada tanto por si se migró. */
   private settingsMissingAt = 0;
@@ -2188,6 +2256,33 @@ export class SupabaseRemote
     const { data, error, status } = await timed(this.client.rpc('page_has_outside_readers', { p_page: pageId }));
     if (error) throw toRemoteError(error, status);
     return data === true;
+  }
+
+  // --- Las secciones y lo relacionado con las escenas de un vendor (20261221120000_vendor_relacionadas.sql, D857) ---
+
+  async fetchSkeleton(projectId: string): Promise<SkeletonRow[]> {
+    const { data, error, status } = await timed(this.client.rpc('visible_skeleton', { p_project: projectId }));
+    if (error) throw toRemoteError(error, status);
+    if (!Array.isArray(data)) throw new RemoteError(`visible_skeleton: unexpected answer ${JSON.stringify(data)?.slice(0, 200)}`, true);
+    return (data as unknown[]).map(parseSkeletonRow).filter((r): r is SkeletonRow => r !== null);
+  }
+
+  async sceneLinksDigest(projectId: string): Promise<string | null> {
+    const { data, error, status } = await timed(this.client.rpc('scene_links_digest', { p_project: projectId }));
+    if (error) throw toRemoteError(error, status);
+    return typeof data === 'string' ? data : null;
+  }
+
+  async sceneLinksList(projectId: string): Promise<SceneLink[]> {
+    const { data, error, status } = await timed(this.client.rpc('scene_links_list', { p_project: projectId }));
+    if (error) throw toRemoteError(error, status);
+    return parseSceneLinks(data ?? []);
+  }
+
+  async setSceneLinks(projectId: string, scenes: string[], links: SceneLink[]): Promise<SceneLinksResult> {
+    const { data, error, status } = await timed(this.client.rpc('set_scene_links', { p_project: projectId, p_scenes: scenes, p_links: links }));
+    if (error) throw toRemoteError(error, status);
+    return parseSceneLinksResult(data);
   }
 
   // --- Vendors (20261121120000_vendors.sql) ---

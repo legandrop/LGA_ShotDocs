@@ -51,7 +51,8 @@ export function lastPageOf(keys: Keys, projectId: string): string | null {
 
 export function rememberPage(keys: Keys, tree: PageTree, userId: string, pageId: string): void {
   const page = tree.get(pageId);
-  if (!page) return;
+  // Una sección no se abre: tampoco se recuerda como la última página.
+  if (!page || page.skeleton) return;
   write(keys.lastPages, { ...read<Record<string, string>>(keys.lastPages, {}), [page.workspace_id]: pageId });
   storeProject(keys, userId, page.workspace_id);
 }

@@ -6,7 +6,8 @@ import { normalizeHex } from '../lib/hexColor';
 import { DB_LIMITS, splitTitle } from '../lib/dbLimits';
 import { contentGap, serverSeqFor } from './clean';
 import { GENERATION_KEY, type LocalDb } from './localDb';
-import type { FailedOp, PagePatch, PageRow, PageSettings, ProjectRow, QueuedOp, TreeOp } from './types';
+import { parseSkeletonRow } from './skeleton';
+import type { FailedOp, PagePatch, PageRow, PageSettings, ProjectRow, QueuedOp, SkeletonRow, TreeOp } from './types';
 
 export function compareSiblings(a: PageRow, b: PageRow): number {
   if (a.sort_key !== b.sort_key) return a.sort_key < b.sort_key ? -1 : 1;
@@ -29,6 +30,15 @@ const FRESH_KEY = 'templateOffer';
 const FRESH_MAX = 50;
 /** Lo que sobró de títulos largos y todavía no se escribió en su página (`TitleRest`). */
 const TITLE_REST_KEY = 'titleRests';
+/**
+ * Las secciones de cada proyecto que la persona ve en parte (`{ proyecto: filas }`, D857): lo último que contestó
+ * `visible_skeleton`. En `meta` y no en `pages`: no son páginas del dispositivo, y una versión anterior de la app, que
+ * no conoce la clave, sigue viendo su lista plana.
+ */
+const SKELETON_KEY = 'skeleton';
+
+/** El error de un cambio que toca una sección: nunca entra a la cola (`PageTree.enqueue`). */
+export const SECTION_READ_ONLY = 'A section cannot be changed.';
 
 /**
  * Lo que sobró de un título más largo que el tope de la base (500 caracteres, `DB_LIMITS.pageTitle`): espera en el
@@ -254,6 +264,8 @@ export class PageTree {
   private primary: string;
   private fresh: string[] = [];
   private rests: TitleRest[] = [];
+  /** Las secciones por proyecto (`setSkeletons`): entran a la vista en `recompute`, nunca a la copia ni a la cola. */
+  private skeletons = new Map<string, SkeletonRow[]>();
   private titleDrafts = new Map<string, TitleDraft>();
 
   /** Se llama cuando entra un cambio local a la cola. */
@@ -299,7 +311,7 @@ export class PageTree {
   }
 
   async load(): Promise<void> {
-    const [rows, ops, failed, projects, fresh, rests, colors, favorites] = await Promise.all([
+    const [rows, ops, failed, projects, fresh, rests, colors, favorites, skeletons] = await Promise.all([
       this.db.getAll('pages'),
       this.db.getAll('ops'),
       this.db.getAll('failedOps'),
@@ -308,7 +320,16 @@ export class PageTree {
       this.db.get('meta', TITLE_REST_KEY) as Promise<TitleRest[] | undefined>,
       this.db.get('meta', PROJECT_COLORS_KEY).catch(() => undefined),
       this.db.get('meta', PROJECT_FAVORITES_KEY).catch(() => undefined),
+      this.db.get('meta', SKELETON_KEY).catch(() => undefined),
     ]);
+    this.skeletons = new Map(
+      skeletons && typeof skeletons === 'object' && !Array.isArray(skeletons)
+        ? Object.entries(skeletons as Record<string, unknown>).flatMap(([id, list]): [string, SkeletonRow[]][] => {
+            const parsed = Array.isArray(list) ? list.map(parseSkeletonRow).filter((r): r is SkeletonRow => r !== null) : [];
+            return parsed.length ? [[id, parsed]] : [];
+          })
+        : [],
+    );
     this.pendingFavorites = new Map(
       favorites && typeof favorites === 'object' && !Array.isArray(favorites)
         ? Object.entries(favorites as Record<string, unknown>).flatMap(([id, f]): [string, boolean][] => (typeof f === 'boolean' ? [[id, f]] : []))
@@ -414,7 +435,8 @@ export class PageTree {
       // Una sola pasada por árbol: se recalcula solo cuando el árbol cambia.
       const stats = new Map<string, { pages: number; updatedAt: string | null }>();
       for (const p of this.view.values()) {
-        if (this.isTrashed(p.id)) continue;
+        // Una sección no es una página del proyecto para la persona: no se cuenta.
+        if (p.skeleton || this.isTrashed(p.id)) continue;
         const s = stats.get(p.workspace_id) ?? { pages: 0, updatedAt: null };
         s.pages++;
         if (!s.updatedAt || p.updated_at > s.updatedAt) s.updatedAt = p.updated_at;
@@ -458,7 +480,23 @@ export class PageTree {
    * orden. Para mirar si algo existe en algún lado del proyecto (crear una escena desde el texto, E7).
    */
   allRowsOf(projectId: string): PageRow[] {
-    return [...this.view.values()].filter((p) => p.workspace_id === projectId);
+    return [...this.view.values()].filter((p) => p.workspace_id === projectId && !p.skeleton);
+  }
+
+  /** La fila es una sección (D857): solo su título y su lugar; no se abre ni se cambia. */
+  isSection(id: string | null | undefined): boolean {
+    return !!id && this.view.get(id)?.skeleton === true;
+  }
+
+  /** Las secciones de un proyecto que están a la vista (las que tienen algo abajo), sin orden. */
+  sections(projectId: string): PageRow[] {
+    if (this.skeletons.size === 0) return [];
+    return [...this.view.values()].filter((p) => p.skeleton === true && p.workspace_id === projectId);
+  }
+
+  /** Las secciones que tiene guardadas el dispositivo para un proyecto (lo último que contestó la base). */
+  skeletonOf(projectId: string): SkeletonRow[] {
+    return [...(this.skeletons.get(projectId) ?? [])];
   }
 
   /** De la raíz hasta la página, sin incluirla. */
@@ -532,6 +570,8 @@ export class PageTree {
     options: { templateId?: string; before?: string; id?: string } = {},
   ): Promise<string> {
     const parent = parentId ? this.view.get(parentId) : undefined;
+    // Una sección no recibe páginas: la persona no la ve, la base rechazaría la página y quedaría en los rechazados.
+    if (parent?.skeleton) throw new Error(SECTION_READ_ONLY);
     const workspaceId = parent?.workspace_id ?? projectId ?? this.workspaceId;
     if (options.id !== undefined) {
       if (!validUuid(options.id)) throw new ImportPending('invalid');
@@ -718,6 +758,8 @@ export class PageTree {
     const others = keys.filter((_, i) => i !== at - from);
     for (const [i, key] of others.entries()) {
       const sibling = siblings[from + i];
+      // El lugar de una sección es el que dice la base: no se le cambia la clave.
+      if (sibling.skeleton) continue;
       if (sibling.sort_key !== key) await this.enqueue({ kind: 'update', id: sibling.id, patch: { sort_key: key } });
     }
     return keys[at - from];
@@ -806,6 +848,7 @@ export class PageTree {
     }
     const page = this.view.get(id);
     if (!page) return;
+    if (page.skeleton || (parentId && this.view.get(parentId)?.skeleton)) throw new Error(SECTION_READ_ONLY);
     if (parentId && this.view.get(parentId)?.workspace_id !== page.workspace_id) {
       throw new Error('A page cannot move to another project.');
     }
@@ -857,6 +900,9 @@ export class PageTree {
    * `extraRest` que cortó quien llama) se anota en la misma transacción, para ir al principio de la página.
    */
   private async enqueue(op: TreeOp, extraRest = '', restId?: string, onDurable?: () => void): Promise<void> {
+    // La última barrera: ningún cambio sobre una sección (ni crear o mover adentro de una) entra a la cola de salida,
+    // venga de donde venga (D857). Solo tiene su título y su lugar: no hay nada de la persona que se pierda.
+    if (this.touchesSection(op)) throw new Error(SECTION_READ_ONLY);
     const fitted = fitOp(op);
     const final = fitted?.op ?? op;
     const queued: QueuedOp = { opId: crypto.randomUUID(), op: final, createdAt: Date.now() };
@@ -891,6 +937,13 @@ export class PageTree {
     this.recompute();
     this.onQueued?.();
     if (rest) this.onTitleRest?.();
+  }
+
+  /** El cambio es sobre una sección, o crea o mueve una página adentro de una. */
+  private touchesSection(op: TreeOp): boolean {
+    if (op.kind === 'create') return this.isSection(op.page.id) || this.isSection(op.page.parent_id);
+    if (op.kind === 'update') return this.isSection(op.id) || this.isSection(op.patch.parent_id);
+    return false;
   }
 
   private newRest(pageId: string, text: string, op: TreeOp): TitleRest {
@@ -1237,6 +1290,27 @@ export class PageTree {
     this.onQueued?.();
   }
 
+  /**
+   * Las secciones que acaba de contestar la base (`visible_skeleton`, D857), por proyecto: **reemplazan enteras** las
+   * que había de ese proyecto (una que deja de venir, se va; una lista vacía las saca todas). Las de un proyecto que no
+   * está en `projectIds` (ya no se ve, o ahora se ve entero) también se van. Un proyecto de `projectIds` sin respuesta
+   * (sin red, un error) queda como estaba. Se guardan en el dispositivo: sin red, el árbol se sigue viendo armado.
+   *
+   * No tocan la copia del árbol (`pages`) ni la cola: entran a la vista en `recompute`, y ahí una página real con el
+   * mismo id gana siempre (la persona pasó a verla).
+   */
+  async setSkeletons(answers: ReadonlyMap<string, readonly SkeletonRow[]>, projectIds: readonly string[]): Promise<void> {
+    const keep = new Set(projectIds);
+    const next = new Map<string, SkeletonRow[]>();
+    for (const [id, rows] of this.skeletons) if (keep.has(id) && !answers.has(id)) next.set(id, rows);
+    for (const [id, rows] of answers) if (keep.has(id) && rows.length > 0) next.set(id, [...rows]);
+    const plain = (m: Map<string, SkeletonRow[]>) => JSON.stringify([...m].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+    if (plain(next) === plain(this.skeletons)) return;
+    await this.db.put('meta', Object.fromEntries(next), SKELETON_KEY);
+    this.skeletons = next;
+    this.recompute();
+  }
+
   /** Reemplaza la copia local por el árbol completo (y los proyectos) que mandó el servidor. */
   async setSnapshot(rows: PageRow[], projects?: ProjectRow[]): Promise<void> {
     const tx = this.db.transaction(['pages', 'meta'], 'readwrite');
@@ -1331,6 +1405,7 @@ export class PageTree {
     }
     this.projectView = projects;
     this.statsCache = null;
+    this.addSections(view);
 
     const children = new Map<string | null, PageRow[]>();
     const inCycle = pagesInCycles(view);
@@ -1347,6 +1422,50 @@ export class PageTree {
     this.view = view;
     this.childrenIndex = children;
     this.notify();
+  }
+
+  /**
+   * Suma a la vista las secciones (D857) que hacen falta: las que tienen abajo alguna página de verdad, fuera de la
+   * papelera. Así ninguna sección queda vacía, tampoco con una lista guardada que ya es vieja. Una página real con el
+   * mismo id gana: la sección no la pisa.
+   */
+  private addSections(view: Map<string, PageRow>): void {
+    if (this.skeletons.size === 0) return;
+    const sections = new Map<string, PageRow>();
+    for (const [projectId, rows] of this.skeletons) {
+      for (const r of rows) {
+        if (view.has(r.id) || sections.has(r.id)) continue;
+        sections.set(r.id, {
+          id: r.id,
+          workspace_id: projectId,
+          parent_id: r.parent_id,
+          title: r.title,
+          icon: r.icon,
+          sort_key: r.sort_key,
+          settings: r.settings,
+          update_seq: 0,
+          deleted_at: null,
+          created_at: '',
+          updated_at: '',
+          skeleton: true,
+        });
+      }
+    }
+    if (sections.size === 0) return;
+    const needed = new Set<string>();
+    for (const page of view.values()) {
+      if (page.deleted_at) continue;
+      const seen = new Set<string>();
+      // Hacia arriba mientras sean secciones del mismo proyecto: una real en el medio corta (lo de arriba no se ve).
+      for (let up = page.parent_id; up && !seen.has(up) && !needed.has(up); ) {
+        const section = sections.get(up);
+        if (!section || section.workspace_id !== page.workspace_id) break;
+        seen.add(up);
+        up = section.parent_id;
+      }
+      for (const id of seen) needed.add(id);
+    }
+    for (const id of needed) view.set(id, sections.get(id)!);
   }
 
   private notify(): void {

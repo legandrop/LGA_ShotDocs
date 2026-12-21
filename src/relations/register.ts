@@ -105,6 +105,13 @@ export function registerProject(tree: RegisterTree, projectId: string, kinds: Ki
     if (seen.has(page.id) || tree.isTrashed(page.id)) return;
     seen.add(page.id);
     const off = graphOff || page.settings?.graph === false;
+    // Una sección (D857: una carpeta de arriba que la persona no ve) no es nada para las relaciones: no tiene papel, pero
+    // se la recorre. Así lo de adentro toma de ella su tipo por carpeta (`holds`, `dayReports`, que lee `kindOf`) y su
+    // `graph: false`, y el Panorama de quien ve el proyecto en parte arma Days, Locations y Sets con lo suyo.
+    if (page.skeleton) {
+      for (const child of tree.children(page.id)) visit(child, off);
+      return;
+    }
     const excluded = off || kinds.excluded(page.id);
     const k = kinds.kindOf(page.id);
     let role: PageRole;

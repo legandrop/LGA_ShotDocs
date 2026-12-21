@@ -61,8 +61,8 @@ export const teamDialogs = {
     es: { one: "Escena · {count} página adentro", other: "Escena · {count} páginas adentro" },
   },
   'requests.sceneScope': {
-    en: "They'll see this scene and the pages inside it, never the locations, the shoot days or the other scenes. Same rules as Share scenes.",
-    es: "Va a ver esta escena y las páginas de adentro, nunca las locaciones, los días de rodaje ni las otras escenas. Las mismas reglas que Compartir escenas.",
+    en: "They'll see this scene and the pages inside it, never the locations, the shoot days or the other scenes.",
+    es: "Va a ver esta escena y las páginas de adentro, nunca las locaciones, los días de rodaje ni las otras escenas.",
   },
   'requests.sceneNoScenes': {
     en: "This project has no scenes on this device yet. Decline, or try again when it has synced.",
@@ -71,8 +71,8 @@ export const teamDialogs = {
   'scenes.share.label': { en: "Share scenes", es: "Compartir escenas" },
   'scenes.share.title': { en: "Share scenes of “{name}”", es: "Compartir escenas de “{name}”" },
   'scenes.share.lead': {
-    en: "Each vendor sees only its scenes and the pages inside them: never the locations, the shoot days or the other scenes.",
-    es: "Cada vendor ve solo sus escenas y las páginas de adentro: nunca las locaciones, los días de rodaje ni las otras escenas.",
+    en: "Each vendor sees its scenes and the pages inside them, plus the pages related to those scenes, whole: their shoot days, plans, scoutings, tests, locations and sets. Never the other scenes.",
+    es: "Cada vendor ve sus escenas y las páginas de adentro, más las páginas relacionadas con esas escenas, enteras: sus días de rodaje, planes, scoutings, pruebas, locaciones y decorados. Nunca las otras escenas.",
   },
   'scenes.share.limits': {
     en: "What is written in a shared scene is seen too: the text of a link to another page, and the emails of whoever commented. If you take a scene away, what they already downloaded can stay on their device.",
@@ -139,6 +139,16 @@ export const teamDialogs = {
   'scenes.share.noEmail': {
     en: "No email yet. What you assign is only planning: nobody sees anything until you add an email.",
     es: "Sin correo todavía. Lo que le asignes es solo planificación: nadie ve nada hasta que le cargues un correo.",
+  },
+  'scenes.share.related': {
+    en: {
+      one: "Also sees {count} related page (shoot days, plans, scoutings, tests, locations and sets of these scenes)",
+      other: "Also sees {count} related pages (shoot days, plans, scoutings, tests, locations and sets of these scenes)",
+    },
+    es: {
+      one: "También ve {count} página relacionada (días de rodaje, planes, scoutings, pruebas, locaciones y decorados de estas escenas)",
+      other: "También ve {count} páginas relacionadas (días de rodaje, planes, scoutings, pruebas, locaciones y decorados de estas escenas)",
+    },
   },
   'scenes.share.search': { en: "Search number, scene, location, set or vendor", es: "Buscar número, escena, locación, decorado o vendor" },
   'scenes.share.anyLocation': { en: "All locations", es: "Todas las locaciones" },

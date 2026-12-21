@@ -34,7 +34,8 @@ lo que junta el panorama (simple, pero copia texto y envejece, contra R6), o un 
 servidor entrega solo las secciones de esa escena de cada reporte (lo correcto; toca permisos, auditoría obligatoria, y
 lleva al servidor la lectura de secciones que hoy hace el dispositivo, `src/relations/`). Grande.
 **Desde la v0.323 (D843), *Share scenes*** comparte de a muchas las páginas de escena con una persona (ve la escena y sus
-fichas; ni los días ni los reportes): `Doc_Compartir_Escenas.md`. **Desde la v0.324 (D847), B-2:** quien abre este
+fichas; desde D857, también los días, planes, scoutings, pruebas, locaciones y decorados relacionados con sus escenas,
+cada página entera): `Doc_Compartir_Escenas.md`. **Desde la v0.324 (D847), B-2:** quien abre este
 link sin ver la escena la puede pedir, y el dueño o un admin la da desde la campana (sección 10). Sigue pendiente B-3
 (prender D14, que hoy frena *Share scenes* y dar una escena pedida); las secciones de una escena dentro de un reporte
 siguen sin compartirse. Avisarle a quien pidió que se le dio (correo o campana): para Lega.

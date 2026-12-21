@@ -72,6 +72,21 @@ function readExpanded(): Set<string> {
   }
 }
 
+/**
+ * Las secciones plegadas (D857), en este dispositivo. Al revés que las páginas: una sección arranca desplegada (es lo
+ * que ordena lo que la persona ve) y se recuerda solo la que ella plegó. No entra en el colapso automático.
+ */
+const SECTIONS_CLOSED_KEY = 'shotdocs-sections-closed';
+
+function readClosedSections(): Set<string> {
+  try {
+    const all = JSON.parse(localStorage.getItem(SECTIONS_CLOSED_KEY) ?? '[]') as unknown;
+    return new Set(Array.isArray(all) ? all.filter((id): id is string => typeof id === 'string') : []);
+  } catch {
+    return new Set();
+  }
+}
+
 /** *Pages* plegada, por proyecto, en este dispositivo (como *Overview*, `shotdocs-overview-nav`). */
 const PAGES_FOLD_KEY = 'shotdocs-pages-nav';
 
@@ -176,6 +191,23 @@ export function Sidebar({ onBrowse }: { onBrowse?: (id: string) => void } = {}) 
   const { expandSubpages } = usePrefs();
 
   const [expanded, setExpanded] = useState<Set<string>>(readExpanded);
+  // Las secciones (D857): desplegadas salvo las que la persona plegó.
+  const [closedSections, setClosedSections] = useState<Set<string>>(readClosedSections);
+  const foldSection = (id: string, closed: boolean) => {
+    settle.current = null;
+    setClosedSections((prev) => {
+      if (prev.has(id) === closed) return prev;
+      const next = new Set(prev);
+      if (closed) next.add(id);
+      else next.delete(id);
+      try {
+        localStorage.setItem(SECTIONS_CLOSED_KEY, JSON.stringify([...next]));
+      } catch {
+        // Recordar lo plegado es solo una comodidad.
+      }
+      return next;
+    });
+  };
   // Colapso automático (treeNav.ts): al abrir otra página, lo desplegado de su proyecto pasa a ser solo su rama. Se
   // calcula al dibujar, no en un efecto: el árbol no se pinta un cuadro con la rama vieja abierta, y la fila se centra
   // con lo que queda (abajo, `tryReveal`). Espera a que la página esté en el árbol (al cargar puede no haber llegado).
@@ -267,7 +299,8 @@ export function Sidebar({ onBrowse }: { onBrowse?: (id: string) => void } = {}) 
   const browse = useRef<(id: string) => void>(() => undefined);
   browse.current = (id: string) => {
     // Contra la página abierta, no contra la dirección: `/p/<id>/` (con barra al final) es la misma página.
-    if (id === activeId || !tree.get(id) || tree.isTrashed(id)) return;
+    // Una sección no se abre como página.
+    if (id === activeId || !tree.get(id) || tree.isTrashed(id) || tree.isSection(id)) return;
     onBrowse?.(id);
     openedByTree.current = id;
     clearOpenedFromOverview();
@@ -297,6 +330,12 @@ export function Sidebar({ onBrowse }: { onBrowse?: (id: string) => void } = {}) 
     const ids = tree.ancestors(activeId).map((p) => p.id);
     setExpanded((prev) => (ids.every((id) => prev.has(id)) ? prev : new Set([...prev, ...ids])));
   }, [activeId, tree, revision]);
+  // Lo mismo con las secciones, pero solo al cambiar la página abierta: una sección plegada con la página abierta
+  // adentro queda plegada (no se puede pasar la abierta a la sección, que no se abre).
+  useLayoutEffect(() => {
+    if (!activeId) return;
+    for (const p of tree.ancestors(activeId)) if (p.skeleton) foldSection(p.id, false);
+  }, [activeId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Con *Pages* plegada, abrir otra página (un link, la búsqueda, atrás) la despliega: la página abierta se ve en el
   // árbol. Solo cuando cambia la página abierta, no al arrancar (lo plegado se recuerda) ni con cada cambio del árbol.
@@ -386,6 +425,7 @@ export function Sidebar({ onBrowse }: { onBrowse?: (id: string) => void } = {}) 
   useEffect(() => () => (revealTimer.current ? clearTimeout(revealTimer.current) : undefined), []);
 
   const expand = (id: string) => {
+    if (tree.isSection(id)) return foldSection(id, false);
     settle.current = null;
     if (!AUTO_COLLAPSE) {
       setExpanded((prev) => new Set(prev).add(id));
@@ -400,6 +440,12 @@ export function Sidebar({ onBrowse }: { onBrowse?: (id: string) => void } = {}) 
   };
   /** Elegir explícitamente una página abre sólo su nivel; las flechas y plegar siguen siendo manuales. */
   const openPage = (id: string) => {
+    // Una sección no se abre: elegirla la pliega o la despliega.
+    if (tree.isSection(id)) {
+      opener.cancel();
+      foldSection(id, !closedSections.has(id));
+      return;
+    }
     opener.cancel();
     if (expandSubpages === 'onClick' && tree.children(id).length > 0) expand(id);
     openedByTree.current = id;
@@ -409,6 +455,7 @@ export function Sidebar({ onBrowse }: { onBrowse?: (id: string) => void } = {}) 
   };
   /** Pliega `id`. Si la página abierta queda escondida adentro, la abierta pasa a ser `id` (pedido de Lega). */
   const collapse = (id: string) => {
+    if (tree.isSection(id)) return foldSection(id, true);
     settle.current = null;
     // Lo que las flechas iban a abrir no se pierde: se abre ya (o `id`, si quedaba escondido adentro).
     const pending = opener.pending();
@@ -584,7 +631,8 @@ export function Sidebar({ onBrowse }: { onBrowse?: (id: string) => void } = {}) 
 
   function renderItem(page: PageRow, depth: number, split: SplitTitle | null, dated: DatedTitle | null, jornadas: boolean, stage: 'plan' | 'report' | null = null) {
     const children = tree.children(page.id);
-    const open = expanded.has(page.id);
+    const open = opened.has(page.id);
+    if (page.skeleton) return renderSection(page, depth, children, open);
     const dropClass = drop?.id === page.id ? ` drop-${drop.zone}` : '';
     // Una sola fila del árbol en el orden de Tab (con sus botones): la del foco o, si no, la abierta.
     const tabIndex = page.id === tabStop ? 0 : -1;
@@ -751,9 +799,65 @@ export function Sidebar({ onBrowse }: { onBrowse?: (id: string) => void } = {}) 
     );
   }
 
+  /**
+   * Una sección (D857): una carpeta de arriba de lo que la persona ve, que ella no ve. Se ve como una carpeta, con su
+   * nombre, y un clic la pliega o la despliega. No se abre, no se arrastra, no recibe nada y no tiene «+» ni ⋯.
+   */
+  function renderSection(page: PageRow, depth: number, children: PageRow[], open: boolean) {
+    const tabIndex = page.id === tabStop ? 0 : -1;
+    return (
+      <li key={page.id} role="none">
+        <div
+          ref={(el) => {
+            if (el) rowEls.current.set(page.id, el);
+            else rowEls.current.delete(page.id);
+          }}
+          role="treeitem"
+          aria-level={depth + 1}
+          aria-expanded={open}
+          aria-label={page.title || tr('common.untitled')}
+          data-section={page.id}
+          className={`tree-row parent section${open ? ' sticky-head' : ''}`}
+          style={{ paddingLeft: 4 + depth * 18, '--depth': depth } as CSSProperties}
+          onClick={(e) => {
+            e.currentTarget.focus({ preventScroll: true });
+            openPage(page.id);
+          }}
+          onFocus={() => setFocusId(page.id)}
+          tabIndex={tabIndex}
+          onKeyDown={(e) => onRowKey(e, page.id)}
+        >
+          <button
+            className="toggle"
+            aria-label={open ? tr('sidebar.collapse') : tr('sidebar.expand')}
+            tabIndex={-1}
+            onClick={(e) => {
+              e.stopPropagation();
+              focusRow(page.id, true);
+              foldSection(page.id, open);
+            }}
+          >
+            {open ? <CollapseIcon size={14} /> : <ExpandIcon size={14} />}
+          </button>
+          <span className="label">
+            <span className={`title${page.title ? '' : ' untitled'}`}>{page.title || tr('common.untitled')}</span>
+          </span>
+          <MentionTreeDot pageId={page.id} collapsed={!open} />
+        </div>
+        {open && children.length > 0 && renderList(page.id, children, depth + 1, 'group')}
+      </li>
+    );
+  }
+
   const roots = tree.roots(projectId);
+  // Lo desplegado que se dibuja: lo de siempre, y las secciones salvo las que la persona plegó.
+  const opened = new Set(expanded);
+  for (const section of tree.sections(projectId)) {
+    if (closedSections.has(section.id)) opened.delete(section.id);
+    else opened.add(section.id);
+  }
   // Las filas que se ven, en orden: lo que recorren las flechas (ninguna con *Pages* plegada).
-  const rows = pagesClosed ? [] : visibleRows(roots, (id) => tree.children(id), expanded);
+  const rows = pagesClosed ? [] : visibleRows(roots, (id) => tree.children(id), opened);
   const visible = new Set(rows.map((r) => r.id));
   const tabStop =
     focusId && visible.has(focusId) ? focusId : activeId && visible.has(activeId) ? activeId : (rows[0]?.id ?? null);
@@ -782,6 +886,11 @@ export function Sidebar({ onBrowse }: { onBrowse?: (id: string) => void } = {}) 
   /** Lleva el foco a la fila y la abre (al instante, o al soltar la tecla), con la marca de elegida ya puesta. */
   function goTree(id: string, repeat: boolean) {
     focusRow(id);
+    // Una sección toma el foco y nada más: no se abre ni queda marcada como la página elegida.
+    if (tree.isSection(id)) {
+      opener.cancel();
+      return;
+    }
     setBrowsing(id);
     opener.request(id, repeat);
   }

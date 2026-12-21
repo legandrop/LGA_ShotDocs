@@ -1,5 +1,17 @@
 # Changelog — LGA Shot Docs
 
+v0.340 :
+
+Un vendor veía sus escenas en una lista plana: ni el día de rodaje, ni el plan, ni la locación. La base solo daba
+permiso sobre la página de cada escena, y la relación entre una escena y sus páginas existía solo en el dispositivo.
+Ahora la app de quien edita el proyecto entero publica sola esas relaciones (`sceneLinksPublisher.ts`, solo las escenas
+que cambiaron) y la base 33 le da al vendor, con Ver, los días, planes, scoutings, pruebas, locaciones y decorados de
+sus escenas; cada página relacionada se ve sola, sin lo de abajo, y la papelera rearma lo relacionado. Además recibe las
+secciones del proyecto (`visible_skeleton`): las carpetas de arriba, solo con su título. La barra lateral cuelga cada
+página de su sección, que se pliega pero no se abre. *Share scenes* dice cuántas páginas relacionadas ve cada vendor.
+Decisiones en D857; detalle en `Doc_Compartir_Escenas.md`, sección 14.
+[ v0.340: Vendors - ven lo relacionado con sus escenas debajo de las secciones del proyecto ]
+
 v0.339 :
 
 El ícono de la v0.338, el palo de claqueta con cuatro renglones finos, no se leía en la pestaña del navegador: a 16 px

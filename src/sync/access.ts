@@ -246,6 +246,8 @@ export class Permissions {
    * proyecto y uno sobre la página o alguna de arriba. Los permisos bajan, nunca suben.
    */
   pageLevel(pageId: string): number {
+    // Una sección (D857) no es una página que la persona vea: nada sobre ella, tampoco sin datos de permisos.
+    if (this.tree.get(pageId)?.skeleton) return 0;
     if (!this.access) return LEVEL_EDIT_PAGES;
     if (!this.active) return 0;
     const page = this.tree.get(pageId);

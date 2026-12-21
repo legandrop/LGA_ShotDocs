@@ -252,7 +252,7 @@ begin
   perform pg_temp.check(r::jsonb -> 'keys' ->> 'k1', pg_temp.vid('DNEG')::text, 'la clave devuelve el id');
   perform pg_temp.check(r::jsonb ->> 'pending', '[]', 'sin correos, nadie pendiente');
   perform pg_temp.check((select count(*)::text from public.scene_vendor_scenes where vendor_id = pg_temp.vid('DNEG')), '2', 'dos escenas');
-  perform pg_temp.check((select count(*)::text from public.invitations where vendor_id is not null), '0', 'ninguna invitación');
+  perform pg_temp.check((select count(*)::text from public.invitations where vendor_id = pg_temp.vid('DNEG')), '0', 'ninguna invitación');
   perform pg_temp.check(pg_temp.run_as('f0a8', format('select public.page_has_outside_readers(%L)::text', pg_temp.u('f0b1'))),
     'false', 'un vendor sin correos no hace que la vean de afuera');
   -- Con Ver: no suma escenas a un vendor con Comentar, pero saca y baja.

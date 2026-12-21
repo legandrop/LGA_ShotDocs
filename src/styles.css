@@ -926,6 +926,11 @@ code {
   background: none;
 }
 
+/* Una sección (D857: una carpeta de arriba que la persona no ve): su nombre, sin link. */
+.crumb.section {
+  cursor: default;
+}
+
 /* Una locación en su azul y un decorado en su violeta, también en el breadcrumb (D823). */
 .crumb.loc,
 .crumb.current.loc {
@@ -1884,6 +1889,15 @@ code {
   background: none;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* Una sección (D857): no es un link. */
+.page-header .ancestor.section {
+  cursor: default;
+}
+
+.page-header .ancestor.section:hover {
+  text-decoration: none;
 }
 
 .page-header .dot {

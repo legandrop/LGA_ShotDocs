@@ -19,6 +19,14 @@ export const REREAD_MS = 500;
 /** Espera para leer lo que cambió después de un cambio del árbol o una sincronización. */
 const REFRESH_MS = 300;
 
+/**
+ * La marca de «hasta acá conoce el dispositivo»: la última sincronización y la revisión del árbol. `null` antes del
+ * primer ciclo de la sesión. Con ella se sabe si la foto de las relaciones se armó después del último cambio conocido.
+ */
+export function relationsStamp(lastSyncAt: number | null | undefined, treeRevision: number): string | null {
+  return lastSyncAt == null ? null : `${lastSyncAt}|${treeRevision}`;
+}
+
 type RelationServices = { tree: IndexTree & RegisterTree & { subscribe(fn: () => void): () => void }; docs: IndexDocs; db?: LocalDb };
 
 export class RelationsSession {
@@ -30,6 +38,11 @@ export class RelationsSession {
   private readonly edited = new Set<string>();
   private timer: ReturnType<typeof setTimeout> | null = null;
   private refreshTimer: ReturnType<typeof setTimeout> | null = null;
+  /** La marca con que se abrió por última vez (`relationsStamp`) y la última con la que el índice quedó al día. */
+  private stamp: string | null = null;
+  private caught: string | null = null;
+  private caughtRevision = 0;
+  private readonly caughtListeners = new Set<() => void>();
 
   constructor(services: RelationServices) {
     this.index = searchSession(services).index;
@@ -48,11 +61,12 @@ export class RelationsSession {
   }
 
   /** El proyecto abierto: lee lo que falte o haya cambiado (al abrirlo, al sincronizar, al cambiar el árbol). */
-  open(projectId: string): void {
+  open(projectId: string, stamp: string | null = null): void {
     const changed = this.projectId !== projectId;
     this.projectId = projectId;
+    this.stamp = stamp;
     if (changed) {
-      void this.index.refresh(projectId);
+      this.catchUp(projectId, stamp);
       this.recognize();
       return;
     }
@@ -60,9 +74,46 @@ export class RelationsSession {
     if (this.refreshTimer) clearTimeout(this.refreshTimer);
     this.refreshTimer = setTimeout(() => {
       this.refreshTimer = null;
-      if (this.projectId) void this.index.refresh(this.projectId);
+      if (this.projectId) this.catchUp(this.projectId, this.stamp);
     }, REFRESH_MS);
   }
+
+  /**
+   * Lee lo que falte; al terminar, si nadie abrió con una marca más nueva, la foto está al día con ella. No pide una
+   * pasada de reconocimiento propia: el índice avisa siempre al terminar de leer y ese aviso ya la dispara (`recognize`);
+   * acá solo se la espera.
+   */
+  private catchUp(projectId: string, stamp: string | null): void {
+    void this.index
+      .refresh(projectId)
+      .then(() => this.relations.settled())
+      .then(() => {
+        if (stamp === null || this.stamp !== stamp || this.projectId !== projectId || this.caught === stamp) return;
+        this.caught = stamp;
+        this.caughtRevision++;
+        for (const fn of this.caughtListeners) fn();
+      })
+      .catch(() => undefined);
+  }
+
+  /**
+   * La foto de las relaciones se armó DESPUÉS del último cambio que conoce el dispositivo (`stamp`: la marca de ahora),
+   * no queda nada escrito por releer ni una pasada en curso, y el índice no tiene nada por leer ni por bajar. Lo pide
+   * quien no puede trabajar con una foto vieja (el publicador de relaciones: publicar de menos saca permisos).
+   */
+  caughtUp(projectId: string, stamp: string | null): boolean {
+    if (stamp === null || this.projectId !== projectId || this.caught !== stamp) return false;
+    if (this.timer || this.refreshTimer || this.edited.size > 0 || !this.relations.idle()) return false;
+    const info = this.index.info(projectId);
+    return !info.building && info.missing === 0;
+  }
+
+  subscribeCaught = (fn: () => void): (() => void) => {
+    this.caughtListeners.add(fn);
+    return () => this.caughtListeners.delete(fn);
+  };
+
+  getCaughtRevision = (): number => this.caughtRevision;
 
   private recognize(): void {
     if (this.projectId) void this.relations.update(this.projectId);
@@ -83,6 +134,7 @@ export class RelationsSession {
     if (this.timer) clearTimeout(this.timer);
     if (this.refreshTimer) clearTimeout(this.refreshTimer);
     for (const stop of this.stops.splice(0)) stop();
+    this.caughtListeners.clear();
     this.release();
     this.relations.dispose();
   }
@@ -127,7 +179,7 @@ export function RelationsRunner(): null {
   const session = relationsSession(services);
   const treeRevision = tree.getRevision();
   useEffect(() => {
-    session.open(projectId);
+    session.open(projectId, relationsStamp(status.lastSyncAt, treeRevision));
   }, [session, projectId, status.lastSyncAt, treeRevision]);
   useEffect(() => {
     if (!import.meta.env.DEV) return;

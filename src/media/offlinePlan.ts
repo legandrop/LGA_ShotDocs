@@ -30,7 +30,8 @@ export function branchPages(
   const walk = (row: PageRow) => {
     if (seen.has(row.id)) return;
     seen.add(row.id);
-    out.push(row.id);
+    // Una sección (D857) no tiene contenido que guardar: solo se recorre lo de adentro.
+    if (!row.skeleton) out.push(row.id);
     for (const child of tree.children(row.id)) walk(child);
   };
   if (kind === 'project') {

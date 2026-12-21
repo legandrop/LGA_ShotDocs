@@ -26,6 +26,7 @@ import { isFindSelectionTarget, openFindBar } from './findUi';
 import { asAction, tipRows } from './tipRows';
 import { disposeSearchSession, isSearchShortcut, otherModalOpen, takesSearchShortcut, useSearchSession } from './projectSearchUi';
 import { disposeRelationsSession, RelationsRunner } from './relationsUi';
+import { SceneLinksRunner } from './sceneLinksUi';
 import { MergeResumer } from '../relations/MergeAction';
 import { ArchiveIcon, DownloadIcon, MicIcon, MoreIcon, PlusIcon, SearchIcon } from './icons';
 import { NavButtons } from './NavButtons';
@@ -349,7 +350,7 @@ export function Shell() {
 
   // El historial de versiones de la página abierta (P.18): Ctrl+Alt+Shift+H (⌘⌥⇧H en la Mac), como en Google Docs. Solo
   // quien lo puede ver (canSeeHistory); con el historial abierto, lo cierra. Al cambiar de página se cierra.
-  const historyPage = route.name === 'page' && tree.get(route.id) ? route.id : null;
+  const historyPage = route.name === 'page' && tree.get(route.id) && !tree.isSection(route.id) ? route.id : null;
   const historyAllowed = !!historyPage && canSeeHistory(perms, historyPage, status.schemaVersion);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -469,6 +470,11 @@ export function Shell() {
   useEffect(() => {
     if (route.name === 'map' && linkPage) navigate(pagePath(linkPage), true);
   }, [route.name, linkPage]);
+  // Una sección (D857) no se abre como página: su dirección lleva al inicio del proyecto.
+  const sectionRoute = route.name === 'page' && tree.isSection(route.id);
+  useEffect(() => {
+    if (sectionRoute) navigate('/', true);
+  }, [sectionRoute]);
   useEffect(() => {
     if (route.name === 'page') rememberPage(keys, tree, user.id, route.id);
     if (route.name !== 'home') return;
@@ -493,7 +499,7 @@ export function Shell() {
   // público, el del propio link (imprimir nunca pone el token de un link de la cuenta: LF17).
   useEffect(() => setMediaLinkSource(appLinkSource(media, workspace.config, linkMode?.entry ?? null, location.origin)), [media, workspace, linkMode]);
 
-  const pageId = route.name === 'page' && tree.get(route.id) ? route.id : null;
+  const pageId = route.name === 'page' && tree.get(route.id) && !sectionRoute ? route.id : null;
   const crumbs = pageId ? tree.ancestors(pageId) : [];
   const current = pageId ? tree.get(pageId) : undefined;
   // Una locación en su azul y un decorado en su violeta, también en el breadcrumb (D823).
@@ -507,6 +513,8 @@ export function Shell() {
     <div className={`shell${navOpen ? ' nav-open' : ''}`}>
       {/* Las relaciones en vivo (Docs/Doc_Relaciones.md): leen el proyecto al abrirlo; con un link público, no. */}
       {!linkMode && <RelationsRunner />}
+      {/* Las relaciones publicadas para los vendors (D857): solo en la app de quien edita el proyecto entero. */}
+      {!linkMode && <SceneLinksRunner />}
       {/* Una unión de páginas (*Merge*) que quedó a mitad en este dispositivo sigue sola al volver la red (E16). */}
       {!linkMode && <MergeResumer />}
       <Sidebar onBrowse={(id) => (keepNav.current = id)} />
@@ -529,9 +537,14 @@ export function Shell() {
               <nav className="breadcrumbs" aria-label={tr('shell.location')}>
                 {crumbs.map((p) => (
                   <span key={p.id}>
-                    <button className={`crumb${placeOf(p.id)}`} onClick={() => navigate(pagePath(p.id))}>
-                      {p.title || tr('common.untitled')}
-                    </button>
+                    {p.skeleton ? (
+                      // Una sección (D857): solo su nombre, sin link (no se abre).
+                      <span className="crumb section">{p.title || tr('common.untitled')}</span>
+                    ) : (
+                      <button className={`crumb${placeOf(p.id)}`} onClick={() => navigate(pagePath(p.id))}>
+                        {p.title || tr('common.untitled')}
+                      </button>
+                    )}
                     <span className="sep" aria-hidden="true">
                       /
                     </span>
@@ -589,7 +602,7 @@ export function Shell() {
             </header>
             {/* En el teléfono, mientras no está instalada: el aviso para instalarla (se puede cerrar). */}
             <InstallBanner />
-            {route.name === 'page' ? (
+            {route.name === 'page' && !sectionRoute ? (
               <PageView key={route.id} id={route.id} registerTitle={registerTitle} />
             ) : route.name === 'file' ? (
               <Part>

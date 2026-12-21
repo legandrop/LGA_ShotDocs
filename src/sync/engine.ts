@@ -11,10 +11,10 @@ import { epochBehind, type PageDocs } from './docs';
 import type { PageFiles } from './files';
 import { canAdmit, LINK_EDIT_SCHEMA_VERSION, LinkAdmission } from './linkAdmit';
 import { hasUnsyncedContent, type DocState } from './localDb';
-import { APP_OUTDATED, PROJECT_COLOR_SCHEMA_VERSION, PROJECT_FAVORITES_SCHEMA_VERSION, SNAPSHOT_SCHEMA_VERSION, type Remote } from './remote';
+import { APP_OUTDATED, PROJECT_COLOR_SCHEMA_VERSION, PROJECT_FAVORITES_SCHEMA_VERSION, SCENE_LINKS_SCHEMA_VERSION, SNAPSHOT_SCHEMA_VERSION, type Remote, type SceneLinksRemote } from './remote';
 import { AUTHOR_MISSING } from './types';
 import type { PageTree } from './tree';
-import { errorMessage, isNetworkError, isPermanent, isTimeout, RemoteError, REQUEST_TIMEOUT, type ProjectRow, type QueuedOp, type WorkspaceSettings } from './types';
+import { errorMessage, isNetworkError, isPermanent, isTimeout, RemoteError, REQUEST_TIMEOUT, type ProjectRow, type QueuedOp, type SkeletonRow, type WorkspaceSettings } from './types';
 
 export interface SyncStatus {
   /** El último intento de hablar con el servidor tuvo respuesta (aunque fuera un error). */
@@ -771,6 +771,10 @@ export class SyncEngine {
       const rows = await this.remote.fetchTree(projects.map((p) => p.id), this.status.schemaVersion, this.tree.serverPages);
       halt();
       await this.tree.setSnapshot(rows, projects);
+      // Las secciones de los proyectos que la persona ve en parte (D857): con la misma cadencia que las listas, y con el
+      // árbol y los proyectos de este ciclo ya puestos (de ahí sale quién ve cada proyecto entero).
+      if (lists) await this.fetchSkeletons(projects).catch(() => undefined);
+      halt();
 
       let contentError: string | null = null;
       let states = await this.docs.states();
@@ -911,6 +915,37 @@ export class SyncEngine {
       });
       this.patch({ syncing: false });
     }
+  }
+
+  /**
+   * Pide las secciones (`visible_skeleton`, base 33) de cada proyecto del que la persona no ve todo (nivel 0 sobre el
+   * proyecto) y se las pasa al árbol, que las reemplaza enteras. De un proyecto que ve entero, ninguna. Con una base
+   * anterior, sin datos de permisos o con un link público, nada: el árbol queda como siempre. Un pedido que falla deja
+   * las secciones de ese proyecto como estaban (se vuelve a pedir en un minuto).
+   */
+  private async fetchSkeletons(projects: ProjectRow[]): Promise<void> {
+    const api = this.remote as Partial<Pick<SceneLinksRemote, 'fetchSkeleton'>>;
+    const access = this.options.access;
+    const snapshot = access?.get() ?? null;
+    if ((this.status.schemaVersion ?? 0) < SCENE_LINKS_SCHEMA_VERSION || typeof api.fetchSkeleton !== 'function' || !access || !snapshot) return;
+    const perms = new Permissions(this.tree, snapshot, access.userId);
+    if (!perms.role) return;
+    const answers = new Map<string, SkeletonRow[]>();
+    for (const project of projects) {
+      if (this.stopped) return;
+      if (perms.projectLevel(project.id) > 0) {
+        answers.set(project.id, []);
+        continue;
+      }
+      try {
+        answers.set(project.id, await api.fetchSkeleton(project.id));
+      } catch (err) {
+        // Sin respuesta: lo guardado sigue. No corta el ciclo ni se le dice a la persona.
+        if (!isNetworkError(err)) console.debug('[secciones] no se pudieron pedir', project.id, errorMessage(err));
+      }
+    }
+    if (this.stopped) return;
+    await this.tree.setSkeletons(answers, projects.map((p) => p.id));
   }
 
   /**

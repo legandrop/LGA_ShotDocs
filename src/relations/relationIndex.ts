@@ -82,6 +82,16 @@ export class RelationIndex {
 
   getRevision = (): number => this.revision;
 
+  /** Sin ninguna pasada en curso ni pedida: la foto es lo último que se reconoció. */
+  idle(): boolean {
+    return this.running === null;
+  }
+
+  /** Espera a la pasada en curso (y a la que haya pedida detrás), sin pedir otra. */
+  settled(): Promise<void> {
+    return this.running ?? Promise.resolve();
+  }
+
   /** La última foto (o `null` antes de la primera, o si es de otro proyecto). */
   snapshot(projectId: string): RelationSnapshot | null {
     return this.snap && this.snap.projectId === projectId ? this.snap : null;

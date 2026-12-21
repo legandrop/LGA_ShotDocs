@@ -22,7 +22,15 @@ import {
   SCENE_SHARES_SCHEMA_VERSION,
   VENDORS_SCHEMA_VERSION,
   VENDOR_TEAM_SCHEMA_VERSION,
+  SCENE_LINKS_SCHEMA_VERSION,
+  SCENE_LINKS_MAX_LINKS,
+  SCENE_LINKS_MAX_SCENES,
+  SCENE_LINK_KINDS,
   SNAPSHOT_SCHEMA_VERSION,
+  type SceneLink,
+  type SceneLinkKind,
+  type SceneLinksRemote,
+  type SceneLinksResult,
   type AccessRow,
   type PageShareRow,
   type PageSharesResult,
@@ -75,6 +83,7 @@ import {
 import { MentionsInbox, type InboxResponse, type MentionCandidate, type MentionsRemote } from './mentions';
 import { projectTextCode, projectTextKey, SCENE_REQUESTS_SCHEMA_VERSION, sceneTextKey, type AccessRequest, type AccessRequestsRemote, type SceneTarget } from './accessRequests';
 import { CLEAN_SCHEMA_VERSION } from './clean';
+import { sceneLinksDigest, sortSceneLinks } from './sceneLinks';
 import { normalizeStructure, seedIfEmpty } from './structure';
 import { mergeSettings, PageTree } from './tree';
 import { checkPageLengths, checkProjectName } from './lengthChecks';
@@ -93,6 +102,7 @@ import {
   type PageRow,
   type ProjectRow,
   type ProjectDeleteInfo,
+  type SkeletonRow,
   type RemoteUpdate,
   type TrashedProjectRow,
   type WorkspaceSettings,
@@ -397,6 +407,75 @@ export const ARTIST_MUTANTS = [
 ] as const;
 export type ArtistMutant = (typeof ARTIST_MUTANTS)[number];
 
+/**
+ * Los chequeos de las secciones y de lo relacionado con las escenas de un vendor (20261221120000_vendor_relacionadas.sql,
+ * D857) que las pruebas sacan de a uno (`FakeServer.sceneLinkMutants`): con cualquiera afuera, una prueba de
+ * `src/sync/sceneLinks.test.ts` tiene que fallar.
+ */
+export const SCENE_LINK_MUTANTS = [
+  /** Publica solo un miembro que no es invitado. */
+  'publishGuest',
+  /** Publica solo quien tiene Editar o más sobre el proyecto entero. */
+  'publishLevel',
+  /** Los topes por llamada: 300 escenas y 6000 relaciones. */
+  'caps',
+  /** Con el interruptor de lo borrado apagado no se publica (`clean_off`). */
+  'cleanOff',
+  /** Toda relación es de una escena de la lista que se reemplaza. */
+  'linkInScenes',
+  /** La escena de una relación es del proyecto, viva y con la marca de escena. */
+  'linkScene',
+  /** La página relacionada es de este proyecto. */
+  'linkProject',
+  /** La página relacionada está viva. */
+  'linkAlive',
+  /** La página relacionada no es una escena. */
+  'linkNotScene',
+  /** La página relacionada no es una carpeta (`holds` o `dayReports`). */
+  'linkNotFolder',
+  /** El tipo real de la página es uno de los seis y es el que dice la relación. */
+  'linkKind',
+  /** Se reemplazan solo las relaciones de las escenas de la lista. */
+  'replaceScoped',
+  /** Después de publicar se resincroniza lo que ven los vendors de esas escenas. */
+  'resync',
+  /** Lo relacionado se da siempre con Ver. */
+  'relatedLevel',
+  /** No se da nada a quien ya ve la página por otro camino. */
+  'relatedAlready',
+  /** Solo lo relacionado con las escenas válidas del vendor. */
+  'relatedScenes',
+  /** Se saca cuando la relación desaparece o la escena sale del vendor. */
+  'relatedRemove',
+  /** Aceptar la invitación de un vendor trae también lo relacionado. */
+  'relatedAccept',
+  /** Un permiso `related` vale solo para su página: nunca para lo de abajo (decisión A1 de la auditoría). */
+  'relatedOwnPage',
+  /** Una escena que va a la papelera o vuelve rearma lo relacionado de sus vendors en ese cambio (A2). */
+  'relatedTrash',
+  /** `project_page_shares` no cuenta lo relacionado como escenas compartidas. */
+  'sharesSkipRelated',
+  /** Las secciones son solo lo de arriba de lo que la persona ve (nunca una hermana). */
+  'skeletonAncestors',
+  /** Una sección es solo lo que la persona no ve. */
+  'skeletonUnseen',
+  /** De los ajustes de una sección salen solo `holds`, `dayReports` y `graph`. */
+  'skeletonSettings',
+  /** La huella y la lista, solo para quien puede publicar. */
+  'readWho',
+] as const;
+export type SceneLinkMutant = (typeof SCENE_LINK_MUTANTS)[number];
+
+/** Una fila de `scene_links` del servidor en memoria. */
+export interface FakeSceneLink {
+  project_id: string;
+  scene_id: string;
+  page_id: string;
+  kind: SceneLinkKind;
+  reported_by: string;
+  reported_at: string;
+}
+
 /** Un vendor del servidor en memoria (`scene_vendors`), o un artista (`parent_id`). */
 export interface FakeVendor {
   id: string;
@@ -542,6 +621,8 @@ export class FakeServer {
     share_scenes?: boolean;
     /** El vendor que maneja este permiso (solo sobre una página). */
     vendor_id?: string | null;
+    /** Un permiso de vendor sobre una página relacionada con una de sus escenas (`grants.related`, base 33). */
+    related?: boolean;
   }[] = [];
   readonly invitations: {
     id: string;
@@ -1331,6 +1412,22 @@ export class FakeServer {
     this.settings = { ...this.settings!, schemaVersion: Math.max(this.settings!.schemaVersion, VENDOR_TEAM_SCHEMA_VERSION) };
   }
 
+  /** `scene_links`: las relaciones escena ↔ página que publicó la app de quien edita el proyecto (base 33, D857). */
+  readonly sceneLinks: FakeSceneLink[] = [];
+  /** Mutantes de las secciones y de lo relacionado (`SCENE_LINK_MUTANTS`). */
+  readonly sceneLinkMutants = new Set<SceneLinkMutant>();
+
+  /** Prende las secciones y lo relacionado con las escenas de un vendor: la base en la versión 33. Después de `enableClean`. */
+  enableSceneLinks(): void {
+    this.enableVendorTeam();
+    this.settings = { ...this.settings!, schemaVersion: Math.max(this.settings!.schemaVersion, SCENE_LINKS_SCHEMA_VERSION) };
+  }
+
+  /** Si la base tiene las secciones y lo relacionado (versión 33). */
+  sceneLinksOn(): boolean {
+    return (this.settings?.schemaVersion ?? 0) >= SCENE_LINKS_SCHEMA_VERSION;
+  }
+
   /** Prende *Share scenes*: la base en la versión 28. Llamarlo después de los otros `enable` (y de `enableClean`). */
   enableSceneShares(): void {
     this.settings = {
@@ -1684,6 +1781,8 @@ export class FakeServer {
     let level = this.projects.get(page.workspace_id)?.owner_id === uid ? 4 : 0;
     for (const g of this.grants) {
       if (g.user_id !== uid) continue;
+      // Un permiso de página relacionada (`grants.related`) cuenta solo en esa página, nunca por herencia.
+      if (g.related && g.page_id !== pageId && !this.sceneLinkMutants.has('relatedOwnPage')) continue;
       if (g.project_id === page.workspace_id || (g.page_id && chain.has(g.page_id))) level = Math.max(level, levelValue(g.level));
     }
     // La papelera de páginas (20261009120000_papelera_lectores.sql): en la papelera (ella o una de arriba) solo
@@ -2140,7 +2239,8 @@ export class FakeRemote
     NamedVersionsRemote,
     SnapshotsRemote,
     FilesBySizeRemote,
-    SceneSharesRemote
+    SceneSharesRemote,
+    SceneLinksRemote
 {
   /** La sesión: por defecto, el dueño del workspace. */
   readonly userId: string;
@@ -2566,6 +2666,9 @@ export class FakeRemote
     }
     // Los triggers de la papelera de archivos: la página entró, salió o se movió de la papelera de páginas.
     if (patch.deleted_at !== undefined || patch.parent_id !== undefined) this.server.refreshAllFileTrash();
+    // La papelera y lo relacionado: una escena (o algo de arriba) que entra o sale de la papelera cambia lo que sus
+    // vendors ven por relacionado, en este mismo cambio.
+    if (patch.deleted_at !== undefined && patch.deleted_at !== page.deleted_at) this.relatedTrashSync(page.workspace_id, id);
   }
 
   async pushUpdate(pageId: string, clientUpdateId: string, update: Uint8Array): Promise<number> {
@@ -3186,6 +3289,7 @@ export class FakeRemote
         if (!this.vendorSceneOk(p) || this.server.pageLevel(uid, p) >= levelValue(v.level)) continue;
         this.vendorGrant(uid, p, v);
       }
+      if (!this.lm.has('relatedAccept')) this.syncRelated(uid, v.project_id, v);
       inv.used_at = new Date().toISOString();
       inv.used_by = uid;
       n++;
@@ -3345,6 +3449,8 @@ export class FakeRemote
     for (const g of this.server.grants) {
       if (g.project_id === projectId) add(g.user_id, g.level, 'project', g.id, g.project_id, null, g.share_scenes === true);
       else if (g.page_id && chain.has(g.page_id)) {
+        // Lo relacionado no se hereda: no figura en lo de abajo.
+        if (g.related && 'pageId' in target && g.page_id !== target.pageId) continue;
         add(g.user_id, g.level, 'pageId' in target && g.page_id === target.pageId ? 'page' : 'parent_page', g.id, null, g.page_id);
       }
     }
@@ -3400,9 +3506,11 @@ export class FakeRemote
   }
 
   /** `private.page_outside_readers`: un permiso o una invitación de afuera puestos sobre esa misma página. */
-  private pageOutsideReaders(pageId: string): boolean {
+  private pageOutsideReaders(pageId: string, inherited = false): boolean {
     for (const g of this.server.grants) {
       if (g.page_id !== pageId) continue;
+      // Un permiso de página relacionada no vale para lo de abajo.
+      if (inherited && g.related) continue;
       const role = this.server.role(g.user_id);
       if (!role) continue;
       const level = this.server.pageLevel(g.user_id, pageId);
@@ -3421,7 +3529,7 @@ export class FakeRemote
       seen.add(cur);
       const page = this.server.pages.get(cur);
       if (!page) return false;
-      if ((!onlyScenes || isSceneRow(page)) && this.pageOutsideReaders(cur)) return true;
+      if ((!onlyScenes || isSceneRow(page)) && this.pageOutsideReaders(cur, cur !== pageId)) return true;
     }
     return false;
   }
@@ -3492,6 +3600,8 @@ export class FakeRemote
       const member = this.server.members.get(g.user_id);
       if (!member || member.removed_at) continue;
       if (g.project_id !== projectId && !(g.page_id && inProject(g.page_id))) continue;
+      // Lo relacionado (D857) no es una escena compartida: no entra a esta lista.
+      if (g.related && !this.lm.has('sharesSkipRelated')) continue;
       const trash = !!g.page_id && !m.has('listTrash') && !this.pageAlive(g.page_id);
       rows.push({ row_key: `g:${g.id}`, email: member.email, user_id: g.user_id, role: member.role, page_id: g.page_id, level: g.level, grant_id: g.id, invitation_id: null, in_trash: trash });
     }
@@ -3694,6 +3804,8 @@ export class FakeRemote
       })),
       scenes: v.scenes.map((page_id) => ({ page_id, alive: this.pageAlive(page_id), ok: this.vendorSceneOk(page_id) })),
     };
+    // Solo en los vendors: un artista no lo trae.
+    if (this.server.sceneLinksOn() && !v.parent_id) row.related = this.relatedPagesOf(v).length;
     if (withArtists && !v.parent_id) {
       row.artists = this.server.vendors.filter((a) => a.parent_id === v.id && !a.deleted_at).map((a) => this.vendorRow(a, false));
     }
@@ -3795,6 +3907,8 @@ export class FakeRemote
       for (let i = grants.length - 1; i >= 0; i--) {
         const g = grants[i];
         if (g.user_id !== uid || !g.vendor_id || !ids.has(g.vendor_id)) continue;
+        // Lo relacionado tiene su propia cuenta (`syncRelated`): no es una escena del vendor ni sigue su nivel.
+        if (g.related) continue;
         const stays =
           !!vendor && g.vendor_id === vendor.id && (vendor.scenes.includes(g.page_id ?? '') || this.vm.has('syncRemove')) && this.vendorSceneOk(g.page_id ?? '');
         if (!stays) {
@@ -3809,6 +3923,7 @@ export class FakeRemote
           if (this.vendorGrant(uid, p, vendor)) reset.push(p);
         }
       }
+      reset.push(...this.syncRelated(uid, projectId, vendor));
       revokeInvitations();
       return reset;
     }
@@ -3829,6 +3944,229 @@ export class FakeRemote
       }
     }
     return reset;
+  }
+
+  // --- Las secciones y lo relacionado con las escenas de un vendor: las reglas de
+  // 20261221120000_vendor_relacionadas.sql (D857), con sus mutantes (`SCENE_LINK_MUTANTS`) ---
+
+  private get lm(): Set<SceneLinkMutant> {
+    return this.server.sceneLinkMutants;
+  }
+
+  /** Quien publica y lee las relaciones: miembro activo, no invitado, con Editar o más sobre el proyecto entero. */
+  private canPublishLinks(projectId: string): boolean {
+    const role = this.server.role(this.userId);
+    if (!role || this.server.projectDeleted(projectId)) return false;
+    if (role === 'guest' && !this.lm.has('publishGuest')) return false;
+    return this.lm.has('publishLevel') ? this.server.projectLevel(this.userId, projectId) >= 1 : this.server.projectLevel(this.userId, projectId) >= 3;
+  }
+
+  /**
+   * Los tipos que acepta una página para las relaciones: su propia marca (`entity.kind`) o, sin ella, el de la carpeta
+   * más cercana hacia arriba (`holds`; adentro de una de reportes, `dayReports`, vale `day` o `plan`: se guarda el que
+   * manda la app). Vacío si no es ninguno de los seis.
+   */
+  private linkKindsOf(pageId: string): SceneLinkKind[] {
+    const six = (k: unknown): SceneLinkKind[] => ((SCENE_LINK_KINDS as readonly unknown[]).includes(k) ? [k as SceneLinkKind] : []);
+    const own = (this.server.pages.get(pageId)?.settings as Record<string, unknown> | undefined)?.entity;
+    if (own && typeof own === 'object' && !Array.isArray(own) && typeof (own as { kind?: unknown }).kind === 'string') return six((own as { kind: string }).kind);
+    const seen = new Set<string>([pageId]);
+    for (let cur = this.server.pages.get(pageId)?.parent_id ?? null; cur && !seen.has(cur); cur = this.server.pages.get(cur)?.parent_id ?? null) {
+      seen.add(cur);
+      const s = (this.server.pages.get(cur)?.settings ?? {}) as Record<string, unknown>;
+      if (typeof s.holds === 'string' && s.holds !== '') return six(s.holds);
+      if (s.dayReports && typeof s.dayReports === 'object' && !Array.isArray(s.dayReports)) return ['day', 'plan'];
+    }
+    return [];
+  }
+
+  /**
+   * El trigger `pages_trash_related`: la página (una escena o algo de arriba) entró o salió de la papelera. Se rearma lo
+   * relacionado de cada miembro activo de los vendors y artistas vivos que tienen una escena en esa rama.
+   */
+  private relatedTrashSync(projectId: string, pageId: string): void {
+    if (!this.server.sceneLinksOn() || this.lm.has('relatedTrash')) return;
+    const inBranch = (id: string) => {
+      const seen = new Set<string>();
+      for (let cur: string | null = id; cur && !seen.has(cur); cur = this.server.pages.get(cur)?.parent_id ?? null) {
+        if (cur === pageId) return true;
+        seen.add(cur);
+      }
+      return false;
+    };
+    for (const v of this.server.vendors) {
+      if (v.project_id !== projectId || v.deleted_at || !v.scenes.some(inBranch)) continue;
+      for (const email of v.emails) {
+        const uid = [...this.server.members].find(([, m]) => !m.removed_at && m.email.toLowerCase() === email)?.[0];
+        if (uid) this.syncRelated(uid, projectId, v);
+      }
+    }
+  }
+
+  /** Las páginas relacionadas con las escenas válidas de un vendor (o artista), sin repetir. */
+  private relatedPagesOf(v: FakeVendor): string[] {
+    const scenes = new Set(this.lm.has('relatedScenes') ? this.server.pages.keys() : v.scenes.filter((p) => this.vendorSceneOk(p)));
+    // Como `private.vendor_related_pages`: las de sus escenas que hoy pueden ser relacionadas (`scene_link_page_ok`).
+    return [...new Set(this.server.sceneLinks.filter((l) => l.project_id === v.project_id && scenes.has(l.scene_id) && this.linkPageOk(l.page_id, l.kind)).map((l) => l.page_id))];
+  }
+
+  /** `private.scene_link_page_ok`: viva, no es una escena ni una carpeta, y su tipo real es el que dice la relación. */
+  private linkPageOk(pageId: string, kind: SceneLinkKind): boolean {
+    const page = this.server.pages.get(pageId);
+    return !!page && this.pageAlive(pageId) && !isSceneRow(page) && !isFolderMarked(page.settings) && this.linkKindsOf(pageId).includes(kind);
+  }
+
+  /**
+   * Lo relacionado que ve una persona por su vendor (la parte nueva de `private.vendor_sync_email`): un permiso `view`
+   * con el vendor y `related` sobre cada página relacionada con una escena válida del vendor. No le da nada a quien ya
+   * ve la página por otro camino, no toca un permiso propio, y saca lo que ya no corresponde. Devuelve lo que empieza a
+   * verse.
+   */
+  private syncRelated(uid: string, projectId: string, vendor: FakeVendor | undefined): string[] {
+    if (!this.server.sceneLinksOn()) return [];
+    const lm = this.lm;
+    const ids = new Set(this.server.vendors.filter((v) => v.project_id === projectId).map((v) => v.id));
+    const want = new Set(vendor ? this.relatedPagesOf(vendor) : []);
+    const grants = this.server.grants;
+    for (let i = grants.length - 1; i >= 0; i--) {
+      const g = grants[i];
+      if (g.user_id !== uid || !g.related || !g.vendor_id || !ids.has(g.vendor_id)) continue;
+      const stays = !!vendor && g.vendor_id === vendor.id && (want.has(g.page_id ?? '') || lm.has('relatedRemove'));
+      if (!stays) grants.splice(i, 1);
+    }
+    const reset: string[] = [];
+    if (!vendor) return reset;
+    for (const p of want) {
+      if (!this.pageAlive(p) || grants.some((g) => g.user_id === uid && g.page_id === p)) continue;
+      if (!lm.has('relatedAlready') && this.server.pageLevel(uid, p) >= 1) continue;
+      grants.push({
+        id: crypto.randomUUID(),
+        user_id: uid,
+        project_id: null,
+        page_id: p,
+        level: lm.has('relatedLevel') ? vendor.level : 'view',
+        granted_by: this.userId,
+        vendor_id: vendor.id,
+        related: true,
+      });
+      this.server.cleanReset({ pageId: p });
+      reset.push(p);
+    }
+    return reset;
+  }
+
+  /** `public.visible_skeleton`: lo vivo de arriba de lo que la sesión ve, que ella no ve, con tres ajustes. */
+  async fetchSkeleton(projectId: string): Promise<SkeletonRow[]> {
+    this.server.check();
+    if (!this.team || !this.server.sceneLinksOn()) throw new RemoteError('visible_skeleton does not exist', true, 'PGRST202');
+    if (this.server.projectDeleted(projectId) || !this.server.role(this.userId)) return [];
+    const lm = this.lm;
+    const sees = (id: string) => this.server.pageLevel(this.userId, id) >= 1;
+    const mine = [...this.server.pages.values()].filter((p) => p.workspace_id === projectId && sees(p.id));
+    if (mine.length === 0) return [];
+    const out = new Map<string, SkeletonRow>();
+    const add = (page: PageRow) => {
+      const from = (page.settings ?? {}) as Record<string, unknown>;
+      const settings: Record<string, unknown> = {};
+      for (const key of lm.has('skeletonSettings') ? Object.keys(from) : ['holds', 'dayReports', 'graph']) if (from[key] !== undefined) settings[key] = from[key];
+      out.set(page.id, { id: page.id, parent_id: page.parent_id, title: page.title, icon: page.icon, sort_key: page.sort_key, settings: settings as SkeletonRow['settings'] });
+    };
+    if (lm.has('skeletonAncestors')) {
+      for (const p of this.server.pages.values()) if (p.workspace_id === projectId && this.pageAlive(p.id) && !sees(p.id)) add(p);
+      return [...out.values()];
+    }
+    for (const page of mine) {
+      const seen = new Set<string>();
+      for (let cur = page.parent_id; cur && !seen.has(cur); cur = this.server.pages.get(cur)?.parent_id ?? null) {
+        seen.add(cur);
+        const up = this.server.pages.get(cur);
+        if (!up || !this.pageAlive(cur)) break;
+        if (sees(cur) && !lm.has('skeletonUnseen')) continue;
+        add(up);
+      }
+    }
+    return [...out.values()];
+  }
+
+  private projectLinks(projectId: string): SceneLink[] {
+    return this.server.sceneLinks.filter((l) => l.project_id === projectId).map((l) => ({ scene: l.scene_id, page: l.page_id, kind: l.kind }));
+  }
+
+  /** `public.scene_links_digest`: la huella de las relaciones del proyecto, o `null` a quien no las publica. */
+  async sceneLinksDigest(projectId: string): Promise<string | null> {
+    this.server.check();
+    if (!this.server.sceneLinksOn()) throw new RemoteError('scene_links_digest does not exist', true, 'PGRST202');
+    if (!this.lm.has('readWho') && !this.canPublishLinks(projectId)) return null;
+    return sceneLinksDigest(this.projectLinks(projectId));
+  }
+
+  /** `public.scene_links_list`: todas las relaciones del proyecto, para quien las publica. */
+  async sceneLinksList(projectId: string): Promise<SceneLink[]> {
+    this.server.check();
+    if (!this.server.sceneLinksOn()) throw new RemoteError('scene_links_list does not exist', true, 'PGRST202');
+    if (!this.lm.has('readWho') && !this.canPublishLinks(projectId)) throw new RemoteError('forbidden', true);
+    return sortSceneLinks(this.projectLinks(projectId));
+  }
+
+  /** Cuántas veces se llamó a `set_scene_links`, con qué (para las pruebas del publicador). */
+  readonly setSceneLinksCalls: { projectId: string; scenes: string[]; links: SceneLink[] }[] = [];
+
+  /** `public.set_scene_links`: reemplaza las relaciones de `scenes` por `links`, todo o nada, y resincroniza a los vendors. */
+  async setSceneLinks(projectId: string, scenes: string[], links: SceneLink[]): Promise<SceneLinksResult> {
+    this.server.check();
+    if (!this.server.sceneLinksOn()) throw new RemoteError('set_scene_links does not exist', true, 'PGRST202');
+    this.setSceneLinksCalls.push({ projectId, scenes: [...scenes], links: links.map((l) => ({ ...l })) });
+    const lm = this.lm;
+    if (!this.canPublishLinks(projectId)) throw new RemoteError('forbidden', true);
+    if (!lm.has('caps') && (scenes.length > SCENE_LINKS_MAX_SCENES || links.length > SCENE_LINKS_MAX_LINKS)) throw new RemoteError('too_many', true);
+    const listed = new Set(scenes);
+    if (!lm.has('cleanOff') && !this.server.cleanOn()) throw new RemoteError('clean_off', true);
+    if (!lm.has('linkInScenes') && links.some((l) => !listed.has(l.scene))) throw new RemoteError('invalid', true);
+    const pages = this.server.pages;
+    const sceneOk = (id: string) => {
+      const page = pages.get(id);
+      return lm.has('linkScene') ? !!page : !!page && page.workspace_id === projectId && isSceneRow(page) && this.pageAlive(id);
+    };
+    const pageOk = (l: SceneLink) => {
+      const page = pages.get(l.page);
+      if (!page) return false;
+      if (!lm.has('linkProject') && page.workspace_id !== projectId) return false;
+      if (!lm.has('linkAlive') && !this.pageAlive(l.page)) return false;
+      if (!lm.has('linkNotScene') && isSceneRow(page)) return false;
+      if (!lm.has('linkNotFolder') && isFolderMarked(page.settings)) return false;
+      if (!lm.has('linkKind') && !this.linkKindsOf(l.page).includes(l.kind)) return false;
+      return true;
+    };
+    const next = new Map<string, FakeSceneLink>();
+    let skipped = 0;
+    const now = new Date(this.server.now()).toISOString();
+    for (const l of links) {
+      const key = `${l.scene}|${l.page}`;
+      if (next.has(key) || !sceneOk(l.scene) || !pageOk(l)) {
+        // También lo repetido cuenta como descartado.
+        skipped++;
+        continue;
+      }
+      next.set(key, { project_id: projectId, scene_id: l.scene, page_id: l.page, kind: l.kind, reported_by: this.userId, reported_at: now });
+    }
+    const all = this.server.sceneLinks;
+    const replaced = (l: FakeSceneLink) => l.project_id === projectId && (lm.has('replaceScoped') || listed.has(l.scene_id));
+    const before = new Map(all.filter(replaced).map((l) => [`${l.scene_id}|${l.page_id}`, l]));
+    const removed = [...before.keys()].filter((k) => !next.has(k)).length;
+    const added = [...next.keys()].filter((k) => !before.has(k)).length;
+    for (let i = all.length - 1; i >= 0; i--) if (replaced(all[i])) all.splice(i, 1);
+    all.push(...next.values());
+    if (!lm.has('resync')) {
+      // Lo que ve cada correo de los vendors (y artistas) que tienen alguna de esas escenas.
+      for (const v of this.server.vendors) {
+        if (v.project_id !== projectId || v.deleted_at || !v.scenes.some((p) => listed.has(p))) continue;
+        for (const email of v.emails) {
+          const uid = [...this.server.members].find(([, m]) => !m.removed_at && m.email.toLowerCase() === email)?.[0];
+          if (uid) this.syncRelated(uid, projectId, v);
+        }
+      }
+    }
+    return { added, removed, skipped };
   }
 
   async sceneVendorsList(projectId: string): Promise<SceneVendorsList> {

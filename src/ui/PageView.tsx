@@ -534,15 +534,20 @@ function PageHeader({ id, editable }: { id: string; editable: boolean }) {
               ·
             </span>
           )}
-          <button
-            className={`ancestor${i === pages.length - 1 ? ' nearest' : ''}`}
-            onClick={() => navigate(pagePath(p.id))}
-            data-tip={p.title || undefined}
-            data-tip-plain
-            data-tip-overflow
-          >
-            {p.title || tr('common.untitled')}
-          </button>
+          {p.skeleton ? (
+            // Una sección (D857): su nombre, sin link.
+            <span className={`ancestor section${i === pages.length - 1 ? ' nearest' : ''}`}>{p.title || tr('common.untitled')}</span>
+          ) : (
+            <button
+              className={`ancestor${i === pages.length - 1 ? ' nearest' : ''}`}
+              onClick={() => navigate(pagePath(p.id))}
+              data-tip={p.title || undefined}
+              data-tip-plain
+              data-tip-overflow
+            >
+              {p.title || tr('common.untitled')}
+            </button>
+          )}
         </span>
       ))}
       {editable && (
