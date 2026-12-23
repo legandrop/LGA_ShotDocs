@@ -20,14 +20,14 @@ comentarios se capturan aparte, con el servidor MCP de Coda (ver "3. Comentarios
    quedan cambios por sincronizar (los comentarios suben con ellos).
 7. **Comprobar**: el árbol de páginas, las fotos y los comentarios de algunas páginas, comparando con Coda.
 
-Así se probó con MGTZD (35 páginas, 32 fotos, 28 MB): la importación salió completa. Dos exportaciones
+Así se probó con BRISA (35 páginas, 32 fotos, 28 MB): la importación salió completa. Dos exportaciones
 desde cero dieron los mismos archivos byte por byte, y una segunda corrida sobre la misma carpeta no bajó
 nada (un segundo).
 
 ## 1. Bajar el doc (`scripts/coda-export.mjs`)
 
 ```
-node scripts/coda-export.mjs "MGTZD" [carpeta] [--refresh]
+node scripts/coda-export.mjs "BRISA" [carpeta] [--refresh]
 node scripts/coda-export.mjs --convert-only "<carpeta exportada o nombre del doc>"
 ```
 
@@ -266,13 +266,13 @@ BlockNote convierte texto, títulos, listas, checklists, tablas, citas y código
   `table`) quedan en su celda, como miniaturas del alto de una fila (desde v0.107, entrega 5 de
   `Doc_Fotos_En_Linea.md`; antes iban debajo de la tabla); un adjunto de una celda sigue yendo debajo. Se sacan el espacio de ancho
   cero y el carácter de objeto (U+FFFC) que Coda deja al lado de una foto, y los espacios sueltos entre fotos.
-  **Una foto recortada en Coda se ve entera**: el recorte (`data-docx-crop`) no se trae (101 de 6129 fotos en ERSO;
+  **Una foto recortada en Coda se ve entera**: el recorte (`data-docx-crop`) no se trae (101 de 6129 fotos en FARO;
   ver "Lo que no pasa"). Antes de v0.078 cada foto era un bloque aparte.
 - **Ancho.** `w` = el ancho con que se veía en Coda sobre **su renglón de Coda**: 624 px (el ancho del texto de una
   página de Coda, `CODA_TEXT_WIDTH`) menos 24 px por cada nivel de lista (`CODA_LIST_INDENT`, medido en una
   captura de Coda), porque `w` es una parte del renglón donde está la foto. Así dos fotos de 312 px van juntas a la
   mitad cada una, y una foto de un ítem no sale más chica que en Coda. Más ancha que su renglón, todo el renglón; sin
-  ancho, su ancho natural. Medido en ERSO: la mayor diferencia contra Coda fue 1 % del ancho de la página fuera de
+  ancho, su ancho natural. Medido en FARO: la mayor diferencia contra Coda fue 1 % del ancho de la página fuera de
   las listas; en las listas, antes de descontar la sangría, las fotos salían 1 a 5 % más chicas.
 - **Nombre.** El de Coda si es un nombre de archivo; si Coda solo sabe el blob, `bl-….<ext>`.
 - **Colores.** Coda escribe `rgb(...)` (también se entiende `#rrggbb`); se pasa al color con nombre más
@@ -347,11 +347,11 @@ BlockNote convierte texto, títulos, listas, checklists, tablas, citas y código
     deja al lado de una foto cuenta como espacio.
 - **Renglones en blanco y el último salto** (v0.087). En el HTML de Coda el último `<br>` de un bloque no agrega
   un renglón (`<div><br></div>` es un renglón en blanco; `<div>Dos<br></div>` ocupa uno), pero el editor lo
-  muestra: cada renglón en blanco y cada renglón terminado en salto se veían de dos de alto (un reporte de ERSO,
+  muestra: cada renglón en blanco y cada renglón terminado en salto se veían de dos de alto (un reporte de FARO,
   12 % más largo). Ahora `finishBlocks` le saca a cada párrafo, título, cita o ítem **un solo** salto final
   (también si el editor lo guardó adentro de un link al final): un renglón en blanco es un párrafo vacío,
   "Dos<br>" es "Dos" y con dos saltos queda uno, como se veía. Los párrafos vacíos seguidos quedan **hasta dos**
-  (antes se juntaban en uno; en ERSO, el 99 % de los huecos son de uno o dos renglones), y los de las puntas se
+  (antes se juntaban en uno; en FARO, el 99 % de los huecos son de uno o dos renglones), y los de las puntas se
   sacan como antes. Solo se sacan saltos: ninguna letra.
 - **Subtítulo** de la página de Coda: un párrafo en cursiva arriba de todo. Salvo que repita el título (D793, v0.283): si todas sus
   palabras están en el título (con las fechas y las jornadas en cualquier forma: `26.02.25` = `2026-02-25`, `Día 27` =
@@ -360,14 +360,14 @@ BlockNote convierte texto, títulos, listas, checklists, tablas, citas y código
 
 ### Correcciones de la auditoría (v0.087, direcciones sueltas)
 
-- **Una palabra pegada a una dirección que termina en `/`, `=` o `-`** entraba en el link («https://wanka.tv/» +
+- **Una palabra pegada a una dirección que termina en `/`, `=` o `-`** entraba en el link («https://estudio.test/» +
   «Luego» daba `…/Luego`); también `www.…` y «…/x.» + «Google.com». Ahora, si lo único que justificaba juntar era
   el final abierto, una palabra común no se junta; `www.` cuenta como otra dirección y el dominio después de un
   punto tiene que ir en minúsculas. Costo: un id corto todo en minúsculas sin números (`…/` + `abc`) no se junta.
 - **El anclaje contra bloques seguidos** era unas 7 a 10 veces más lento con hilos que no se encuentran: por cada
   bloque juntaba hasta 20 y buscaba en el texto que crecía. Ahora junta una sola vez el texto de la página y recorre
   las apariciones con `indexOf` (lineal), y los textos de la página se normalizan una vez y no una por hilo. Da los
-  mismos anclajes (comparado al azar contra la cuenta anterior, y los 12 hilos reales de MGTZD).
+  mismos anclajes (comparado al azar contra la cuenta anterior, y los 12 hilos reales de BRISA).
 - **Renglones en blanco** (lo que encontró la auditoría al medir): ver "Renglones en blanco y el último salto"
   arriba.
 
@@ -517,9 +517,9 @@ una, que es lo que se importa. El código es `scripts/lib/codaHeic.mjs`.
 
 ### Lo que no pasa
 
-- **El recorte de una foto** que se hizo en Coda (`data-docx-crop`, 101 de 6129 fotos de ERSO): la foto entra
+- **El recorte de una foto** que se hizo en Coda (`data-docx-crop`, 101 de 6129 fotos de FARO): la foto entra
   entera, con su ancho de Coda (más alta si estaba recortada).
-- **El ícono de la página** de Coda (en MGTZD, el estado de cada escena: ok, importante, cancelada): queda en
+- **El ícono de la página** de Coda (en BRISA, el estado de cada escena: ok, importante, cancelada): queda en
   el manifest pero la app todavía no muestra íconos de página.
 - **Tablas y vistas de Coda como bases de datos:** desde v0.063 entran como páginas (ver "Tablas"); lo vivo
   (relaciones, filtros, botones, fórmulas) no.
@@ -546,7 +546,7 @@ correos por comentarios.
   herramientas que escriben (`comment_add`, `comment_resolve`, `comment_delete`, las de notificaciones):
   **para capturar no se usa ninguna**, porque avisarían a la gente del doc.
 
-Lo que devuelve, por hilo (verificado con MGTZD el 2026-09-30):
+Lo que devuelve, por hilo (verificado con BRISA el 2026-09-30):
 
 ```json
 {
@@ -561,7 +561,7 @@ Lo que devuelve, por hilo (verificado con MGTZD el 2026-09-30):
 ```
 
 - `createdAt` son segundos Unix con decimales. El primer comentario abre el hilo; los demás son respuestas.
-- `reference` es `null` cuando el hilo no está pegado a nada (en MGTZD, todos los de ese tipo estaban
+- `reference` es `null` cuando el hilo no está pegado a nada (en BRISA, todos los de ese tipo estaban
   resueltos). Coda no dice quién resolvió un hilo ni cuándo.
 - Las reacciones no se importan.
 
@@ -655,7 +655,7 @@ transformarla, en `comments.json` en la raíz de la carpeta exportada:
 
 ## Migración definitiva
 
-Lo importado hasta ahora es una prueba. Después de importar, Coda se siguió editando (en MGTZD, cinco páginas
+Lo importado hasta ahora es una prueba. Después de importar, Coda se siguió editando (en BRISA, cinco páginas
 cambiaron): la importación no se entera de los cambios posteriores. Para migrar de verdad un doc:
 
 1. Dejar de editarlo en Coda.
@@ -713,7 +713,7 @@ importar, en el editor de la página (un solo cambio, que se deshace con un desh
 
 Lo que se le hace a **cada reporte de rodaje importado de Coda**, todo en la misma pasada y en este orden, sin esperar a
 que Lega lo vuelva a pedir. Las reglas de fotos y de aire de la sección anterior son parte de esto; donde esta sección
-dice otra cosa (los niveles de los subtítulos), en un reporte manda esta. Se probó en ERSO, días 36 y 81, y Lega lo vio.
+dice otra cosa (los niveles de los subtítulos), en un reporte manda esta. Se probó en FARO, días 36 y 81, y Lega lo vio.
 
 1. **Secciones de la plantilla que quedaron vacías: afuera.** Lega manda la plantilla con planos repetidos y el
    supervisor se olvida de borrar los que no usa. Es *relleno*: «x» o «xxx», «Cámara A xxx», «Descripción del plano: x»
@@ -758,7 +758,7 @@ dice otra cosa (los niveles de los subtítulos), en un reporte manda esta. Se pr
    tienen fotos (con renglones vacíos en el medio) se juntan en el primero; una foto nunca comparte renglón con texto
    (Shift+Enter antes o después). A la mitad y cada una en su renglón: las capturas chicas del guion (ancho/alto 1,5 o
    más) y las tiras del desglose o del plan de rodaje (4:1 o más, aunque tengan color: así las dejó Lega en los
-   scoutings de VLLF). Las páginas de guion (menos de 1,5) seguidas, en una fila, como *Arrange in rows*. Una foto que
+   scoutings de DEMO). Las páginas de guion (menos de 1,5) seguidas, en una fila, como *Arrange in rows*. Una foto que
    quedó adentro de un título (Coda la dejaba en el renglón del subtítulo, por ejemplo en «Fotos de monitor/cámara»)
    sale del título: se suma al principio del renglón de fotos de abajo, si hay uno (y esa fila se vuelve a armar), o
    va a un renglón propio justo debajo. No se tocan las filas que ya tienen *rowStart* (acomodadas a mano).
@@ -780,20 +780,20 @@ propios de cada proyecto y no viven en este repo.
 **Lo que esta limpieza no toca** (se hace solo si Lega lo pide): los links de Drive (pasar a tarjeta el link escrito,
 D796, y sacar el que repite una tarjeta, D797) y los títulos con texto pegado al nombre.
 
-Hecho en los 73 reportes de ERSO (2026-11-05): 58 con borrados, cambios de nivel, fotos, colores o aire, todos
+Hecho en los 73 reportes de FARO (2026-11-05): 58 con borrados, cambios de nivel, fotos, colores o aire, todos
 verificados con estos controles.
 
 ### Planes del día de rodaje (D836, 2026-11-05)
 
 Los planes del día («… | Plan») tienen otra plantilla que los reportes: la ficha del día, cuatro secciones (Notas /
-pendientes, a veces «Notas:» o «Pendientes:» solas; Tareas rodaje, Tareas post rodaje, Necesidades rodaje) y un título por plano («ERSO_105_046_010 El Arrabal |
+pendientes, a veces «Notas:» o «Pendientes:» solas; Tareas rodaje, Tareas post rodaje, Necesidades rodaje) y un título por plano («FARO_105_046_010 El Arsenal |
 Salón») con su imagen, su ficha y sus subtítulos (Descripción, VFX Task, Sup Notes TXT, Consultas, Locacion Real). Se dejan así:
 
 1. **Las secciones del día vacías se borran** (nada hasta el título siguiente, o solo viñetas vacías o relleno de la
    plantilla).
 2. **Niveles:** 1 para las secciones del día y para cada plano; 2 para lo de adentro de un plano. Los subtítulos de un
    plano se reconocen por el nombre: después de nivelar quedan en el mismo nivel que tenía el decorado.
-3. **El decorado que agrupa planos** («El Arrabal | Salón (Disparo y comienzo del fuego)»), que está siempre arriba, en
+3. **El decorado que agrupa planos** («El Arsenal | Salón (Disparo y comienzo del fuego)»), que está siempre arriba, en
    la ficha del día, deja de ser título: pasa a un renglón en negrita, sin color, con su texto y sus links. Un título
    que no es sección, plano ni subtítulo más abajo no se toca: queda para revisar.
 4. **Todas las imágenes a un tercio**, también la del plano; los storyboards no cuentan como capturas del guion.
@@ -801,7 +801,7 @@ Salón») con su imagen, su ficha y sus subtítulos (Descripción, VFX Task, Sup
 
 Acá **no** se pasan párrafos a título: «Cámara testigo» en «Necesidades rodaje» es un ítem de la lista. Los mismos
 controles de los reportes, con las reglas de los planes, y además: cada decorado es un renglón todo en negrita, sin
-color y con sus links, y toda foto está a un tercio. Hecho en los 35 planes de ERSO (2026-11-05), todos verificados.
+color y con sus links, y toda foto está a un tercio. Hecho en los 35 planes de FARO (2026-11-05), todos verificados.
 
 **Planos y decorados repetidos (D839).** Después de la limpieza conviene buscar en los planes los decorados que se
 repiten entre días y los códigos de plano que aparecen dos veces en una página, y cruzarlos con lo que se filmó cada
@@ -814,16 +814,16 @@ mezclado, como «Cantidad de shots:» en azul y el número en negrita, se respet
 EP, SCN, SHT, Plate, Grupo, Complejidad y Duracion) y con el título **sin link**: un título que enlaza entero a la
 escena la app lo muestra como tarjeta de escena.
 
-### Planes del día de VLLF (D838, 2026-11-05)
+### Planes del día de DEMO (D838, 2026-11-05)
 
-Los planes de VLLF («… | Plan» y los de «Planes por locación (varios días)») no tienen la plantilla de los de ERSO sino
-la de los scoutings de VLLF: la ficha del día en renglones, secciones del día («Generales», «Necesidades VFX | …», «Se
+Los planes de DEMO («… | Plan» y los de «Planes por locación (varios días)») no tienen la plantilla de los de FARO sino
+la de los scoutings de DEMO: la ficha del día en renglones, secciones del día («Generales», «Necesidades VFX | …», «Se
 filma ESC …»), una sección por escena («Escena 042 | EXT Día | 03 planos», «ESCENA 174A – EXT …») con la tira del
 desglose y la captura del guion, y adentro los planos («Plano 01:») y otros subtítulos («Videostory:», «Info general:»,
 «Parte 1 - …», «Opción 1»). Se dejan así:
 
 1. **Niveles:** 1 para las secciones del día y para cada escena (y para un título que está al nivel de las escenas, como
-   «Plaza de Mayo evolución»); adentro de cada una, los niveles que había se comprimen a 2 y 3 sin cambiar el orden
+   «Plaza de Abril evolución»); adentro de cada una, los niveles que había se comprimen a 2 y 3 sin cambiar el orden
    entre ellos: los planos solos quedan en 2; una «Parte N» queda en 2 con sus planos en 3. «Indicaciones:» como
    título va un nivel debajo de su plano.
 2. **Se borran** las secciones del día vacías (sin nada, o solo viñetas vacías o «-») **cuyo título no dice nada más**
@@ -832,16 +832,16 @@ desglose y la captura del guion, y adentro los planos («Plano 01:») y otros su
    escenas 152 y 154 en la página, o «… | Mié 17 de Junio | Estudio | Esc 120A, 120B:», queda aunque esté vacío: es el
    único lugar donde dice eso (lo encontró la auditoría; 10 secciones volvieron a su lugar). Un plano sin texto queda:
    el plan enumera los planos de la escena. No se pasan párrafos a título.
-3. **Fotos como en los reportes, no como en los planes de ERSO:** la tira del desglose y la captura del guion de cada
+3. **Fotos como en los reportes, no como en los planes de FARO:** la tira del desglose y la captura del guion de cada
    escena van a la mitad; las fotos de los planos, a un tercio en filas de a tres.
 4. Lo demás, como en los reportes: ningún título con color de Coda y dos renglones vacíos antes de cada título.
 
-Hecho en los 71 planes de VLLF (2026-11-05), con los 68 reportes (que tienen la plantilla de ERSO; se sumaron dos casos
+Hecho en los 71 planes de DEMO (2026-11-05), con los 68 reportes (que tienen la plantilla de FARO; se sumaron dos casos
 de nivel que Coda dejaba mal: un plano en nivel 1 debajo de su escena pasa a 2, y un «Escena N plano M» de nivel 2 que
 trae su propia «Locación Guion» hace de escena). Todos verificados con los controles de los reportes.
 
 **Lo que hay que mirar después de escribir con el editor.** Al guardar, el editor a veces corre las marcas de un
-renglón vecino: el texto queda igual pero un tramo pierde el link, el color o gana una cursiva (en VLLF, 3 bloques en
+renglón vecino: el texto queda igual pero un tramo pierde el link, el color o gana una cursiva (en DEMO, 3 bloques en
 139 páginas: una tarjeta de Drive con las últimas letras fuera del link y dos renglones con colores corridos). La
 verificación final lo detecta comparando el formato de cada bloque con la copia de antes. Corregirlo desde el editor
 no alcanzaba (el editor que escribió lo ve bien y el documento sigue mal; al reabrir la página se ve corrido): se devuelve el formato de la copia de antes directo en el
@@ -861,16 +861,16 @@ Lo que no es reporte ni plan del día también cumple las reglas de títulos, im
 - **Subpáginas de escenas, fichas sueltas, referencia, archivo y guías**: el primer título de la página va en 1 y ninguno
   salta un nivel (una ficha que empezaba en título 3 «Descripción» pasa a 1; una guía toda en 2, a 1), sin cambiar la
   relación entre títulos: cada uno queda un nivel debajo de su padre, y dos hermanos siguen siendo hermanos (corregir
-  solo el título que salta dejaba al hermano de abajo como su hijo; lo encontró la auditoría en dos scoutings de ERSO).
-  Si la estructura de Coda no tenía sentido (secciones de lugares distintos colgando de otra, en La Candelaria), se
+  solo el título que salta dejaba al hermano de abajo como su hijo; lo encontró la auditoría en dos scoutings de FARO).
+  Si la estructura de Coda no tenía sentido (secciones de lugares distintos colgando de otra, en La Magdalena), se
   mira la página. Fotos, colores y aire como en cualquier página.
-- **Scoutings de VLLF**: las fotos **no se tocan** (las acomodó Lega, D795). Se sacan los colores de Coda de los títulos
-  («Sin VFX», «Cleanups»: el texto ya lo dice), las secciones del día vacías como en los planes de VLLF (D838, misma
+- **Scoutings de DEMO**: las fotos **no se tocan** (las acomodó Lega, D795). Se sacan los colores de Coda de los títulos
+  («Sin VFX», «Cleanups»: el texto ya lo dice), las secciones del día vacías como en los planes de DEMO (D838, misma
   plantilla) y los saltos de nivel. Una página con esa plantilla que no acomodó Lega («Puestas de cámara | 13 Mar») va
-  con las reglas de los planes de VLLF y las fotos como en cualquier página.
-- **Scoutings de ERSO** (otra plantilla): niveles sin saltos, fotos, colores y aire.
+  con las reglas de los planes de DEMO y las fotos como en cualquier página.
+- **Scoutings de FARO** (otra plantilla): niveles sin saltos, fotos, colores y aire.
 - **Una plantilla** («Modelo | Plantilla de reporte de Coda») no se toca: vacía es lo que tiene que estar. Tampoco una
-  tabla de Coda que quedó aplanada en títulos («Previs Ambulancia»: «Thumb», «Shot #», «Indicaciones»): pasarlos a 1 la
+  tabla de Coda que quedó aplanada en títulos («Previs Furgoneta»: «Thumb», «Shot #», «Indicaciones»): pasarlos a 1 la
   empeora; queda para rearmarla si Lega lo pide.
 
 Imágenes que el clasificador no separa bien y se miran una por una: un diagrama, un storyboard o una foto histórica en
@@ -880,9 +880,9 @@ las tiras. No se tocan: los colores de Coda **adentro de las tablas** (la regla 
 azul de «Shot Name» o «Descripción» marcaba lo cambiado en Coda), los links de Drive (D796/D797, solo si Lega lo pide),
 un renglón con color que no es título («Duplicado» en rojo), y los títulos que Coda dejó adentro de una tabla. Los mismos
 controles que los reportes: mismo texto y mismas fotos en el mismo orden, el formato de cada bloque igual, ningún título
-con color ni salto de nivel, aire, y en los scoutings de VLLF cada foto con el ancho y la fila de antes.
+con color ni salto de nivel, aire, y en los scoutings de DEMO cada foto con el ancho y la fila de antes.
 
-Hecho el 2026-11-05: VLLF, 234 páginas con contenido; ERSO (después del renombre de códigos, D840), 333. Todas
+Hecho el 2026-11-05: DEMO, 234 páginas con contenido; FARO (después del renombre de códigos, D840), 333. Todas
 verificadas y auditadas.
 
 ### Varios docs en un proyecto (2026-10-17)
@@ -990,7 +990,7 @@ del selector de proyectos: escondida para otro correo, visible (y abre el diálo
 permitido, con el hash permitido de un correo de prueba (el real no aparece en las pruebas);
 `src/import/codaOwner.test.ts`, el hash (sin espacios, en minúsculas), sin correo o sin Web Crypto nadie, y
 una sola vez por usuario; `src/ui/team.test.tsx`, la pantalla de "te sacaron" con una importación en curso.
-Con MGTZD real (35 páginas, 32 fotos, 28 MB) se probó igual, fuera del repo, el 2026-09-30, primero sin
+Con BRISA real (35 páginas, 32 fotos, 28 MB) se probó igual, fuera del repo, el 2026-09-30, primero sin
 comentarios y después con ellos (12 hilos y 13 comentarios en 6 páginas, 7 resueltos, 6 sin texto marcado):
 entraron todos, cada uno en su lugar.
 

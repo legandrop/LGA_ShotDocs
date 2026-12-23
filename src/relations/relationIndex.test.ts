@@ -80,10 +80,10 @@ async function project(d: Device) {
   const bd = await page(d, 'Breakdown', [], null, { holds: 'scene' });
   const ep = await page(d, '101', [], bd);
   const s074 = await page(d, '074 | La cocina', [{ text: 'Desglose de la cocina' }], ep);
-  await page(d, 'ERSO_101_074_010', [{ text: 'Ficha: nombra 101_075 que no existe' }], s074);
+  await page(d, 'FARO_101_074_010', [{ text: 'Ficha: nombra 101_075 que no existe' }], s074);
   const s075 = await page(d, '075 | El patio', [], ep);
   const locs = await page(d, 'Locations', [], null, { holds: 'location' });
-  const cenade = await page(d, 'CENADE', [], locs);
+  const cempro = await page(d, 'CEMPRO', [], locs);
   const days = await page(d, 'Shoot days', [], null, { holds: 'day' });
   const d59 = await page(
     d,
@@ -93,12 +93,12 @@ async function project(d: Device) {
       { link: { pageId: s075, text: '→ Escena 101_075' } },
       { photo: PHOTO },
       { heading: 1, text: 'Plates' },
-      { text: 'En CENADE quedó la Escena 1074 pendiente (la 1074 sola no cuenta); Escena 101_099 mañana' },
+      { text: 'En CEMPRO quedó la Escena 1074 pendiente (la 1074 sola no cuenta); Escena 101_099 mañana' },
     ],
     days,
   );
   const archivo = await page(d, '90 | Archivo', [{ text: 'Escena 101_074 vieja' }], null, { graph: false });
-  return { bd, s074, s075, cenade, d59, archivo };
+  return { bd, s074, s075, cempro, d59, archivo };
 }
 
 describe('el índice del proyecto: caché en el dispositivo', () => {
@@ -228,7 +228,7 @@ describe('el índice de relaciones', () => {
     expect(s074.photos).toEqual([{ pageId: p.d59, sectionBlockId: day.sections[0].blockId, media: [PHOTO] }]);
     // El link a la escena 101_075 (adentro de la sección de 101_074) la nombra.
     expect(entityRelations(snap, 'scene', '101_075').pages.map((x) => [x.stage, x.mentions.map((m) => m.via).join()])).toEqual([['breakdown', 'text'], ['shoot', 'link']]);
-    expect(entityRelations(snap, 'loc', 'CENADE').pages.map((x) => x.pageId)).toEqual([p.d59]);
+    expect(entityRelations(snap, 'loc', 'CEMPRO').pages.map((x) => x.pageId)).toEqual([p.d59]);
     // Pendientes: 101_099 (con «Escena»); la ficha nombra 101_075, que existe.
     expect(pendingRelations(snap).map((x) => x.ref)).toEqual(['101_099']);
     expect(snap.registration.roles.get(p.archivo)!.excluded).toBe(true);

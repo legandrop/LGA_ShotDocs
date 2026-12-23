@@ -8,12 +8,12 @@ import type { RelationSnapshot } from './relationIndex';
 //
 // 1. El puntero de la página (`settings.entity.day`, lo escribe el reacomodo de un plan que estaba adentro de su día).
 // 2. El campo *Día* con un link a la página del día.
-// 3. La fecha y la jornada del título o de sus campos *Fecha* y *Día* (`D03_26.03.25_Palomar`, `D03 25.11.03 | …`):
+// 3. La fecha y la jornada del título o de sus campos *Fecha* y *Día* (`D03_26.03.25_Colomar`, `D03 25.11.03 | …`):
 //    se conecta si las dos apuntan al mismo día, o si hay una sola y apunta a un día único; dos días con la misma
 //    fecha (U1/U2) los desempata la unidad del título. Si se contradicen o empatan, no se conecta: *Pending*.
 //
 // Un plan adentro de su día sigue siendo de ese día («parte de», como siempre) y no pasa por acá. Una subpágina de un
-// plan es del día de su plan. Un plan con varias fechas («Plaza de Mayo | 21 Mar | 2,3,4,11 Abr») es de su locación:
+// plan es del día de su plan. Un plan con varias fechas («Plaza de Abril | 21 Mar | 2,3,4,11 Abr») es de su locación:
 // no se pega a ningún día ni va a *Pending*. Una página vacía, sin jornada y con planes adentro que tienen su propio día (`Semana 03 | 2026-04-06`) es un grupo.
 
 export type PlanWhy = 'pointer' | 'field' | 'match' | 'conflict' | 'tie' | 'several' | 'noDay' | 'none' | 'group';
@@ -83,7 +83,7 @@ export function readPlanTitle(title: string): PlanTitle {
   for (const m of text.matchAll(/(?<![\p{L}\d.])(?<!\p{L}{2,}\s)(\d{1,2})\.(\d{1,2})(?![\d.])/gu)) {
     if (!free(m.index, m.index + m[0].length)) continue;
     const [a, b] = [+m[1], +m[2]];
-    // ERSO mezcla día y mes (`05.11`) con mes y día (`11.26`): las dos lecturas que existen, y desempata la jornada.
+    // FARO mezcla día y mes (`05.11`) con mes y día (`11.26`): las dos lecturas que existen, y desempata la jornada.
     const r: { y: null; m: number; d: number }[] = [];
     if (yearless(b, a)) r.push({ y: null, m: b, d: a });
     if (a !== b && yearless(a, b)) r.push({ y: null, m: a, d: b });
@@ -157,7 +157,7 @@ export function planLinks(src: LiveSource): Map<string, PlanLink> {
     for (const f of dayField) for (const l of f.links) if (isDay.has(l.pageId)) return linked(l.pageId, 'field');
     // Una página vacía, sin jornada, con planes adentro que tienen su propio día (fecha, jornada o puntero) es un grupo
     // (`Semana 01 | 2026-03-23`), aunque su título tenga una fecha; un plan vacío con sus fotos abajo
-    // (`26.02.20 | CENADE › Fotos`) sigue siendo un plan.
+    // (`26.02.20 | CEMPRO › Fotos`) sigue siendo un plan.
     const title = src.title(id) ?? '';
     const said = readPlanTitle(title);
     const rel = snap.pages.get(id);

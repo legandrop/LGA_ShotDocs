@@ -10,7 +10,7 @@ import { STABLE_GAPS_MARKER } from './unknownContent';
 
 // Las marcas (link, negrita, colores) de un renglón no cambian cuando se edita OTRO bloque, y una corrección de
 // marcas hecha en el editor llega al Y.Doc (Docs/Doc_Colaboracion.md, "Marcas que no se escribían"). Lo encontró la
-// limpieza de los planes de VLLF (2026-11-05): la tarjeta de Drive del Día 09 quedó con las últimas letras fuera del
+// limpieza de los planes de DEMO (2026-11-05): la tarjeta de Drive del Día 09 quedó con las últimas letras fuera del
 // link y en negrita, y corregirla desde el editor no llegaba al documento.
 //
 // La causa: y-prosemirror compara las marcas de cada tramo buscando cada una por nombre, y una que falta en el editor
@@ -74,7 +74,7 @@ const text = (t: string, styles = {}) => ({ type: 'text', text: t, styles });
 const link = (t: string, styles = {}) => ({ type: 'link', href: LINK, content: [text(t, styles)] });
 
 /**
- * Un plan del día como el del Día 09 de VLLF: una fila de fotos, un texto con link, un renglón con una foto y texto en
+ * Un plan del día como el del Día 09 de DEMO: una fila de fotos, un texto con link, un renglón con una foto y texto en
  * negrita (su elemento de Yjs es el que recibe la tarjeta cuando se borra un bloque de arriba), la tarjeta, un vacío y un
  * título.
  */

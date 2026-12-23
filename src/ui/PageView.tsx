@@ -521,7 +521,7 @@ const LEVEL_CHOICES: { value: number | null; label: string }[] = [
 ];
 
 /**
- * Encabezado arriba del título con las páginas que contienen a esta ("MGTZD | Brief · Uruguay"). Cuántos
+ * Encabezado arriba del título con las páginas que contienen a esta ("BRISA | Brief · Bolivia"). Cuántos
  * niveles muestra, o si se oculta, se guarda en una página y vale para todas las de adentro.
  */
 function PageHeader({ id, editable }: { id: string; editable: boolean }) {

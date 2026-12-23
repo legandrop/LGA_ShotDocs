@@ -89,7 +89,7 @@ async function project(opts: { typed?: boolean } = {}) {
     ids.locs = await d.tree.create(null, 'Locations');
     await d.tree.setSetting(ids.locs, 'holds', 'location');
     ids.europa = await d.tree.create(ids.locs, 'Europa (plates)');
-    ids.brand = await d.tree.create(ids.locs, 'Brandemburgo (Europa)');
+    ids.brand = await d.tree.create(ids.locs, 'Blankenburgo (Europa)');
     await writeBlocks(d, ids.europa, [{ p: 'Otros nombres: Europa' }]);
     await writeBlocks(d, ids.brand, [{ p: 'Otros nombres: Europa' }]);
     ids.archivo = await d.tree.create(null, '90 | Archivo');
@@ -220,7 +220,7 @@ describe('la cabecera de lo que quedó afuera (D541) y el nombre que no cuenta (
     const { d, ids } = await project();
     const host = mount(d, <LiveHeader pageId={ids.europa} />);
     const note = await shown(() => host.querySelector('.lh-anote')!);
-    expect(note.textContent).toBe('“Europa” is also another name of Brandemburgo (Europa) — not used for either');
+    expect(note.textContent).toBe('“Europa” is also another name of Blankenburgo (Europa) — not used for either');
     expect(note.getAttribute('data-tip')).toContain('Other names');
     act(() => (note.querySelector('.lh-anote-go') as HTMLButtonElement).click());
     expect(location.pathname).toContain(ids.brand);
@@ -269,7 +269,7 @@ describe('Leave out of relations con un link público (D663)', () => {
 describe('Link to a location… no escribe lo que el lector ignoraría (D662)', () => {
   it('con comas, más de 60 caracteres o el nombre de la locación misma, el aviso no dice «agregado» y la página no cambia', async () => {
     const { d, ids } = await project();
-    const edif = await d.tree.create(ids.locs, 'Edificio Ministerial Hall');
+    const edif = await d.tree.create(ids.locs, 'Edificio Municipal Hall');
     await writeBlocks(d, edif, [{ p: 'Hall de mármol.' }]);
     const notices: string[] = [];
     const listen = (ev: Event) => {
@@ -278,12 +278,12 @@ describe('Link to a location… no escribe lo que el lector ignoraría (D662)', 
     };
     window.addEventListener('shotdocs:notice', listen);
     try {
-      const loc = { name: 'Edificio Ministerial Hall', pageId: edif };
-      for (const raw of ['Edif Ministe Hall, Bar Berlin', 'Edificio '.repeat(8), 'edificio ministerial hall']) await linkFragment(services(d), t, loc, raw);
+      const loc = { name: 'Edificio Municipal Hall', pageId: edif };
+      for (const raw of ['Edif Municip Hall, Bar Dublin', 'Edificio '.repeat(8), 'edificio municipal hall']) await linkFragment(services(d), t, loc, raw);
       expect(notices.some((m) => m.startsWith('Added'))).toBe(false);
       expect(notices).toHaveLength(3);
       expect(notices[0]).toContain('can’t be a name');
-      expect(notices[2]).toBe('“edificio ministerial hall” was already a name of Edificio Ministerial Hall');
+      expect(notices[2]).toBe('“edificio municipal hall” was already a name of Edificio Municipal Hall');
       const { unitsFromYDoc } = await import('../search/extract');
       const doc = await d.docs.open(edif);
       expect(unitsFromYDoc(doc).map((u) => u.text)).toEqual(['Hall de mármol.']);
@@ -301,7 +301,7 @@ describe('Link to a location… con un lugar que no puede ser un nombre (D711)',
     await d.tree.setSetting(days, 'holds', 'day');
     const several = await d.tree.create(days, '2026-02-18 | Día 58 | Hall, Pasillo del Ministerio');
     const long = await d.tree.create(days, `2026-02-19 | Día 59 | ${'Edificio '.repeat(8).trim()}`);
-    await d.tree.create(ids.locs, 'Edificio Ministerial Hall');
+    await d.tree.create(ids.locs, 'Edificio Municipal Hall');
     await session.index.refresh(d.tree.workspaceId);
     await session.relations.update(d.tree.workspaceId);
     const view = async (pageId: string) => {
@@ -327,8 +327,8 @@ describe('Link to a location… desde un día sin lugar (D539)', () => {
     const { d, ids, session } = await project();
     const days = await d.tree.create(null, 'Rodaje');
     await d.tree.setSetting(days, 'holds', 'day');
-    const day = await d.tree.create(days, '2026-02-18 | Día 58 | Edif Ministe Hall');
-    const edif = await d.tree.create(ids.locs, 'Edificio Ministerial Hall');
+    const day = await d.tree.create(days, '2026-02-18 | Día 58 | Edif Municip Hall');
+    const edif = await d.tree.create(ids.locs, 'Edificio Municipal Hall');
     await writeBlocks(d, edif, [{ p: 'Hall de mármol.' }]);
     await session.index.refresh(d.tree.workspaceId);
     await session.relations.update(d.tree.workspaceId);
@@ -338,20 +338,20 @@ describe('Link to a location… desde un día sin lugar (D539)', () => {
     try {
       const host = mount(d, <LiveHeader pageId={day} />);
       const button = await shown(() => [...host.querySelectorAll('button')].find((b) => b.textContent === 'Link to a location…')!);
-      expect(host.textContent).toContain('Edif Ministe Hall');
-      expect(button.getAttribute('data-tip')).toContain('“Edif Ministe Hall”');
+      expect(host.textContent).toContain('Edif Municip Hall');
+      expect(button.getAttribute('data-tip')).toContain('“Edif Municip Hall”');
       act(() => button.click());
       const options = [...host.querySelectorAll('.lh-picker-list button')];
-      expect(options[0].textContent).toBe('Edificio Ministerial Hallsimilar');
+      expect(options[0].textContent).toBe('Edificio Municipal Hallsimilar');
       act(() => (options[0] as HTMLButtonElement).click());
       const done = await shown(() => {
-        const n = notices.find((x) => typeof x === 'object' && x.message === 'Added “Edif Ministe Hall” to Edificio Ministerial Hall');
+        const n = notices.find((x) => typeof x === 'object' && x.message === 'Added “Edif Municip Hall” to Edificio Municipal Hall');
         if (!n) throw new Error(`sin el aviso: ${JSON.stringify(notices)}`);
         return n;
       });
       const { unitsFromYDoc } = await import('../search/extract');
       const doc = await d.docs.open(edif);
-      expect(unitsFromYDoc(doc).map((u) => u.text)).toEqual(['Other names: Edif Ministe Hall', 'Hall de mármol.']);
+      expect(unitsFromYDoc(doc).map((u) => u.text)).toEqual(['Other names: Edif Municip Hall', 'Hall de mármol.']);
       d.docs.close(edif);
       // El día ya es de esa locación (2 s después, D537).
       await shown(async () => {
@@ -359,7 +359,7 @@ describe('Link to a location… desde un día sin lugar (D539)', () => {
         const role = session.relations.snapshot(d.tree.workspaceId)!.pages.get(day);
         expect(role).toBeDefined();
         const { dayRef } = await import('./liveView');
-        expect(dayRef({ snap: session.relations.snapshot(d.tree.workspaceId)!, title: (id) => d.tree.get(id)?.title, content: (id) => session.index.content(id) }, day).locs).toEqual(['Edificio Ministerial Hall']);
+        expect(dayRef({ snap: session.relations.snapshot(d.tree.workspaceId)!, title: (id) => d.tree.get(id)?.title, content: (id) => session.index.content(id) }, day).locs).toEqual(['Edificio Municipal Hall']);
       }, 8000);
       done.second!.run();
       await shown(() => expect(notices.some((n) => typeof n === 'object' ? n.message?.startsWith('Removed') : String(n).startsWith('Removed'))).toBe(true));

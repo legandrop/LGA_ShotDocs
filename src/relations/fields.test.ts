@@ -23,13 +23,13 @@ const SET_CODA = 'row-grid-AAAAAAAAAA-i-BBBBBBBBBB';
 
 /** Una ficha como las de BD Main: la estructura exacta del HTML que exporta Coda, con textos inventados. */
 const CARD_HTML =
-  `<div><img src="https://codahosted.io/docs/DOC/blobs/bl-aaaa/abc" alt="PRUEBA_105_027_ Ambulancia.png"></div>` +
+  `<div><img src="https://codahosted.io/docs/DOC/blobs/bl-aaaa/abc" alt="PRUEBA_105_027_ Furgoneta.png"></div>` +
   `<table><tbody>` +
   `<tr><td><b>EP</b></td><td>105</td></tr>` +
   `<tr><td><b>Shot Name</b></td><td><span style="background-color: #f69988">PRUEBA_105_027_010</span></td></tr>` +
   `<tr><td><b>SCN</b></td><td>027</td></tr>` +
   `<tr><td><b>INT/EXT DIA/NOCHE</b></td><td>INT-EXT/NOCHE</td></tr>` +
-  `<tr><td><b>Locacion Guion</b></td><td><span style="background-color: #fff9c4"><a href="coda-page:${SET_CODA}">Ambulancia | Ruta INT</a></span></td></tr>` +
+  `<tr><td><b>Locacion Guion</b></td><td><span style="background-color: #fff9c4"><a href="coda-page:${SET_CODA}">Furgoneta | Ruta INT</a></span></td></tr>` +
   `<tr><td><b>Locacion Real</b></td><td><span style="background-color: #fff9c4; color: #33691e">Estudio | Autos</span></td></tr>` +
   `<tr><td><b>Notas</b></td><td></td></tr>` +
   `<tr><td><b>Consultas Cat</b></td><td><span style="background-color: #F8E7F3; color: #A12B86">Story,Previs</span></td></tr>` +
@@ -83,7 +83,7 @@ describe('una ficha de BD Main importada de Coda', () => {
       ['Shot Name', 'PRUEBA_105_027_010'],
       ['SCN', '027'],
       ['INT/EXT DIA/NOCHE', 'INT-EXT/NOCHE'],
-      ['Locacion Guion', 'Ambulancia | Ruta INT'],
+      ['Locacion Guion', 'Furgoneta | Ruta INT'],
       ['Locacion Real', 'Estudio | Autos'],
       ['Notas', ''],
       ['Consultas Cat', 'Story,Previs'],
@@ -91,7 +91,7 @@ describe('una ficha de BD Main importada de Coda', () => {
       ['Fecha Rodaje', '06/03/2026'],
     ]);
     // El decorado es un link a su página, con su texto.
-    expect(byLabel['Locacion Guion'].links).toEqual([{ pageId: SET_PAGE, text: 'Ambulancia | Ruta INT' }]);
+    expect(byLabel['Locacion Guion'].links).toEqual([{ pageId: SET_PAGE, text: 'Furgoneta | Ruta INT' }]);
     // Los títulos conocidos (Descripción, Consultas) llevan lo de abajo hasta el próximo título, renglón por renglón;
     // «Sup Notes» no es un rótulo conocido.
     const headings = page.fields.filter((f) => f.via === 'heading');
@@ -185,7 +185,7 @@ describe('las otras formas', () => {
     expect(coordsIn('18.3000, 19.4500 hs')).toBeNull();
     expect(coordsIn('34.6701, 58.4508', true)).toBe('34.6701, 58.4508');
     expect(coordsIn('34.6701 S, 58.4508 W')).toBe('34.6701 S, 58.4508 W');
-    expect(coordsIn('Ruta 205 km 40, Ezeiza', true)).toBeNull();
+    expect(coordsIn('Ruta 205 km 40, Eliseo', true)).toBeNull();
     const page = fieldsOf(written([p('Acceso por el portón norte.'), p(`Predio 34° 40' 12.5" S 58° 27' 03.1" W`)]))!;
     expect(page.coords?.text).toBe(`34° 40' 12.5" S 58° 27' 03.1" W`);
     expect(page.fields).toEqual([]);
@@ -222,27 +222,27 @@ describe('otros nombres y el contexto de lugar (D527, D530)', () => {
     expect(['Otros nombres', 'Also known as', 'AKA', 'a.k.a.', 'Other names', 'Alias', 'Aliases', 'También conocida como', 'Nombres alternativos'].map(fieldName)).toEqual(
       Array(9).fill('aliases'),
     );
-    const page = fieldsOf(written([table([['Also known as', 'Back lot']]), p('Otros nombres: Arenera'), h(2, 'Aliases'), p('Galpón')]))!;
+    const page = fieldsOf(written([table([['Also known as', 'Back lot']]), p('Otros nombres: Alameda'), h(2, 'Aliases'), p('Galpón')]))!;
     expect(fieldValues(page, 'aliases').map((f) => [f.via, f.text])).toEqual([
       ['table', 'Back lot'],
-      ['line', 'Arenera'],
+      ['line', 'Alameda'],
       ['heading', 'Galpón'],
     ]);
   });
 
   it('cada campo sabe sus unidades: la celda del valor, el renglón entero, lo de abajo del título', () => {
-    const doc = written([table([['Locación', 'CENADE'], ['Notas', '']]), p('Locacion Real: Estudio | Autos'), h(2, 'Location'), p('Back lot'), p('Gate 3')]);
+    const doc = written([table([['Locación', 'CEMPRO'], ['Notas', '']]), p('Locacion Real: Estudio | Autos'), h(2, 'Location'), p('Back lot'), p('Gate 3')]);
     const meta: BlockMeta[] = [];
     const units = unitsFromYDoc(doc, meta);
     const page = readPageFields(units, meta)!;
     const text = (us: number[]) => us.map((i) => units[i].text);
     expect(page.fields.map((f) => [f.label, text(f.units)])).toEqual([
-      ['Locación', ['CENADE']],
+      ['Locación', ['CEMPRO']],
       ['Notas', []],
       ['Locacion Real', ['Locacion Real: Estudio | Autos']],
       ['Location', ['Back lot', 'Gate 3']],
     ]);
-    expect(text([...placeUnits(units, meta)])).toEqual(['CENADE', 'Locacion Real: Estudio | Autos', 'Back lot', 'Gate 3']);
+    expect(text([...placeUnits(units, meta)])).toEqual(['CEMPRO', 'Locacion Real: Estudio | Autos', 'Back lot', 'Gate 3']);
   });
 
   it('la ficha de BD Main: Locacion Real es un lugar; Locacion Guion (el decorado de la historia), no', async () => {

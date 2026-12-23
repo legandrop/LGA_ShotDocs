@@ -1,11 +1,11 @@
 // El lector de escenas y locaciones de las relaciones en vivo (Docs/Doc_Relaciones.md, sección 2). Puro: sin Yjs,
 // sin React y sin el árbol. Recibe qué escenas y locaciones existen (`buildRegistry`) y un texto, y devuelve dónde se
-// nombra cada una. Es la gramática medida sobre todo ERSO (139 de 139 secciones de reporte a su escena exacta, 0 de
+// nombra cada una. Es la gramática medida sobre todo FARO (139 de 139 secciones de reporte a su escena exacta, 0 de
 // más, 83 de 83 escenas en los planning, 0 pendientes falsos):
 //
 // - Una escena con letra propia (`101_069A`) es su propia escena y nunca se pliega a la base; la letra queda como
 //   «parte» (`1074C` → `101_074`, parte C) solo si esa escena con letra no existe.
-// - Formas: nombre de plano (`ERSO_105_027_010`, y el de la post `ERSO_5027_010`), canónica (`105_027`, `105-027`,
+// - Formas: nombre de plano (`FARO_105_027_010`, y el de la post `FARO_5027_010`), canónica (`105_027`, `105-027`,
 //   `105_027b`), compacta (`5027b`, `H1067`, `2065A_PD`; es la de la post, la que se muestra en una serie), con cero
 //   (`0116B`, solo en títulos), corta (`5-27A`), «Esc 27» dentro de su episodio; continuaciones «+ 029B», «/46», «+C»,
 //   «+14» y rangos «105_70-72».
@@ -62,7 +62,7 @@ export interface SceneInput {
 export interface LocationInput {
   name: string;
   aliases?: string[];
-  /** Alias que valen solo donde se espera un lugar (D417): «Inquilinato» de `Inquilinato (Cachi 247)`, «Arenera» escrito. */
+  /** Alias que valen solo donde se espera un lugar (D417): «Conventillo» de `Conventillo (Aromos 247)`, «Alameda» escrito. */
   dayTitleAliases?: string[];
   /** Alias escritos genéricos o cortos: solo donde se espera un lugar y como parte entera (D531): «Estudio», «Europa». */
   wholeAliases?: string[];
@@ -171,7 +171,7 @@ export function episodeOfCode(code: string | null | undefined): string | null {
 
 /**
  * De dónde sale el episodio de la forma de la post (`1013`): el registro del proyecto (`epByDigit`) y el episodio de la
- * página o de la carpeta. Sin nada, la cifra es la última de `10D` (ERSO: 101…109).
+ * página o de la carpeta. Sin nada, la cifra es la última de `10D` (FARO: 101…109).
  */
 export interface SceneCodeContext {
   R?: Pick<Registry, 'epByDigit'> | null;
@@ -321,10 +321,10 @@ const CONT = /^(\s*(?:[+/]|,|y|-)\s*)(\d{1,4}|[A-Za-z])([A-Za-z]?)(?=\W|_|$)/;
 const MASK = /https?:\/\/\S+|www\.\S+|[\w.+-]+@[\w-]+\.[\w.]+/g;
 
 const RE_SHOT = /\b[A-Z]{2,6}_(\d{3})_(\d{1,3})([A-Za-z]?)(?=_|\b)(?:_\d{2,3})?/g;
-// El plano con la forma de la post (`ERSO_1066_010`, `ERSO_1066_0160_WAN`, el inserto `ERSO_1033A-INS_010`). El número
+// El plano con la forma de la post (`FARO_1066_010`, `FARO_1066_0160_VAL`, el inserto `FARO_1033A-INS_010`). El número
 // de plano es obligatorio, y nunca el nombre de una foto de cámara (`IMG_1066_01.jpg`, `DSC_1066_002.NEF`) ni una fecha
-// (`ERSO_2026_02_19`, `PLAN_2025_10_01`): serían la escena 101_066 o 102_026. El registro no sabe el código del proyecto
-// (`ERSO`), así que se excluye lo que no es un plano.
+// (`FARO_2026_02_19`, `PLAN_2025_10_01`): serían la escena 101_066 o 102_026. El registro no sabe el código del proyecto
+// (`FARO`), así que se excluye lo que no es un plano.
 const CAMERA = 'IMG|DSC|DSCF|DSCN|DJI|MVI|GOPR|GP|PXL|VID|MOV|CIMG|SAM';
 const RE_POST_SHOT = new RegExp(`\\b(?!(?:${CAMERA})_)[A-Z]{2,6}_[hH]?([1-9])(\\d{3})(?!_\\d{2}_\\d{2}(?!\\d))([A-Za-z]?)(?:-[A-Za-z]+)?_\\d{2,4}(?=_|\\b)`, 'g');
 const RE_CAN = new RegExp(`(?<![\\w/=.:])(\\d{3})\\s?[-_]\\s?(\\d{1,3})${SUF}(?=_|\\b)`, 'g');
@@ -361,7 +361,7 @@ const PLACE_SEP = /[|,;/+·():]| [-–] /;
 
 /**
  * Si lo que va de `i` a `j` es una parte entera del lugar (D531): entre el borde o un separador y eso, solo espacios o
- * `?!.`. «Estudio | Autos», «Europa ?», «Locacion Real: Estudio» sí; «Estudio UnFilm», «el estudio de sonido» no.
+ * `?!.`. «Estudio | Autos», «Europa ?», «Locacion Real: Estudio» sí; «Estudio UnMuelle», «el estudio de sonido» no.
  */
 export function wholePart(text: string, i: number, j: number): boolean {
   const before = text.slice(0, i).split(PLACE_SEP).pop() ?? '';
@@ -455,7 +455,7 @@ export function scan(R: Registry, text: string, ctx: ScanContext = {}): Hit[] {
   };
   let m: RegExpExecArray | null;
   if (R.eps.size > 0) {
-    // 1) Nombre de plano: ERSO_105_027_010.
+    // 1) Nombre de plano: FARO_105_027_010.
     RE_SHOT.lastIndex = 0;
     while ((m = RE_SHOT.exec(masked))) {
       const s = m.index;
@@ -464,7 +464,7 @@ export function scan(R: Registry, text: string, ctx: ScanContext = {}): Hit[] {
       taken.push([s, e]);
       push(s, e, m[1], m[2], m[3], 'shot', false);
     }
-    // 1b) Nombre de plano de la post: ERSO_1066_010 (la cifra del episodio, como la forma compacta).
+    // 1b) Nombre de plano de la post: FARO_1066_010 (la cifra del episodio, como la forma compacta).
     RE_POST_SHOT.lastIndex = 0;
     while ((m = RE_POST_SHOT.exec(masked))) {
       const s = m.index;

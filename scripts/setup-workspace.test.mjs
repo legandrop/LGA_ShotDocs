@@ -204,7 +204,7 @@ async function wankaLike() {
       migrationsTable: true,
       applied: new Set(all.map((m) => m.version)),
       settings: { name: 'Wanka', local_key: WANKA_REF, owner_id: OWNER_ID, media_url: null },
-      users: [{ id: OWNER_ID, email: 'lega@lega.com.ar' }],
+      users: [{ id: OWNER_ID, email: 'lega@estudio.test' }],
       owners: [OWNER_ID],
       hookFn: true,
     },
@@ -472,7 +472,7 @@ describe('dry-run', () => {
     const fake = fakeSupabase({ ref: WANKA_REF, config, db, readOnly: true });
     const client = createManagementClient({ ref: WANKA_REF, dryRun: true, fetch: fake.fetch });
     const out = collector();
-    const o = { ...opts(), ref: WANKA_REF, dryRun: true, ownerEmail: 'lega@lega.com.ar', appUrl: 'https://shotdocs.lega.com.ar' };
+    const o = { ...opts(), ref: WANKA_REF, dryRun: true, ownerEmail: 'lega@estudio.test', appUrl: 'https://shotdocs.lega.com.ar' };
     const { wrote } = await runSetup({ client, opts: o, templates, env: {}, io: out.io });
     expect(wrote).toBe(false);
     expect(fake.writes()).toEqual([]);
@@ -512,7 +512,7 @@ describe('de verdad (contra el Supabase falso)', () => {
     const { config, db } = await wankaLike();
     const fake = fakeSupabase({ ref: WANKA_REF, config, db, readOnly: true });
     const client = createManagementClient({ ref: WANKA_REF, fetch: fake.fetch });
-    const o = { ...opts(), ref: WANKA_REF, ownerEmail: 'lega@lega.com.ar' };
+    const o = { ...opts(), ref: WANKA_REF, ownerEmail: 'lega@estudio.test' };
     await expect(runSetup({ client, opts: o, templates, env: {}, io: collector().io })).rejects.toThrow(/Nothing was written/);
     expect(fake.writes()).toEqual([]);
   });

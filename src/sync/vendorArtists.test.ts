@@ -36,9 +36,9 @@ async function env() {
   const s3 = await t.create(folder, '003 | Tres', P);
   for (const [id, code] of [[s1, '001'], [s2, '002'], [s3, '003']] as const) await t.setPatch(id, mark(code));
   await owner.engine.syncNow();
-  // Tomás (productor de DNEG), Celia (coordinadora), Sofía (artista), Ximena (de otro vendor).
-  server.addMember('tomas', 'guest', 'tomas@dneg.test');
-  server.addMember('celia', 'guest', 'celia@dneg.test');
+  // Tomás (productor de DUNA), Celia (coordinadora), Sofía (artista), Ximena (de otro vendor).
+  server.addMember('tomas', 'guest', 'tomas@duna.test');
+  server.addMember('celia', 'guest', 'celia@duna.test');
   server.addMember('sofia', 'guest', 'sofia@art.test');
   server.addMember('ximena', 'guest', 'ximena@otro.test');
   const as = (uid: string, email: string) => new FakeRemote(server, '0.021', uid, email);
@@ -46,11 +46,11 @@ async function env() {
     op: 'create', key: name, name, code: '', color: '#2e5a8e', level, add_scenes: scenes, add_emails: emails,
   });
   const r = await owner.remote.saveSceneVendors(P, [
-    create('DNEG', 'comment', [s1, s2], ['tomas@dneg.test']),
+    create('DUNA', 'comment', [s1, s2], ['tomas@duna.test']),
     create('Otro', 'comment', [s3], ['ximena@otro.test']),
   ]);
-  const tomas = as('tomas', 'tomas@dneg.test');
-  return { server, owner: owner.remote, as, tomas, P, s1, s2, s3, create, dneg: r.keys.DNEG, otro: r.keys.Otro };
+  const tomas = as('tomas', 'tomas@duna.test');
+  return { server, owner: owner.remote, as, tomas, P, s1, s2, s3, create, duna: r.keys.DUNA, otro: r.keys.Otro };
 }
 type Env = Awaited<ReturnType<typeof env>>;
 
@@ -78,17 +78,17 @@ const CHECKS: Record<ArtistMutant, (e: Env) => Promise<boolean>> = {
     return (await failure(e.as('sofia', 'sofia@art.test').vendorTeamGet(e.P))) === 'not_allowed';
   },
   teamLocked: async (e) => {
-    await e.owner.saveSceneVendors(e.P, [{ op: 'update', id: e.dneg, add_emails: ['celia@dneg.test'] }]);
-    const err = await failure(e.tomas.saveVendorTeam(e.P, [{ op: 'team', remove_emails: ['celia@dneg.test'] }]));
+    await e.owner.saveSceneVendors(e.P, [{ op: 'update', id: e.duna, add_emails: ['celia@duna.test'] }]);
+    const err = await failure(e.tomas.saveVendorTeam(e.P, [{ op: 'team', remove_emails: ['celia@duna.test'] }]));
     return err === 'email_locked' && levelOf(e, 'celia', e.s1) === 'comment';
   },
   teamOwn: async (e) => {
-    await e.tomas.saveVendorTeam(e.P, [{ op: 'team', add_emails: ['celia@dneg.test'] }]);
-    const celia = e.as('celia', 'celia@dneg.test');
-    return (await failure(celia.saveVendorTeam(e.P, [{ op: 'team', remove_emails: ['celia@dneg.test'] }]))) === 'own_email';
+    await e.tomas.saveVendorTeam(e.P, [{ op: 'team', add_emails: ['celia@duna.test'] }]);
+    const celia = e.as('celia', 'celia@duna.test');
+    return (await failure(celia.saveVendorTeam(e.P, [{ op: 'team', remove_emails: ['celia@duna.test'] }]))) === 'own_email';
   },
   artistLevel: async (e) => {
-    await e.owner.saveSceneVendors(e.P, [{ op: 'update', id: e.dneg, level: 'view' }]);
+    await e.owner.saveSceneVendors(e.P, [{ op: 'update', id: e.duna, level: 'view' }]);
     return (await failure(e.tomas.saveVendorTeam(e.P, [e.create('Sofi', 'comment', [e.s1])]))) === 'level_not_allowed';
   },
   artistScenes: async (e) => (await failure(e.tomas.saveVendorTeam(e.P, [e.create('Sofi', 'view', [e.s3])]))) === 'page_invalid',
@@ -99,21 +99,21 @@ const CHECKS: Record<ArtistMutant, (e: Env) => Promise<boolean>> = {
   listTop: async (e) => {
     await artist(e, 'Sofi', 'comment', [e.s1]);
     const list = await e.owner.sceneVendorsList(e.P);
-    return list.vendors.length === 2 && list.vendors.find((v) => v.name === 'DNEG')?.artists?.[0]?.name === 'Sofi';
+    return list.vendors.length === 2 && list.vendors.find((v) => v.name === 'DUNA')?.artists?.[0]?.name === 'Sofi';
   },
   followScenes: async (e) => {
     await artist(e, 'Sofi', 'comment', [e.s1, e.s2], ['sofia@art.test']);
-    await e.owner.saveSceneVendors(e.P, [{ op: 'update', id: e.dneg, remove_scenes: [e.s1] }]);
+    await e.owner.saveSceneVendors(e.P, [{ op: 'update', id: e.duna, remove_scenes: [e.s1] }]);
     return levelOf(e, 'sofia', e.s1) === null && levelOf(e, 'sofia', e.s2) === 'comment';
   },
   followLevel: async (e) => {
     await artist(e, 'Sofi', 'comment', [e.s1], ['sofia@art.test']);
-    await e.owner.saveSceneVendors(e.P, [{ op: 'update', id: e.dneg, level: 'view' }]);
+    await e.owner.saveSceneVendors(e.P, [{ op: 'update', id: e.duna, level: 'view' }]);
     return levelOf(e, 'sofia', e.s1) === 'view';
   },
   followDelete: async (e) => {
     await artist(e, 'Sofi', 'comment', [e.s1], ['sofia@art.test']);
-    await e.owner.saveSceneVendors(e.P, [{ op: 'delete', id: e.dneg }]);
+    await e.owner.saveSceneVendors(e.P, [{ op: 'delete', id: e.duna }]);
     return levelOf(e, 'sofia', e.s1) === null;
   },
 };
@@ -128,18 +128,18 @@ describe('El equipo de un vendor y sus artistas: las reglas del servidor en memo
 
   it('de punta a punta: el equipo suma gente, reparte escenas entre artistas, y el proyecto lo ve y manda', async () => {
     const e = await env();
-    // Solo el equipo de DNEG lee lo suyo, y nunca ve Otro.
+    // Solo el equipo de DUNA lee lo suyo, y nunca ve Otro.
     const team = await e.tomas.vendorTeamGet(e.P);
-    expect(team.vendor.name).toBe('DNEG');
+    expect(team.vendor.name).toBe('DUNA');
     expect(JSON.stringify(team)).not.toContain('Otro');
     expect(JSON.stringify(team)).not.toContain('ximena');
     expect(await failure(e.owner.vendorTeamGet(e.P))).toBe('not_allowed');
 
-    // Tomás suma a Celia: ve todo DNEG y es del equipo.
-    await e.tomas.saveVendorTeam(e.P, [{ op: 'team', add_emails: ['Celia@dneg.test'] }]);
+    // Tomás suma a Celia: ve todo DUNA y es del equipo.
+    await e.tomas.saveVendorTeam(e.P, [{ op: 'team', add_emails: ['Celia@duna.test'] }]);
     expect(levelOf(e, 'celia', e.s1)).toBe('comment');
-    const celia = e.as('celia', 'celia@dneg.test');
-    expect((await celia.vendorTeamGet(e.P)).vendor.emails.find((m) => m.email === 'celia@dneg.test')?.by_team).toBe(true);
+    const celia = e.as('celia', 'celia@duna.test');
+    expect((await celia.vendorTeamGet(e.P)).vendor.emails.find((m) => m.email === 'celia@duna.test')?.by_team).toBe(true);
     // Un correo de otro vendor: no entra, y el error no dice dónde está.
     expect(await failure(e.tomas.saveVendorTeam(e.P, [{ op: 'team', add_emails: ['ximena@otro.test'] }]))).toBe('email_in_use');
 
@@ -150,11 +150,11 @@ describe('El equipo de un vendor y sus artistas: las reglas del servidor en memo
     expect(levelOf(e, 'sofia', e.s1)).toBe('comment');
     expect(levelOf(e, 'sofia', e.s2)).toBeNull();
 
-    // El proyecto ve a Sofi debajo de DNEG, y a Celia marcada; le saca el correo a Sofi.
+    // El proyecto ve a Sofi debajo de DUNA, y a Celia marcada; le saca el correo a Sofi.
     const list = await e.owner.sceneVendorsList(e.P);
-    const d = list.vendors.find((v) => v.name === 'DNEG')!;
+    const d = list.vendors.find((v) => v.name === 'DUNA')!;
     expect(d.artists?.map((a) => a.name)).toEqual(['Sofi']);
-    expect(d.emails.find((m) => m.email === 'celia@dneg.test')?.by_team).toBe(true);
+    expect(d.emails.find((m) => m.email === 'celia@duna.test')?.by_team).toBe(true);
     await e.owner.saveSceneVendors(e.P, [{ op: 'update', id: r.keys.Sofi, remove_emails: ['sofia@art.test'] }]);
     expect(levelOf(e, 'sofia', e.s1)).toBeNull();
 
@@ -167,8 +167,8 @@ describe('El equipo de un vendor y sus artistas: las reglas del servidor en memo
 
   it('las respuestas se comprueban', () => {
     const team = parseVendorTeam({
-      me: 'tomas@dneg.test',
-      vendor: { id: 'v1', name: 'DNEG', code: 'DN', color: '#2e5a8e', level: 'comment', emails: [{ email: 'a@b.c', state: 'joined', by_team: true }], scenes: [] },
+      me: 'tomas@duna.test',
+      vendor: { id: 'v1', name: 'DUNA', code: 'DN', color: '#2e5a8e', level: 'comment', emails: [{ email: 'a@b.c', state: 'joined', by_team: true }], scenes: [] },
       artists: [{ id: 'a1', name: 'Sofi', code: '', color: '#8e4a2e', level: 'view', emails: [], scenes: [{ page_id: 'p', alive: true, ok: false }] }],
     });
     expect(team.vendor.emails[0].by_team).toBe(true);
@@ -176,7 +176,7 @@ describe('El equipo de un vendor y sus artistas: las reglas del servidor en memo
     expect(() => parseVendorTeam({ vendor: null })).toThrow();
     const list = parseSceneVendorsList({
       cap: 2,
-      vendors: [{ id: 'v1', name: 'DNEG', emails: [], scenes: [], artists: [{ id: 'a1', name: 'Sofi', emails: [], scenes: [] }] }],
+      vendors: [{ id: 'v1', name: 'DUNA', emails: [], scenes: [], artists: [{ id: 'a1', name: 'Sofi', emails: [], scenes: [] }] }],
     });
     expect(list.vendors[0].artists?.[0].name).toBe('Sofi');
   });

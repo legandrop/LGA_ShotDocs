@@ -107,13 +107,13 @@ describe('el índice del proyecto', () => {
   it('agrupa por página, con el camino y hasta 3 fragmentos resaltados; el resto se cuenta', async () => {
     const d = await device();
     const parent = await page(d, 'Brief');
-    const mid = await page(d, 'Uruguay', [], parent);
+    const mid = await page(d, 'Bolivia', [], parent);
     const long = 'palabra '.repeat(20) + 'la cámara grande ' + 'relleno '.repeat(30);
     await page(d, 'Escena 12', [{ text: 'cámara uno' }, { text: long }, { text: 'otra cámara' }, { text: 'sin nada' }, { text: 'cámara cuatro' }, { text: 'Cámara cinco' }], mid);
     const index = new ProjectIndex(d.tree, d.docs);
     await index.refresh(d.tree.workspaceId);
     const [hit] = index.query(d.tree.workspaceId, 'camara').hits;
-    expect(hit.path.map((p) => p.title)).toEqual(['Brief', 'Uruguay']);
+    expect(hit.path.map((p) => p.title)).toEqual(['Brief', 'Bolivia']);
     expect(hit.titleRanges).toEqual([]);
     expect(hit.snippets).toHaveLength(SNIPPETS_PER_PAGE);
     expect(hit.more).toBe(2);

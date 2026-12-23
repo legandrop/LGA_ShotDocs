@@ -10,7 +10,7 @@ import { PROJECT_DRIVE_SCHEMA_VERSION, PROJECT_STATES_SCHEMA_VERSION, SupabaseRe
 
 describe('la carpeta de un proyecto en Drive, en la app', () => {
   it('el nombre que muestra la ventana es el que arma el portero', () => {
-    for (const name of ['Bosque Negro', 'Spot Coca-Cola / 2026', '  ERSO (prueba)  ', 'Año: ñandú ✨', '', '...']) {
+    for (const name of ['Bosque Negro', 'Spot Soda-Sur / 2026', '  FARO (prueba)  ', 'Año: ñandú ✨', '', '...']) {
       expect(driveFolderLabel(name)).toBe(`LGA_ShotDocs/${folderName(name)}`);
     }
   });

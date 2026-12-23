@@ -65,7 +65,7 @@ afterEach(async () => {
 // El rato pedido y, después, a que termine lo que quedó en marcha (src/test/settle.ts).
 const wait = (ms = 20) => act(() => settled(ms));
 
-function services(d: Device, client: unknown = { auth: {} }, email = 'lega@wanka.tv'): Services {
+function services(d: Device, client: unknown = { auth: {} }, email = 'lega@estudio.test'): Services {
   const config = { url: 'https://znlvpuddswymxpffgvbz.supabase.co', publishableKey: 'sb_publishable_test', name: 'Wanka', localKey: WANKA_LOCAL_KEY, storage: legacyStorageNames(WANKA_LOCAL_KEY) };
   return {
     workspace: { config, client },
@@ -127,7 +127,7 @@ async function setup(opts: { editable?: boolean; client?: unknown; blocks?: unkn
   devices.push(device);
   const pageId = await device.tree.create(null, 'Reporte del rodaje');
   await device.engine.syncNow();
-  await saveSettings('lega@wanka.tv', { provider: 'anthropic', model: 'claude-haiku-4-5', models: [] }, KEY);
+  await saveSettings('lega@estudio.test', { provider: 'anthropic', model: 'claude-haiku-4-5', models: [] }, KEY);
   const doc = await device.docs.open(pageId, { seed: true });
   const ed = mountEditor(doc);
   ed.replaceBlocks(ed.document, (opts.blocks ?? BLOCKS) as PartialBlock[]);
@@ -221,7 +221,7 @@ describe('el panel, entrega A2', () => {
     expect(calls).toHaveLength(1);
     const sent = JSON.parse(calls[0].body);
     expect(sent.messages[0].content).toContain(`<user_content>\n${TITLE_TOKEN}Reporte del rodaje\n\nPedir el LiDAR\n\nFotos de set\n\nMedir el set\n</user_content>`);
-    for (const secret of ['Wanka', 'lega@wanka.tv', KEY]) expect(calls[0].body).not.toContain(secret);
+    for (const secret of ['Wanka', 'lega@estudio.test', KEY]) expect(calls[0].body).not.toContain(secret);
     // La vista previa: con su forma, sin links ni imágenes de verdad.
     expect(fetcher).toHaveBeenCalledTimes(1);
     expect(host.querySelectorAll('.assistant-diff img, .assistant-diff [src], .assistant-diff [href]')).toHaveLength(0);

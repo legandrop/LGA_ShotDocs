@@ -268,7 +268,7 @@ describe('pantallas del equipo', () => {
     pick('comment');
     await act(async () => settled(20));
     expect(warned()).toBe(false);
-    // Con el aviso de Ceci con Comentar a la vista, Retry manda eso.
+    // Con el aviso de Nora con Comentar a la vista, Retry manda eso.
     await submit();
     expect(warned()).toBe(true);
     upload.mockResolvedValue(true);

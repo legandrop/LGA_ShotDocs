@@ -37,20 +37,20 @@ const MEDIA = (n: number) => `0000000${n}-aaaa-4bbb-8ccc-dddddddddddd`;
 
 const DAY = [
   { type: 'heading', props: { level: 1 }, content: 'Info general' },
-  { type: 'paragraph', content: 'Call 7:00 en CENADE' },
+  { type: 'paragraph', content: 'Call 7:00 en CEMPRO' },
   { type: 'image', props: { url: PHOTO(1), caption: 'Llegada' } },
   { type: 'heading', props: { level: 1 }, content: 'Escena 105_027' },
   { type: 'paragraph', content: [{ type: 'link', href: `/p/${SCENE_PAGE}`, content: [{ type: 'text', text: '→ Escena ', styles: {} }, { type: 'text', text: '105_027', styles: { bold: true } }] }] },
   { type: 'heading', props: { level: 2 }, content: '1074 plano 3' },
   { type: 'image', props: { url: PHOTO(2) } },
   { type: 'paragraph', content: 'queda 105_029 para mañana' },
-  { type: 'heading', props: { level: 1 }, content: 'Plates ambulancia' },
+  { type: 'heading', props: { level: 1 }, content: 'Plates furgoneta' },
   { type: 'image', props: { url: PHOTO(3) } },
 ];
 
 const R = buildRegistry({
   scenes: [{ code: '105_027', pageId: SCENE_PAGE }, { code: '105_029' }, { code: '101_074' }],
-  locations: [{ name: 'CENADE' }],
+  locations: [{ name: 'CEMPRO' }],
 });
 const target = (id: string) => (id === SCENE_PAGE ? { kind: 'scene' as const, ref: '105_027' } : null);
 
@@ -93,7 +93,7 @@ describe('secciones y menciones de una página', () => {
       ['Info general', 1, '', 1],
       ['Escena 105_027', 1, '105_027', 1],
       ['1074 plano 3', 2, '101_074', 1],
-      ['Plates ambulancia', 1, '', 1],
+      ['Plates furgoneta', 1, '', 1],
     ]);
     const [, s105, s1074, plates] = rel.sections;
     expect(s105.media).toEqual([MEDIA(2)]);
@@ -101,7 +101,7 @@ describe('secciones y menciones de una página', () => {
     expect(s1074.endBlockId).toBe(plates.blockId);
     expect(plates.endBlockId).toBeNull();
     // El link vale como mención (y tapa su texto); el texto suelto también; la locación por nombre.
-    expect(rel.mentions.map((m) => `${m.via}:${m.ref}`)).toEqual(['text:CENADE', 'heading:105_027', 'link:105_027', 'heading:101_074', 'text:105_029']);
+    expect(rel.mentions.map((m) => `${m.via}:${m.ref}`)).toEqual(['text:CEMPRO', 'heading:105_027', 'link:105_027', 'heading:101_074', 'text:105_029']);
     // 105_029 se nombra adentro de la sección de 101_074, que está adentro de la de 105_027.
     const m029 = rel.mentions.find((m) => m.ref === '105_029')!;
     expect(m029.sections.map((i) => rel.sections[i].title)).toEqual(['Escena 105_027', '1074 plano 3']);
@@ -117,7 +117,7 @@ describe('secciones y menciones de una página', () => {
   });
 
   it('los nombres de archivo no cuentan; los pies de foto sí', () => {
-    const doc = page([{ type: 'image', props: { url: PHOTO(4), caption: 'Fondo de 105_029', name: 'ERSO_101_074_010.jpg' } }]);
+    const doc = page([{ type: 'image', props: { url: PHOTO(4), caption: 'Fondo de 105_029', name: 'FARO_101_074_010.jpg' } }]);
     const meta: BlockMeta[] = [];
     const rel = readPageRelations(R, unitsFromYDoc(doc, meta), meta, {});
     expect(rel.mentions.map((m) => m.ref)).toEqual(['105_029']);

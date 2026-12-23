@@ -266,7 +266,7 @@ describe('exportar zip: los nombres y las rutas', () => {
     expect(long).not.toMatch(/\s/);
     // Otras escrituras quedan como están (el dakuten no es una tilde).
     expect(pageFolderName(1, 1, 'がっこう')).toBe('01_がっこう');
-    expect(rootFolderName('Reporte ERSO')).toBe('Reporte_ERSO');
+    expect(rootFolderName('Reporte FARO')).toBe('Reporte_FARO');
     expect(rootFolderName('')).toBe('Export');
   });
 

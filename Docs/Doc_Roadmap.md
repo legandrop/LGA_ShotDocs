@@ -84,14 +84,14 @@ Lega.
    el ancho, en todo el recorrido.
 3. **La carpeta de Scouting no tiene botón propio ni tabla** (se crea con el «+» de la fila), y *Overview › Scenes* no
    muestra el decorado. Propuestas para Lega.
-4. **Menores de la auditoría de v0.308:** *Add planned sections* aparece en días viejos de VLLF y ERSO; los requisitos
+4. **Menores de la auditoría de v0.308:** *Add planned sections* aparece en días viejos de DEMO y FARO; los requisitos
    `scouting` y `dayReport` del recorrido se cumplen con poco; entrar directo al capítulo 9 tarda 20 a 28 s en el
    teléfono, con un cartel genérico.
 
 ### T. Tabs y pestañas (v0.300, D811-D812): lo que queda
 
 1. **Cambiar de tab vuelve a armar la página** (un tab por vez): es lo mismo que abrirla, 63-77 ms en la web en un día
-   de VLLF. Si se nota, guardar armados los editores de los últimos tabs (va con L.5).
+   de DEMO. Si se nota, guardar armados los editores de los últimos tabs (va con L.5).
 2. **Arrastrar los tabs** para reordenarlos, y tabs en el teléfono: no pedidos.
 3. **Pestañas del navegador:** cada vez que se pasa de una a otra, la que llega arranca de nuevo (~0,2-0,8 s medidos en
    desarrollo). Que dos escriban a la vez de verdad sería mover la base y la sincronización a un `SharedWorker`; no
@@ -112,7 +112,7 @@ Al escribir el documento de la lógica de la app aparecieron diferencias entre l
 4. **Docs viejos:** `Doc_Estructura_Proyecto.md` (ES2, ES6, «En la pantalla» y «Cómo se decide» con scouting y planning
    como «parte de») y `Doc_Relaciones.md` (§3, §4 sin `set` ni documentos, §10, §22 con cuatro partes del *Overview*).
    `Plan_Estructura_Etapas.md` §4, §6.1 y §3 no coinciden con el código (notas, `Stage`, nombres de *Type*).
-5. **Abrir una página pesada** (medido el 2026-10-27): un día de rodaje de VLLF cuesta 63-77 ms en la web publicada
+5. **Abrir una página pesada** (medido el 2026-10-27): un día de rodaje de DEMO cuesta 63-77 ms en la web publicada
    (135-172 la primera vez), casi todo armar el editor de BlockNote. Hoy no hace falta; si alguna vez se nota en
    equipos lentos, guardar armados los editores de las últimas páginas visitadas.
 
@@ -136,7 +136,7 @@ listas generadas y fechadas; para que se sostenga en los proyectos nuevos, la ap
    por página y el PDF del día; copiar duplica y envejece). Cada escena ya muestra su parte de cada reporte (texto,
    fotos y un clic al lugar exacto) y el reporte queda entero. Los encabezados con solo el número, las escenas en títulos
    de segundo nivel y las secciones que no son de una escena los resuelve el lector (D582). La «prueba de conservación»
-   es `src/relations/sectionCoverage.test.ts` (D583). Reemplaza al punto R.6 de la especificación de ERSO (D-ERSO-10);
+   es `src/relations/sectionCoverage.test.ts` (D583). Reemplaza al punto R.6 de la especificación de FARO (D-FARO-10);
    Lega puede cambiarlo.
    - **R.6b · «Read here»: leer la sección entera en la escena** (diseñado, **sin construir**, D584–D586; 14–20 h, riesgo
      medio-bajo, solo lectura). Lo único que el reparto daba y la vista no: hoy el extracto corta a 280 caracteres y un
@@ -144,14 +144,14 @@ listas generadas y fechadas; para que se sostenga en los proyectos nuevos, la ap
      sección entera, leída de una copia (`docs.snapshot` → bloques desde el título hasta el cierre → un `Y.Doc` en memoria
      → el editor de solo lectura del historial con sus servicios), con tope de 200 bloques y *Edit in Día 59* (el lugar
      exacto) para escribir; no se edita desde la escena. Vale la pena cuando un proyecto junte muchas partes por escena:
-     en ERSO la mediana es 1 sección por escena y solo 18 de 117 escenas tienen secciones en dos días o más. Diseño
+     en FARO la mediana es 1 sección por escena y solo 18 de 117 escenas tienen secciones en dos días o más. Diseño
      completo: `Doc_Relaciones.md`, sección 16.
-   - **Si aparece (hoy 0 casos en ERSO):** *Make it a section* para un reporte escrito de corrido (solo inserta un título
+   - **Si aparece (hoy 0 casos en FARO):** *Make it a section* para un reporte escrito de corrido (solo inserta un título
      antes del renglón, como *Prepare*; D588, 6–9 h); y un «dossier de escena» exportable (PDF o zip de solo lectura) si
      Lega quiere mandar todo de una escena a un proveedor: un punto aparte, sobre el exportador.
    - **Anotado por la prueba de R6:** un título sin escena que solo contiene escenas de segundo nivel con fotos, y ninguna
      foto propia, aparece en *Map › Pending* (y en el número de la fila *Map*) como «sin número con fotos», porque
-     `daySections` cuenta las fotos de la pila (las de sus escenas incluidas). No pasa en ERSO (el título del Día 79 tiene
+     `daySections` cuenta las fotos de la pila (las de sus escenas incluidas). No pasa en FARO (el título del Día 79 tiene
      4 fotos propias y es un pendiente verdadero); arreglarlo es contar solo las fotos propias, y cambia el número de
      Pending, por eso queda anotado y sin tocar.
 
@@ -175,45 +175,45 @@ también cuando el título ya se guardó (`PageView.tsx`).
 
 **Anotado al auditar la v0.237 (relaciones en vivo, el motor):** (1) Gramática de una serie, heredada de la maqueta: con
 escenas que existan, «1080p»/«1080i» dan 101_080, «2030h» 102_030, «4050K» 104_050, «Unidad 1002A», «clip 1074A.mov»; y
-en un título, «2026 | Presupuesto» da 102_026. En ERSO no aparece ninguno (0 falsos); para el subrayado (E6), excluir los
+en un título, «2026 | Presupuesto» da 102_026. En FARO no aparece ninguno (0 falsos); para el subrayado (E6), excluir los
 sufijos de unidad `p`, `i`, `K`, `h` cuando la letra no es una escena con letra que existe (hecho en la v0.244, en el
 texto), y los años 2000–2099 al principio de un título. (2) Sin red, cada apertura relee las páginas con ediciones sin subir (`docDirty:`, D384): en el
-set son pocas; medirlo en el iPhone junto con la primera lectura (15–45 s estimados para ERSO) y el rearmado del caché.
+set son pocas; medirlo en el iPhone junto con la primera lectura (15–45 s estimados para FARO) y el rearmado del caché.
 (3) Las cifras de rendimiento son de escritorio con fake-indexeddb: falta la medición en un teléfono real. (re-verificación) Con D391, en un largo «74 | Cocina» sin ceros ya no da la
 escena 074: hace falta «074 | Cocina», «Escena 74» o marcar la página.
 
 **Anotado al auditar la v0.238 (relaciones en vivo, la cabecera):** (1) Hecho en la v0.240 (campos de las fichas:
 *Open question*, *Sets*, INT/EXT, *Where*). Queda: *Planned at* todavía sale de las locaciones nombradas y no del campo
-*Locacion Real* (D393; la consulta ya existe); la vista de un decorado (la maqueta muestra «Set at CENADE · used by
+*Locacion Real* (D393; la consulta ya existe); la vista de un decorado (la maqueta muestra «Set at CEMPRO · used by
 105_027»); un rótulo conocido en una tabla de más de dos columnas (una ficha con columnas de notas) no se lee; los
 rótulos en otros idiomas que castellano e inglés. De la auditoría de la v0.240: (a) una página suelta con un renglón
-«Locación: CENADE» (una nota) pasa a ser decorado de CENADE y sale de «Also named in» (pedir además *Plate*/*Bloque* o
+«Locación: CEMPRO» (una nota) pasa a ser decorado de CEMPRO y sale de «Also named in» (pedir además *Plate*/*Bloque* o
 una carpeta de decorados); (b) cuando la pregunta es una fila de la tabla, ir a ella resalta la tabla entera (resaltar
-la fila); (c) *Planned at* «—» en 105_027 contra «La Arenera (estudio) · breakdown: «Estudio | Autos»» de la maqueta, la
+la fila); (c) *Planned at* «—» en 105_027 contra «La Alameda (estudio) · breakdown: «Estudio | Autos»» de la maqueta, la
 diferencia de contenido más visible que queda; (d) bordes del lector: una celda combinada (`rowspan`) en la columna de
 rótulos, «Preguntas» con un subtítulo por pregunta (valor vacío), «Preguntas: ninguna por ahora» cuenta como pregunta,
 `fieldDate('31/02/2026')` da una fecha que no existe. (2) El arnés `src/dev/cabecera-viva.html` no vuelve a levantar si se recarga la página (queda esperando
 `__cabecera.listo`): abrirlo de nuevo desde la dirección del arnés. Solo herramienta de desarrollo.
 
-**Hecho el 2026-10-08: ERSO en vivo** (D403 a D415, `Doc_Estructura_Proyecto.md`). Carpetas con tipo, títulos de
+**Hecho el 2026-10-08: FARO en vivo** (D403 a D415, `Doc_Estructura_Proyecto.md`). Carpetas con tipo, títulos de
 escena con `101_074`, lo generado congelado borrado y el Mapa en la papelera; verificado contra la fuente desde un
-dispositivo nuevo (28 de 28). **Anotado al pasar ERSO a vivo:** (1) **«Leave out of relations» en el menú ⋯**: no hay
-interfaz para `graph: false` (D387); en ERSO se puso por el gancho de desarrollo. Un renglón en *Type* o en el menú de
+dispositivo nuevo (28 de 28). **Anotado al pasar FARO a vivo:** (1) **«Leave out of relations» en el menú ⋯**: no hay
+interfaz para `graph: false` (D387); en FARO se puso por el gancho de desarrollo. Un renglón en *Type* o en el menú de
 la página, con su entrada de ayuda. (2) **⌘K con las otras formas de un número de escena**: la búsqueda es por
 subcadena, y sin la primera línea de identidad (D408) `101-074` no trae nada y `1074` trae solo los reportes que lo
 escriben así. Que ⌘K reconozca un número de escena con el lector de relaciones y ponga la escena primero (hoy, buscando
-`101_074`, sale antes una ficha `ERSO_101_074_020`). (3) **Alias de locación** que escriba la gente (los de la
-reorganización de ERSO esperan a que existan): desde D416 el título no da alias de paréntesis, y en ERSO faltan 45 de
-176 «planeada en», 24 de `Europa (plates)` y 19 de `La Arenera (estudio)` (sus fichas dicen «Estudio | Autos»,
-«Europa»), y en el texto «Inquilinato», «Brandemburgo» y «Lübben» solos no se reconocen (en el título de un día sí,
-D417). Lo mismo con los decorados: los 3 cuyo *Locacion Real* dice «Estudio» no salen en *Sets* de `La Arenera
+`101_074`, sale antes una ficha `FARO_101_074_020`). (3) **Alias de locación** que escriba la gente (los de la
+reorganización de FARO esperan a que existan): desde D416 el título no da alias de paréntesis, y en FARO faltan 45 de
+176 «planeada en», 24 de `Europa (plates)` y 19 de `La Alameda (estudio)` (sus fichas dicen «Estudio | Autos»,
+«Europa»), y en el texto «Conventillo», «Blankenburgo» y «Lümmen» solos no se reconocen (en el título de un día sí,
+D417). Lo mismo con los decorados: los 3 cuyo *Locacion Real* dice «Estudio» no salen en *Sets* de `La Alameda
 (estudio)` (auditoría de la v0.240, O10).
 
 **Anotado en la v0.241 (relaciones en vivo, el día y *Prepare*):** (1) sin día siguiente no hay tarjeta *Tomorrow*:
 crear el reporte de mañana desde ahí (*New day report*) y prepararlo en un paso; (2) *Assign* en una sección sin número
 (E7) y la barra *Today* sobre el teclado (E6); (3) el link del título preparado se ve como link, no como la ficha-chip de
 la maqueta (E6/E7); (4) *Undo* de *Prepare* vive solo en el aviso de 15 s (sin marca guardada de «preparado»);
-(5) medir en ERSO con la app (sin cuenta de Lega en esta tanda) la palabra y el nivel que elige *Prepare* y las 35
+(5) medir en FARO con la app (sin cuenta de Lega en esta tanda) la palabra y el nivel que elige *Prepare* y las 35
 páginas *Plan*. De la auditoría de la v0.241: (6) O2, lo que otro dispositivo escribe al final del reporte mientras se
 prepara queda bajo la última sección agregada (no se pierde, pero esa escena pasa a «shot» con texto ajeno); (7) O4, lo
 que se escribe al final de un título preparado queda después del título en vivo y se lee como parte del título de la
@@ -225,12 +225,12 @@ ficha de (3) y (7) (el título en vivo va al final del título). Hecho en la v0.
 prepara el reporte de mañana (D573–D577).
 
 **Anotado en la v0.247 (relaciones en vivo, otros nombres de una locación y *Leave out of relations*):** hechos, de
-«ERSO en vivo», el (1) (la casilla *Leave out of relations* en el menú ⋯, D540) y el (3) (los otros nombres que escribe la
+«FARO en vivo», el (1) (la casilla *Leave out of relations* en el menú ⋯, D540) y el (3) (los otros nombres que escribe la
 gente, D526–D537, y *Link to a location…* desde un día sin lugar, D539); de la v0.245, el (4) (el subtítulo del `/l`, D557);
-de la v0.242, el (2) queda resuelto en cuanto ERSO tenga sus nombres. Hecho el 2026-10-09: los 20 nombres cargados en ERSO
+de la v0.242, el (2) queda resuelto en cuanto FARO tenga sus nombres. Hecho el 2026-10-09: los 20 nombres cargados en FARO
 (D542, D543, con copia antes; la meta de D544 se cumple entera). Queda: (2) el aviso de conflicto (D534)
 vive solo en la cabecera abierta, no en el renglón plegado; (3) un nombre escrito de dos palabras que también es el
-nombre de la historia (el decorado, como «Mansión Rosenberg») cuenta en el texto: hoy se evita escribiéndolo con una
+nombre de la historia (el decorado, como «Mansión Altamira») cuenta en el texto: hoy se evita escribiéndolo con una
 palabra (D562); una marca de «solo lugar» por nombre sería la salida general; (4) *Link to a location…* no está en el
 adelanto ni en la barra *Today*; (5) probar la casilla y la acción en un iPhone y un Android de verdad. De la auditoría:
 (6) a (10) hechos en la v0.250 (D661–D663, D668 y la ayuda): un `data-tip` por caso en la nota de conflicto; *Link to a
@@ -258,7 +258,7 @@ v0.248: (2) *Undo* de *Assign* (D566), (3) *Assign* en *Pending* (D567), O6 (D56
 queda en la papelera con su cartel; (2) un comentario en esa copia no la trae de vuelta (solo texto o fotos); (3) crear el
 reporte de mañana sigue tardando 4–7 s: se dice en la tarjeta, pero achicarlo pide una consulta propia de la carpeta en vez
 de la segunda sincronización entera (D629); ~~(4) la locación en el título de mañana cuando todas las fichas del plan dicen
-la misma (D631: barata, en ERSO aplica a 11 de 73 días)~~ (hecho en la v0.254, D709: en ERSO, 11 de los 12 días con plan); (5) probarlo en un teléfono de verdad. De la auditoría de E15:
+la misma (D631: barata, en FARO aplica a 11 de 73 días)~~ (hecho en la v0.254, D709: en FARO, 11 de los 12 días con plan); (5) probarlo en un teléfono de verdad. De la auditoría de E15:
 (6) una 0.249 que cede lo hace sin marca y esa copia no vuelve sola (O4: subir `min_app_version` a la 0.251 al publicar);
 ~~(7) *Map › Pending* y el «Open “…”» del cartel muestran dos páginas con el mismo título y no se distingue cuál tiene el
 texto del tercero (O8, ya venía de D520)~~ (hecho en la v0.254, D706); (8) un invitado que escribe en la copia después de que cedió no la trae de vuelta
@@ -340,11 +340,11 @@ re-verificación: en el teléfono el primer toque después de deslizar el carret
 carrete de una página; falta un iPhone real), la leyenda de un scouting se corta y en el tema oscuro el contorno de la
 foto resaltada es tenue.
 
-**Anotado en la v0.242 (relaciones en vivo, el mapa y la lupa):** hecho el punto (2) de «ERSO en vivo» (⌘K con las otras
+**Anotado en la v0.242 (relaciones en vivo, el mapa y la lupa):** hecho el punto (2) de «FARO en vivo» (⌘K con las otras
 formas del número, la escena primero). Queda: (1) *Create* y *Assign* en *Map › Pending* (E7, en la ranura `actions` de
-`PendingRow`); (2) los títulos de día con un nombre de lugar que el registro no tiene: en ERSO 13 de 73 días quedan sin
-locación en el mapa («Estudio Autos», «Arenera VA», «Centro CABA», «Mansión Rosenberg»), y *La Arenera (estudio)* muestra
-2 días de 8 (los alias que escriba la gente, punto (3) de arriba); (3) el JSON del mapa de ERSO pesa 538 KB (el texto, 48
+`PendingRow`); (2) los títulos de día con un nombre de lugar que el registro no tiene: en FARO 13 de 73 días quedan sin
+locación en el mapa («Estudio Autos», «Alameda VA», «Centro Viejo», «Mansión Altamira»), y *La Alameda (estudio)* muestra
+2 días de 8 (los alias que escriba la gente, punto (3) de arriba); (3) el JSON del mapa de FARO pesa 538 KB (el texto, 48
 KB): para un chat sirve el texto; el asistente de la app podría recibir el mapa como contexto sin copiar y pegar, y el MCP
 (P.24) servirlo por partes (una escena, una locación); (4) en la lupa, un número de 4 cifras solo (`2025`, `2026`) se lee
 como una escena si existe (D497; O8 de la auditoría: no elegirla de entrada si parece un año).
@@ -408,12 +408,12 @@ locales, la segunda entrega de adjuntos (vista previa) y P.8.
   **Después de publicar la v0.078:** subir `min_app_version` a 0.078 (no hace falta antes, por la marca).
   **Entrega 3 hecha (v0.078), escondida (D-26):** la conversión de las fotos-bloque de una página a fotos en línea
   (cada fila a un renglón con los mismos anchos, un solo deshacer, los comentarios siguen anclados; medido en una
-  página tipo ERSO: 61 fotos, 25 filas iguales, ±0,55 px) queda en el código y sus pruebas, sin entrada en la
+  página tipo FARO: 61 fotos, 25 filas iguales, ±0,55 px) queda en el código y sus pruebas, sin entrada en la
   interfaz: no va a haber fotos viejas para convertir. `Doc_Fotos_En_Linea.md`, "Cómo quedó (entrega 3)".
   **Entrega 4 hecha (v0.078):** importar de Coda deja cada foto en su renglón, como foto en línea, con la parte del
   renglón que ocupaba en Coda (624 px = todo el renglón); las fotos de una ficha, juntas. Medido con una copia
-  parcial de ERSO contra el HTML de Coda: las mismas filas, ±1 % de ancho. Sin el recorte de Coda (101 fotos de
-  ERSO). Para la importación definitiva de ERSO hay que volver a correr `--convert-only`.
+  parcial de FARO contra el HTML de Coda: las mismas filas, ±1 % de ancho. Sin el recorte de Coda (101 fotos de
+  FARO). Para la importación definitiva de FARO hay que volver a correr `--convert-only`.
   **Entrega 5 hecha (v0.107): fotos en las celdas de una tabla.** Pegar, soltar, "/Image" y "Copy image" con el cursor en
   una celda ponen la foto en la celda, como miniatura de 96 px de alto (`w = 0`); soltar en el relleno de una celda, al
   final de su texto; la barra ofrece *Thumbnail* y *Full cell width* (D32), sin alinear; ↑ desde una celda con fotos va
@@ -1161,7 +1161,7 @@ locales, la segunda entrega de adjuntos (vista previa) y P.8.
   con `.html` sin JavaScript, `.md` con rutas relativas (D57), una vista JPEG de cada foto (también HEIC), los
   originales elegidos (del dispositivo o por el portero con lo de *Download all*), comentarios sin correos, el JSON para
   volver y `MISSING_FILES.txt`; los destinos de *Download all*, sin red y cancelar. Solo dueño y admins (D60), nunca
-  desde un teléfono (D63). Probado con `file://` y sin red en Chromium y Firefox. Falta a mano: ERSO entero con el
+  desde un teléfono (D63). Probado con `file://` y sin red en Chromium y Firefox. Falta a mano: FARO entero con el
   portero de verdad (tiempo y llamados al Durable Object), Safari de la Mac y las rutas largas de Windows
   (`Doc_Exportar.md`, "Cómo quedó la entrega 2"). **Entrega 1b hecha (v0.134): los cambios de Lega al PDF** (D84,
   D85, D88): las fotos con su original en resolución completa (*Smaller file* para achicarlas), el PDF en partes por
@@ -1174,7 +1174,7 @@ locales, la segunda entrega de adjuntos (vista previa) y P.8.
   los archivos (sin original, la vista de la foto o su nombre) y los comentarios (migración
   `20261026120000_comentarios_archivo.sql`, **aplicada**, verificada en la base el 2026-10-06; con la base vieja esperaban para *Resume*); sigue donde quedó
   sin duplicar; zips rotos y hostiles avisados sin crear nada. Falta: correr la prueba SQL de esa migración (ya aplicada) y a mano
-  ERSO entero con el portero de verdad, Safari y el iPhone (`Doc_Exportar.md`, "Cómo quedó la entrega 3"). Sigue la 4.
+  FARO entero con el portero de verdad, Safari y el iPhone (`Doc_Exportar.md`, "Cómo quedó la entrega 3"). Sigue la 4.
   **Importación por generaciones (v0.211, parcial; también *Import from Coda*; D304 y D305):** cada importación
   reserva en el dispositivo su identidad (generación, proyecto y la operación que lo crea) antes de crear el proyecto;
   reintentar o *Resume* usa los mismos ids y no crea otro proyecto; *Import into a new project*, o importar otra vez
@@ -1590,16 +1590,16 @@ Supabase Auth y PostgREST la escriben literal, y Storage igual lo frena, O9). Pa
     - **Hecho (v0.071 y v0.087): el anclaje de un comentario** pegado a un renglón con direcciones: un último
       intento compara sin espacios (12 caracteres o más; adentro de un bloque, solo si es uno solo) y, desde
       v0.087, contra hasta 20 bloques seguidos juntos (un párrafo partido en tarjetas). Queda sin probar con un
-      comentario real de ese tipo (ERSO no trae comentarios de páginas con direcciones sueltas).
+      comentario real de ese tipo (FARO no trae comentarios de páginas con direcciones sueltas).
     - **Hecho (v0.087): prolijidad.** Una dirección partida por un cambio de formato queda entera en un link;
       la puntuación del final queda afuera; sin saltos de línea de más al final del párrafo ni alrededor de una
-      tarjeta. ERSO no tiene ninguno de esos casos (sale igual: 4492 links, 22 tarjetas); con ERSO alterado en
+      tarjeta. FARO no tiene ninguno de esos casos (sale igual: 4492 links, 22 tarjetas); con FARO alterado en
       memoria, una dirección partida en tres se junta siempre (407 de 407) y partida a la mitad, 217 de 407.
       Después de una dirección que termina en `/`, `=` o `-`, una palabra común no se junta (auditoría).
       **Falta:** un corte en el medio del final de la dirección (un id sin `/` ni `?`) no se reconoce (no se
       adivina: podría ser una palabra pegada).
     - **Verlo en la app** con una importación real: una página con muchas tarjetas de Drive.
-    - **Hecho (v0.087): renglones en blanco.** Se veían de dos renglones de alto (en ERSO, 7594 párrafos con
+    - **Hecho (v0.087): renglones en blanco.** Se veían de dos renglones de alto (en FARO, 7594 párrafos con
       solo un salto y 121 bloques terminados en salto): ahora cada bloque pierde un solo salto final y quedan
       hasta dos renglones en blanco seguidos. Falta verlo en la app con una importación real contra Coda.
 13. **Fotos HEIC: lo que quedó de v0.072 y v0.075** (`Doc_Importar_Coda.md` y `Doc_Imagenes.md`, "Fotos
@@ -1914,7 +1914,7 @@ Supabase Auth y PostgREST la escriben literal, y Storage igual lo frena, O9). Pa
    `Doc_Colaboracion.md`. El aviso B.16 de las letras escritas a la vez dentro del contenedor recreado sigue limitado
    a lo propio sin subir o escrito en esa sesión: después de cerrar con todo subido, falta el aviso.
    **Pendiente (D727):** reconocer el contenedor borrado cuyo id sigue vivo para revisar autores propios tras reabrir.
-   El prototipo funcionó con el motor rearmado y el mismo IndexedDB, pero la revisión de la página mayor de ERSO por
+   El prototipo funcionó con el motor rearmado y el mismo IndexedDB, pero la revisión de la página mayor de FARO por
    bytes costó 105,15 ms de media (20 revisiones tras dos de calentamiento, copia local de 2.072.235 bytes), sobre
    el límite de 50 ms de la propuesta auditada. La ampliación no está activa. Hay que abaratar esa reconstrucción
    sin avisar por un borrado normal fuera de sesión ni atribuir letras de otros dispositivos.

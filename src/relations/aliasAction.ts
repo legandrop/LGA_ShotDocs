@@ -3,7 +3,7 @@ import { nameParts, withoutParens, writableName } from './aliases';
 import { titlePlace } from './projectMap';
 
 // *Link to a location…* (Docs/Doc_Relaciones.md, sección 17; D539, fase B): desde un día cuyo título nombra un lugar que
-// el proyecto no reconoce («Edif Ministe Hall»), escribir ese texto en «Otros nombres» de la locación que la persona elige.
+// el proyecto no reconoce («Edif Municip Hall»), escribir ese texto en «Otros nombres» de la locación que la persona elige.
 // Esto es lo puro: qué parte del título se ofrece y en qué orden van las locaciones. La regla de parecido SOLO ORDENA
 // (D532): nunca elige ni escribe sola.
 
@@ -16,8 +16,8 @@ const words = (s: string): string[] =>
     .filter((w) => w && !STOP.has(w));
 
 /**
- * La parte de lugar del título de un día, la que se ofrece para escribir («2026-02-18 | Día 58 | Edif Ministe Hall» →
- * «Edif Ministe Hall»): sin la fecha, el rótulo del día ni lo de entre paréntesis («(sin reporte)», «(en blanco)»).
+ * La parte de lugar del título de un día, la que se ofrece para escribir («2026-02-18 | Día 58 | Edif Municip Hall» →
+ * «Edif Municip Hall»): sin la fecha, el rótulo del día ni lo de entre paréntesis («(sin reporte)», «(en blanco)»).
  * Vacía si no queda nada que tenga letras o si no puede ser UN nombre de los que el lector lee (con comas, de más de 60
  * caracteres: D662), porque escribirlo no serviría; con comillas o un `?` del final se ofrece limpio.
  */
@@ -39,8 +39,8 @@ export function titleFragmentWhy(day: { title: string; label: string; date: stri
 
 /**
  * Cuánto se parece un nombre de locación al texto del título: cuántas palabras del texto son el comienzo de una palabra
- * del nombre (sin artículos ni «de»), de 0 a 1. «Edif Ministe Hall» → Edificio Ministerial Hall: 1; «Pasaje Bar» → El
- * Pasaje Bar: 1.
+ * del nombre (sin artículos ni «de»), de 0 a 1. «Edif Municip Hall» → Edificio Municipal Hall: 1; «Recodo Bar» → El
+ * Recodo Bar: 1.
  */
 export function likeness(name: string, fragment: string): number {
   const want = words(fragment);

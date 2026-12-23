@@ -35,24 +35,24 @@ async function indexed(d: Device, projectId: string): Promise<LiveSource> {
   return { snap, title: (id) => d.tree.get(id)?.title, content: (id) => index.content(id) };
 }
 
-/** El proyecto de la maqueta más un scouting creativo de CENADE que nombra la 105_027 y una foto en un decorado. */
+/** El proyecto de la maqueta más un scouting creativo de CEMPRO que nombra la 105_027 y una foto en un decorado. */
 async function setup(server = new FakeServer()): Promise<{ d: Device; built: Built; src: LiveSource; creative: string; photos: Record<string, string> }> {
   const d = await makeDevice(server);
   devices.push(d);
   const built = await buildProject(d, fakePhoto, { indexPage: false });
   const photos: Record<string, string> = {};
-  const creative = await d.tree.create(built.ids.cenade, 'Creative scout', built.projectId);
+  const creative = await d.tree.create(built.ids.cempro, 'Creative scout', built.projectId);
   photos.cr1 = await fakePhoto();
   photos.cr2 = await fakePhoto();
   photos.set = await fakePhoto();
   await writeBlocks(d, creative, [
-    { table: [['Date', '08/01/2026'], ['Location', 'CENADE']] },
+    { table: [['Date', '08/01/2026'], ['Location', 'CEMPRO']] },
     { h: 1, text: 'Escena 105_027' },
     { p: 'Dirección quiere el vuelco más cerca de cámara.' },
     { photo: photos.cr1 },
     { photo: photos.cr2 },
   ]);
-  await writeBlocks(d, built.ids.set_ext, [{ table: [['Locacion Real', 'CENADE'], ['Plate', 'Ruta']] }, { photo: photos.set }]);
+  await writeBlocks(d, built.ids.set_ext, [{ table: [['Locacion Real', 'CEMPRO'], ['Plate', 'Ruta']] }, { photo: photos.set }]);
   await d.engine.syncNow();
   const src = await indexed(d, built.projectId);
   return { d, built, src, creative, photos };
@@ -62,21 +62,21 @@ const labels = (g: Gallery) => g.groups.map((x) => [groupLabel(x, W), x.photos.l
 
 describe('scoutKindOf y scoutDateOf', () => {
   it('técnico o creativo, del título', () => {
-    expect(scoutKindOf('260106 | Scouting técnico VFX | Cenade - Ezeiza')).toBe('tech');
+    expect(scoutKindOf('260106 | Scouting técnico VFX | Cempro - Eliseo')).toBe('tech');
     expect(scoutKindOf('Tech scout 06/01')).toBe('tech');
-    expect(scoutKindOf('Scouting creativo | CENADE')).toBe('creative');
+    expect(scoutKindOf('Scouting creativo | CEMPRO')).toBe('creative');
     expect(scoutKindOf('Creative scout')).toBe('creative');
     expect(scoutKindOf('Scouting con dirección')).toBe('creative');
-    expect(scoutKindOf('26.01.06 | Scouting | Cenade - Ezeiza')).toBe('other');
+    expect(scoutKindOf('26.01.06 | Scouting | Cempro - Eliseo')).toBe('other');
     // «Técnico» gana sobre «dirección» (un técnico al que fue dirección sigue siendo técnico).
     expect(scoutKindOf('Scouting técnico con dirección')).toBe('tech');
   });
 
-  it('la fecha «dd/mm» del título (las formas de ERSO y la de la plantilla)', async () => {
+  it('la fecha «dd/mm» del título (las formas de FARO y la de la plantilla)', async () => {
     const { src, creative } = await setup();
     const none = 'no-page';
-    expect(scoutDateOf(src, none, '260106 | Scouting técnico VFX | Cenade - Ezeiza')).toBe('06/01');
-    expect(scoutDateOf(src, none, '26.01.06 | Scouting | Cenade - Ezeiza')).toBe('06/01');
+    expect(scoutDateOf(src, none, '260106 | Scouting técnico VFX | Cempro - Eliseo')).toBe('06/01');
+    expect(scoutDateOf(src, none, '26.01.06 | Scouting | Cempro - Eliseo')).toBe('06/01');
     expect(scoutDateOf(src, none, '2026-01-06 | Tech scout')).toBe('06/01');
     expect(scoutDateOf(src, none, 'Tech scout 6/1')).toBe('06/01');
     expect(scoutDateOf(src, none, 'Scouting 2025 | Ruta 205')).toBe('');
@@ -102,7 +102,7 @@ describe('la galería de una escena', () => {
     // «All N»: todas, sin repetir, en el orden de los grupos.
     expect(g.all.length).toBe(20);
     expect(g.all.map((x) => x.photo.id).slice(0, 2)).toEqual([built.photos['Desglose 027 1'], built.photos['Desglose 027 2']]);
-    // Las fotos de una sección son las de esa sección: nada de «Plates ambulancia» en la 105_027.
+    // Las fotos de una sección son las de esa sección: nada de «Plates furgoneta» en la 105_027.
     expect(g.all.some((x) => x.photo.id === built.photos['D59 plates 1'])).toBe(false);
     // El grupo de una sección lleva a la sección entera (resaltada); cada foto, a su propio bloque.
     const d59 = g.groups[3];
@@ -136,7 +136,7 @@ describe('la galería de una escena', () => {
 
   it('O1: dos fichas con la misma imagen son una sola fuente; en la miniatura, el rótulo corto', async () => {
     const { d, built } = await setup();
-    // La ficha 020 con la misma foto que la 010 (en ERSO, la 105_027: la misma imagen en sus dos fichas).
+    // La ficha 020 con la misma foto que la 010 (en FARO, la 105_027: la misma imagen en sus dos fichas).
     await writeBlocks(d, built.ids.s027_020, [{ table: [['Shot Name', 'PRUEBA_105_027_020']] }, { photo: built.photos['Desglose 027 1'] }, { photo: built.photos['Desglose 027 2'] }]);
     await d.engine.syncNow();
     const src = await indexed(d, built.projectId);
@@ -158,11 +158,11 @@ describe('la galería de una escena', () => {
 });
 
 describe('la galería de una locación y de un día', () => {
-  it('CENADE: decorado → técnico → creativo → cada día (por el título del día)', async () => {
+  it('CEMPRO: decorado → técnico → creativo → cada día (por el título del día)', async () => {
     const { built, src, photos } = await setup();
-    const g = locationGallery(src, locationLive(src, 'CENADE'));
+    const g = locationGallery(src, locationLive(src, 'CEMPRO'));
     expect(labels(g)).toEqual([
-      ['Art · Ambulancia | Ruta EXT', 1],
+      ['Art · Furgoneta | Ruta EXT', 1],
       ['Tech scout 06/01', 5],
       ['Creative scout 08/01', 2],
       ['Día 59', 7],
@@ -184,7 +184,7 @@ describe('la galería de una locación y de un día', () => {
       { h: 1, text: 'Escena 105_027b' },
       { p: 'Tres tomas del vuelco.' },
       { photo: built.photos['D59 vuelco 1'] },
-      { h: 1, text: 'Plates ambulancia' },
+      { h: 1, text: 'Plates furgoneta' },
       { p: 'Plates de ruta.' },
       { photo: built.photos['D59 plates 1'] },
     ]);
@@ -194,7 +194,7 @@ describe('la galería de una locación y de un día', () => {
     expect(labels(g)).toEqual([
       ['General', 1],
       ['105_027b', 1],
-      ['Plates ambulancia', 1],
+      ['Plates furgoneta', 1],
     ]);
     expect(g.groups[1].place.endBlockId).toBeTruthy();
   });

@@ -26,13 +26,13 @@ Es la gramática de la maqueta S3/S4 (`engine.js`), portada a TypeScript y medid
 
 - **Escenas con letra propia** (`101_069A`, `104_054A`) son su propia escena y nunca se pliegan a la base. La letra
   es una «parte» (`1074C` → `101_074`, parte C) solo si la escena con letra no existe.
-- **Formas:** nombre de plano (`ERSO_105_027_010`), canónica (`105_027`, `105-027`, `105_027b`), compacta (`5027b`,
+- **Formas:** nombre de plano (`FARO_105_027_010`), canónica (`105_027`, `105-027`, `105_027b`), compacta (`5027b`,
   `H1067`, `2065A_PD`), con cero (`0116B`, solo en títulos), corta (`5-27A`), «Esc 27» dentro de su episodio;
   continuaciones `+ 029B`, `/46`, `+C`, `+14` y rangos `105_70-72` (las del medio, `hidden`: cuentan, no se dibujan).
 - **El dígito de la forma compacta** sale de los episodios que existen (101…109 → 1…9, también 201…); si dos
   terminan igual (110 y 210), la forma compacta se apaga y queda la canónica.
 - **La forma de la post (v0.319):** PipeSync y Flow escriben la escena con la última cifra del episodio y las 3 de la
-  escena (`101_013` → `1013`, `102_016A` → `2016A`) y el plano como `ERSO_1066_010` (también `ERSO_1066_0160_WAN`).
+  escena (`101_013` → `1013`, `102_016A` → `2016A`) y el plano como `FARO_1066_010` (también `FARO_1066_0160_VAL`).
   - **El código interno no cambia:** `settings.entity.code`, las claves del registro, las comparaciones y el orden siguen
     con la canónica (`101_013`). Una versión vieja abierta no entiende `1013` (`SCENE_CODE` en `kind.ts`) y lo volvería
     a escribir desde el título: las dos se pisarían.
@@ -40,9 +40,9 @@ Es la gramática de la maqueta S3/S4 (`engine.js`), portada a TypeScript y medid
     con `epByDigit`, o el episodio de la página o la carpeta; sin nada, `10D`). En un largo, o con dos episodios que
     terminan igual (101 y 201), 4 cifras no dan escena (salvo con el episodio de la página). Lo usan el registro, la
     marca de una página (un `1013` guardado se lee `101_013` en vez de descartarse), crear una escena y el campo
-    *Escenas*. `scan` suma el plano de la post en una serie, con el inserto (`ERSO_1033A-INS_010` es de la `101_033A`),
+    *Escenas*. `scan` suma el plano de la post en una serie, con el inserto (`FARO_1033A-INS_010` es de la `101_033A`),
     el número de plano obligatorio y nunca una foto de cámara (`IMG_1066_01.jpg`, `DSC_…`, `DJI_…`, `PXL_…`) ni una
-    fecha (`ERSO_2026_02_19`); como el plano de siempre, es una forma débil (no deja pendientes). Los títulos: `kind.ts` (sección de abajo).
+    fecha (`FARO_2026_02_19`); como el plano de siempre, es una forma débil (no deja pendientes). Los títulos: `kind.ts` (sección de abajo).
   - **Sale** por `sceneLabel(code, R?)`: `101_013` → `1013` solo en los episodios 101–109 y, con el registro, si la
     cifra no es de dos episodios; si no, la canónica, igual que un largo (`074`). Se lee de vuelta con
     `normalizeSceneCode` y el mismo registro. La usan la barra (*Overview › Scenes*), el Panorama (escenas, locaciones,
@@ -85,7 +85,7 @@ Es la gramática de la maqueta S3/S4 (`engine.js`), portada a TypeScript y medid
 - **Etapa de cada página** (`PageRole.stage`): escena o lo de adentro → desglose; día o lo de adentro → rodaje; lo de
   adentro de una locación → scouting; la locación → `location`; lo demás → `other`.
 - **Páginas índice:** más de 20 escenas y locaciones distintas (`INDEX_PAGE_MIN`): quedan marcadas (`indexPage`) para
-  que la cabecera las pliegue. En ERSO son 9 (BD Main, su Backup, Rodaje Planning, Locaciones, EP 101–105).
+  que la cabecera las pliegue. En FARO son 9 (BD Main, su Backup, Rodaje Planning, Locaciones, EP 101–105).
 - **`graph: false`** en una página o carpeta la saca de las relaciones, con todo lo de adentro (por ejemplo
   `90 | Archivo`). Vive en `settings.graph` (D387) y no se hereda con `resolveSetting`: se mira acá.
 - **Reconocer de nuevo** solo lo necesario: cada página se recalcula si cambió lo leído, su episodio o lo que existe en
@@ -108,8 +108,8 @@ Sobre la foto (`relationIndex.snapshot(projectId)`):
 
 ### Campos: «rótulo: valor» (E3b, v0.240)
 
-Una ficha de desglose importada de Coda es una tabla de dos columnas (`Shot Name | ERSO_105_027_010`, `Locacion Guion |
-Ambulancia | Ruta INT` con su link, `Fecha Rodaje | 06/03/2026`) y unos títulos con su texto (`Descripción`,
+Una ficha de desglose importada de Coda es una tabla de dos columnas (`Shot Name | FARO_105_027_010`, `Locacion Guion |
+Furgoneta | Ruta INT` con su link, `Fecha Rodaje | 06/03/2026`) y unos títulos con su texto (`Descripción`,
 `Consultas`). `src/relations/fields.ts` los lee de lo que ya leyó la búsqueda, sin escribir nada:
 
 - **Tabla de dos columnas:** cada fila cuya primera celda parece un rótulo (corta, con letras, no una oración) es un
@@ -135,7 +135,7 @@ que existe en el proyecto) y la foto los trae en `snap.fields`, solo de las pág
 
 **Para E5:** `cardFields(snap, 'shootDate').filter((x) => fieldDate(x.field.text) === '2026-02-20')` da las fichas de
 ese día con su escena (`{ pageId, scene, field }`; `fieldDate` entiende `06/03/2026`, `6-3-2026`, `2026-03-06`).
-`cardFields` es `findFields` solo con lo de adentro de una escena (`roles.get(id)?.partOf?.kind === 'scene'`): en ERSO
+`cardFields` es `findFields` solo con lo de adentro de una escena (`roles.get(id)?.partOf?.kind === 'scene'`): en FARO
 `findFields(snap, 'shootDate')` trae además 102 copias de fichas pegadas adentro de los planes de cada día, que
 contarían doble; `fieldValues(pageFields(snap, id),
 'openQuestion')` da la pregunta abierta de una ficha; `emptyValue` dice si un valor es «—», «n/a» o vacío; una lista de
@@ -151,7 +151,7 @@ rótulos propia (`['Consultas Cat']`) también sirve como nombre.
   (`settings.holds`; los días, la carpeta de reportes, D369) se lo da, salvo a los grupos (un episodio `101`,
   `EP 101`, `101 | Episodio 1`; un bloque de días); adentro de un grupo de días es día un reporte o lo que tiene fecha
   y número de día; lo de adentro de una entidad es «parte de» ella. El número de escena del título: completo al
-  principio → corto con el episodio del grupo → última parte entera (`074 | … | 101-074`, la forma ERSO) → sin
+  principio → corto con el episodio del grupo → última parte entera (`074 | … | 101-074`, la forma FARO) → sin
   episodio de contexto, uno de 3 cifras (`074`, D383), o 1–3 con «Escena» delante; nunca `3D | Tracking` (D391).
   En la carpeta de escenas de una serie (con carpetas de episodio) no hay número sin episodio: «100 | Notas» al lado de
   los episodios es una escena sin número.
@@ -162,10 +162,10 @@ rótulos propia (`['Consultas Cat']`) también sirve como nombre.
   `kind.ts`), y viaja al exportar e importar.
 - El nombre y los alias de una locación salen de su título (D416): el título entero y las partes separadas por ` / ` o
   ` | `. Lo de adentro de un paréntesis nunca es alias. El nombre sin el paréntesis lo es solo con dos palabras o más y
-  si ninguna otra locación lo comparte (`La Arenera (estudio)` → «La Arenera»; `Lübben (Europa)` no da «Lübben», que en
+  si ninguna otra locación lo comparte (`La Alameda (estudio)` → «La Alameda»; `Lümmen (Europa)` no da «Lümmen», que en
   el guion es el decorado, ni `Europa (plates)` da «plates», palabra de cualquier reporte de VFX). De una sola palabra
-  y sin compartir, vale solo para el lugar de un día por su título (D417: «Día 73 | Inquilinato» es
-  `Inquilinato (Cachi 247)`; `dayTitleAliases`, `scan(…, { dayTitle: true })` en `dayRef`). Lo arma `registerProject`
+  y sin compartir, vale solo para el lugar de un día por su título (D417: «Día 73 | Conventillo» es
+  `Conventillo (Aromos 247)`; `dayTitleAliases`, `scan(…, { dayTitle: true })` en `dayRef`). Lo arma `registerProject`
   (`locationFromTitle`, `bareLocationName`).
 
 ## 5. Arranque, caché y relectura
@@ -198,12 +198,12 @@ su entrada (*Reading the project*). Visto en Chromium a 1440 y 390, claro y oscu
 
 ## 7. Medido
 
-**Lector sobre ERSO** (las 640 páginas originales del export, el mismo parser de la maqueta; verdad `mapa.json`):
+**Lector sobre FARO** (las 640 páginas originales del export, el mismo parser de la maqueta; verdad `mapa.json`):
 **139 de 139** secciones de reporte a su escena exacta, **0** escenas de más, **83 de 83** pares planning-escena,
-**0** pendientes en todo ERSO. Contra `engine.js` unidad por unidad: **43.259 de 43.259** iguales; secciones y fotos por
+**0** pendientes en todo FARO. Contra `engine.js` unidad por unidad: **43.259 de 43.259** iguales; secciones y fotos por
 sección, **6.824 de 6.824** iguales. Las 9 páginas índice son las que esperaba la auditoría.
 
-**Rendimiento** (ERSO reorganizado, 921 páginas importadas con la app a un dispositivo de prueba, Node 22 en la PC de
+**Rendimiento** (FARO reorganizado, 921 páginas importadas con la app a un dispositivo de prueba, Node 22 en la PC de
 escritorio; fake-indexeddb no es el IndexedDB de Safari: el orden de magnitud vale, la cifra fina hay que medirla en el
 iPhone):
 
@@ -214,7 +214,7 @@ iPhone):
 | Caché en el dispositivo | 921 páginas, **7,1 MB** (con el texto de cada bloque); guardar todo, 67 ms |
 | Abrir de nuevo con el caché | **0 documentos abiertos**; índice 0,8 s (rearmar el texto normalizado) + reconocer 0,25 s |
 | Releer la página abierta al dejar de escribir: Día 58 (605 unidades) | leer 1,3 ms + reconocer 3,5 ms (peor 7,5 + 9 ms) |
-| Ídem, la página más grande (*ERSO \| BD Main*, 5.281 unidades, página índice) | leer 22 ms + reconocer 8 ms (peor 23 + 18 ms) |
+| Ídem, la página más grande (*FARO \| BD Main*, 5.281 unidades, página índice) | leer 22 ms + reconocer 8 ms (peor 23 + 18 ms) |
 
 Releer al escribir reusa lo de la lectura anterior: el texto normalizado de las unidades que no cambiaron y lo
 reconocido por texto. En un teléfono (3 a 9 veces más lento, C8) la página de un día queda en 15–45 ms cada medio
@@ -255,7 +255,7 @@ página que lee el índice.
 
 ## 9. Límites
 
-- La primera lectura en un teléfono son decenas de segundos (C8: 15–45 s para ERSO), en segundo plano. Mientras tanto
+- La primera lectura en un teléfono son decenas de segundos (C8: 15–45 s para FARO), en segundo plano. Mientras tanto
   la foto dice `complete: false`.
 - Las locaciones por nombre son una señal débil (~87 % coherentes fuera de las páginas índice, C8): nunca dicen
   «filmada en»; eso lo decide E3 con el título del día.
@@ -281,10 +281,10 @@ aparece (el visitante no tiene tipos de página, D381). La del día es de E5.
 `105_027b`, `5-27`…), sacadas de las menciones; nunca el número ni la ruta (C7 O3). Dos columnas:
 - *Preproduction*: *Planned at* = locaciones que nombra su propio desglose (la escena y sus fichas: «named in its
   breakdown»); *Breakdown* = sus fichas (lo de adentro); *Scouting* = las páginas de scouting que la nombran, o si
-  ninguna, los scoutings de las locaciones donde tiene sección («of CENADE»).
+  ninguna, los scoutings de las locaciones donde tiene sección («of CEMPRO»).
 - *Shoot*: un renglón por día cuyo reporte tiene una **sección** con la escena en el título (en orden de fecha), con
   la locación **del título del día** (rotulada «Location per the day title»), cada sección (`§ Escena 105_027b`, va
-  ahí) y 3 fotos. Un título con dos locaciones («CENADE + La Arenera») cuenta para las dos. Un día que solo la nombra en el texto: «named in the text». Lo de adentro de un día que no es su
+  ahí) y 3 fotos. Un título con dos locaciones («CEMPRO + La Alameda») cuenta para las dos. Un día que solo la nombra en el texto: «named in the text». Lo de adentro de un día que no es su
   reporte (el plan del día) la nombra como **planeada** («planned in «Plan | Día 60»», D400), nunca como filmada; la
   locación tampoco cuenta ese día. Sin sección: **«No report section»**,
   nunca «not shot» (C7 B4), y **«No VFX · not expected in VFX reports»** si la escena o **todas** sus fichas con texto
@@ -306,7 +306,7 @@ mientras el índice lee (D402).
 
 **Locación.** *Planned here* = escenas cuyo desglose la nombra; *Scouting* = las páginas de adentro, con sus fotos;
 *Shoot* = los días que la nombran en el título, con las escenas que tienen sección ese día y las secciones de arriba
-sin número que tienen fotos («§ Plates ambulancia»); «No report section yet: …» para las planeadas sin sección.
+sin número que tienen fotos («§ Plates furgoneta»); «No report section yet: …» para las planeadas sin sección.
 
 **Para las dos.** «Also named in» junta las demás páginas que la nombran; las **páginas índice** (más de 20 escenas y
 locaciones, sección 3) van plegadas en un solo botón y no aportan extractos ni fotos. Las ramas con `graph: false` ya
@@ -328,7 +328,7 @@ a mano en el DOM se pierde porque ProseMirror vuelve a dibujar el bloque. «Ir a
 `comment-flash` duraba menos de 250 ms y no se veía): ahora usa la misma decoración con su estilo, por
 `src/ui/flashControl.ts`, que el editor llena al cargarse (la primera carga no trae ProseMirror).
 
-**Plegado.** A un renglón (~44 px) que resume (*Shot at CENADE, La Arenera · 3 days · 2 cards · 18 photos*). Se
+**Plegado.** A un renglón (~44 px) que resume (*Shot at CEMPRO, La Alameda · 3 days · 2 cards · 18 photos*). Se
 recuerda por tipo en el dispositivo; mientras la persona no eligió, en el teléfono arranca plegada y en la
 computadora abierta. Mientras el índice lee, el renglón muestra solo lo que ya encontró y el punto «Reading…» (D402).
 Al plegar o desplegar, el foco pasa al control nuevo (el renglón o *Collapse*, los dos con `aria-expanded`); el
@@ -377,7 +377,7 @@ con valores, también mientras lee. Detalle en `Doc_Decisiones.md`.
 `src/ui/devHooks.test.ts` cuida que no se pongan en otro lado y el build publicado no los trae):
 `window.__shotdocsDev = { tree, docs, projectId }` y `__shotdocsRelations.dump(name)` → `{ name, projectId, complete,
 registry: { scenes: {código: pageId}, locations: {nombre: {pageId, aliases}} }, duplicates, pending, pages: [{ id,
-parent, title, settings, role, rel, units: [{b, f, t}] }] }`, las páginas en el orden del árbol (para el guion de ERSO
+parent, title, settings, role, rel, units: [{b, f, t}] }] }`, las páginas en el orden del árbol (para el guion de FARO
 a vivo, E4).
 
 ### Lo que falta (anotado)
@@ -407,20 +407,20 @@ día anterior y el siguiente (rótulo corto: «Día 58», o la fecha si el títu
 entero en el tooltip; en el teléfono las herramientas bajan de renglón y *Live*/*Collapse* quedan a la vista). *Scenes of the day*: una fila por sección de escena del reporte (la más externa de cada
 escena, con su parte), con el título de la escena en vivo, sus fotos y un estado: **shot** (algo escrito o fotos
 debajo), **prepared** (la sección está y sigue vacía), **shot · not in plan** (hay plan y no la nombra); las secciones
-de arriba sin número con fotos («Plates ambulancia», con aviso, llevan a la sección) salvo la **sección general** («Info general», o la primera de
+de arriba sin número con fotos («Plates furgoneta», con aviso, llevan a la sección) salvo la **sección general** («Info general», o la primera de
 arriba sin número), cuyas fotos son del día y van primero (lo mismo en el *Shoot* de la locación); las escenas del plan
 sin sección,
 **planned · no section** (D400). *Open questions* (hasta 3, de las fichas de sus escenas, con la ficha y la categoría),
 *Named in the text* y *Plan* (de dónde sale). Tira de fotos por sección. Plegado por tipo `day`: en el teléfono arranca
-en un renglón («CENADE · 2 scenes · 7 photos · 2 open questions»); mientras lee, sin ceros (D402).
+en un renglón («CEMPRO · 2 scenes · 7 photos · 2 open questions»); mientras lee, sin ceros (D402).
 
 **El plan de un día** (`planOf`): lo de adentro del día que no es el reporte (la página *Plan*, D400), en el orden en
 que nombra las escenas → si no, las fichas con *Fecha Rodaje* igual a la fecha del título (`cardFields`, sin las copias
 de fichas pegadas en los planes, más la página de la escena si tiene la fecha), por número → si no, nada.
 
 ***Tomorrow*.** Mañana es el primer día, entre los que la persona ve, con fecha **estrictamente mayor** que la de hoy
-(`tomorrowOf`, D788): otro reporte de la misma fecha («2025-11-05 | Día 05 | Los Laureles» junto a «… | Frente Ruso
-Villarino») no es mañana, va arriba de la tarjeta como «Same day: Día 05 · Los Laureles» (links, `sameDayOf`). Si la
+(`tomorrowOf`, D788): otro reporte de la misma fecha («2025-11-05 | Día 05 | Los Ceibos» junto a «… | Frente Este
+Robles») no es mañana, va arriba de la tarjeta como «Same day: Día 05 · Los Ceibos» (links, `sameDayOf`). Si la
 fecha de mañana tiene varios reportes, el que comparte una locación con hoy; si no, el primero. Las flechas ← → de la
 cabecera siguen la lista entera (también los de la misma fecha). Un día sin fecha usa el siguiente de la lista, como
 antes. La lista se ajusta: sacar (×) o *Add scene* (selector por número, `5027`, `105-027`, o por título); lo ajustado
@@ -432,7 +432,7 @@ La tarjeta cambia según cómo está mañana (D788), con la lista ajustada y lo 
 (`tomorrow.withSection`, las escenas con sección en un título):
 
 - **Completo** (todas las escenas de la lista tienen sección; al menos una y sin repetidos): un renglón sin el ámbar,
-  «Tomorrow · Día 06 · Thu 6 Nov · Los Laureles», «prepared · 3 of 3 scenes» en verde y «Open Día 06». Sin botón ni
+  «Tomorrow · Día 06 · Thu 6 Nov · Los Ceibos», «prepared · 3 of 3 scenes» en verde y «Open Día 06». Sin botón ni
   escenas. Sin escenas en el plan nunca es completo: queda como siempre, con *Add scene*.
 - **A medias**: las escenas con sección van llenas y con ✓ (tooltip «Already has a section in tomorrow’s report»), las
   que faltan, punteadas; el botón dice «Add the 2 missing scenes» («Add the missing scene» si es una) y hace lo mismo
@@ -441,7 +441,7 @@ La tarjeta cambia según cómo está mañana (D788), con la lista ajustada y lo 
 - **Ya pasó**: la fecha de mañana es anterior a hoy (la fecha local del dispositivo: `dayLive` la recibe como `today`,
   así las pruebas la fijan con `setTodayForTests`) **o** el reporte de mañana ya tiene una sección de escena con algo
   escrito o fotos (la general y las vacías de *Prepare* no cuentan). La tarjeta es un renglón, «Same day: … · Next: Día
-  06 · Thu 6 Nov · Los Laureles», sin escenas ni botón: mirar un día viejo ya no ofrece preparar el siguiente.
+  06 · Thu 6 Nov · Los Ceibos», sin escenas ni botón: mirar un día viejo ya no ofrece preparar el siguiente.
 
 ***Prepare tomorrow's report*** (`prepareReport`):
 
@@ -554,7 +554,7 @@ de su título, D398; «planeada en» = lo que nombra su desglose, D393):
   con sección (cada uno lleva al día); sin sección, «in a plan» si un plan la nombra o «No report section» («you can
   see» para un invitado, D401). Nunca «not shot».
 - *Shoot days*, por fecha: día, locación del título (si el título no nombra una que exista, lo que dice, apagado:
-  «Frente Ruso Villarino»; `titlePlace`), «1 with a section · 2 planned», «nothing written».
+  «Frente Este Robles»; `titlePlace`), «1 with a section · 2 planned», «nothing written».
 - *Shots* (v0.304, D813, parte 3 de `Plan_Fichas_Cuaderno.md`): la tabla de planos que reemplaza a `BD Main` (la tabla
   que se mantenía a mano en Coda). Una fila por plano de todas las escenas, en orden de escena: los planos escritos
   adentro de la página de la escena (cada título 2 adentro del título 1 «Planos» / «Shots», D785, con los campos de su
@@ -588,7 +588,7 @@ de arriba dice «Reading 340 of 921…», los números aparecen solo si no son c
 **La lupa ⌘K.** Arriba de los proyectos y las páginas, el grupo *Scenes and locations* con `findEntities`: lo escrito
 leído como un título por el mismo lector (`101_074`, `101-074`, `1074`, `5027b`, `H1067`, `1033B+C`); «Escena 27» o
 «27», en el episodio de la página abierta y si no en todos (el de la página primero); una escena que existe solo con
-letra la encuentra el número sin letra; las locaciones por nombre o alias, o por el principio del nombre o de una de sus palabras, desde 3 letras (`cenad`, `are`;
+letra la encuentra el número sin letra; las locaciones por nombre o alias, o por el principio del nombre o de una de sus palabras, desde 3 letras (`cempr`, `ala`;
 con «la» o «de» subía media lista); un número que no
 existe, solo si alguna página lo nombra (lleva a *Map › Pending*). Enter abre la primera; con una entidad no se ofrece
 «New project». La búsqueda de texto, las anotaciones y reemplazar no cambian. `searchScenes` suma, para el `/` de E7,
@@ -629,7 +629,7 @@ Mention = { page, stage, own?: true, index?: true, via: ["heading" | "text" | "l
 `own`: la página es la entidad o parte de ella (una ficha, un scouting); `index`: una página índice (más de 20 escenas y
 locaciones). `unnumbered` está en cada día (`days[].unnumbered`) y su total en `counts`. Con `scope: "visible"`, un código
 en `pending` es uno nombrado que no está en las páginas que la persona ve (puede existir en otra). *Copy map* copia lo
-mismo como texto legible, sin ids, para pegar en un chat (con «To resolve: …» separado por clase). Medido en ERSO (921
+mismo como texto legible, sin ids, para pegar en un chat (con «To resolve: …» separado por clase). Medido en FARO (921
 páginas): texto 48 KB, JSON 538 KB. Abrir el mapa con el índice ya leído: menos de medio segundo en la PC de escritorio.
 
 ### Decisiones de esta entrega
@@ -641,19 +641,19 @@ cuenta *Locations* (D488), *Scenes* (D489), *Pending* con duplicadas y la ranura
 «no existe» (D498), días cercanos juntos en la línea (D499), los números de *Pending* separados (D500), locaciones en la
 lupa desde 3 letras (D501).
 
-### Comparado con la verdad (ERSO, `mapa.json`)
+### Comparado con la verdad (FARO, `mapa.json`)
 
 Escenas 226/226, locaciones 52/52, días 73/73. Escena × día con sección: las 131 de la verdad están; la app suma 9 que
 son subtítulos que nombran otra escena dentro de una sección («5056 plano 1» en el Día 34; C8 ya los había revisado:
 son reales). Las 8 secciones sin número son las mismas. Día → locación: 60 de 73 iguales; en 13 el título usa un nombre
-que el registro no tiene («Estudio Autos», «Arenera VA», «Centro CABA», «Mansión Rosenberg»; D417): *La Arenera
+que el registro no tiene («Estudio Autos», «Alameda VA», «Centro Viejo», «Mansión Altamira»; D417): *La Alameda
 (estudio)* muestra 2 días de 8. *Planned here* difiere en 6 de 52 locaciones porque sale de lo que nombra el desglose y
 no del campo *Locacion Real* (D393; ver «Lo que falta» de la sección 10).
 
 ### Lo que falta (E9)
 
 - *Create* y *Assign* en *Pending* (E7, en la ranura `actions`).
-- Los alias de lugar de los títulos de los días que el registro no reconoce (13 días de ERSO, arriba).
+- Los alias de lugar de los títulos de los días que el registro no reconoce (13 días de FARO, arriba).
 - Que el asistente de la app reciba el mapa sin copiar y pegar, y que el MCP (fase 5) lo sirva.
 
 ## 13. Fotos por fuente y el carrete de varias páginas (E8, v0.243)
@@ -681,16 +681,16 @@ fuente de página entera (su primera foto). El pedido de la búsqueda (`ResultRe
 | Textos y ayuda | `gallery.*` en `src/i18n/relations.ts`, `carrete.from`/`carrete.goToPlace` en `src/i18n/lazy/carrete.ts`; ayuda `livePhotos` (since 0.243) |
 
 **Las fuentes, en el orden de la maqueta.** Escena: el desglose (la página de la escena y cada ficha con fotos; con más
-de una, «Breakdown · ERSO_105_027_010») → cada sección de scouting que la nombra, **técnico y creativo por separado**
+de una, «Breakdown · FARO_105_027_010») → cada sección de scouting que la nombra, **técnico y creativo por separado**
 (C7 O7: «Tech scout 06/01», «Creative scout 08/01»; el tipo sale del título, la fecha del campo *Date*/*Fecha* o del
 principio del título: `260106`, `26.01.06`, `2026-01-06`, «06/01») → cada sección de cada reporte, en orden de fecha
 («Día 59 · Escena 105_027b»). Las fotos de una sección son las de esa sección (el índice las sabe por título; nada de
-«Plates ambulancia» en la 105_027). Locación: la locación misma → sus decorados que son páginas → sus scoutings enteros →
-sus días enteros («Día 59»). Día: lo general del día → cada sección («105_027b», «Plates ambulancia»). El arte de un
-decorado dice «Art · Negocio de Telas». Dos fuentes del mismo tipo con exactamente las mismas fotos (la misma imagen en
+«Plates furgoneta» en la 105_027). Locación: la locación misma → sus decorados que son páginas → sus scoutings enteros →
+sus días enteros («Día 59»). Día: lo general del día → cada sección («105_027b», «Plates furgoneta»). El arte de un
+decorado dice «Art · Negocio de Lanas». Dos fuentes del mismo tipo con exactamente las mismas fotos (la misma imagen en
 dos fichas) son una sola. En la miniatura va el rótulo corto (el día, el tipo de scouting); la sección queda para el
-selector, que en el teléfono es un renglón que se desliza de costado. Sobre ERSO:
-105_027 da 49 fotos en 6 fuentes (1 + 3 + 15 + 14 + 3 + 13), CENADE 78 (7 + 52 + 19),
+selector, que en el teléfono es un renglón que se desliza de costado. Sobre FARO:
+105_027 da 49 fotos en 6 fuentes (1 + 3 + 15 + 14 + 3 + 13), CEMPRO 78 (7 + 52 + 19),
 el Día 59 52 (15 + 37).
 
 **Permisos y lo que falta.** Todo sale de la foto del índice, que solo tiene las páginas que la persona ve (filtrada
@@ -774,11 +774,11 @@ del teclado (`visualViewport`, `--rel-today-space`): los avisos suben por encima
 de dictar se esconde mientras está.
 
 **El lector.** Una letra de unidad pegada a un número de 4 cifras (`1080p`, `1080i`, `4050K`, `2030h`) ya no hace escena
-en el texto, salvo que exista la escena con esa letra (auditoría de la v0.237); en ERSO no cambia nada (sus dos
+en el texto, salvo que exista la escena con esa letra (auditoría de la v0.237); en FARO no cambia nada (sus dos
 «5050h» van en títulos o con «plano»). El precio: una parte con esa letra sin escena propia («la 5029h» por la parte h
 de 105_029) tampoco se reconoce en el texto suelto; con «Escena», «plano» o en un título, sí (D460).
 
-**Medido** (ERSO real, Chromium de escritorio, la página abierta ya leída): *ERSO | BD Main* (la más grande en texto:
+**Medido** (FARO real, Chromium de escritorio, la página abierta ya leída): *FARO | BD Main* (la más grande en texto:
 171.670 caracteres en tablas, 472 subrayados) arma en 19–25 ms la primera vez y 3–14 ms después; armar y dibujar, 12–36
 ms. El Día 58 (1.223 bloques, casi todo fotos): 0,2–0,8 ms. El Día 59: 0,1–0,7 ms. En un teléfono, de 3 a 9 veces más.
 
@@ -882,7 +882,7 @@ con el ancla), `dayHeader.test.tsx` y `mapView.test.tsx` (los botones en la app,
 
 El roadmap pedía «repartir por escenas» un reporte (cortar cada sección `Escena NNN` del día y llevarla a la escena).
 Se cerró sin escribir (D581): el reporte no se parte y la escena muestra su parte de cada reporte en vivo. Esta sección
-deja escrito por qué, qué lo cubre hoy, cómo se cuentan los números medidos en ERSO y el diseño de lo único que
+deja escrito por qué, qué lo cubre hoy, cómo se cuentan los números medidos en FARO y el diseño de lo único que
 faltaba, «Read here» (R.6b, sin construir).
 
 ### 16.1 Qué es «repartir» y qué lo cubre hoy
@@ -925,14 +925,14 @@ opción está apagada por defecto, así los demás fixtures no cambian). No repi
   `encodeStateAsUpdate` iguales). Es una guarda barata: la vista lee del índice, no del documento; el valor está en (a)–(c).
 
 **Por qué no es una suma de fotos:** `readPageRelations` anota cada foto en **todas** las secciones abiertas, así que la
-de un subtítulo cuenta en el subtítulo y en la sección que lo contiene, a propósito. En ERSO, sumar (fotos antes de la
+de un subtítulo cuenta en el subtítulo y en la sección que lo contiene, a propósito. En FARO, sumar (fotos antes de la
 primera escena) + (las de las secciones de escena) + (las de las sin escena) da 1.566 contra las 1.561 fotos de los días
 (Días 34, 73 y 79: un subtítulo que nombra otra escena, fotos repetidas en el día y un título sin escena que contiene a
 sus escenas de segundo nivel); no hay fotos perdidas, hay fotos que cuentan en dos partes.
 
-### 16.3 Cómo se cuentan los números de ERSO
+### 16.3 Cómo se cuentan los números de FARO
 
-Cuatro números parecidos que no se deben confundir (volcado de la app de ERSO en vivo, 73 días, después de E4):
+Cuatro números parecidos que no se deben confundir (volcado de la app de FARO en vivo, 73 días, después de E4):
 
 | Número | Qué cuenta | Dónde sale |
 |---|---|---|
@@ -966,7 +966,7 @@ Leer la sección entera en la cabecera de la escena sin ir al día (hoy el extra
    escribe en la base local, el servidor ni el Drive). Si el título quedó adentro de otro bloque o la sección ya no
    existe: solo **Edit in …** con «This section moved: open the day».
 3. **En vivo:** mientras está abierta, cada cambio del índice en esa página vuelve a armar la copia a los 500 ms.
-4. **Tope:** más de 200 bloques o 60 fotos → los primeros 200 bloques y **Continue in Día 19** (ERSO: máx 175 y 56).
+4. **Tope:** más de 200 bloques o 60 fotos → los primeros 200 bloques y **Continue in Día 19** (FARO: máx 175 y 56).
 5. **No bajado:** si el día no está entero en el dispositivo, `engine.prefetchPage` como *Prepare*; sin red: «Not on this
    device yet» + **Edit in …**. Con contenido de una versión más nueva (`findUnknownContent`): solo **Edit in …**.
 6. **Comentarios:** no se muestran (anclados al día); con hilos, «2 comments · open in Día 59». **Imprimir y PDF:** no sale
@@ -980,7 +980,7 @@ Leer la sección entera en la cabecera de la escena sin ir al día (hoy el extra
 ### 16.5 Lo que no hace
 
 No mueve, no copia, no borra y no reescribe nada del reporte ni de la escena. No arma secciones en un reporte escrito de
-corrido (0 casos en ERSO; si aparece, *Make it a section*, que solo inserta un título como *Prepare*: D588). No lleva la
+corrido (0 casos en FARO; si aparece, *Make it a section*, que solo inserta un título como *Prepare*: D588). No lleva la
 sección a la escena en el PDF ni en la exportación (un «dossier de escena» exportable sería otro punto, sobre el
 exportador). Si algún día se escribe, solo copiar con procedencia y nunca borrar del reporte (D587).
 
@@ -988,7 +988,7 @@ exportador). Si algún día se escribe, solo copiar con procedencia y nunca borr
 
 ## 17. Otros nombres de una locación y *Leave out of relations* (E10, v0.247)
 
-Cómo le dice el equipo a una locación («Arenera», «Estudio Autos», «Edif Ministe Hall» en el título de un día) lo escribe
+Cómo le dice el equipo a una locación («Alameda», «Estudio Autos», «Edif Municip Hall» en el título de un día) lo escribe
 la gente en la página de la locación; la app usa eso y nada que no esté escrito (D526–D545, plan `ALIAS`).
 
 | Pieza | Archivo |
@@ -1002,19 +1002,19 @@ la gente en la página de la locación; la app usa eso y nada que no esté escri
 | La casilla y el rótulo | `src/relations/TypeMenu.tsx` (`LeaveOutItem`), `src/ui/menus.tsx`, `src/relations/HoldsTag.tsx` |
 | El subrayado con el mismo contexto | `src/relations/relUnderline.ts` (`metaFromPM` + `placeUnits`) |
 
-**El campo.** Un renglón `Otros nombres: Arenera, Estudio, Estudio Autos` (o `Also known as: …`, `AKA: …`), la fila
+**El campo.** Un renglón `Otros nombres: Alameda, Estudio, Estudio Autos` (o `Also known as: …`, `AKA: …`), la fila
 *Also known as* / *Otros nombres* de la plantilla *Location* (primera de su tabla, D538) o un título *Otros nombres* con una
 lista abajo. Se separan por coma, punto y coma, renglón, viñeta y « · »; `|` y `/` quedan adentro del nombre (D527). Solo
 cuenta en la página de la locación misma (D528): no en sus scoutings, ni en una ficha con una fila «Alias».
 
-**Dónde vale cada uno** (D529–D531). Dos palabras o más (`Estudio Autos`, `Pasaje Bar`): en todos lados. Una palabra
-(`Arenera`): solo donde se espera un lugar. Una palabra genérica (`Estudio`, `Europa`, `Studio`…) o corta en minúsculas:
+**Dónde vale cada uno** (D529–D531). Dos palabras o más (`Estudio Autos`, `Recodo Bar`): en todos lados. Una palabra
+(`Alameda`): solo donde se espera un lugar. Una palabra genérica (`Estudio`, `Europa`, `Studio`…) o corta en minúsculas:
 solo ahí y como **parte entera** del lugar (entre el borde o un separador `| , ; / + · ( ) :` « - », solo espacios o
-`?!.`): «Estudio | Autos», «Europa ?» sí; «Estudio UnFilm», «el estudio de sonido» no. **Donde se espera un lugar**: el
+`?!.`): «Estudio | Autos», «Europa ?» sí; «Estudio UnMuelle», «el estudio de sonido» no. **Donde se espera un lugar**: el
 título de un día de rodaje y el valor de un campo de locación (*Locacion Real*, *Location*, *Locación*, *Location
 (planned)*; la celda del valor, el renglón entero o lo de abajo del título) en cualquier página (D530, D556). *Locacion
 Guion* no: es el decorado de la historia. Así «planned at» de una escena sale de su ficha («Locacion Real | Estudio |
-Autos» → La Arenera), un decorado «Estudio» entra en *Sets* y el Día 34 «Arenera VA» es de La Arenera. La mención es de
+Autos» → La Alameda), un decorado «Estudio» entra en *Sets* y el Día 34 «Alameda VA» es de La Alameda. La mención es de
 texto como siempre; en el caché, la clave del valor de un lugar (`p`) no se mezcla con la misma frase en un párrafo (`t`).
 
 **Conflictos** (D533, D534). El nombre de una locación nunca se le da a otra; un nombre escrito en dos locaciones no
@@ -1035,17 +1035,17 @@ Un invitado que no ve la página de la locación no recibe sus nombres (ni la lo
 («, Estudio»), sin formato; si no, inserta `Otros nombres: a, b` como primer bloque con el editor sin pantalla. Lo que ya
 está (sin tildes ni mayúsculas) no se repite; dos dispositivos que agregan a la vez dejan los dos nombres. `addAliasesToPage`
 lo hace con el documento del dispositivo, como *Prepare* (espera 8 s a que baje; si no, `missing`; contenido
-desconocido, `unknown`). Lo usan el guion de carga de ERSO y *Link to a location…*. Lo agregado devuelve cómo deshacerlo
+desconocido, `unknown`). Lo usan el guion de carga de FARO y *Link to a location…*. Lo agregado devuelve cómo deshacerlo
 (`AliasUndo`): el renglón nuevo por su id y su texto, o el tramo agregado por posiciones relativas de Yjs;
 `removeAddedAliasesInDoc` lo saca solo si sigue exactamente igual (si alguien lo tocó, `changed` y no toca nada).
 
 ***Link to a location…*** (D539, D563; `aliasAction.ts`, `LinkLocation.tsx`). En la cabecera de un día cuyo título no
-nombra ninguna locación (abierta) y en *Map › Shoot days*, al lado de lo que dice el título («Edif Ministe Hall», sin la
+nombra ninguna locación (abierta) y en *Map › Shoot days*, al lado de lo que dice el título («Edif Municip Hall», sin la
 fecha, el rótulo del día ni lo de entre paréntesis), con permiso de editar alguna locación y nunca con un link público. Abre
 un selector de las locaciones que la persona puede editar, filtrable por cualquier forma; arriba, con «similar», las que se
 parecen (cada palabra del título es el comienzo de una del nombre, sin artículos ni «de»): **la regla solo ordena**
 (D532). Elegir escribe el texto en «Other names» / «Otros nombres» de esa locación (rótulo en el idioma de la app) y
-avisa «Added “Edif Ministe Hall” to Edificio Ministerial Hall» con *Open* y *Undo*; si la página no está en el dispositivo
+avisa «Added “Edif Municip Hall” to Edificio Municipal Hall» con *Open* y *Undo*; si la página no está en el dispositivo
 y no baja en 8 s, «Open … once with a connection». Solo se ofrece (y se escribe) un texto que el lector leería como un
 nombre (`writableName`: uno solo, sin comas, hasta 60 caracteres, D662); el nombre de la locación misma dice «already». Si el
 título nombra varios lugares (una coma, un punto y coma, una viñeta o « · ») o es demasiado largo, no hay botón: el texto
@@ -1068,7 +1068,7 @@ punta con *Undo*), `aliasAction.test.ts` (la parte del título, el parecido que 
 `builtin.test.ts` (la fila en EN y ES, escrita con `addAliasesInDoc`). Arnés `src/dev/relaciones-motor.html`: «Puerto Norte» con `Otros nombres: Muelle
 Norte, Puerto` y la ficha de 101_027 con `Locacion Real: Puerto`.
 
-**ERSO.** La carga (20 nombres en 14 locaciones, D542) se hizo el 2026-10-09 con `addAliasesInDoc`, después del ensayo
+**FARO.** La carga (20 nombres en 14 locaciones, D542) se hizo el 2026-10-09 con `addAliasesInDoc`, después del ensayo
 en memoria y la copia de la base (D543, D544), y se verificó desde un dispositivo nuevo: la meta de D544 se cumple
 entera (faltan 0 «planeada en», 69 de 70 días con lugar, decorados como la verdad, 0 relaciones sin respaldo).
 
@@ -1181,7 +1181,7 @@ Un miembro que edita sin poder restaurar sí sube su texto, y la saca el primer 
 (0.249 o antes) que cede lo hace sin marca y esa copia no vuelve sola: por eso `min_app_version` sube a la 0.251 al
 publicar. Si nadie con permiso de restaurar vuelve a abrir la app, el texto queda en la papelera hasta que alguien la abra; si alguien la borra
 de la papelera antes, se va como cualquier página de la papelera. La locación en el título de mañana se evaluó (D631) y se hizo
-en la v0.254 (D709): medido en `mapa.json` de ERSO, 11 de los 12 días con plan dicen un solo lugar.
+en la v0.254 (D709): medido en `mapa.json` de FARO, 11 de los 12 días con plan dicen un solo lugar.
 
 **Pruebas.** `tomorrowNew.test.ts` con tres dispositivos y el servidor en memoria (C escribe y su texto llega después de la
 papelera: vuelve en C; C sube y se va: vuelve en A; C escribe antes de la última mirada: no cede y suma solo las secciones;
@@ -1362,7 +1362,7 @@ mientras se ve algo de su lista.) Debajo de la fila *Map* y arriba de *Pages*, e
 registro de lo que la persona ve (sin escenas o con un link público, no está). Un encabezado `SCENES  226` que la pliega
 entera; adentro, un renglón por episodio (`Episode 101  58`) y, al abrirlo, una fila por escena: número en la columna
 alineada del árbol y título en vivo (`sceneTitleOf`, el mismo de *Map › Scenes*). Con un solo grupo (un largo o un solo
-episodio) las escenas van directo. De fábrica, la sección abierta y los episodios cerrados (ERSO ocupa 6 renglones), y
+episodio) las escenas van directo. De fábrica, la sección abierta y los episodios cerrados (FARO ocupa 6 renglones), y
 un solo episodio abierto a la vez: abrir otro cierra el anterior, así *Pages* no queda cientos de filas más abajo. Lo
 plegado se recuerda por proyecto en el dispositivo (`localStorage` `shotdocs-scenes-nav`). Abrir una escena (desde acá,
 la lupa o un link) abre su episodio, marca su fila y la lleva a la vista (también al abrir el cajón del teléfono).
@@ -1389,7 +1389,7 @@ episodio y «N pages talk about it» (sin las índice). Debajo, los grupos, en e
 página que linkea la escena, otra página con su número o una ficha suya (una tabla de decorados con links a las fichas)
 no tenía mención. `sceneLinks` recorre una vez por foto los links de lo leído (`BlockMeta.links`) y junta, por escena,
 qué páginas la linkean y desde qué bloques; esos bloques son lugares como los que la nombran, y una página que con esos
-links pasa de 20 escenas y locaciones es índice. Una página que entra solo por un link a una ficha (`ERSO | Assets`, un
+links pasa de 20 escenas y locaciones es índice. Una página que entra solo por un link a una ficha (`FARO | Assets`, un
 decorado) no está en el mapa, que anota solo las que nombran escenas o locaciones: su título sale del árbol.
 
 Cada página es un link a la página; debajo, sus lugares: la sección de la escena («§ Escena 105_027b — Tres tomas… · 5
@@ -1397,7 +1397,7 @@ photos», con su primer renglón como extracto) o el bloque que la nombra fuera 
 105_027…») o la linkea, en el orden de la página, tres y «N more». El extracto se centra donde el lector de relaciones
 (`scan`) encontró la escena o su link, nunca en el número de otra escena del mismo renglón. En una tabla (una ficha), el
 extracto es la fila que la nombra
-como «rótulo: valor» («Shot Name: ERSO_101_074_010»), no la tabla entera. Un lugar lleva al bloque exacto con la sección
+como «rótulo: valor» («Shot Name: FARO_101_074_010»), no la tabla entera. Un lugar lleva al bloque exacto con la sección
 resaltada (`goToPlace`, como la cabecera viva).
 
 **Map › Scenes** suma la columna *Pages*: «N pages» (`scenePageCount`, sin leer texto, con los links de `sceneLinks`)
@@ -1408,7 +1408,7 @@ columna muestra «Reading…» hasta tener más que la escena misma (D402). Un i
 it», «No other page you can see names it» y, para un número que no está en su registro, «isn’t in the pages you can
 see», nunca «no existe» (D401); el dueño lee «isn’t a scene of this project».
 
-**Medido con ERSO** (920 páginas, 226 escenas en 5 episodios, build local, PC de escritorio, Chromium): la sección
+**Medido con FARO** (920 páginas, 226 escenas en 5 episodios, build local, PC de escritorio, Chromium): la sección
 aparece a los 0,2 s de abrir el proyecto con el caché (1,9 s la primera vez en un perfil nuevo, con las 226); abrir el
 episodio 101 (58 escenas), 30–130 ms; abrir una escena, 0,4 s la primera vez (baja la parte del mapa) y la lista
 completa con el índice al día, 1,1 s; *Map › Scenes* con las 226 filas y sus «N pages», 70–130 ms; desplegar una, 50–110
@@ -1435,7 +1435,7 @@ está apagado (la ventana se lleva la lista de ese momento). Pruebas: `exportPag
 **El link a una escena (v0.317, D837).** Al lado de *Export…*, *Copy link* copia la dirección de la escena con el
 proyecto y el workspace (`/map/scenes?project=<id>&scene=<código>&w=<clave>`), que la abre en ese proyecto en cualquier
 dispositivo. La misma dirección acepta el proyecto por su nombre o su primera palabra: así abre PipeSync una escena desde
-la tarjeta de un plano. Si la escena no está, el aviso nombra el proyecto («105_999 isn’t a scene of ERSO | Serie»).
+la tarjeta de un plano. Si la escena no está, el aviso nombra el proyecto («105_999 isn’t a scene of FARO | Serie»).
 Detalle, casos y pruebas: `Doc_Link_Escena.md`.
 
 ## 22. *Overview* en la barra lateral: el mapa con sus partes adentro (v0.269, D772)

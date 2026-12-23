@@ -53,8 +53,8 @@ describe('mover no cambia el tipo', () => {
   it('un decorado de la carpeta Decorados que entra en su locación sigue siendo decorado (la marca se escribe antes)', async () => {
     const { d, built } = await setup();
     expect(entity(d, built.ids.set_int)).toBeUndefined();
-    await d.tree.move(built.ids.set_int, built.ids.arenera);
-    expect(d.tree.get(built.ids.set_int)?.parent_id).toBe(built.ids.arenera);
+    await d.tree.move(built.ids.set_int, built.ids.alameda);
+    expect(d.tree.get(built.ids.set_int)?.parent_id).toBe(built.ids.alameda);
     expect(entity(d, built.ids.set_int)).toEqual({ kind: 'set' });
     expect(kindReader(d.tree).kindOf(built.ids.set_int)).toMatchObject({ kind: 'set', source: 'page' });
     // Sin la marca de antes, adentro de la locación habría quedado como parte de ella (un scouting).
@@ -63,18 +63,18 @@ describe('mover no cambia el tipo', () => {
   it('sin el aviso de antes (como estaba), el decorado quedaba como parte de la locación', async () => {
     const { d, built } = await setup();
     d.tree.onBeforeMove = undefined;
-    await d.tree.move(built.ids.set_int, built.ids.arenera);
+    await d.tree.move(built.ids.set_int, built.ids.alameda);
     expect(entity(d, built.ids.set_int)).toBeUndefined();
-    expect(kindReader(d.tree).kindOf(built.ids.set_int)).toMatchObject({ kind: 'part', of: built.ids.arenera });
+    expect(kindReader(d.tree).kindOf(built.ids.set_int)).toMatchObject({ kind: 'part', of: built.ids.alameda });
   });
 
   it('una escena o una locación sin marca que entra en otra entidad sigue siendo lo que era; sacarla de su carpeta, también', async () => {
     const { d, built } = await setup();
-    await d.tree.move(built.ids.s008, built.ids.cenade);
+    await d.tree.move(built.ids.s008, built.ids.cempro);
     expect(entity(d, built.ids.s008)).toEqual({ kind: 'scene', code: '104_008' });
     expect(kindReader(d.tree).kindOf(built.ids.s008)).toMatchObject({ kind: 'scene', code: '104_008' });
-    await d.tree.move(built.ids.arenera, built.ids.s009);
-    expect(entity(d, built.ids.arenera)).toEqual({ kind: 'location' });
+    await d.tree.move(built.ids.alameda, built.ids.s009);
+    expect(entity(d, built.ids.alameda)).toEqual({ kind: 'location' });
     // Un episodio entero que sale del desglose: sus escenas quedan marcadas con su número.
     await d.tree.move(built.ids.ep5, null);
     expect(entity(d, built.ids.s027)).toEqual({ kind: 'scene', code: '105_027' });
@@ -96,7 +96,7 @@ describe('mover no cambia el tipo', () => {
     const { d, built } = await setup();
     // Importada (id reservado: sin marca) al primer nivel del desglose, donde se lee como escena.
     const id = crypto.randomUUID();
-    await d.tree.create(built.ids.desglose, 'PRUEBA_105_027_040 Ambulancia', built.projectId, { id });
+    await d.tree.create(built.ids.desglose, 'PRUEBA_105_027_040 Furgoneta', built.projectId, { id });
     expect(kindReader(d.tree).kindOf(id)).toMatchObject({ kind: 'scene', source: 'folder' });
     await d.tree.move(id, built.ids.s027);
     expect(entity(d, id)).toBeUndefined();
@@ -115,8 +115,8 @@ describe('mover no cambia el tipo', () => {
     d.tree.onBeforeMove = async () => {
       throw new Error('falla a propósito');
     };
-    await d.tree.move(built.ids.set_int, built.ids.arenera);
-    expect(d.tree.get(built.ids.set_int)?.parent_id).toBe(built.ids.arenera);
+    await d.tree.move(built.ids.set_int, built.ids.alameda);
+    expect(d.tree.get(built.ids.set_int)?.parent_id).toBe(built.ids.alameda);
   });
 });
 
@@ -127,17 +127,17 @@ describe('un decorado adentro de una locación se filma ahí', () => {
     const cabina = await d.tree.create(built.ids.decorados, 'Camioneta | Cabina INT', built.projectId);
     let s = await src();
     expect(setLive(s, cabina).locs).toEqual([]);
-    await d.tree.move(cabina, built.ids.cenade);
-    await d.tree.move(built.ids.set_int, built.ids.arenera);
+    await d.tree.move(cabina, built.ids.cempro);
+    await d.tree.move(built.ids.set_int, built.ids.alameda);
     s = await src();
-    expect(setLive(s, cabina).locs).toEqual([{ name: 'CENADE', pageId: built.ids.cenade }]);
+    expect(setLive(s, cabina).locs).toEqual([{ name: 'CEMPRO', pageId: built.ids.cempro }]);
     // Con su campo, la misma locación no se repite.
-    expect(setLive(s, built.ids.set_int).locs).toEqual([{ name: 'La Arenera (estudio)', pageId: built.ids.arenera }]);
-    const cenade = locationLive(s, 'CENADE');
-    expect(cenade.sets.map((x) => x.pageId)).toEqual(expect.arrayContaining([cabina, built.ids.set_ext, built.ids.set_auto]));
-    expect(cenade.scouts.map((x) => x.pageId)).not.toContain(cabina);
-    expect(cenade.also.map((x) => x.pageId)).not.toContain(cabina);
-    expect(locationLive(s, 'La Arenera (estudio)').sets.map((x) => x.pageId)).toContain(built.ids.set_int);
+    expect(setLive(s, built.ids.set_int).locs).toEqual([{ name: 'La Alameda (estudio)', pageId: built.ids.alameda }]);
+    const cempro = locationLive(s, 'CEMPRO');
+    expect(cempro.sets.map((x) => x.pageId)).toEqual(expect.arrayContaining([cabina, built.ids.set_ext, built.ids.set_auto]));
+    expect(cempro.scouts.map((x) => x.pageId)).not.toContain(cabina);
+    expect(cempro.also.map((x) => x.pageId)).not.toContain(cabina);
+    expect(locationLive(s, 'La Alameda (estudio)').sets.map((x) => x.pageId)).toContain(built.ids.set_int);
     // Lo de las escenas no cambia: 105_027 sigue con su decorado por el link de sus fichas.
     expect(sceneLive(s, '105_027').sets.map((x) => x.pageId)).toContain(built.ids.set_int);
   });
@@ -158,23 +158,23 @@ describe('New set: el decorado se crea adentro de su locación', () => {
     await d.engine.syncNow();
     let current = (await src()).snap;
     const deps = createDepsFrom(d, { projectId: built.projectId, lang: 'es', perms: () => owner, snap: () => current });
-    expect(createGuard(deps.context(), { kind: 'set', name: 'Banquina | Noche', in: built.ids.cenade })).toEqual({ ok: true, parentId: built.ids.cenade, title: 'Banquina | Noche' });
-    const res = await createEntity(deps, { kind: 'set', name: 'Banquina | Noche', in: built.ids.cenade });
-    expect(res).toMatchObject({ ok: true, parentId: built.ids.cenade });
+    expect(createGuard(deps.context(), { kind: 'set', name: 'Banquina | Noche', in: built.ids.cempro })).toEqual({ ok: true, parentId: built.ids.cempro, title: 'Banquina | Noche' });
+    const res = await createEntity(deps, { kind: 'set', name: 'Banquina | Noche', in: built.ids.cempro });
+    expect(res).toMatchObject({ ok: true, parentId: built.ids.cempro });
     if (!res.ok) return;
-    expect(d.tree.get(res.pageId)?.parent_id).toBe(built.ids.cenade);
+    expect(d.tree.get(res.pageId)?.parent_id).toBe(built.ids.cempro);
     expect(entity(d, res.pageId)).toEqual({ kind: 'set' });
     const s = await src();
     current = s.snap;
-    expect(setLive(s, res.pageId).locs).toEqual([{ name: 'CENADE', pageId: built.ids.cenade }]);
-    expect(locationLive(s, 'CENADE').sets.map((x) => x.pageId)).toContain(res.pageId);
+    expect(setLive(s, res.pageId).locs).toEqual([{ name: 'CEMPRO', pageId: built.ids.cempro }]);
+    expect(locationLive(s, 'CEMPRO').sets.map((x) => x.pageId)).toContain(res.pageId);
     // Otra vez el mismo nombre, en otra locación: ya existe.
-    expect(createGuard(deps.context(), { kind: 'set', name: 'banquina | noche', in: built.ids.arenera })).toMatchObject({ ok: false, reason: 'exists', pageId: res.pageId });
+    expect(createGuard(deps.context(), { kind: 'set', name: 'banquina | noche', in: built.ids.alameda })).toMatchObject({ ok: false, reason: 'exists', pageId: res.pageId });
   });
 
   it('sin lugar elegido, un decorado nuevo va a la carpeta Decorados aunque una locación tenga más; sin carpeta, no hay dónde', async () => {
     const { d, built, src } = await setup();
-    for (const t of ['A | Uno', 'B | Dos', 'C | Tres', 'D | Cuatro']) await d.tree.create(built.ids.cenade, t, built.projectId).then((id) => d.tree.setSetting(id, 'entity', { kind: 'set' }));
+    for (const t of ['A | Uno', 'B | Dos', 'C | Tres', 'D | Cuatro']) await d.tree.create(built.ids.cempro, t, built.projectId).then((id) => d.tree.setSetting(id, 'entity', { kind: 'set' }));
     const ctx = async () => ({ tree: d.tree, perms: owner, snap: (await src()).snap, sync: d.engine.getStatus(), projectId: built.projectId });
     expect(createGuard(await ctx(), { kind: 'set', name: 'Quirófano' })).toMatchObject({ ok: true, parentId: built.ids.decorados });
     // Sin la carpeta (sus decorados, sin marca, dejan de serlo), solo quedan los de adentro de la locación: no cuentan.
@@ -186,22 +186,22 @@ describe('New set: el decorado se crea adentro de su locación', () => {
 describe('la locación dice qué escenas van ahí (campo Escenas)', () => {
   it('cuentan como planeadas ahí en las dos cabeceras; el texto suelto no', async () => {
     const { d, built, src } = await setup();
-    await writeBlocks(d, built.ids.cenade, [
+    await writeBlocks(d, built.ids.cempro, [
       { p: 'Acceso por la autopista. Contacto en la guardia.' },
       { p: 'Escenas: 105_029, 104_009' },
       { p: 'Quizás también la 105_027 si sobra tiempo.' },
     ]);
     const s = await src();
-    const cenade = locationLive(s, 'CENADE');
-    expect(cenade.planned.map((x) => x.code)).toEqual(expect.arrayContaining(['105_029', '104_009']));
-    expect(cenade.planned.map((x) => x.code)).not.toContain('105_027');
-    expect(sceneLive(s, '105_029').plannedAt.map((x) => [x.title, x.pageId])).toContainEqual(['CENADE', built.ids.cenade]);
-    expect(sceneLive(s, '104_009').plannedAt.map((x) => x.title)).toContain('CENADE');
+    const cempro = locationLive(s, 'CEMPRO');
+    expect(cempro.planned.map((x) => x.code)).toEqual(expect.arrayContaining(['105_029', '104_009']));
+    expect(cempro.planned.map((x) => x.code)).not.toContain('105_027');
+    expect(sceneLive(s, '105_029').plannedAt.map((x) => [x.title, x.pageId])).toContainEqual(['CEMPRO', built.ids.cempro]);
+    expect(sceneLive(s, '104_009').plannedAt.map((x) => x.title)).toContain('CEMPRO');
     // La locación que la nombra en su campo ya está en su renglón: no se repite en *Other*.
-    expect(sceneLive(s, '105_029').also.map((x) => x.pageId)).not.toContain(built.ids.cenade);
+    expect(sceneLive(s, '105_029').also.map((x) => x.pageId)).not.toContain(built.ids.cempro);
     // 105_027 está solo en el texto suelto: sigue en *Other*, no planeada ahí por eso.
-    expect(sceneLive(s, '105_027').also.map((x) => x.pageId)).toContain(built.ids.cenade);
-    expect(sceneLive(s, '105_027').plannedAt.map((x) => x.pageId)).not.toContain(built.ids.cenade);
+    expect(sceneLive(s, '105_027').also.map((x) => x.pageId)).toContain(built.ids.cempro);
+    expect(sceneLive(s, '105_027').plannedAt.map((x) => x.pageId)).not.toContain(built.ids.cempro);
   });
 
   it('en un largo, los números pelados («027, 31b») y los links a la escena; un número que no existe no cuenta', async () => {
@@ -215,7 +215,7 @@ describe('la locación dice qué escenas van ahí (campo Escenas)', () => {
     const s040 = await d.tree.create(escenas, '040 | La ruta', projectId);
     const locs = await d.tree.create(null, '1.2 | Locaciones', projectId);
     await d.tree.setSetting(locs, 'holds', 'location');
-    const plaza = await d.tree.create(locs, 'Plaza de Mayo', projectId);
+    const plaza = await d.tree.create(locs, 'Plaza de Abril', projectId);
     // `1027` (la forma de la post, v0.319) no es nada en un largo: no hay episodio para la cifra.
     await writeBlocks(d, plaza, [{ table: [['Otros nombres', 'Plaza'], ['Escenas', '027, 31b, 1027 y 099']] }, { h: 2, text: 'Scenes' }, { p: [{ link: s040, text: '040 | La ruta' }] }]);
     const index = new ProjectIndex(d.tree, d.docs);
@@ -224,7 +224,7 @@ describe('la locación dice qué escenas van ahí (campo Escenas)', () => {
     await relations.update(projectId);
     const snap = relations.snapshot(projectId)!;
     const s: LiveSource = { snap, title: (id) => d.tree.get(id)?.title, content: (id) => index.content(id) };
-    expect(locationLive(s, 'Plaza de Mayo').planned.map((x) => [x.code, x.pageId])).toEqual([
+    expect(locationLive(s, 'Plaza de Abril').planned.map((x) => [x.code, x.pageId])).toEqual([
       ['027', s027],
       ['031', s031],
       ['040', s040],
@@ -243,7 +243,7 @@ describe('la locación dice qué escenas van ahí (campo Escenas)', () => {
     const s015 = await d.tree.create(ep, '1015 | La ruta', projectId);
     const locs = await d.tree.create(null, '1.2 | Locaciones', projectId);
     await d.tree.setSetting(locs, 'holds', 'location');
-    const plaza = await d.tree.create(locs, 'Plaza de Mayo', projectId);
+    const plaza = await d.tree.create(locs, 'Plaza de Abril', projectId);
     await writeBlocks(d, plaza, [{ table: [['Escenas', '1013, 101_014 y 1015b, 1099']] }]);
     const index = new ProjectIndex(d.tree, d.docs);
     const relations = new RelationIndex(d.tree, index);
@@ -251,7 +251,7 @@ describe('la locación dice qué escenas van ahí (campo Escenas)', () => {
     await relations.update(projectId);
     const snap = relations.snapshot(projectId)!;
     const s: LiveSource = { snap, title: (id) => d.tree.get(id)?.title, content: (id) => index.content(id) };
-    expect(locationLive(s, 'Plaza de Mayo').planned.map((x) => [x.code, x.pageId])).toEqual([
+    expect(locationLive(s, 'Plaza de Abril').planned.map((x) => [x.code, x.pageId])).toEqual([
       ['101_013', s013],
       ['101_014', s014],
       ['101_015', s015],

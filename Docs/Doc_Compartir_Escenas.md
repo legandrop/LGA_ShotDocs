@@ -427,7 +427,7 @@ enteran y deciden si le dan acceso y a qué.** Hay NDA: nadie sin acceso puede s
   comparable** (`projectTextKey`: la regla exacta de `private.project_text_key`, letra por letra, que usa también el
   servidor en memoria; una prueba lee la migración y compara); y la escena como vino, sin espacios de más. Quien ve una
   parte del proyecto pide con el **id** solo si el link lo nombra sin dudas (trae su id o su nombre entero, o no trae
-  proyecto); si acá coincidió solo por la primera palabra («ERSO» con «ERSO | Serie» a la vista), va **el texto del link**
+  proyecto); si acá coincidió solo por la primera palabra («FARO» con «FARO | Serie» a la vista), va **el texto del link**
   (`sceneRequestProject` en `src/ui/project.ts`): puede nombrar otro proyecto, uno que la persona no ve, y la base lo
   resuelve entre los de quien decide.
 - **Sin cuenta:** el login de siempre. Con el código, la pestaña sigue en el link; el link del correo ahora también vuelve
@@ -457,7 +457,7 @@ enteran y deciden si le dan acceso y a qué.** Hay NDA: nadie sin acceso puede s
   los proyectos que quien mira puede compartir** (`can_share` dentro de `scene_request_projects`, **antes** de comparar
   el nombre entero): un id, si el proyecto existe, no está borrado y lo puede compartir; un texto, entre los suyos sin
   borrar, por el nombre entero o, si ninguno de los suyos se llama así, por la primera palabra (como `projectMatches`).
-  Si el filtro fuera después, «erso» no le llegaría a un admin que comparte «ERSO | Serie» porque existe otro «Érso» que
+  Si el filtro fuera después, «faro» no le llegaría a un admin que comparte «FARO | Serie» porque existe otro «Fáro» que
   no ve, y eso le diría que existe (oráculo, auditoría de B-2). Una fila por proyecto (un texto que nombra dos da dos
   filas, y decidir una cierra las dos). De cada persona, solo sus 20 pendientes más nuevos (`row_number()` por persona,
   antes de resolver el proyecto): el tope de abiertos vive acá, en lo que quien pide no ve. No muestra el pedido de quien ya ve ese proyecto entero, el de alguien sacado,
@@ -507,7 +507,7 @@ enteran y deciden si le dan acceso y a qué.** Hay NDA: nadie sin acceso puede s
   nombra dos, quién la ve y quién no, quien ve el proyecto entero, sacado, 30 días); decidir (`clean_off`, quién no puede,
   un proyecto que no es del pedido, las reglas de la página de `set_page_shares`, dar una vez, nunca baja, «mor» desde
   uno, sacado, rechazar y el `void` del día). Después de la auditoría: la lista y decidir resuelven solo entre los
-  proyectos de quien mira (con EX vivo, para `a` «erso» es PR y lo decide desde PR), el texto del link y `exact` en la
+  proyectos de quien mira (con EX vivo, para `a` «faro» es PR y lo decide desde PR), el texto del link y `exact` en la
   lista, decidir uno propio, y el borrado de lo viejo al pedir; los chequeos de «no está en la
   lista» exigen una lista (un `error:…` ya no pasa por vacía). Corrió contra la base real en una transacción que se deshace
   en cada vuelta de auditoría (tres) y dio `ok`. Después
@@ -751,7 +751,7 @@ El dueño ve todo lo que se armó debajo de cada vendor y lo puede sacar. Lega a
   (candado, uno mismo, un artista, invitar y sacar), *Share scenes with artists* (solo las del vendor, un artista con
   una escena y un correo) con el tope de nivel, y lo que ve y hace el proyecto con los artistas.
 - Con clics, en el arnés (`src/dev/barra-lateral.html?compartir` y `?equipo`): el ⋯ de Vera, las dos ventanas, sacarle a
-  DNEG una escena que tiene una artista, borrar un artista y sacarle un correo; en escritorio, a ancho mediano y en el
+  DUNA una escena que tiene una artista, borrar un artista y sacarle un correo; en escritorio, a ancho mediano y en el
   teléfono.
 
 ### 12.6 Lo que queda
@@ -780,7 +780,7 @@ importación arma el borrador de la ventana y *Save* lo manda con `save_scene_ve
 - **En el dispositivo, sin librería.** Un .xlsx es un zip de XML: se leen del archivo solo el final (el directorio
   central) y las partes que hacen falta (`workbook.xml`, sus relaciones, `sharedStrings.xml` y las hojas), con
   `Blob.slice`, y se descomprimen con `DecompressionStream('deflate-raw')`. Las imágenes nunca se leen: la planilla de
-  ERSO pesa 323 MB por las miniaturas de cada plano y se lee en 0,3 s. Las hojas ocultas no se ofrecen. Un CSV (hasta
+  FARO pesa 323 MB por las miniaturas de cada plano y se lee en 0,3 s. Las hojas ocultas no se ofrecen. Un CSV (hasta
   50 MB) se parte con comillas y el separador que más aparece en el primer renglón. Un .xls viejo, un .numbers o un zip
   roto dan «guardalo como .xlsx o .csv»; ZIP64 (más de 4 GB) no se lee.
 - **El encabezado** se busca en las primeras 40 filas: la que tiene una columna de shot (`SHOTNAME`, `Shot name`,
@@ -789,9 +789,9 @@ importación arma el borrador de la ventana y *Save* lo manda con `save_scene_ve
 
 ### 13.2 De cada plano, la escena y sus vendors
 
-- **La escena sale del shot name**: `<prefijo>_<escena>_<plano>` (`ERSO_1016_0300` → 1016, `ERSO_1033A_0100` → 1033A,
+- **La escena sale del shot name**: `<prefijo>_<escena>_<plano>` (`FARO_1016_0300` → 1016, `FARO_1033A_0100` → 1033A,
   `PROY_074_010` → 074). Se cruza con la clave de cada escena del proyecto en la misma forma (`101_016A` → 1016A). La
-  columna ESC de una planilla no se usa: en la de ERSO, 533 filas no coinciden (`1001.0`, `101.0` por 1001).
+  columna ESC de una planilla no se usa: en la de FARO, 533 filas no coinciden (`1001.0`, `101.0` por 1001).
 - **Dos episodios que terminan igual** (101_016 y 201_016 dan los dos 1016): la clave queda sin escena y el plano va a
   «No se pudo saber cuál», como hace el resto de la app (`episodeOfDigit`): no se adivina. Un episodio sin una sola
   cifra de post (110) no tiene clave.
@@ -810,12 +810,12 @@ importación arma el borrador de la ventana y *Save* lo manda con `save_scene_ve
    exacto, uno con dos vendors, uno resuelto por la letra, uno sin página). *Next* pide que la columna de shot tenga al
    menos la mitad de shot names y que haya algún vendor.
 2. **Vendors**: cada nombre de la planilla, con cuántos planos y escenas, se une a un vendor del proyecto, se crea (código
-   propuesto: `Wanka` → WAN, `Boat` → BOAT, `Many-Worlds` → MW, `Net-Fx` → NFX; el primer color libre de la paleta de
+   propuesto: `Valle` → VAL, `Lago` → LAGO, `Dos-Lunas` → DL, `Sur-Fx` → SFX; el primer color libre de la paleta de
    proyectos), se une a otro nombre de la planilla o se omite. Se propone unir a un vendor del proyecto que se escribe igual
    o a una letra (`similarNames`), y si no, a otro nombre más usado (o, empatados, el primero) que se escribe casi igual.
    Todo lo que no es el mismo nombre o código (`sameVendor`) lleva «sugerido», también un vendor del proyecto parecido
-   (`Wanko` → *Wanka*), y la marca sigue al volver al paso. Una unión va siempre al nombre final, nunca en cadena. El código
-   propuesto no repite el de otro vendor (`WAN` → `WAN2`). Cambiar la columna del plano o de la letra no borra lo elegido;
+   (`Valla` → *Valle*), y la marca sigue al volver al paso. Una unión va siempre al nombre final, nunca en cadena. El código
+   propuesto no repite el de otro vendor (`VAL` → `VAL2`). Cambiar la columna del plano o de la letra no borra lo elegido;
    la de vendor, sí. Cada vendor nuevo necesita nombre.
 3. **Revisar**: cuatro números que filtran la lista (lo que se suma, lo que cambia de vendor, lo resuelto por la letra,
    lo que no tiene página) y el detalle: se suman (por vendor); cambian de vendor (la escena está en un vendor que la
@@ -840,7 +840,7 @@ guardar. Escape cierra solo la importación.
 - `shareScenes.test.tsx`, «importar desde una planilla»: de punta a punta contra el servidor en memoria (une, crea,
   reemplaza solo lo confirmado, nada se guarda hasta *Save*); e «importar sin poder editar»: la escena sin marca va a «No se
   pueden asignar», y Escape cierra solo la importación.
-- Contra la planilla real de ERSO, a mano: 19 hojas visibles, `BREAKDOWN_SHOTS` elegida sola, 839 planos, 124
+- Contra la planilla real de FARO, a mano: 19 hojas visibles, `BREAKDOWN_SHOTS` elegida sola, 839 planos, 124
   asignaciones en 99 escenas, 1016 y 1038 por la letra, 27 escenas sin página.
 
 ### 13.5 Lo que queda
@@ -848,12 +848,12 @@ guardar. Escape cierra solo la importación.
 - **Sin paso en los recorridos**: hace falta una planilla de planos y la base 31; la ayuda (*Import vendors from a
   spreadsheet*) lo explica.
 - No recuerda los nombres unidos de una importación a la otra: los vuelve a proponer por la escritura. Si un nombre no se
-  parece (por ejemplo «NFX» para *Net-Fx* sin código NFX), hay que unirlo a mano.
+  parece (por ejemplo «SFX» para *Sur-Fx* sin código SFX), hay que unirlo a mano.
 - No crea páginas de escenas para las que no tienen: se listan y se importan de nuevo cuando existan.
 
 ## 14. Lo relacionado con las escenas de un vendor y las secciones (D857)
 
-Pedido de Lega (2026-12-21), al compartirle VLLF a una persona como vendor: veía en *Pages* una lista plana de escenas.
+Pedido de Lega (2026-12-21), al compartirle DEMO a una persona como vendor: veía en *Pages* una lista plana de escenas.
 «Debería tener solo acceso a los reportes que tienen que ver con los shots asignados a ese vendor. Las jornadas que
 incluyen a esos shots. Lo mismo con preproducción, lo mismo con scouting, lo mismo con pruebas. Si en pruebas no tienen
 nada asignado, no se mostrará esa sección para no mostrar una sección vacía, pero sí tiene que ver todas las secciones
@@ -1074,14 +1074,14 @@ cargados y N mayor que cero. Al guardar, publica las relaciones sin esperar los 
   la prueba cae); y la pausa de una hora. En `sidebarSections.test.tsx`: una página relacionada con algo adentro que el
   vendor no ve no tiene triángulo ni «+».
 - `src/relations/sceneLinks.test.ts`: cada mutante hace fallar su caso; la huella; `related` en la lista de vendors; lo
-  que ve un vendor en un proyecto con la forma de VLLF (cada sección con lo suyo, ninguna vacía, ni una hermana ni el
+  que ve un vendor en un proyecto con la forma de DEMO (cada sección con lo suyo, ninguna vacía, ni una hermana ni el
   contenido de una carpeta); sacar la escena o borrar el vendor; un artista; el Panorama del vendor; el árbol con
   secciones (no se escriben, se guardan sin red, se reemplazan enteras, gana la página real, base anterior); y el
   publicador (índice a medias, sin cambios, solo lo que cambió, lo descartado, también al recargar, la seguridad, la escena que dejó de serlo,
   cuándo no corre, quién publica, las tandas).
 - `src/ui/sidebarSections.test.tsx`: la barra de un vendor (las secciones a la vista y en orden, ninguna vacía; una
   sección no se abre ni ofrece acciones; el breadcrumb sin link; la dirección de una sección no abre nada).
-- A mano, con clics, en el arnés sin red (`src/dev/barra-lateral.html?vendor`): un proyecto con la forma de VLLF y un
+- A mano, con clics, en el arnés sin red (`src/dev/barra-lateral.html?vendor`): un proyecto con la forma de DEMO y un
   vendor con tres escenas, en escritorio y en teléfono.
 
 ### 14.5 Lo que queda

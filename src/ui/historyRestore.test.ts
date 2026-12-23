@@ -58,7 +58,7 @@ describe('restaurar por el editor', () => {
     const rec = recorder(doc);
     ed.replaceBlocks(ed.document, [
       { type: 'heading', content: 'Escena 64' },
-      { type: 'paragraph', content: 'Ramón suelta los cubiertos.' },
+      { type: 'paragraph', content: 'Tomás suelta los cuadernos.' },
       { type: 'paragraph', content: 'Plano general de la mesa.' },
       { type: 'bulletListItem', content: 'Clean plate' },
       { type: 'paragraph', content: [{ type: 'text', text: 'Fotos ', styles: {} }, photo('uno'), photo('dos')] } as unknown as PartialBlock,
@@ -72,7 +72,7 @@ describe('restaurar por el editor', () => {
     const idsV = ids(v);
     // Cambios después de la versión: escribir, borrar un bloque, cambiar un tipo, agregar.
     const blocks = ed.document;
-    ed.updateBlock(blocks[1], { content: 'Ramón suelta los cubiertos y se levanta.' });
+    ed.updateBlock(blocks[1], { content: 'Tomás suelta los cuadernos y se levanta.' });
     ed.removeBlocks([blocks[2]]);
     ed.updateBlock(blocks[3], { type: 'paragraph' });
     ed.insertBlocks([{ type: 'paragraph', content: 'Agregado después.' }], blocks[5], 'after');

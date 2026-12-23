@@ -62,7 +62,7 @@ export interface DayRef {
   date: string | null;
   /** La primera locación que nombra el título del día, si nombra una. */
   loc: string | null;
-  /** Todas las locaciones que nombra el título («CENADE + La Arenera»), en el orden del título. */
+  /** Todas las locaciones que nombra el título («CEMPRO + La Alameda»), en el orden del título. */
   locs: string[];
 }
 
@@ -178,7 +178,7 @@ export interface LocationDay {
   day: DayRef;
   /** Escenas con sección en ese día. */
   scenes: { code: string; pageId: string | null }[];
-  /** Secciones de nivel de arriba sin número de escena, con fotos («Plates ambulancia»). */
+  /** Secciones de nivel de arriba sin número de escena, con fotos («Plates furgoneta»). */
   unresolved: Excerpt[];
   sections: Excerpt[];
   photos: PhotoRef[];
@@ -518,7 +518,7 @@ function scenesByLocation(src: LiveSource): Map<string, { name: string; pageId: 
 const labelMemo = new WeakMap<Registry, Map<string, string>>();
 
 /**
- * La locación que dice el valor entero de un campo de lugar (*Locacion Real*: «CENADE», «Lübben»), según el registro: su
+ * La locación que dice el valor entero de un campo de lugar (*Locacion Real*: «CEMPRO», «Lümmen»), según el registro: su
  * nombre, o un alias que el registro reconoce para el lugar (`locDayTitleAlias`: los de siempre más el nombre de una
  * palabra sin paréntesis que vale en el título de un día, D417; sin los genéricos como «Europa») y que no comparte otra
  * locación. Un alias de varias, ninguna (B1 de la auditoría de E3b: «Europa» no es de ninguna de las seis
@@ -1089,7 +1089,7 @@ export function locationLive(src: LiveSource, name: string): LocationLive {
  * (su campo *Locación*: un link a la locación o su nombre, con la regla de D424), sus escenas (las que lo nombran en su
  * campo *Decorado* / *Locacion Guion*, ellas o sus fichas, y las que nombra su propia página) y las demás páginas que lo
  * nombran en ese campo. Un decorado se nombra solo por campo o por link, con el valor entero igual a su título o a uno de
- * sus otros nombres (decisión 6 del plan): «Comedor» o «Auto Rubio» sueltos en un texto no lo nombran.
+ * sus otros nombres (decisión 6 del plan): «Comedor» o «Auto Nico» sueltos en un texto no lo nombran.
  */
 export interface SetRow {
   pageId: string;
@@ -1116,7 +1116,7 @@ export interface SetIndex {
   named(text: string): string | null;
 }
 
-/** Cómo se separan los otros nombres escritos en un renglón: «Ambulancia, Ambu · La ambulancia». */
+/** Cómo se separan los otros nombres escritos en un renglón: «Furgoneta, Ambu · La furgoneta». */
 const ALIAS_SPLIT = /\s*(?:\n|,|;|·)\s*/;
 
 /** Lo de `setIndex`, una vez por foto (la foto no cambia: cada revisión es otra). */
@@ -1131,7 +1131,7 @@ export function setIndex(src: LiveSource): SetIndex {
 
 /**
  * Las locaciones que dice un valor de un campo de lugar, como en D424: sus links a una locación; si no, el valor entero
- * (`locationOf`) o las locaciones que nombra enteras adentro («CENADE, Pista 2»). Lo que no es ninguna queda como texto.
+ * (`locationOf`) o las locaciones que nombra enteras adentro («CEMPRO, Pista 2»). Lo que no es ninguna queda como texto.
  */
 export function placesIn(R: Registry, f: FieldValue, locByPage: Map<string, string>): { name: string; known: boolean }[] {
   const linked = f.links.map((l) => locByPage.get(l.pageId)).filter((n): n is string => !!n);

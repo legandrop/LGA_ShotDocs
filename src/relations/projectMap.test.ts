@@ -47,16 +47,16 @@ describe('el mapa del proyecto', () => {
       ['Día 59', '2026-02-19'],
       ['Día 60', '2026-02-20'],
       ['Día 70', '2026-03-06'],
-      ['2026-03-10 | Sin reporte | La Arenera (estudio), Colegio Pradere', '2026-03-10'],
+      ['2026-03-10 | Sin reporte | La Alameda (estudio), Colegio Robledo', '2026-03-10'],
       ['Día 76', '2026-03-14'],
     ]);
     const d59 = m.days.find((x) => x.pageId === built.ids.d59)!;
-    expect(d59.locs).toEqual(['CENADE']);
+    expect(d59.locs).toEqual(['CEMPRO']);
     expect(d59.scenes).toEqual(['105_027']);
     expect(d59.sections.map((s) => [s.title, s.scenes, s.photos])).toEqual([['Escena 105_027b', ['105_027'], 5]]);
-    // «Info general» es la sección del día; «Plates ambulancia» (con fotos, sin número) va a Pending.
-    expect(d59.unnumbered.map((s) => [s.title, s.photos])).toEqual([['Plates ambulancia', 2]]);
-    expect(m.unnumbered.map((u) => [u.dayId, u.title])).toEqual([[built.ids.d59, 'Plates ambulancia']]);
+    // «Info general» es la sección del día; «Plates furgoneta» (con fotos, sin número) va a Pending.
+    expect(d59.unnumbered.map((s) => [s.title, s.photos])).toEqual([['Plates furgoneta', 2]]);
+    expect(m.unnumbered.map((u) => [u.dayId, u.title])).toEqual([[built.ids.d59, 'Plates furgoneta']]);
     // El plan del Día 60 sale de las fichas con esa fecha (no tiene página Plan).
     const d60 = m.days.find((x) => x.pageId === built.ids.d60)!;
     expect([d60.planSource, d60.planned]).toEqual(['breakdown', ['104_008', '104_009', '105_029']]);
@@ -69,16 +69,16 @@ describe('el mapa del proyecto', () => {
     devices.push(d);
     const built = await buildProject(d, fakePhoto, { days: true });
     const m = projectMap(await sourceOf(d, built.projectId));
-    expect(m.locations.map((l) => l.name)).toEqual(['CENADE', 'La Arenera (estudio)']);
-    const cenade = m.locations[0];
-    expect(cenade.pageId).toBe(built.ids.cenade);
-    expect(cenade.days).toEqual([built.ids.d58, built.ids.d59, built.ids.d60]);
-    expect(cenade.shot).toEqual(['105_027', '105_029']);
-    expect(cenade.planned).toEqual(expect.arrayContaining(['104_008', '104_009', '105_025', '105_026']));
-    expect(cenade.scouts).toEqual([built.ids.scout]);
-    const arenera = m.locations[1];
-    expect(arenera.days).toEqual([built.ids.d70, built.ids.d_sin, built.ids.d76]);
-    expect(arenera.shot).toEqual(['105_027', '105_029']);
+    expect(m.locations.map((l) => l.name)).toEqual(['CEMPRO', 'La Alameda (estudio)']);
+    const cempro = m.locations[0];
+    expect(cempro.pageId).toBe(built.ids.cempro);
+    expect(cempro.days).toEqual([built.ids.d58, built.ids.d59, built.ids.d60]);
+    expect(cempro.shot).toEqual(['105_027', '105_029']);
+    expect(cempro.planned).toEqual(expect.arrayContaining(['104_008', '104_009', '105_025', '105_026']));
+    expect(cempro.scouts).toEqual([built.ids.scout]);
+    const alameda = m.locations[1];
+    expect(alameda.days).toEqual([built.ids.d70, built.ids.d_sin, built.ids.d76]);
+    expect(alameda.shot).toEqual(['105_027', '105_029']);
   });
 
   it('escenas: dónde tienen sección (día, locación del título) y dónde las planea su desglose; nunca «no se filmó»', async () => {
@@ -88,14 +88,14 @@ describe('el mapa del proyecto', () => {
     const m = projectMap(await sourceOf(d, built.projectId));
     const s027 = m.scenes.find((s) => s.code === '105_027')!;
     expect(s027.pageId).toBe(built.ids.s027);
-    expect(s027.title).toBe('La ambulancia empieza a zigzaguear');
+    expect(s027.title).toBe('La furgoneta empieza a zigzaguear');
     expect(s027.episode).toBe('105');
     expect(s027.shot.map((x) => [x.label, x.locs, x.sections.map((y) => y.title)])).toEqual([
-      ['Día 59', ['CENADE'], ['Escena 105_027b']],
-      ['Día 70', ['La Arenera (estudio)'], ['Escena 105_027A + 029B']],
-      ['Día 76', ['La Arenera (estudio)'], ['Escena 5-27', 'Escena 5-27A']],
+      ['Día 59', ['CEMPRO'], ['Escena 105_027b']],
+      ['Día 70', ['La Alameda (estudio)'], ['Escena 105_027A + 029B']],
+      ['Día 76', ['La Alameda (estudio)'], ['Escena 5-27', 'Escena 5-27A']],
     ]);
-    expect(s027.plannedAt).toEqual(expect.arrayContaining(['La Arenera (estudio)', 'CENADE']));
+    expect(s027.plannedAt).toEqual(expect.arrayContaining(['La Alameda (estudio)', 'CEMPRO']));
     expect(s027.cards.length).toBe(3);
     // Las escenas van por código; 105_026 no tiene sección en ningún reporte.
     expect(m.scenes.map((s) => s.code)).toEqual(['104_008', '104_009', '105_025', '105_026', '105_027', '105_029']);
@@ -137,13 +137,13 @@ describe('el mapa del proyecto', () => {
     expect(pendingSummary(src)).toEqual({ pending: 0, duplicates: 0, unnumbered: 1, plans: 0, total: 1 });
     const s = j.scenes.find((x: { code: string }) => x.code === '105_027');
     expect(Object.keys(s)).toEqual(['code', 'page', 'title', 'episode', 'plannedAt', 'shot', 'plannedDays', 'cards', 'mentions']);
-    expect(s.shot[0]).toMatchObject({ day: built.ids.d59, date: '2026-02-19', locations: ['CENADE'] });
+    expect(s.shot[0]).toMatchObject({ day: built.ids.d59, date: '2026-02-19', locations: ['CEMPRO'] });
     expect(Object.keys(s.shot[0].sections[0])).toEqual(['block', 'end', 'title', 'photos']);
     const scoutMention = s.mentions.find((x: { page: string }) => x.page === built.ids.scout);
     expect(scoutMention).toMatchObject({ stage: 'scouting', via: ['heading'] });
-    expect(scoutMention.sections[0].title).toBe('(5027b) Ambulancia vuelca');
+    expect(scoutMention.sections[0].title).toBe('(5027b) Furgoneta vuelca');
     expect(j.pageUrl).toBe('https://app.test/p/{id}');
-    expect(j.pages[built.ids.d59]).toEqual({ title: '2026-02-19 | Día 59 | CENADE', kind: 'day', stage: 'shoot' });
+    expect(j.pages[built.ids.d59]).toEqual({ title: '2026-02-19 | Día 59 | CEMPRO', kind: 'day', stage: 'shoot' });
     expect(j.pages[built.ids.scout].kind).toBe('part');
     // Cada id que nombra el mapa tiene su página en `pages`.
     const ids = new Set<string>();
@@ -159,20 +159,20 @@ describe('el mapa del proyecto', () => {
     expect(text).toContain('6 scenes · 2 locations · 6 shoot days.');
     expect(text).toContain('To resolve: 1 report section with photos and no scene number.');
     // La fecha no se repite cuando el título ya empieza con ella (O7).
-    expect(text).toContain('\n- 2026-02-19 | Día 59 | CENADE: CENADE');
+    expect(text).toContain('\n- 2026-02-19 | Día 59 | CEMPRO: CEMPRO');
     expect(text).not.toContain('2026-02-19 2026-02-19');
-    expect(text).toContain('days: Día 70 (2026-03-06), 2026-03-10 | Sin reporte | La Arenera (estudio), Colegio Pradere, Día 76 (2026-03-14)');
+    expect(text).toContain('days: Día 70 (2026-03-06), 2026-03-10 | Sin reporte | La Alameda (estudio), Colegio Robledo, Día 76 (2026-03-14)');
     expect(text).not.toMatch(/1 days/);
-    expect(text).toContain('- CENADE: 6 scenes · 3 days');
+    expect(text).toContain('- CEMPRO: 6 scenes · 3 days');
     // Los códigos como se muestran (la forma de la post, v0.319); el JSON sigue con los internos.
-    expect(text).toContain('5027 La ambulancia empieza a zigzaguear: planned at');
-    expect(text).toContain('shot Día 59 at CENADE (§ Escena 105_027b)');
-    expect(text).toContain('5026 El fugitivo cruza la ruta: planned at CENADE · no report section');
+    expect(text).toContain('5027 La furgoneta empieza a zigzaguear: planned at');
+    expect(text).toContain('shot Día 59 at CEMPRO (§ Escena 105_027b)');
+    expect(text).toContain('5026 El fugitivo cruza la ruta: planned at CEMPRO · no report section');
     expect(text).not.toContain(built.ids.d59);
   });
 
   it('el lugar que dice el título de un día además de la fecha y el número', () => {
-    expect(titlePlace({ title: '2025-11-05 | Día 05 | Frente Ruso Villarino', label: 'Día 05', date: '2025-11-05' })).toBe('Frente Ruso Villarino');
+    expect(titlePlace({ title: '2025-11-05 | Día 05 | Frente Este Robles', label: 'Día 05', date: '2025-11-05' })).toBe('Frente Este Robles');
     expect(titlePlace({ title: '2026-03-15 | Sin reporte | X', label: '2026-03-15 | Sin reporte | X', date: '2026-03-15' })).toBe('');
   });
 
@@ -225,7 +225,7 @@ describe('el mapa del proyecto', () => {
     expect(m.locations).toEqual([]);
     expect(m.days).toEqual([]);
     const text = JSON.stringify(mapJson(m, { ...META, partial: true })) + mapText(m, { ...META, partial: true });
-    for (const key of ['d59', 'd60', 'd70', 'scout', 'cenade', 'arenera', 'notas', 's029', 's008']) {
+    for (const key of ['d59', 'd60', 'd70', 'scout', 'cempro', 'alameda', 'notas', 's029', 's008']) {
       expect(text).not.toContain(built.ids[key]);
       expect(text).not.toContain(owner.tree.get(built.ids[key])!.title);
     }

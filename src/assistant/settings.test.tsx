@@ -14,7 +14,7 @@ import { closeAssistantDb, loadSettings, saveSettings } from './keyStore';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
-const EMAIL = 'lega@wanka.tv';
+const EMAIL = 'lega@estudio.test';
 const KEY = 'sk-or-v1-CLAVE-guardada-para-A-7777';
 const A = 'https://openrouter.ai/api/v1';
 const B = 'https://otro-servicio.example/v1';

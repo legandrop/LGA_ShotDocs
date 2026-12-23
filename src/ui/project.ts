@@ -62,7 +62,7 @@ function subscribe(fn: () => void): () => void {
   return () => window.removeEventListener(EVENT, fn);
 }
 
-// El proyecto que nombra la dirección del Panorama (`/map/scenes?project=ERSO&scene=101_066`): lo usan los links que
+// El proyecto que nombra la dirección del Panorama (`/map/scenes?project=FARO&scene=101_066`): lo usan los links que
 // llegan de afuera (PipeSync, otra persona del equipo), que tienen que abrir ese proyecto y no el último elegido en
 // este dispositivo (Docs/Doc_Link_Escena.md).
 export const PROJECT_PARAM = 'project';
@@ -74,7 +74,7 @@ function projectKey(name: string): string {
   return name.normalize('NFD').replace(/[̀-ͯ]/g, '').trim().replace(/\s+/g, ' ').toLowerCase();
 }
 
-/** La primera palabra del nombre: «ERSO | Serie» → «erso». */
+/** La primera palabra del nombre: «FARO | Serie» → «faro». */
 function projectCode(name: string): string {
   return projectKey(name).split(/[\s|·_\-/]+/).filter(Boolean)[0] ?? '';
 }
@@ -125,7 +125,7 @@ export function useProjectParam(): ProjectParam {
 /**
  * Lo que va en el pedido de una escena (B-2) desde el proyecto abierto `projectId`, del que se ve una parte: su id solo si
  * el link lo nombra sin dudas (trae su id, o su nombre entero, o no trae proyecto); si el link trae un nombre que acá
- * coincidió solo por la primera palabra («erso» con «ERSO | Serie» a la vista), el texto del link, que la base resuelve
+ * coincidió solo por la primera palabra («faro» con «FARO | Serie» a la vista), el texto del link, que la base resuelve
  * entre los proyectos de quien decide: puede nombrar otro proyecto, uno que esta persona no ve.
  */
 export function sceneRequestProject(projects: readonly Named[], projectId: string, value: string | null): string {
@@ -198,7 +198,7 @@ export function useSwitchProject(): (projectId: string) => void {
   );
 }
 
-/** "MGTZD" → "MG", "Bosque Negro" → "BN". */
+/** "BRISA" → "BR", "Bosque Negro" → "BN". */
 export function monogram(name: string): string {
   const words = name.split(/[\s|·_\-/]+/).filter(Boolean);
   const letters = words.length >= 2 ? words[0][0] + words[1][0] : (words[0] ?? '?').slice(0, 2);

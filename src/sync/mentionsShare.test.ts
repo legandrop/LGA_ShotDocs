@@ -44,13 +44,13 @@ async function workspace(options: { sharing?: boolean } = {}) {
   const server = new FakeServer();
   if (options.sharing === false) server.enableMentions();
   else server.enableMentionSharing();
-  server.addMember(ADMIN, 'admin', 'admin@wanka.tv');
-  server.addMember(ADMIN3, 'admin', 'admin3@wanka.tv');
-  server.addMember(ANA, 'member', 'ana@wanka.tv');
-  server.addMember(PEDRO, 'member', 'pedro@wanka.tv');
+  server.addMember(ADMIN, 'admin', 'admin@estudio.test');
+  server.addMember(ADMIN3, 'admin', 'admin3@estudio.test');
+  server.addMember(ANA, 'member', 'ana@estudio.test');
+  server.addMember(PEDRO, 'member', 'pedro@estudio.test');
   server.addMember(CLIENTE, 'guest', 'cliente@cliente.com');
-  server.addMember(MO, 'member', 'mo@wanka.tv');
-  server.addMember(SACADO, 'member', 'sacado@wanka.tv');
+  server.addMember(MO, 'member', 'mo@estudio.test');
+  server.addMember(SACADO, 'member', 'sacado@estudio.test');
   const owner = await device(server);
   const plan = await owner.tree.create(null, 'Plan');
   const toma = await owner.tree.create(plan, 'Toma');
@@ -178,8 +178,8 @@ describe('lo que manda la base de verdad', () => {
       if (name === 'mention_candidates') {
         return {
           data: [
-            { user_id: 'a', email: 'ana@wanka.tv', label: 'ana', has_access: true },
-            { user_id: 'p', email: 'pedro@wanka.tv', label: 'pedro', has_access: false },
+            { user_id: 'a', email: 'ana@estudio.test', label: 'ana', has_access: true },
+            { user_id: 'p', email: 'pedro@estudio.test', label: 'pedro', has_access: false },
           ],
           error: null,
           status: 200,
@@ -189,8 +189,8 @@ describe('lo que manda la base de verdad', () => {
     });
     const remote = new SupabaseCommentRemote({ rpc } as never);
     expect(await remote.mentionCandidates('page')).toEqual([
-      { userId: 'a', email: 'ana@wanka.tv', label: 'ana' },
-      { userId: 'p', email: 'pedro@wanka.tv', label: 'pedro', hasAccess: false },
+      { userId: 'a', email: 'ana@estudio.test', label: 'ana' },
+      { userId: 'p', email: 'pedro@estudio.test', label: 'pedro', hasAccess: false },
     ]);
     expect(await remote.shareForMention('page', 'p')).toBe(true);
     expect(rpc).toHaveBeenLastCalledWith('share_for_mention', { p_page_id: 'page', p_user: 'p' });

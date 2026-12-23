@@ -61,7 +61,7 @@ describe('las guardas (G1–G5)', () => {
     const guest: GuardPerms = { known: true, projectLevel: () => 0, canCreateIn: () => true };
     expect(createGuard(await ctx({ perms: guest }), { kind: 'scene', code: '105_120' })).toEqual({ ok: false, reason: 'partial' });
     expect(createGuard(await ctx({ perms: { ...owner, known: false } }), { kind: 'scene', code: '105_120' })).toEqual({ ok: false, reason: 'partial' });
-    expect(createGuard(await ctx({ perms: guest }), { kind: 'location', name: 'Planta Bernal' })).toEqual({ ok: false, reason: 'partial' });
+    expect(createGuard(await ctx({ perms: guest }), { kind: 'location', name: 'Planta Cardal' })).toEqual({ ok: false, reason: 'partial' });
   });
 
   it('G1 con la cuenta de la base: un miembro con permiso sobre la carpeta del desglose (Edit & create) no ve el proyecto entero', async () => {
@@ -157,7 +157,7 @@ describe('las guardas (G1–G5)', () => {
     expect([...s3.registry.scenes.keys()].sort()).toEqual(['105_001', '105_002']);
     expect(createGuard({ tree: d.tree, perms: owner, snap: s3, sync: d.engine.getStatus(), projectId: p3 }, { kind: 'scene', code: '105_003' })).toEqual({ ok: false, reason: 'twoFolders' });
     // Sin carpeta de locaciones.
-    expect(createGuard(await c(), { kind: 'location', name: 'Planta Bernal' })).toEqual({ ok: false, reason: 'noFolder' });
+    expect(createGuard(await c(), { kind: 'location', name: 'Planta Cardal' })).toEqual({ ok: false, reason: 'noFolder' });
     // Una escena marcada a mano en la raíz y ninguna carpeta Scenes: no hay dónde.
     const p2 = await d.tree.createProject('Otra');
     const loose = await d.tree.create(null, '105_001 | Suelta', p2);
@@ -170,19 +170,19 @@ describe('las guardas (G1–G5)', () => {
   it('D525: locaciones: no si ya existe con ese nombre, un alias o el nombre sin el paréntesis; una genérica se crea con aviso', async () => {
     const { built, ctx } = await world();
     const c = await ctx();
-    expect(createGuard(c, { kind: 'location', name: 'cenade' })).toEqual({ ok: false, reason: 'exists', pageId: built.ids.cenade });
-    expect(createGuard(c, { kind: 'location', name: 'la arenera' })).toEqual({ ok: false, reason: 'exists', pageId: built.ids.arenera });
-    expect(createGuard(c, { kind: 'location', name: 'planta bernal' })).toEqual({ ok: true, parentId: built.ids.locaciones, title: 'Planta bernal', generic: false });
+    expect(createGuard(c, { kind: 'location', name: 'cempro' })).toEqual({ ok: false, reason: 'exists', pageId: built.ids.cempro });
+    expect(createGuard(c, { kind: 'location', name: 'la alameda' })).toEqual({ ok: false, reason: 'exists', pageId: built.ids.alameda });
+    expect(createGuard(c, { kind: 'location', name: 'planta cardal' })).toEqual({ ok: true, parentId: built.ids.locaciones, title: 'Planta cardal', generic: false });
     expect(createGuard(c, { kind: 'location', name: 'Casa' })).toMatchObject({ ok: true, generic: true });
     expect(createGuard(c, { kind: 'location', name: ' ' })).toEqual({ ok: false, reason: 'invalid' });
   });
 
   it('D561: tampoco un nombre que ya está escrito en «Otros nombres» de una locación, aunque no cuente por un conflicto', async () => {
     const { d, built, ctx } = await world();
-    await writeBlocks(d, built.ids.arenera, [{ p: 'Otros nombres: Galpón Sur, Estudio' }]);
-    await writeBlocks(d, built.ids.cenade, [{ p: 'Otros nombres: Estudio' }]);
+    await writeBlocks(d, built.ids.alameda, [{ p: 'Otros nombres: Galpón Sur, Estudio' }]);
+    await writeBlocks(d, built.ids.cempro, [{ p: 'Otros nombres: Estudio' }]);
     const c = await ctx();
-    expect(createGuard(c, { kind: 'location', name: 'galpon sur' })).toEqual({ ok: false, reason: 'exists', pageId: built.ids.arenera });
+    expect(createGuard(c, { kind: 'location', name: 'galpon sur' })).toEqual({ ok: false, reason: 'exists', pageId: built.ids.alameda });
     // «Estudio» lo escribieron dos: no cuenta para ninguna (D533), pero es de una locación que existe.
     expect(c.snap!.registry.aliasNotes.map((n) => n.alias)).toEqual(['Estudio', 'Estudio']);
     expect(createGuard(c, { kind: 'location', name: 'Estudio' })).toMatchObject({ ok: false, reason: 'exists' });
@@ -256,8 +256,8 @@ describe('crear', () => {
     const { d, built, snap } = await world();
     const { deps, ready } = depsOf(d, built, snap);
     await ready();
-    const res = await createEntity(deps, { kind: 'location', name: 'planta bernal' });
-    expect(res).toMatchObject({ ok: true, parentId: built.ids.locaciones, title: 'Planta bernal' });
+    const res = await createEntity(deps, { kind: 'location', name: 'planta cardal' });
+    expect(res).toMatchObject({ ok: true, parentId: built.ids.locaciones, title: 'Planta cardal' });
     if (!res.ok) return;
     expect(d.tree.get(res.pageId)!.settings?.entity).toEqual({ kind: 'location' });
     expect(d.tree.children(built.ids.locaciones).at(-1)!.id).toBe(res.pageId);

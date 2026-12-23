@@ -163,9 +163,9 @@ describe('la cabecera viva en la app', () => {
     expect(lh.querySelector('.lh-id')!.textContent).not.toContain('Desglose');
     // Los renglones «Etapa | Tipo: links» (D784), sin *Desglose* (es esta página); la locación antes que el decorado (D818).
     expect([...lh.querySelectorAll('.ss-row')].map((r) => r.textContent)).toEqual([
-      'Preproduction | LocationLa Arenera (estudio), CENADE',
-      'Preproduction | SetAmbulancia | Ruta INT',
-      'Preproduction | Open questions? ¿Todo el interior de la ambulancia se filma en estudio o solo el vuelco? · in 2 cards · +1',
+      'Preproduction | LocationLa Alameda (estudio), CEMPRO',
+      'Preproduction | SetFurgoneta | Ruta INT',
+      'Preproduction | Open questions? ¿Todo el interior de la furgoneta se filma en estudio o solo el vuelco? · in 2 cards · +1',
       'Scouting | ReportsTech scout 06/01',
       'Planning | Day planDía 60 · 20 Feb › Plan | Día 60',
       'Shoot | ReportsDía 59 · 19 Feb › Escena 105_027b · 5 photosDía 70 · 6 Mar › Escena 105_027A + 029B · 4 photosDía 76 · 14 Mar › Escena 5-27, Escena 5-27A · 4 photos',
@@ -231,10 +231,10 @@ describe('la cabecera viva en la app', () => {
     await until(() => header(host)?.textContent?.includes('Live'), 'la cabecera');
     click(header(host)!.querySelector('.lh-tbtn'));
     expect(header(host)!.classList.contains('closed')).toBe(true);
-    expect(header(host)!.querySelector('.lh-line')!.textContent).toContain('Shot at CENADE, La Arenera (estudio) · 3 days · 2 shots · ');
+    expect(header(host)!.querySelector('.lh-line')!.textContent).toContain('Shot at CEMPRO, La Alameda (estudio) · 3 days · 2 shots · ');
     expect(JSON.parse(localStorage.getItem('shotdocs.liveHeader.open')!)).toEqual({ scene: false });
     // La locación sigue abierta: el plegado es por tipo.
-    await go(built, 'cenade');
+    await go(built, 'cempro');
     await until(() => header(host)?.querySelector('.lh-badge')?.textContent === 'Location', 'la locación');
     expect(header(host)!.classList.contains('closed')).toBe(false);
     expect(header(host)!.textContent).toContain('No report section yet: 4008, 4009, 5025, 5026');
@@ -281,7 +281,7 @@ describe('ronda de corrección (auditoría de E3)', () => {
     const built = await buildProject(d, fakePhoto, { indexPage: false });
     // Ningún documento termina de leerse: el índice no tiene nada.
     vi.spyOn(d.docs, 'indexSnapshot').mockImplementation(() => new Promise(() => undefined));
-    history.replaceState(null, '', pagePath(built.ids.cenade));
+    history.replaceState(null, '', pagePath(built.ids.cempro));
     const host = document.createElement('div');
     document.body.append(host);
     const root = createRoot(host);
@@ -390,7 +390,7 @@ describe('ganchos de desarrollo (E4)', () => {
     expect(dump.name).toBe('prueba');
     expect(dump.complete).toBe(true);
     expect(dump.registry.scenes['105_027']).toBe(built.ids.s027);
-    expect(dump.registry.locations.CENADE.pageId).toBe(built.ids.cenade);
+    expect(dump.registry.locations.CEMPRO.pageId).toBe(built.ids.cempro);
     expect(Object.keys(dump.pages[0])).toEqual(['id', 'parent', 'title', 'settings', 'role', 'rel', 'units']);
     // En el orden del árbol: una carpeta antes de lo de adentro.
     const order = dump.pages.map((p) => p.id);
@@ -471,11 +471,11 @@ describe('los campos de las fichas en la cabecera (E3b)', () => {
     expect(lh.querySelector('.lh-meta [data-tip="INT/EXT from its breakdown"]')).not.toBeNull();
     // Decorado: un link a su página, en el renglón «Preproduction | Set».
     const set = lh.querySelector<HTMLElement>('.ss-row[data-row="set"] a')!;
-    expect(set.textContent).toBe('Ambulancia | Ruta INT');
+    expect(set.textContent).toBe('Furgoneta | Ruta INT');
     // La pregunta: su primer renglón, en cuántas fichas y cuántas más.
     const qRow = lh.querySelector<HTMLElement>('.ss-row[data-row="question"]')!;
     expect(qRow.querySelector('.ss-type')!.textContent).toBe('Open questions');
-    expect(qRow.querySelector('.ss-val')!.textContent).toBe('? ¿Todo el interior de la ambulancia se filma en estudio o solo el vuelco? · in 2 cards · +1');
+    expect(qRow.querySelector('.ss-val')!.textContent).toBe('? ¿Todo el interior de la furgoneta se filma en estudio o solo el vuelco? · in 2 cards · +1');
     expect(lh.querySelectorAll('[title]').length).toBe(0);
     // Tocar la pregunta: la ficha, con la sección «Consultas» resaltada.
     click(qRow.querySelector('.ss-q'));
@@ -490,13 +490,13 @@ describe('los campos de las fichas en la cabecera (E3b)', () => {
   });
 
   it('locación: Sets con sus páginas (no en «Also named in») y Where con las coordenadas del scouting', async () => {
-    const { built, host } = await app('cenade');
+    const { built, host } = await app('cempro');
     await until(() => header(host)?.textContent?.includes('Live'), 'la cabecera');
     const lh = header(host)!;
     const rows = [...lh.querySelectorAll('.lh-col')[0].querySelectorAll(':scope > .lh-kv > span')].map((s) => s.textContent);
     expect(rows).toEqual(['Planned here', 'Sets', 'Scouting', 'Where']);
-    expect([...lh.querySelectorAll('.lh-chip.set')].map((c) => c.textContent)).toEqual(['Ambulancia | Ruta EXT', 'Camioneta | Banquina']);
-    expect(lh.querySelector('.lh-also')?.textContent ?? '').not.toContain('Ambulancia');
+    expect([...lh.querySelectorAll('.lh-chip.set')].map((c) => c.textContent)).toEqual(['Furgoneta | Ruta EXT', 'Camioneta | Banquina']);
+    expect(lh.querySelector('.lh-also')?.textContent ?? '').not.toContain('Furgoneta');
     const where = lh.querySelector<HTMLElement>('.lh-where')!;
     expect(where.textContent).toBe(`34° 40' 12.5" S 58° 27' 03.1" W`);
     expect(where.dataset.tip).toBe('Written in «Tech scout 06/01»: opens it there');
@@ -509,7 +509,7 @@ describe('los campos de las fichas en la cabecera (E3b)', () => {
     await until(() => header(host)?.textContent?.includes('Live'), 'la cabecera');
     expect(header(host)!.querySelector('.ss-row[data-row="question"]')).toBeNull();
     expect(header(host)!.querySelector('.ss-row[data-row="set"]')).toBeNull();
-    await writeBlocks(d, built.ids.s026_010, [{ p: 'Locación real: CENADE' }, { table: [['Consultas', '¿Se ve el cartel de la ruta?'], ['Locacion Guion', 'Ruta | Cartel']] }]);
+    await writeBlocks(d, built.ids.s026_010, [{ p: 'Locación real: CEMPRO' }, { table: [['Consultas', '¿Se ve el cartel de la ruta?'], ['Locacion Guion', 'Ruta | Cartel']] }]);
     await until(() => header(host)?.querySelector('.ss-row[data-row="question"]'), 'la pregunta nueva');
     expect(header(host)!.querySelector('.ss-row[data-row="question"] .ss-val')!.textContent).toBe('? ¿Se ve el cartel de la ruta? · PRUEBA_105_026_010');
     // Un decorado sin página: texto que no lleva a ningún lado.
@@ -565,7 +565,7 @@ describe('fotos por fuente y el carrete de varias páginas (E8)', () => {
     await wait();
     expect(document.querySelector('.carrete-count')!.textContent).toBe('6 / 18');
     expect(document.querySelector('.carrete-origin-from')!.textContent).toBe('From Día 59 · Escena 105_027b');
-    expect(document.querySelector('.carrete-origin-from')!.getAttribute('data-tip')).toBe('2026-02-19 | Día 59 | CENADE');
+    expect(document.querySelector('.carrete-origin-from')!.getAttribute('data-tip')).toBe('2026-02-19 | Día 59 | CEMPRO');
     // Go to place: cierra y va al bloque de esa foto en el día 59 (solo ese bloque).
     const spy = vi.spyOn(searchSession(s), 'requestResult');
     click(document.querySelector('.carrete-origin-go'));
@@ -578,7 +578,7 @@ describe('fotos por fuente y el carrete de varias páginas (E8)', () => {
   });
 
   it('locación y día: sus fuentes, en el orden de la maqueta', async () => {
-    const { built, host } = await app('cenade');
+    const { built, host } = await app('cempro');
     await until(() => header(host)?.textContent?.includes('Live'), 'la cabecera');
     click(header(host)!.querySelector('.lh-gal-toggle'));
     expect(segs(header(host)!)).toEqual(['All14', 'Tech scout 06/015', 'Día 597', 'Día 602']);
@@ -586,7 +586,7 @@ describe('fotos por fuente y el carrete de varias páginas (E8)', () => {
     await until(() => header(host)?.querySelector('.lh-badge')?.textContent === 'Shoot day', 'el día');
     await until(() => header(host)?.querySelector('.lh-gal-toggle'), 'las fotos del día');
     click(header(host)!.querySelector('.lh-gal-toggle'));
-    expect(segs(header(host)!)).toEqual(['All7', '105_027b5', 'Plates ambulancia2']);
+    expect(segs(header(host)!)).toEqual(['All7', '105_027b5', 'Plates furgoneta2']);
   });
 });
 
@@ -597,7 +597,7 @@ describe('ronda de corrección (auditoría de E8)', () => {
     const ocho = await Promise.all(Array.from({ length: 8 }, () => fakePhoto()));
     await writeBlocks(d, built.ids.d70, [
       { h: 1, text: 'Escena 105_027A + 029B' },
-      { p: 'Interior de la ambulancia en estudio.' },
+      { p: 'Interior de la furgoneta en estudio.' },
       { inline: ['Fotos de monitor: ', ...ocho.map((photo) => ({ photo }))] },
     ]);
     await until(() => header(host)?.textContent?.includes('Live') && header(host)!.querySelector('.lh-gal-toggle')?.textContent?.includes('All 22'), 'la galería con las ocho');
@@ -638,7 +638,7 @@ describe('ronda de corrección (auditoría de E8)', () => {
   });
 
   it('B1: «Go to the photos» de una fuente de página entera (un día de la locación) va a su primera foto', async () => {
-    const { d, built, host } = await app('cenade');
+    const { d, built, host } = await app('cempro');
     const fotos = await Promise.all(Array.from({ length: 6 }, () => fakePhoto()));
     await writeBlocks(d, built.ids.d60, [
       { h: 1, text: 'Escena 105_029a' },
@@ -699,7 +699,7 @@ describe('traer los planos a la página de la escena (D785)', () => {
 describe('New set en la cabecera de una locación (D818)', () => {
   it('pide el nombre y crea la página del decorado adentro de la locación, marcada; aparece en el renglón Sets', async () => {
     // Con equipo, los permisos se conocen: el dueño ve el proyecto entero (sin eso, el botón no está: G1).
-    const { d, built, host } = await app('cenade', true);
+    const { d, built, host } = await app('cempro', true);
     await until(() => header(host)?.textContent?.includes('Live'), 'la cabecera');
     await act(() => d.engine.syncNow());
     const button = () => header(host)!.querySelector<HTMLButtonElement>('button[data-tour="location-new-set"]');
@@ -714,7 +714,7 @@ describe('New set en la cabecera de una locación (D818)', () => {
       input.dispatchEvent(new Event('input', { bubbles: true }));
     });
     act(() => input.form!.requestSubmit());
-    const created = () => d.tree.children(built.ids.cenade).find((r) => r.title === 'Banquina | Noche');
+    const created = () => d.tree.children(built.ids.cempro).find((r) => r.title === 'Banquina | Noche');
     await until(created, 'la página del decorado');
     expect(created()!.settings?.entity).toEqual({ kind: 'set' });
     await until(() => byText(header(host)!, '.lh-chip.set', 'Banquina | Noche'), 'el decorado en Sets');
@@ -723,7 +723,7 @@ describe('New set en la cabecera de una locación (D818)', () => {
   });
 
   it('sin saber si la persona ve el proyecto entero (permisos desconocidos), no se ofrece', async () => {
-    const { host } = await app('cenade');
+    const { host } = await app('cempro');
     await until(() => header(host)?.textContent?.includes('Live'), 'la cabecera');
     await wait(100);
     expect(header(host)!.querySelector('[data-tour="location-new-set"]')).toBeNull();

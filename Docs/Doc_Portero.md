@@ -74,8 +74,8 @@ una página (D3 → B, 2026-10-02; entre v0.089 y v0.127 esas conservaban su nom
 ```
 
 - **El nombre del proyecto** se pasa a guiones bajos y se le sacan los caracteres raros (barras, dos puntos,
-  comodines, comillas, emojis); las letras con acento y la ñ quedan. `Spot Coca-Cola / 2026` →
-  `Spot_Coca-Cola_2026`. Hasta 100 caracteres; si no queda nada, `Project`.
+  comodines, comillas, emojis); las letras con acento y la ñ quedan. `Spot Soda-Sur / 2026` →
+  `Spot_Soda-Sur_2026`. Hasta 100 caracteres; si no queda nada, `Project`.
 - **Renombrar el proyecto** renombra su carpeta la próxima vez que se sube algo a ese proyecto, pero solo si
   la carpeta todavía tiene el nombre que le puso la app (el portero lo recuerda). Si el dueño la renombró a
   mano, se respeta y se sigue subiendo ahí.

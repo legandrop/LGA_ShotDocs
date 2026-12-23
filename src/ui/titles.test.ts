@@ -16,22 +16,22 @@ const row = (id: string, title: string) => ({ id, title }) as PageRow;
 
 describe('títulos divididos por "|"', () => {
   it('divide solo cuando hay código y nombre', () => {
-    expect(splitTitle('064 | Cubiertos pegados | Bar Caballero')).toEqual({ code: '064', name: 'Cubiertos pegados' });
-    expect(splitTitle('MGTZD | Brief')).toEqual({ code: 'MGTZD', name: 'Brief' });
-    expect(splitTitle('Uruguay')).toBeNull();
+    expect(splitTitle('064 | Platos apilados | Bar Mirador')).toEqual({ code: '064', name: 'Platos apilados' });
+    expect(splitTitle('BRISA | Brief')).toEqual({ code: 'BRISA', name: 'Brief' });
+    expect(splitTitle('Bolivia')).toBeNull();
     expect(splitTitle('| Sin código')).toBeNull();
     expect(splitTitle('064 |')).toBeNull();
   });
 
   it('una lista se divide solo si ningún código pasa de 7 caracteres', () => {
-    const list = [row('a', '003A | Iglesia PG'), row('b', '009ab | Cámara Gesell'), row('c', 'Notas')];
+    const list = [row('a', '003A | Capilla PG'), row('b', '009ab | Cámara Oscura'), row('c', 'Notas')];
     const split = splitSiblings(list);
     expect(split?.width).toBe(5);
-    expect(split?.titles.get('a')).toEqual({ code: '003A', name: 'Iglesia PG' });
+    expect(split?.titles.get('a')).toEqual({ code: '003A', name: 'Capilla PG' });
     expect(split?.titles.has('c')).toBe(false);
 
     expect(splitSiblings([...list, row('d', 'Producción | Notas')])).toBeNull();
-    expect(splitSiblings([row('e', 'Uruguay'), row('f', 'Jujuy')])).toBeNull();
+    expect(splitSiblings([row('e', 'Bolivia'), row('f', 'Salta')])).toBeNull();
   });
 });
 
@@ -42,17 +42,17 @@ describe('ajustes por rama', () => {
     const b = await makeDevice(server);
     devices.push(a, b);
 
-    const show = await a.tree.create(null, 'MGTZD | Brief');
-    const country = await a.tree.create(show, 'Uruguay');
-    const scene = await a.tree.create(country, '064 | Cubiertos pegados | Bar Caballero');
+    const show = await a.tree.create(null, 'BRISA | Brief');
+    const country = await a.tree.create(show, 'Bolivia');
+    const scene = await a.tree.create(country, '064 | Platos apilados | Bar Mirador');
 
     expect(headerLevels(a.tree, scene)).toEqual({ levels: 2, last: 2, from: null });
-    expect(headerPages(a.tree, scene).map((p) => p.title)).toEqual(['MGTZD | Brief', 'Uruguay']);
+    expect(headerPages(a.tree, scene).map((p) => p.title)).toEqual(['BRISA | Brief', 'Bolivia']);
     expect(splitEnabled(a.tree, country)).toBe(true);
 
     await a.tree.setSetting(show, 'header', { levels: 1 });
     await a.tree.setSetting(show, 'split', false);
-    expect(headerPages(a.tree, scene).map((p) => p.title)).toEqual(['Uruguay']);
+    expect(headerPages(a.tree, scene).map((p) => p.title)).toEqual(['Bolivia']);
     expect(headerLevels(a.tree, scene).from?.id).toBe(show);
     expect(splitEnabled(a.tree, country)).toBe(false);
 
@@ -61,7 +61,7 @@ describe('ajustes por rama', () => {
     await a.tree.setSetting(country, 'header', { levels: null });
     expect(headerPages(a.tree, scene)).toEqual([]);
     await a.tree.setSetting(scene, 'header', undefined);
-    expect(headerPages(a.tree, scene).map((p) => p.title)).toEqual(['MGTZD | Brief', 'Uruguay']);
+    expect(headerPages(a.tree, scene).map((p) => p.title)).toEqual(['BRISA | Brief', 'Bolivia']);
 
     await a.engine.syncNow();
     await b.engine.syncNow();

@@ -91,21 +91,21 @@ async function world(server = new FakeServer()): Promise<{ A: Device; built: Bui
 
 describe('qué propone (puro)', () => {
   it('el título con la forma del de hoy: la palabra, el separador y los ceros; sin la locación de hoy', () => {
-    expect(nextDayTitle('2026-02-20 | Día 60 | CENADE', '2026-02-21', 61, 'en')).toBe('2026-02-21 | Día 61');
+    expect(nextDayTitle('2026-02-20 | Día 60 | CEMPRO', '2026-02-21', 61, 'en')).toBe('2026-02-21 | Día 61');
     expect(nextDayTitle('2026-10-02 | Day 06', '2026-10-03', 7, 'es')).toBe('2026-10-03 | Day 07');
     expect(nextDayTitle('2026-10-02 · Dia 9', '2026-10-03', 10, 'es')).toBe('2026-10-03 | Día 10');
     expect(nextDayTitle('Rodaje del martes', '2026-10-03', 4, 'en')).toBe('2026-10-03 | Day 04');
     // D709: con el lugar del desglose, solo si el título de hoy lleva uno (la forma del proyecto).
-    expect(nextDayTitle('2026-02-20 | Día 60 | CENADE', '2026-02-21', 61, 'en', 'La Arenera')).toBe('2026-02-21 | Día 61 | La Arenera');
-    expect(nextDayTitle('2026-02-20 | Día 60', '2026-02-21', 61, 'en', 'La Arenera')).toBe('2026-02-21 | Día 61');
-    expect(nextDayTitle('2026-02-20 | Día 60 | ', '2026-02-21', 61, 'en', 'La Arenera')).toBe('2026-02-21 | Día 61');
-    expect(nextDayTitle('Rodaje del martes', '2026-10-03', 4, 'en', 'CENADE')).toBe('2026-10-03 | Day 04');
-    expect(nextDayTitle('2026-02-20 | Día 60 | CENADE', '2026-02-21', 61, 'en', null)).toBe('2026-02-21 | Día 61');
+    expect(nextDayTitle('2026-02-20 | Día 60 | CEMPRO', '2026-02-21', 61, 'en', 'La Alameda')).toBe('2026-02-21 | Día 61 | La Alameda');
+    expect(nextDayTitle('2026-02-20 | Día 60', '2026-02-21', 61, 'en', 'La Alameda')).toBe('2026-02-21 | Día 61');
+    expect(nextDayTitle('2026-02-20 | Día 60 | ', '2026-02-21', 61, 'en', 'La Alameda')).toBe('2026-02-21 | Día 61');
+    expect(nextDayTitle('Rodaje del martes', '2026-10-03', 4, 'en', 'CEMPRO')).toBe('2026-10-03 | Day 04');
+    expect(nextDayTitle('2026-02-20 | Día 60 | CEMPRO', '2026-02-21', 61, 'en', null)).toBe('2026-02-21 | Día 61');
     // El lugar que nombra el plan de mañana va aunque hoy no lleve uno (D814, auditoría final de D813).
-    expect(nextDayTitle('2026-02-20 | Día 60', '2026-02-21', 61, 'en', 'La Arenera', true)).toBe('2026-02-21 | Día 61 | La Arenera');
-    expect(nextDayTitle('Rodaje del martes', '2026-10-03', 4, 'en', 'CENADE', true)).toBe('2026-10-03 | Day 04 | CENADE');
+    expect(nextDayTitle('2026-02-20 | Día 60', '2026-02-21', 61, 'en', 'La Alameda', true)).toBe('2026-02-21 | Día 61 | La Alameda');
+    expect(nextDayTitle('Rodaje del martes', '2026-10-03', 4, 'en', 'CEMPRO', true)).toBe('2026-10-03 | Day 04 | CEMPRO');
     expect(nextDayTitle('2026-02-20 | Día 60', '2026-02-21', 61, 'en', null, true)).toBe('2026-02-21 | Día 61');
-    expect(nextDayNumber('2026-02-20 | Día 60 | CENADE', 3)).toBe(61);
+    expect(nextDayNumber('2026-02-20 | Día 60 | CEMPRO', 3)).toBe(61);
     expect(nextDayNumber('2026-03-10 | Sin reporte', 3)).toBe(3);
     expect(addDays('2026-02-28', 1)).toBe('2026-03-01');
     expect(addDays('2026-12-31', 1)).toBe('2027-01-01');
@@ -132,7 +132,7 @@ describe('qué propone (puro)', () => {
 describe('un reporte gemelo de la misma fecha no es mañana (D788)', () => {
   it('el último día con un gemelo de su fecha propone crear el de mañana', async () => {
     const { A, built } = await world();
-    const twin = await A.tree.create(built.ids.rodaje, '2026-03-14 | Día 76 | CENADE', built.projectId);
+    const twin = await A.tree.create(built.ids.rodaje, '2026-03-14 | Día 76 | CEMPRO', built.projectId);
     await writeBlocks(A, twin, [{ h: 1, text: 'Info general' }, { p: 'Segunda unidad.' }]);
     const { src } = await sourceOf(A, built);
     const v = dayLive(src, built.ids.d76);
@@ -156,39 +156,39 @@ describe('la locación de mañana (D709)', () => {
   }
 
   it('todas las páginas con esa fecha dicen la misma locación del registro: esa; si no, nada', async () => {
-    const same = await placed('CENADE', 'CENADE');
-    expect(plannedPlace(same.src, '2026-03-16')).toBe('CENADE');
-    expect(proposeTomorrow(same.src, dayRef(same.src, same.built.ids.d76))!.place).toBe('CENADE');
+    const same = await placed('CEMPRO', 'CEMPRO');
+    expect(plannedPlace(same.src, '2026-03-16')).toBe('CEMPRO');
+    expect(proposeTomorrow(same.src, dayRef(same.src, same.built.ids.d76))!.place).toBe('CEMPRO');
     // Dos lugares distintos, una escena sin lugar o un lugar que el registro no conoce: sin lugar en el título.
-    expect(plannedPlace((await placed('CENADE', 'La Arenera (estudio)')).src, '2026-03-16')).toBeNull();
-    expect(plannedPlace((await placed('CENADE', null)).src, '2026-03-16')).toBeNull();
-    expect(plannedPlace((await placed('CENADE', 'Narnia')).src, '2026-03-16')).toBeNull();
+    expect(plannedPlace((await placed('CEMPRO', 'La Alameda (estudio)')).src, '2026-03-16')).toBeNull();
+    expect(plannedPlace((await placed('CEMPRO', null)).src, '2026-03-16')).toBeNull();
+    expect(plannedPlace((await placed('CEMPRO', 'Narnia')).src, '2026-03-16')).toBeNull();
     // Una fecha sin escenas: nada.
     expect(plannedPlace(same.src, '2026-05-01')).toBeNull();
   });
 
   it('auditoría final de D813: con plan de mañana, el lugar sale del título del plan (el mismo en todos y conocido)', async () => {
-    const { src } = await placed('CENADE', 'CENADE');
+    const { src } = await placed('CEMPRO', 'CEMPRO');
     const titles: Record<string, string> = {
-      a: '2026-03-16 | Día 77 | CENADE | Plan',
-      b: '2026-03-16 | Día 77 | Plan · CENADE',
+      a: '2026-03-16 | Día 77 | CEMPRO | Plan',
+      b: '2026-03-16 | Día 77 | Plan · CEMPRO',
       c: '2026-03-16 | Día 77 | Plan',
       d: '2026-03-16 | Día 77 | Narnia | Plan',
     };
     const at = (...ids: string[]) => planPlace({ ...src, title: (id) => titles[id] }, { pages: ids.map((pageId) => ({ pageId })) as never });
-    expect(at('a')).toBe('CENADE');
-    expect(at('a', 'b')).toBe('CENADE');
+    expect(at('a')).toBe('CEMPRO');
+    expect(at('a', 'b')).toBe('CEMPRO');
     // Un plan que no nombra ninguno o uno que el registro no conoce: sin lugar.
     expect(at('a', 'c')).toBeNull();
     expect(at('d')).toBeNull();
   });
 
   it('el reporte de mañana se crea con el lugar en el título; con la mala, sin lugar', async () => {
-    const good = await placed('CENADE', 'CENADE');
+    const good = await placed('CEMPRO', 'CEMPRO');
     const res = await createTomorrow(depsOf(good.A), good.input, canCreate);
     if (res.status !== 'ok') throw new Error(res.status);
-    expect(good.A.tree.get(res.pageId)!.title).toBe('2026-03-16 | Día 77 | CENADE');
-    const bad = await placed('CENADE', 'La Arenera (estudio)');
+    expect(good.A.tree.get(res.pageId)!.title).toBe('2026-03-16 | Día 77 | CEMPRO');
+    const bad = await placed('CEMPRO', 'La Alameda (estudio)');
     const res2 = await createTomorrow(depsOf(bad.A), bad.input, canCreate);
     if (res2.status !== 'ok') throw new Error(res2.status);
     expect(bad.A.tree.get(res2.pageId)!.title).toBe('2026-03-16 | Día 77');
@@ -314,7 +314,7 @@ describe('crear y preparar el reporte de mañana', () => {
   it('si mañana ya existía, Undo saca solo lo que agregó Prepare', async () => {
     const { A, built } = await world();
     const { input } = await sourceOf(A, built);
-    const existing = await A.tree.create(built.ids.rodaje, '2026-03-16 | Día 77 | La Arenera', built.projectId);
+    const existing = await A.tree.create(built.ids.rodaje, '2026-03-16 | Día 77 | La Alameda', built.projectId);
     await writeBlocks(A, existing, [{ h: 1, text: 'Info general' }, { p: 'Llamado 7:00.' }]);
     const res = await createTomorrow(depsOf(A), input, canCreate);
     if (res.status !== 'ok') throw new Error(res.status);

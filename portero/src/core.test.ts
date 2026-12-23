@@ -737,7 +737,7 @@ type World = ReturnType<typeof fakeWorld>;
 function addBaseFile(world: World, id: string, over: Partial<BaseFile> = {}): BaseFile {
   const f: BaseFile = {
     project_id: 'p-1',
-    project_name: 'Spot Coca-Cola / 2026',
+    project_name: 'Spot Soda-Sur / 2026',
     name: 'IMG_0100.MOV',
     mime: 'video/quicktime',
     size: 1000,
@@ -804,9 +804,9 @@ async function setup(): Promise<{ world: World; store: ReturnType<typeof memoryS
 
 describe('folderName', () => {
   it('guiones bajos en vez de espacios y sin caracteres raros; conserva acentos', () => {
-    expect(folderName('Spot Coca-Cola / 2026')).toBe('Spot_Coca-Cola_2026');
+    expect(folderName('Spot Soda-Sur / 2026')).toBe('Spot_Soda-Sur_2026');
     expect(folderName('  Café   Martínez: rodaje \\ día 1 ')).toBe('Café_Martínez_rodaje_día_1');
-    expect(folderName('MGTZD')).toBe('MGTZD');
+    expect(folderName('BRISA')).toBe('BRISA');
     expect(folderName('Video 🎬 "final" <v2>?')).toBe('Video_final_v2');
     expect(folderName('///')).toBe('Project');
     expect(folderName('x'.repeat(300))).toHaveLength(100);
@@ -826,7 +826,7 @@ describe('portero: archivos de la app', () => {
     expect(saved.data).toEqual(data);
     expect(saved.appProperties).toEqual({ sdFile: FILE_A });
     expect(saved.mime).toBe('video/quicktime');
-    expect(pathOf(world, done.file.id)).toEqual(['LGA_ShotDocs', 'Spot_Coca-Cola_2026', '2026-09-30']);
+    expect(pathOf(world, done.file.id)).toEqual(['LGA_ShotDocs', 'Spot_Soda-Sur_2026', '2026-09-30']);
     expect(world.base.get(FILE_A)!.drive_id).toBe(done.file.id);
     expect(world.calls).toContain('POST ws.example/rest/v1/rpc/set_file_drive');
 
@@ -841,7 +841,7 @@ describe('portero: archivos de la app', () => {
     addBaseFile(world, FILE_C, { size: 10 });
     const third = (await uploadFile(p, 'owner-jwt', FILE_C, bytes(10), '2026-10-01')) as { file: { id: string } };
     expect(world.folders()).toHaveLength(folders + 1);
-    expect(pathOf(world, third.file.id)).toEqual(['LGA_ShotDocs', 'Spot_Coca-Cola_2026', '2026-10-01']);
+    expect(pathOf(world, third.file.id)).toEqual(['LGA_ShotDocs', 'Spot_Soda-Sur_2026', '2026-10-01']);
     const project = world.files.get(world.files.get(saved.parents[0])!.parents[0])!;
     expect(project.appProperties).toEqual({ sdProject: 'p-1' });
   });
@@ -1042,7 +1042,7 @@ describe('portero: archivos de la app', () => {
     const second = (await uploadFile(p, 'editor-jwt', FILE_B, bytes(10))) as { file: { id: string } };
     expect(world.files.get(second.file.id)!.parents[0]).not.toBe(day);
     expect(world.files.has(day)).toBe(true);
-    expect(pathOf(world, second.file.id)).toEqual(['LGA_ShotDocs', 'Spot_Coca-Cola_2026', '2026-09-30']);
+    expect(pathOf(world, second.file.id)).toEqual(['LGA_ShotDocs', 'Spot_Soda-Sur_2026', '2026-09-30']);
   });
 
   it('una carpeta del proyecto en la papelera de Drive no se adopta por su marca: se crea otra; nada se borra', async () => {
@@ -1057,7 +1057,7 @@ describe('portero: archivos de la app', () => {
     expect(again).not.toBe(project);
     expect(world.files.get(again)!.appProperties).toEqual({ sdProject: 'p-1' });
     expect(world.files.has(project) && world.files.has(first.file.id)).toBe(true);
-    expect(pathOf(world, second.file.id)).toEqual(['LGA_ShotDocs', 'Spot_Coca-Cola_2026', '2026-09-30']);
+    expect(pathOf(world, second.file.id)).toEqual(['LGA_ShotDocs', 'Spot_Soda-Sur_2026', '2026-09-30']);
   });
 
   it('la carpeta del proyecto hallada por su marca se anota con el nombre que tiene en Drive, y la próxima subida la renombra', async () => {
@@ -1079,9 +1079,9 @@ describe('portero: archivos de la app', () => {
 
     addBaseFile(world, FILE_B, { size: 10 });
     const second = (await uploadFile(p, 'editor-jwt', FILE_B, bytes(10))) as { file: { id: string } };
-    expect(world.files.get('projxxxxxxxxxxx')!.name).toBe('Spot_Coca-Cola_2026');
-    expect(pathOf(world, second.file.id)).toEqual(['LGA_ShotDocs', 'Spot_Coca-Cola_2026', '2026-09-30']);
-    expect(store.data.get('project:p-1')).toEqual({ id: 'projxxxxxxxxxxx', name: 'Spot_Coca-Cola_2026' });
+    expect(world.files.get('projxxxxxxxxxxx')!.name).toBe('Spot_Soda-Sur_2026');
+    expect(pathOf(world, second.file.id)).toEqual(['LGA_ShotDocs', 'Spot_Soda-Sur_2026', '2026-09-30']);
+    expect(store.data.get('project:p-1')).toEqual({ id: 'projxxxxxxxxxxx', name: 'Spot_Soda-Sur_2026' });
     expect(world.folders().filter(([, f]) => f.appProperties?.sdProject === 'p-1')).toHaveLength(1);
   });
 
@@ -1094,7 +1094,7 @@ describe('portero: archivos de la app', () => {
       [FILE_A, FILE_B, FILE_C].map((f) => startFile(p, 'editor-jwt', { file: f, size: 1000, day: '2026-09-30' })),
     );
     expect(results.map((r) => r.status)).toEqual([200, 200, 200]);
-    expect(world.folders().map(([, f]) => f.name).sort()).toEqual(['2026-09-30', 'LGA_ShotDocs', 'Spot_Coca-Cola_2026']);
+    expect(world.folders().map(([, f]) => f.name).sort()).toEqual(['2026-09-30', 'LGA_ShotDocs', 'Spot_Soda-Sur_2026']);
   });
 });
 
@@ -1598,7 +1598,7 @@ describe('portero: dónde va la carpeta de la app', () => {
     expect(await (await choose('elegidaxxxxxxxxx')).json()).toEqual({ folder: { id: 'elegidaxxxxxxxxx', name: 'Trabajo' } });
     addBaseFile(world, FILE_A, { size: 10 });
     const up = (await uploadFile(p, 'editor-jwt', FILE_A, bytes(10))) as { file: { id: string } };
-    expect(pathOf(world, up.file.id)).toEqual(['Trabajo', 'LGA_ShotDocs', 'Spot_Coca-Cola_2026', '2026-09-30']);
+    expect(pathOf(world, up.file.id)).toEqual(['Trabajo', 'LGA_ShotDocs', 'Spot_Soda-Sur_2026', '2026-09-30']);
     const status = (await (await call(p, '/drive/status', { jwt: 'owner-jwt' })).json()) as Record<string, unknown>;
     expect(status.folder).toEqual({ id: 'elegidaxxxxxxxxx', name: 'Trabajo' });
 
@@ -1607,7 +1607,7 @@ describe('portero: dónde va la carpeta de la app', () => {
     expect(await (await choose(null)).json()).toEqual({ folder: null });
     const root = (store.data.get('google') as { rootFolder: string }).rootFolder;
     expect(world.files.get(root)!.parents).toEqual(['root']);
-    expect(pathOf(world, up.file.id)).toEqual(['LGA_ShotDocs', 'Spot_Coca-Cola_2026', '2026-09-30']);
+    expect(pathOf(world, up.file.id)).toEqual(['LGA_ShotDocs', 'Spot_Soda-Sur_2026', '2026-09-30']);
     expect(world.folders()).toHaveLength(folders);
     expect(store.data.has('drivePlace')).toBe(false);
 
@@ -3121,7 +3121,7 @@ describe('portero: link público Can edit sube lo suyo (Docs/Doc_Link_Publico.md
     world.links.set(LINK, { files: { [FILE_A]: 3 }, mine: [FILE_A] });
     const { started } = await linkUpload(p, FILE_A, bytes(100));
     const done = (await (await linkPart(p, started.uploadId as string, 'bytes 0-99/100', bytes(100))).json()) as { file: { id: string } };
-    expect(pathOf(world, done.file.id)).toEqual(['LGA_ShotDocs', 'Spot_Coca-Cola_2026', '2026-10-03']);
+    expect(pathOf(world, done.file.id)).toEqual(['LGA_ShotDocs', 'Spot_Soda-Sur_2026', '2026-10-03']);
     expect(world.folders().map(([id, f]) => `${id}:${f.name}`).sort()).toEqual(before);
   });
 
@@ -3246,7 +3246,7 @@ describe('portero: una carpeta colgada no cuelga las subidas siguientes (v0.261)
   }
 
   const rootFolders = (world: World) => world.folders().filter(([, f]) => f.name === 'LGA_ShotDocs');
-  const NAMES = ['2026-09-30', 'LGA_ShotDocs', 'Spot_Coca-Cola_2026'];
+  const NAMES = ['2026-09-30', 'LGA_ShotDocs', 'Spot_Soda-Sur_2026'];
   const names = (world: World) => world.folders().map(([, f]) => f.name).sort();
   const isCreate = (input: RequestInfo | URL, init?: RequestInit) => String(input).endsWith('/drive/v3/files?fields=id') && init?.method === 'POST';
 
@@ -3653,7 +3653,7 @@ describe('portero: candado entre instancias en el Durable Object (v0.264)', () =
   }
 
   const isCreate = (input: RequestInfo | URL, init?: RequestInit) => String(input).endsWith('/drive/v3/files?fields=id') && init?.method === 'POST';
-  const NAMES = ['2026-09-30', 'LGA_ShotDocs', 'Spot_Coca-Cola_2026'];
+  const NAMES = ['2026-09-30', 'LGA_ShotDocs', 'Spot_Soda-Sur_2026'];
   const names = (world: World) => world.folders().map(([, f]) => f.name).sort();
 
   it('dos subidas a la vez en dos instancias crean una sola carpeta de cada una (la segunda espera el candado y usa lo anotado)', async () => {

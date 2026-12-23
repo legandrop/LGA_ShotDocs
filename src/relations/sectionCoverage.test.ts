@@ -17,7 +17,7 @@ import { RelationIndex } from './relationIndex';
 // escena, cada sección de escena aparece una vez en cada escena que nombra y mirar no cambia el documento.
 //
 // No repite al lector (`reader.test.ts`: 0116B, H1067, 1033B+C…) ni las fichas de `liveView.test.ts`: agrega lo que
-// faltaba de punta a punta con el Día 80 de `buildProject({ coverage: true })`, que junta los casos raros de ERSO.
+// faltaba de punta a punta con el Día 80 de `buildProject({ coverage: true })`, que junta los casos raros de FARO.
 //
 // Las fotos NO suman: `readPageRelations` anota cada foto en todas las secciones abiertas (la de un subtítulo cuenta en
 // el subtítulo y en la sección que lo contiene, a propósito), así que la prueba compara CONJUNTOS, no sumas (C1 de la
@@ -94,9 +94,9 @@ const PHOTO_SCENES: Record<string, string[]> = {
   'Cov plates 1': [],
   'Cov plates 2': [],
   'Cov driving 1': [],
-  'Cov viejitos 1': [], // las del título sin escena que contiene escenas de segundo nivel
-  'Cov viejitos 0409 1': ['104_009'],
-  'Cov viejitos 5025 1': ['105_025'],
+  'Cov vecinos 1': [], // las del título sin escena que contiene escenas de segundo nivel
+  'Cov vecinos 0409 1': ['104_009'],
+  'Cov vecinos 5025 1': ['105_025'],
 };
 
 /** Las secciones de escena del Día 80 que muestra la cabecera de cada escena, en orden. */
@@ -181,7 +181,7 @@ describe('cobertura de las secciones de un reporte (R6, D581–D583)', () => {
     // Nada de la parte general cruza a una escena.
     for (const id of general) expect(reaches.has(id), label(id)).toBe(false);
     // Ni nada de lo propio de una sección sin escena (las de sus escenas de segundo nivel sí, porque son de la escena).
-    for (const l of ['Cov plates 1', 'Cov plates 2', 'Cov driving 1', 'Cov viejitos 1']) expect(reaches.has(built.photos[l]), l).toBe(false);
+    for (const l of ['Cov plates 1', 'Cov plates 2', 'Cov driving 1', 'Cov vecinos 1']) expect(reaches.has(built.photos[l]), l).toBe(false);
     // Lo que llega a una escena sale de sus secciones: ni una foto de más.
     for (const id of reaches.keys()) expect(scenePart.has(id), label(id)).toBe(true);
 
@@ -198,12 +198,12 @@ describe('cobertura de las secciones de un reporte (R6, D581–D583)', () => {
     const dayId = built.ids.d80;
     const m = projectMap(s);
     const mapDay = m.days.find((x) => x.pageId === dayId)!;
-    // «Plate viejitos + gestapo» tiene fotos propias y escenas de segundo nivel: va a Pending (sus fotos propias son de
+    // «Plate vecinos + guardia» tiene fotos propias y escenas de segundo nivel: va a Pending (sus fotos propias son de
     // nadie), y sus escenas de segundo nivel siguen siendo de su escena. «Info general» (la parte general) no va.
-    expect(mapDay.unnumbered.map((u) => u.title)).toEqual(['Plates ambulancia', 'Escena Driving POV', 'Plate viejitos + gestapo']);
+    expect(mapDay.unnumbered.map((u) => u.title)).toEqual(['Plates furgoneta', 'Escena Driving POV', 'Plate vecinos + guardia']);
     expect(m.unnumbered.filter((u) => u.dayId === dayId).map((u) => u.title)).toEqual(mapDay.unnumbered.map((u) => u.title));
     expect(mapDay.sections.map((x) => x.title)).not.toContain('Info general');
-    expect(mapDay.sections.map((x) => x.title)).not.toContain('Plate viejitos + gestapo');
+    expect(mapDay.sections.map((x) => x.title)).not.toContain('Plate vecinos + guardia');
     // Nada en el reporte nombra una escena que no existe.
     expect(mapDay.sections.flatMap((x) => x.pending)).toEqual([]);
     // La barra lateral cuenta lo mismo que el mapa.

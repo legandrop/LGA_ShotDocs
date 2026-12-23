@@ -48,11 +48,11 @@ describe('el nombre de un plano', () => {
   });
 
   it('se guarda por página en el dispositivo', () => {
-    saveActiveShot('Lega@wanka.tv', 'w', 'p1', '12_010');
-    expect(loadActiveShot('lega@wanka.tv', 'w', 'p1')).toBe('12_010');
-    expect(loadActiveShot('lega@wanka.tv', 'w', 'p2')).toBeNull();
-    saveActiveShot('lega@wanka.tv', 'w', 'p1', null);
-    expect(loadActiveShot('lega@wanka.tv', 'w', 'p1')).toBeNull();
+    saveActiveShot('Lega@estudio.test', 'w', 'p1', '12_010');
+    expect(loadActiveShot('lega@estudio.test', 'w', 'p1')).toBe('12_010');
+    expect(loadActiveShot('lega@estudio.test', 'w', 'p2')).toBeNull();
+    saveActiveShot('lega@estudio.test', 'w', 'p1', null);
+    expect(loadActiveShot('lega@estudio.test', 'w', 'p1')).toBeNull();
   });
 });
 

@@ -136,13 +136,13 @@ insert into public.members (user_id, role) values
   (pg_temp.u('e6a0'), 'owner'), (pg_temp.u('e6a1'), 'admin'), (pg_temp.u('e6a2'), 'admin'), (pg_temp.u('e6a3'), 'member'),
   (pg_temp.u('e6a4'), 'guest'), (pg_temp.u('e6a5'), 'guest'), (pg_temp.u('e6a6'), 'member'), (pg_temp.u('e6a7'), 'member'),
   (pg_temp.u('e6a9'), 'member'), (pg_temp.u('e6aa'), 'member');
--- Proyectos: PR «ERSO | Serie», EX «Érso» (se llama «erso» entero), M2 «MOR 2» y M3 «MOR 3» (empiezan con «mor»), Q
+-- Proyectos: PR «FARO | Serie», EX «Fáro» (se llama «faro» entero), M2 «LUX 2» y M3 «LUX 3» (empiezan con «lux»), Q
 -- «Quinta» (de c), DEL «Borrado» (borrado).
 insert into public.workspaces (id, owner_id, name) values
-  (pg_temp.u('e6e0'), pg_temp.u('e6a0'), 'ERSO | Serie'),
-  (pg_temp.u('e6e1'), pg_temp.u('e6a0'), 'Érso'),
-  (pg_temp.u('e6e2'), pg_temp.u('e6a0'), 'MOR 2'),
-  (pg_temp.u('e6e3'), pg_temp.u('e6a0'), 'MOR 3'),
+  (pg_temp.u('e6e0'), pg_temp.u('e6a0'), 'FARO | Serie'),
+  (pg_temp.u('e6e1'), pg_temp.u('e6a0'), 'Fáro'),
+  (pg_temp.u('e6e2'), pg_temp.u('e6a0'), 'LUX 2'),
+  (pg_temp.u('e6e3'), pg_temp.u('e6a0'), 'LUX 3'),
   (pg_temp.u('e6e4'), pg_temp.u('e6a3'), 'Quinta'),
   (pg_temp.u('e6e5'), pg_temp.u('e6a0'), 'Borrado');
 -- PR: DES (carpeta de escenas) › S1 (› F1, su ficha), S2, S3 (sin marca), S4 (escena › L4, una locación), T (escena, en
@@ -201,10 +201,10 @@ begin
                                            ('public', 'decide_scene_access_request'), ('private', 'scene_request_projects'))),
     'una función sin SECURITY DEFINER o sin search_path vacío';
   -- La normalización, como `projectKey` y `projectCode` de la app.
-  perform pg_temp.check(private.project_text_key('  ÉRSO   |  Serie '), 'erso | serie', 'el texto comparable');
+  perform pg_temp.check(private.project_text_key('  FÁRO   |  Serie '), 'faro | serie', 'el texto comparable');
   perform pg_temp.check(private.project_text_key('Ñandú Ç'), 'nandu c', 'eñe y cedilla');
-  perform pg_temp.check(private.project_text_code('erso | serie'), 'erso', 'la primera palabra');
-  perform pg_temp.check(private.project_text_code('mor_2'), 'mor', 'la primera palabra, con guion bajo');
+  perform pg_temp.check(private.project_text_code('faro | serie'), 'faro', 'la primera palabra');
+  perform pg_temp.check(private.project_text_code('lux_2'), 'lux', 'la primera palabra, con guion bajo');
   perform pg_temp.check(private.project_text_code('| a'), 'a', 'la primera palabra no vacía');
 end;
 $$;
@@ -222,25 +222,25 @@ begin
   perform pg_temp.check(pg_temp.ask('e6a4', 'e6e0', null, '1066'), 'sent', 'por id, existe');
   perform pg_temp.check(pg_temp.ask('e6a4', '00000000-0000-4000-8000-0000000000ff', null, '1066'), 'sent', 'por id, no existe');
   perform pg_temp.check(pg_temp.ask('e6a4', 'e6e5', null, '1066'), 'sent', 'por id, borrado');
-  perform pg_temp.check(pg_temp.ask('e6a4', null, '  ÉRSO  ', '1066'), 'sent', 'por texto, existe');
+  perform pg_temp.check(pg_temp.ask('e6a4', null, '  FÁRO  ', '1066'), 'sent', 'por texto, existe');
   perform pg_temp.check(pg_temp.ask('e6a4', null, 'Nada que exista', '1066'), 'sent', 'por texto, no existe');
   perform pg_temp.check(pg_temp.ask('e6a4', 'e6e0', null, '9999'), 'sent', 'una escena que no existe');
-  perform pg_temp.check(pg_temp.ask('e6a4', null, 'ERSO | Serie', 'ERSO_1066_010'), 'sent', 'por el nombre entero');
-  perform pg_temp.check(pg_temp.ask('e6a4', null, 'mor', '001'), 'sent', 'una palabra que nombra dos');
+  perform pg_temp.check(pg_temp.ask('e6a4', null, 'FARO | Serie', 'FARO_1066_010'), 'sent', 'por el nombre entero');
+  perform pg_temp.check(pg_temp.ask('e6a4', null, 'lux', '001'), 'sent', 'una palabra que nombra dos');
   perform pg_temp.check(pg_temp.ask('e6a5', 'e6e4', null, '001'), 'sent', 'h pide Q');
   perform pg_temp.check(pg_temp.ask('e6a7', 'e6e0', null, '1066'), 'sent', 'w, que ve todo PR, pide igual');
   perform pg_temp.check(pg_temp.ask('e6aa', 'e6e0', null, '1013'), 'sent', 'y pide');
   perform pg_temp.check(pg_temp.ask('e6a0', 'e6e0', null, '1013'), 'sent', 'la dueña pide (lo propio, y lo que ya ve entero, no se lista)');
   -- Lo guardado: el id tal cual, el texto normalizado, la escena sin espacios de más.
   assert (select count(*) from public.scene_access_requests where user_id = pg_temp.u('e6a4')) = 8, 'g dejó 8 filas';
-  assert exists (select 1 from public.scene_access_requests where user_id = pg_temp.u('e6a4') and project_text = 'erso'
+  assert exists (select 1 from public.scene_access_requests where user_id = pg_temp.u('e6a4') and project_text = 'faro'
                  and project_id is null and scene_text = '1066'), 'el texto se guarda normalizado';
   assert exists (select 1 from public.scene_access_requests where user_id = pg_temp.u('e6a4')
                  and project_id = '00000000-0000-4000-8000-0000000000ff'), 'un id que no existe también deja su fila';
 
   -- Lo mal formado: `target_invalid`, sin fila.
   perform pg_temp.check(pg_temp.ask('e6a5', null, null, '1013'), 'error:target_invalid', 'sin proyecto');
-  perform pg_temp.check(pg_temp.ask('e6a5', 'e6e0', 'ERSO', '1013'), 'error:target_invalid', 'id y texto');
+  perform pg_temp.check(pg_temp.ask('e6a5', 'e6e0', 'FARO', '1013'), 'error:target_invalid', 'id y texto');
   perform pg_temp.check(pg_temp.ask('e6a5', null, '   ', '1013'), 'error:target_invalid', 'texto vacío');
   perform pg_temp.check(pg_temp.ask('e6a5', null, repeat('a', 201), '1013'), 'error:target_invalid', 'texto largo');
   perform pg_temp.check(pg_temp.ask('e6a5', 'e6e0', null, '  '), 'error:target_invalid', 'escena vacía');
@@ -258,15 +258,15 @@ declare
   i int;
 begin
   -- Repetido (mismo id o mismo texto normalizado, misma escena sin mayúsculas): la misma fila, sin otra.
-  perform pg_temp.check(pg_temp.ask('e6a4', null, 'erso', '1066'), 'sent', 'repetido por texto');
-  perform pg_temp.check(pg_temp.ask('e6a4', null, 'Erso', ' 1066 '), 'sent', 'repetido, otra forma');
-  perform pg_temp.check(pg_temp.ask('e6a4', null, 'erso | serie', 'erso_1066_010'), 'sent', 'repetido, la escena en minúsculas');
+  perform pg_temp.check(pg_temp.ask('e6a4', null, 'faro', '1066'), 'sent', 'repetido por texto');
+  perform pg_temp.check(pg_temp.ask('e6a4', null, 'Faro', ' 1066 '), 'sent', 'repetido, otra forma');
+  perform pg_temp.check(pg_temp.ask('e6a4', null, 'faro | serie', 'faro_1066_010'), 'sent', 'repetido, la escena en minúsculas');
   assert (select count(*) from public.scene_access_requests where user_id = pg_temp.u('e6a4')) = 8, 'un repetido dejó otra fila';
   -- Renovar: como mucho una vez por hora.
   update public.scene_access_requests set asked_at = now() - interval '2 hours'
-  where user_id = pg_temp.u('e6a4') and project_text = 'erso';
-  perform pg_temp.ask('e6a4', null, 'erso', '1066');
-  assert (select times from public.scene_access_requests where user_id = pg_temp.u('e6a4') and project_text = 'erso') = 2,
+  where user_id = pg_temp.u('e6a4') and project_text = 'faro';
+  perform pg_temp.ask('e6a4', null, 'faro', '1066');
+  assert (select times from public.scene_access_requests where user_id = pg_temp.u('e6a4') and project_text = 'faro') = 2,
     'renovar después de una hora';
 
   -- El tope cuenta todas las llamadas: m pide 20 veces lo mismo y la 21 da `rate_limited`, exista o no lo pedido.
@@ -323,18 +323,18 @@ $$;
 -- ---------------------------------------------------------------------------------------------------
 do $$
 begin
-  -- La dueña (comparte PR, EX, M2 y M3): el id de PR; «erso» → EX (se llama así entero, gana a la primera palabra de PR);
-  -- «erso | serie» → PR; «mor» → M2 y M3 (una fila por proyecto). Nada del id que no existe, del borrado, de «nada…»,
+  -- La dueña (comparte PR, EX, M2 y M3): el id de PR; «faro» → EX (se llama así entero, gana a la primera palabra de PR);
+  -- «faro | serie» → PR; «lux» → M2 y M3 (una fila por proyecto). Nada del id que no existe, del borrado, de «nada…»,
   -- de Q (no lo puede compartir), de w (ve todo PR), ni lo propio.
   perform pg_temp.check(pg_temp.list('e6a0'),
-    'pe-g:e6e0:1066 ; pe-g:e6e0:9999 ; pe-g:e6e0:ERSO_1066_010~erso | serie ; pe-g:e6e1:1066~erso ; pe-g:e6e2:001~mor* ; '
-    || 'pe-g:e6e3:001~mor* ; pe-h:e6e0:1066 ; pe-m:e6e0:1013 ; pe-m:e6e0:1066 ; pe-y:e6e0:1013',
+    'pe-g:e6e0:1066 ; pe-g:e6e0:9999 ; pe-g:e6e0:FARO_1066_010~faro | serie ; pe-g:e6e1:1066~faro ; pe-g:e6e2:001~lux* ; '
+    || 'pe-g:e6e3:001~lux* ; pe-h:e6e0:1066 ; pe-m:e6e0:1013 ; pe-m:e6e0:1066 ; pe-y:e6e0:1013',
     'la lista de la dueña');
-  -- a (admin con 4 sobre PR): solo lo de PR (el de la dueña no: ella ve PR entero, como w). «erso» resuelve solo entre
-  -- los proyectos de a: EX existe y se llama «erso» entero, pero a no lo comparte, así que para a «erso» es PR por la
-  -- primera palabra (si EX ganara antes del filtro, a no vería la fila y sabría que existe otro «erso»).
+  -- a (admin con 4 sobre PR): solo lo de PR (el de la dueña no: ella ve PR entero, como w). «faro» resuelve solo entre
+  -- los proyectos de a: EX existe y se llama «faro» entero, pero a no lo comparte, así que para a «faro» es PR por la
+  -- primera palabra (si EX ganara antes del filtro, a no vería la fila y sabría que existe otro «faro»).
   perform pg_temp.check(pg_temp.list('e6a1'),
-    'pe-g:e6e0:1066 ; pe-g:e6e0:1066~erso* ; pe-g:e6e0:9999 ; pe-g:e6e0:ERSO_1066_010~erso | serie ; pe-h:e6e0:1066 ; '
+    'pe-g:e6e0:1066 ; pe-g:e6e0:1066~faro* ; pe-g:e6e0:9999 ; pe-g:e6e0:FARO_1066_010~faro | serie ; pe-h:e6e0:1066 ; '
     || 'pe-m:e6e0:1013 ; pe-m:e6e0:1066 ; pe-y:e6e0:1013',
     'la lista de a');
   perform pg_temp.check(pg_temp.val($q$select count(*)::text from public.workspaces where id = '00000000-0000-4000-8000-00000000e6e1'
@@ -385,8 +385,8 @@ do $$
 declare
   r_pr  uuid := (select id from public.scene_access_requests where user_id = pg_temp.u('e6a4') and project_id = pg_temp.u('e6e0')
                  and scene_text = '1066');
-  r_ex  uuid := (select id from public.scene_access_requests where user_id = pg_temp.u('e6a4') and project_text = 'erso');
-  r_mor uuid := (select id from public.scene_access_requests where user_id = pg_temp.u('e6a4') and project_text = 'mor');
+  r_ex  uuid := (select id from public.scene_access_requests where user_id = pg_temp.u('e6a4') and project_text = 'faro');
+  r_lux uuid := (select id from public.scene_access_requests where user_id = pg_temp.u('e6a4') and project_text = 'lux');
   r_q   uuid := (select id from public.scene_access_requests where user_id = pg_temp.u('e6a5') and project_id = pg_temp.u('e6e4'));
   r_old uuid := (select id from public.scene_access_requests where user_id = pg_temp.u('e6a4') and scene_text = '9999');
   r_y   uuid := (select id from public.scene_access_requests where user_id = pg_temp.u('e6aa'));
@@ -405,8 +405,8 @@ do $$
 declare
   r_pr  uuid := (select id from public.scene_access_requests where user_id = pg_temp.u('e6a4') and project_id = pg_temp.u('e6e0')
                  and scene_text = '1066');
-  r_ex  uuid := (select id from public.scene_access_requests where user_id = pg_temp.u('e6a4') and project_text = 'erso');
-  r_mor uuid := (select id from public.scene_access_requests where user_id = pg_temp.u('e6a4') and project_text = 'mor');
+  r_ex  uuid := (select id from public.scene_access_requests where user_id = pg_temp.u('e6a4') and project_text = 'faro');
+  r_lux uuid := (select id from public.scene_access_requests where user_id = pg_temp.u('e6a4') and project_text = 'lux');
   r_q   uuid := (select id from public.scene_access_requests where user_id = pg_temp.u('e6a5') and project_id = pg_temp.u('e6e4'));
   r_old uuid := (select id from public.scene_access_requests where user_id = pg_temp.u('e6a4') and scene_text = '9999');
   r_y   uuid := (select id from public.scene_access_requests where user_id = pg_temp.u('e6aa'));
@@ -426,7 +426,7 @@ begin
   -- Un proyecto que no es del pedido (aunque lo pueda compartir), o ninguno: no.
   perform pg_temp.check(pg_temp.dec('e6a0', r_pr, true, 'e6e1', 'e6b8'), 'error:request_not_found', 'otro proyecto (EX)');
   perform pg_temp.check(pg_temp.dec('e6a0', r_ex, true, 'e6e0', 'e6b3'), 'error:request_not_found',
-    '«erso» es EX, no PR (el nombre entero gana)');
+    '«faro» es EX, no PR (el nombre entero gana)');
   perform pg_temp.check(pg_temp.dec('e6a0', r_pr, true, null, 'e6b3'), 'error:request_not_found', 'sin proyecto');
   perform pg_temp.check(pg_temp.dec('e6a1', r_ex, false, 'e6e1', null), 'error:request_not_found', 'a no comparte EX');
   -- Lo propio no se decide (la dueña pidió S1 de PR).
@@ -470,10 +470,10 @@ begin
   perform pg_temp.check(pg_temp.dec('e6a0', pg_temp.rid('e6a4', '1013'), true, 'e6e0', 'e6b1'), 'accepted', 'dar S1 con Ver');
   perform pg_temp.check(pg_temp.grant_of('e6a4', 'e6b1'), 'comment', 'Comentar sigue');
 
-  -- «mor» nombra M2 y M3: se da desde M2 y el pedido sale de las dos filas.
-  perform pg_temp.check(pg_temp.dec('e6a0', r_mor, true, 'e6e2', 'e6b9', 'comment'), 'accepted', 'dar MS2 con Comentar');
+  -- «lux» nombra M2 y M3: se da desde M2 y el pedido sale de las dos filas.
+  perform pg_temp.check(pg_temp.dec('e6a0', r_lux, true, 'e6e2', 'e6b9', 'comment'), 'accepted', 'dar MS2 con Comentar');
   perform pg_temp.check(pg_temp.grant_of('e6a4', 'e6b9'), 'comment', 'g comenta MS2');
-  perform pg_temp.lacks(pg_temp.list('e6a0'), ':001', 'mor, fuera de la lista');
+  perform pg_temp.lacks(pg_temp.list('e6a0'), ':001', 'lux, fuera de la lista');
 
   -- Quien pidió y ya no es miembro: `member_not_found` (no se lo invita como alguien nuevo).
   perform pg_temp.check(pg_temp.dec('e6a0', r_y, true, 'e6e0', 'e6b3'), 'error:member_not_found', 'sacado');
@@ -490,9 +490,9 @@ begin
   perform pg_temp.ask('e6a5', 'e6e0', null, '1066');
   perform pg_temp.check(pg_temp.state_of(pg_temp.rid('e6a5', '1066')), 'pending', 'pasado el día, pendiente');
 
-  -- Para a, «erso» es PR (no comparte EX): lo puede decidir desde PR, y la dueña ya no lo ve en EX.
-  perform pg_temp.check(pg_temp.dec('e6a1', r_ex, false, 'e6e0', null), 'declined', 'a rechaza «erso» como PR');
-  perform pg_temp.lacks(pg_temp.list('e6a0') || ' ; ', '~erso ; ', '«erso» decidido, fuera de la lista de la dueña');
+  -- Para a, «faro» es PR (no comparte EX): lo puede decidir desde PR, y la dueña ya no lo ve en EX.
+  perform pg_temp.check(pg_temp.dec('e6a1', r_ex, false, 'e6e0', null), 'declined', 'a rechaza «faro» como PR');
+  perform pg_temp.lacks(pg_temp.list('e6a0') || ' ; ', '~faro ; ', '«faro» decidido, fuera de la lista de la dueña');
 end;
 $$;
 

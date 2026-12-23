@@ -48,7 +48,7 @@ function makeDoc(): { doc: Y.Doc; ids: string[] } {
   const doc = new Y.Doc();
   const e = editorOn(doc);
   e.replaceBlocks(e.document, [
-    { type: 'heading', props: { level: 1 }, content: 'Plates ambulancia' },
+    { type: 'heading', props: { level: 1 }, content: 'Plates furgoneta' },
     { type: 'paragraph', content: 'Plates de ruta, la 105_120 con grúa y otra vez 105_120.' },
     { type: 'paragraph', content: [{ type: 'text', text: 'Ya era link: ', styles: {} }, { type: 'link', href: `/p/${SCENE}`, content: '105_025' }] },
   ] as never);
@@ -77,10 +77,10 @@ function spansOf(res: ReturnType<typeof assignHeadingInDoc>): AssignSpan[] {
 describe('Undo de Assign en el Y.Doc', () => {
   it('una sección: saca « · 5025» y el título queda como estaba', () => {
     const { doc, ids } = makeDoc();
-    const spans = spansOf(assignHeadingInDoc(doc, ids[0], 'Plates ambulancia', { code: '105_025', pageId: SCENE }));
-    expect(read(doc)[0]).toBe(`Plates ambulancia · [5025](/p/${SCENE})`);
+    const spans = spansOf(assignHeadingInDoc(doc, ids[0], 'Plates furgoneta', { code: '105_025', pageId: SCENE }));
+    expect(read(doc)[0]).toBe(`Plates furgoneta · [5025](/p/${SCENE})`);
     expect(undoAssignInDoc(doc, spans)).toBe('undone');
-    expect(read(doc)).toEqual(['Plates ambulancia', 'Plates de ruta, la 105_120 con grúa y otra vez 105_120.', `Ya era link: [105_025](/p/${SCENE})`]);
+    expect(read(doc)).toEqual(['Plates furgoneta', 'Plates de ruta, la 105_120 con grúa y otra vez 105_120.', `Ya era link: [105_025](/p/${SCENE})`]);
     // Una segunda vez ya no hay nada que deshacer: no toca nada.
     const before = Y.encodeStateVector(doc);
     expect(undoAssignInDoc(doc, spans)).toBe('changed');
@@ -89,7 +89,7 @@ describe('Undo de Assign en el Y.Doc', () => {
 
   it('dos dispositivos: B escribe después del título asignado; Undo en A saca solo lo de Assign y lo de B queda', () => {
     const { doc: A, ids } = makeDoc();
-    const spans = spansOf(assignHeadingInDoc(A, ids[0], 'Plates ambulancia', { code: '105_025', pageId: SCENE }));
+    const spans = spansOf(assignHeadingInDoc(A, ids[0], 'Plates furgoneta', { code: '105_025', pageId: SCENE }));
     const B = new Y.Doc();
     sync(A, B);
     // B agrega texto al final del título (después de lo de Assign), con su editor.
@@ -102,23 +102,23 @@ describe('Undo de Assign en el Y.Doc', () => {
     });
     view.dispatch(view.state.tr.insertText(' (ruta)', end));
     sync(A, B);
-    expect(read(A)[0]).toBe(`Plates ambulancia · [5025](/p/${SCENE}) (ruta)`);
+    expect(read(A)[0]).toBe(`Plates furgoneta · [5025](/p/${SCENE}) (ruta)`);
     expect(undoAssignInDoc(A, spans)).toBe('undone');
     sync(A, B);
-    expect(read(A)[0]).toBe('Plates ambulancia (ruta)');
-    expect(read(B)[0]).toBe('Plates ambulancia (ruta)');
+    expect(read(A)[0]).toBe('Plates furgoneta (ruta)');
+    expect(read(B)[0]).toBe('Plates furgoneta (ruta)');
   });
 
   it('dos dispositivos: B escribe en el MEDIO de lo agregado → Undo no toca nada y lo dice', () => {
     const { doc: A, ids } = makeDoc();
-    const spans = spansOf(assignHeadingInDoc(A, ids[0], 'Plates ambulancia', { code: '105_025', pageId: SCENE }));
+    const spans = spansOf(assignHeadingInDoc(A, ids[0], 'Plates furgoneta', { code: '105_025', pageId: SCENE }));
     const B = new Y.Doc();
     sync(A, B);
     // B escribe entre « · » y el número.
     const container = (B.getXmlFragment(CONTENT_FRAGMENT).toArray()[0] as Y.XmlElement).toArray()[0] as Y.XmlElement;
     const heading = container.toArray()[0] as Y.XmlElement;
     const text = heading.toArray()[0] as Y.XmlText;
-    text.insert('Plates ambulancia · '.length, 'X ', {});
+    text.insert('Plates furgoneta · '.length, 'X ', {});
     sync(A, B);
     const before = Y.encodeStateVector(A);
     expect(undoAssignInDoc(A, spans)).toBe('changed');
@@ -128,16 +128,16 @@ describe('Undo de Assign en el Y.Doc', () => {
 
   it('si alguien sacó el link del número, o borró el bloque, Undo no toca nada', () => {
     const { doc, ids } = makeDoc();
-    const spans = spansOf(assignHeadingInDoc(doc, ids[0], 'Plates ambulancia', { code: '105_025', pageId: SCENE }));
+    const spans = spansOf(assignHeadingInDoc(doc, ids[0], 'Plates furgoneta', { code: '105_025', pageId: SCENE }));
     const e = editorOn(doc);
     // Sacar el link a mano (el texto queda).
     const view = e.prosemirrorView!;
     view.dispatch(view.state.tr.removeMark(0, view.state.doc.content.size, view.state.schema.marks.link));
     expect(undoAssignInDoc(doc, spans)).toBe('changed');
-    expect(read(doc)[0]).toBe('Plates ambulancia · 5025');
+    expect(read(doc)[0]).toBe('Plates furgoneta · 5025');
 
     const { doc: d2, ids: i2 } = makeDoc();
-    const s2 = spansOf(assignHeadingInDoc(d2, i2[0], 'Plates ambulancia', { code: '105_025', pageId: SCENE }));
+    const s2 = spansOf(assignHeadingInDoc(d2, i2[0], 'Plates furgoneta', { code: '105_025', pageId: SCENE }));
     const e2 = editorOn(d2);
     e2.removeBlocks([i2[0]]);
     const before = Y.encodeStateVector(d2);
@@ -151,7 +151,7 @@ describe('Undo de Assign en el Y.Doc', () => {
     const spans = spansOf(res);
     expect(spans).toHaveLength(2);
     expect(undoAssignInDoc(doc, spans)).toBe('undone');
-    expect(read(doc)).toEqual(['Plates ambulancia', 'Plates de ruta, la 105_120 con grúa y otra vez 105_120.', `Ya era link: [105_025](/p/${SCENE})`]);
+    expect(read(doc)).toEqual(['Plates furgoneta', 'Plates de ruta, la 105_120 con grúa y otra vez 105_120.', `Ya era link: [105_025](/p/${SCENE})`]);
   });
 
   it('un número: si una de las apariciones cambió, no saca ninguna (todo o nada)', () => {
@@ -183,11 +183,11 @@ describe('Undo de Assign en el Y.Doc', () => {
     const B = new Y.Doc();
     sync(A, B);
     const eb = editorOn(B);
-    eb.updateBlock(ids[0], { content: 'Plates ambulancia y ruta' } as never);
+    eb.updateBlock(ids[0], { content: 'Plates furgoneta y ruta' } as never);
     expect(undoAssignInDoc(A, spans)).toBe('undone');
     sync(A, B);
     expect(read(A)).toEqual(read(B));
-    expect(read(A)[0]).toBe('Plates ambulancia y ruta');
+    expect(read(A)[0]).toBe('Plates furgoneta y ruta');
     expect(read(A)[1]).toBe('Plates de ruta, la 105_120 con grúa y otra vez 105_120.');
   });
 });

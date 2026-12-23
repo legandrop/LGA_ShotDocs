@@ -137,7 +137,7 @@ describe('el título de la pestaña de una página', () => {
 
   it('sin proyecto conocido queda «<página> · Shot Docs»', () => {
     expect(pageDocTitle('Plan', undefined)).toBe('Plan · Shot Docs');
-    expect(pageDocTitle('Plan', 'ERSO')).toBe('Plan · ERSO · Shot Docs');
+    expect(pageDocTitle('Plan', 'FARO')).toBe('Plan · FARO · Shot Docs');
     expect(pageDocTitle('Plan', '')).toBe('Plan · Shot Docs');
   });
 });

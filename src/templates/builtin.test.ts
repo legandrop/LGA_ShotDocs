@@ -189,8 +189,8 @@ describe('la plantilla Location trae la fila de otros nombres (D538)', () => {
       const doc = await pageWith('location', lang);
       expect(fieldValues(fieldsOf(doc), 'aliases').map((f) => [f.label, f.text]), lang).toEqual([[label, '']]);
       expect(aliasesFromFields(fieldsOf(doc)), lang).toEqual([]);
-      addAliasesInDoc(doc, ['Arenera', 'Estudio Autos'], label);
-      expect(aliasesFromFields(fieldsOf(doc)), lang).toEqual(['Arenera', 'Estudio Autos']);
+      addAliasesInDoc(doc, ['Alameda', 'Estudio Autos'], label);
+      expect(aliasesFromFields(fieldsOf(doc)), lang).toEqual(['Alameda', 'Estudio Autos']);
     }
   });
 });

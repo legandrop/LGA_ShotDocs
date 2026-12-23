@@ -41,7 +41,7 @@ beforeAll(() => {
 });
 
 const KEY = 'sk-ant-api03-COLA-secreta-55555';
-const EMAIL = 'lega@wanka.tv';
+const EMAIL = 'lega@estudio.test';
 const WS = WANKA_LOCAL_KEY;
 const roots: Root[] = [];
 const devices: Device[] = [];
@@ -206,7 +206,7 @@ const notes = () => listNotes(EMAIL, WS);
 
 describe('la cola en el dispositivo', () => {
   it('guarda, lista por persona y workspace, cambia, vuelve a poner y saca solo con removeNote (con su grabación)', async () => {
-    const a = await addNote({ email: ' Lega@Wanka.tv ', workspace: WS, pageId: 'p1', pageTitle: 'Día 06', text: 'llovió a la tarde' });
+    const a = await addNote({ email: ' Lega@Estudio.test ', workspace: WS, pageId: 'p1', pageTitle: 'Día 06', text: 'llovió a la tarde' });
     await new Promise((r) => setTimeout(r, 5));
     const b = await addNote({ email: EMAIL, workspace: WS, pageId: 'p2', pageTitle: 'Día 07', text: '', state: 'saved', audio: { mime: 'audio/webm', chunks: 2, durationMs: 2000 } });
     await addNote({ email: 'otra@test', workspace: WS, pageId: 'p1', pageTitle: 'x', text: 'de otra persona' });

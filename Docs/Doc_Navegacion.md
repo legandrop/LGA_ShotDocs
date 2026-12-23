@@ -223,7 +223,7 @@ usa lo toma sola, por el canal `shotdocs-handoff:<base>`:
    arranque frena; sin proyectos («No projects yet») suelta el lock y deja de contestar.
 5. La pestaña en pausa («Open in another tab») retoma sola con el foco, un toque o una tecla, y pide el control de vuelta.
 
-Medido en el servidor de desarrollo (2026-10-27, VLLF): la otra copia tomó el control y mostró su página en ~0,8 s;
+Medido en el servidor de desarrollo (2026-10-27, DEMO): la otra copia tomó el control y mostró su página en ~0,8 s;
 volver a la primera, ~0,2 s. Arreglado de paso: después de *Take over* la pestaña quedaba también en la fila del lock y,
 al soltarlo, la fila se lo volvía a dar y no lo soltaba nunca (`acquireTabLock`, `inLine`).
 

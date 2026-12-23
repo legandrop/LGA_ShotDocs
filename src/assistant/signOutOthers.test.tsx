@@ -67,7 +67,7 @@ async function shell(signOut: (o?: unknown) => Promise<{ error: unknown }>, name
   const services = {
     workspace: { config: { url: 'https://x.supabase.co', publishableKey: 'k', name, localKey: WANKA_LOCAL_KEY, storage: legacyStorageNames(WANKA_LOCAL_KEY) }, client },
     client,
-    user: { id: d.remote.userId, email: 'lega@wanka.tv' },
+    user: { id: d.remote.userId, email: 'lega@estudio.test' },
     db: d.db,
     tree: d.tree,
     docs: d.docs,

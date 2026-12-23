@@ -104,9 +104,9 @@ async function mount(value: Services, node: React.ReactNode): Promise<HTMLElemen
 async function workspace() {
   const server = new FakeServer();
   server.enableMentionSharing();
-  server.addMember(ADMIN, 'admin', 'admin@wanka.tv');
-  server.addMember(ANA, 'member', 'ana@wanka.tv');
-  server.addMember(PEDRO, 'member', 'pedro@wanka.tv');
+  server.addMember(ADMIN, 'admin', 'admin@estudio.test');
+  server.addMember(ANA, 'member', 'ana@estudio.test');
+  server.addMember(PEDRO, 'member', 'pedro@estudio.test');
   const owner = await makeDevice(server);
   devices.push(owner);
   const plan = await owner.tree.create(null, 'Plan');
@@ -162,17 +162,17 @@ describe('compartir desde la mención', () => {
     await typeIn(textarea, 'Mirá @');
     await wait(80);
     expect(options(host)).toEqual([
-      'option:selected:anaana@wanka.tv',
+      'option:selected:anaana@estudio.test',
       'option::ownerowner@test',
       "presentation:mention-list-head:Can't see this page",
-      'option:outside:pedropedro@wanka.tv',
+      'option:outside:pedropedro@estudio.test',
     ]);
     await typeIn(textarea, 'Mirá @pe');
     // Nadie con acceso coincide: lo dice, y abajo el que no ve la página.
     expect(options(host)).toEqual([
       ':mention-list-note:No one with access matches',
       "presentation:mention-list-head:Can't see this page",
-      'option:selected outside:pedropedro@wanka.tv',
+      'option:selected outside:pedropedro@estudio.test',
     ]);
     await key(textarea, 'Enter');
     // La pregunta, sin la lista y sin poner nada en el texto todavía.
@@ -238,7 +238,7 @@ describe('compartir desde la mención', () => {
     await key(host.querySelector<HTMLElement>('.mention-share button')!, 'Escape');
     await wait(80);
     expect(document.activeElement).toBe(textarea);
-    expect(outsideRows()).toEqual(['option:selected outside:pedropedro@wanka.tv']);
+    expect(outsideRows()).toEqual(['option:selected outside:pedropedro@estudio.test']);
     expect(textarea.value).toBe('hola @ped');
     // Lo mismo con Cancel, y se puede volver a elegir.
     await key(textarea, 'Enter');
@@ -247,7 +247,7 @@ describe('compartir desde la mención', () => {
     await act(async () => cancel.click());
     await wait(80);
     expect(document.activeElement).toBe(textarea);
-    expect(outsideRows()).toEqual(['option:selected outside:pedropedro@wanka.tv']);
+    expect(outsideRows()).toEqual(['option:selected outside:pedropedro@estudio.test']);
     await key(textarea, 'Enter');
     expect(host.querySelector('.mention-share')).not.toBeNull();
     expect(server.mentionShares).toEqual([]);

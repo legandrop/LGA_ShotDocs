@@ -90,7 +90,7 @@ export function plannedPlace(src: LiveSource, date: string): string | null {
 
 /**
  * Qué propone la tarjeta para un día sin día siguiente (D573): la próxima fecha con escenas en el desglose dentro de
- * `LOOKAHEAD_DAYS` (en ERSO, del jueves 2 al sábado 4), o si no, el día siguiente; y su plan. Sin fecha en el título del
+ * `LOOKAHEAD_DAYS` (en FARO, del jueves 2 al sábado 4), o si no, el día siguiente; y su plan. Sin fecha en el título del
  * día, nada (no se sabe qué es mañana). `today` (la fecha local del dispositivo) dice si esa fecha ya pasó (D788).
  */
 export function proposeTomorrow(src: LiveSource, day: DayRef, today?: string): TomorrowProposal | null {
@@ -127,7 +127,7 @@ export function planPlace(src: LiveSource, plan: Pick<DayPlan, 'pages'>): string
  * El título del reporte de mañana con la forma del de hoy (D574): `2026-02-20 | Día 60` → `2026-02-21 | Día 61`, con la
  * misma palabra, el mismo separador y los mismos ceros. La locación de hoy no se copia: mañana puede ser otro lugar, y el
  * título es de donde la cabecera saca el lugar del día (D398). Solo si el título de hoy lleva un lugar (la forma del
- * proyecto: `2026-04-06 | Día 81 | Farmacia Fanfarria`) y el desglose dice uno solo para mañana (`place`, D709), va el de
+ * proyecto: `2026-04-06 | Día 81 | Farmacia Mirasol`) y el desglose dice uno solo para mañana (`place`, D709), va el de
  * mañana. Sin esa forma, el de *New day report*.
  */
 export function nextDayTitle(today: string, date: string, day: number, lang: string, place?: string | null, always = false): string {

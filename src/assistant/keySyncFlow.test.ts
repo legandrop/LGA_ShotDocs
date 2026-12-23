@@ -10,7 +10,7 @@ import { KeySyncStore } from './keySyncTesting';
 // (nunca volver a cifrar sin abrir antes la copia), la regla 6 (un destino nuevo no se adopta solo), que nada en claro
 // salga ni quede guardado, y que la base del dispositivo siga en la versión 1 y la lea el código publicado.
 
-const EMAIL = 'lega@wanka.tv';
+const EMAIL = 'lega@estudio.test';
 const UID = 'uid-lega-en-wanka';
 const PHRASE = 'acorn-bulb-cider-dove-ember-frost';
 const KEY = 'sk-ant-api03-CLAVE-sincronizada-a1B2';

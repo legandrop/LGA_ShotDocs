@@ -520,7 +520,7 @@ Cada entrega con su auditoría independiente antes de `main`.
 
 ### PL2 · Dónde viven las plantillas propias
 
-- **Qué pasaba:** el plan proponía una tabla `templates` con el contenido en bytes. Editar el *On-Set Report* de ERSO en
+- **Qué pasaba:** el plan proponía una tabla `templates` con el contenido en bytes. Editar el *On-Set Report* de FARO en
   el set, sin red, en el iPhone, pediría otro editor, otra caché y otros permisos.
 - **Las opciones:** A) una plantilla es una página marcada en `settings`, en una carpeta *Templates* del proyecto; B) la
   tabla `templates` con el contenido; C) una tabla que apunta a páginas.
@@ -600,7 +600,7 @@ Cada entrega con su auditoría independiente antes de `main`.
 
 ### PL10 · Fotos de una plantilla de otro proyecto
 
-- **Qué pasaba:** la plantilla de ERSO tiene el croquis de los marcadores; usada en MGTZD, esa foto es de otro proyecto
+- **Qué pasaba:** la plantilla de FARO tiene el croquis de los marcadores; usada en BRISA, esa foto es de otro proyecto
   (su Drive) y mostraría la tarjeta de "otro proyecto" en lugar de la foto.
 - **Las opciones:** A) sacarlas y avisar cuántas; B) dejarlas con la tarjeta de "otro proyecto"; C) volver a subirlas al proyecto nuevo.
 - **Elegí A porque** no deja tarjetas de "otro proyecto" en una página nueva ni sube nada sin que la persona lo sepa;
@@ -828,8 +828,8 @@ plantilla y crear el reporte pasan por la cola del árbol y por IndexedDB.
 - **Lo que no se hizo.** En *Buscar en el proyecto*, la marca *Template* y que *Replace all* saltee las plantillas (O9, 9):
   es de la búsqueda (`src/search`), que lleva otro frente; queda en el roadmap. La marca *2 reports for…* en la barra
   lateral (O6, de la entrega 2). Copiar subpáginas y esconder las de fábrica (14).
-- **Pendiente para Lega:** guardar un reporte real como plantilla, editarla y crear el día siguiente; usar una de ERSO
-  desde MGTZD (el aviso de fotos); mirar la franja y la ventana en el iPhone.
+- **Pendiente para Lega:** guardar un reporte real como plantilla, editarla y crear el día siguiente; usar una de FARO
+  desde BRISA (el aviso de fotos); mirar la franja y la ventana en el iPhone.
 
 ## Cómo quedó (D82: el reporte del día en la raíz del proyecto)
 

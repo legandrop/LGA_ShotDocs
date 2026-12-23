@@ -6,7 +6,7 @@ por etapas (partes 1 a 4 hechas, v0.275 a v0.295); su parte 5 (`6 | Tablas y ref
 este plan. Auditado contra el código el mismo día (tres bloqueantes y once cambios, ya corregidos acá). **Estado
 (2026-10-28):** Lega lo aprobó («Sí, arrancá») y salieron las partes 1 (v0.302), 2 (v0.303), 3 (v0.304) y la 4 en la
 base; la simulación de punta a punta dio v0.305 y la auditoría final del plan, v0.306. **La parte 1 se deshizo en
-v0.307 (D815):** al verla con VLLF, Lega no encontraba su preproducción y planteó lo correcto: se escribe en las
+v0.307 (D815):** al verla con DEMO, Lega no encontraba su preproducción y planteó lo correcto: se escribe en las
 páginas y el Panorama se arma solo. Todas las páginas volvieron a *Pages* y el *Overview* es de solo lectura (una
 locación o un decorado abre un resumen; su nombre, la página). Lo que sigue en las secciones 2 a 4 sobre «fichas en el
 Panorama» queda como historia. Siguen valiendo las partes 2, 3 y 4. La pregunta 1 (sección 10) quedó respondida el
@@ -14,7 +14,7 @@ Panorama» queda como historia. Siguen valiendo las partes 2, 3 y 4. La pregunta
 
 ## 1. Por qué
 
-Mirado sobre VLLF real (2026-10-27) y su origen en Coda (docs «EEI» y «EEI | VFX Info & Reportes»):
+Mirado sobre DEMO real (2026-10-27) y su origen en Coda (docs «EEI» y «EEI | VFX Info & Reportes»):
 
 - **La misma página tiene dos entradas.** *Overview › Locations*, *Sets*, *Scouting* y *Shoot days* abren exactamente
   las páginas que están en `1.2 | Locaciones`, `1.3 | Decorados`, `2 | Scouting Reports` y `5 | Rodaje`. Como lo abierto
@@ -24,7 +24,7 @@ Mirado sobre VLLF real (2026-10-27) y su origen en Coda (docs «EEI» y «EEI | 
 - **`BD Main` repite el Desglose.** Sus 258 filas son hoy los planos adentro de cada escena de `1.1 | Desglose` (D785,
   D786); la página que quedó en `6 | Tablas y referencia` es un índice que apunta a lo mismo. La importación sí inventó
   dos cosas: que haya una página por escena (en Coda era una fila por plano) y sus títulos, que salen del comienzo de
-  la descripción del primer plano («040 | RUBIO ¿Qué está pasando? PORTERO Hace como…», D-VLLF-14).
+  la descripción del primer plano («040 | NICO ¿Qué está pasando? PORTERO Hace como…», D-DEMO-14).
 - **El plan del día vive lejos de su reporte.** `4 | Planeamiento › Semana 08` y `5 | Rodaje › Semana 08` tienen los
   mismos días en dos carpetas. En set se mira el plan mientras se escribe el reporte, y en post se comparan.
 - **Lo que busca Lega:** cargar rápido y claro en cada etapa, y que en post alguien diga «trabajo en la 059» y encuentre
@@ -56,8 +56,8 @@ PANORAMA (Overview)                       PÁGINAS (Pages)
   Shoot days  calendario → abre el día      4 | Rodaje
   Shots       tabla de planos (solo lee)        Planes por locación (varios días)
   Pending                                       Semana 08
-                                                  2026-05-12 | Día 40 | 7 Puentes | Plan
-                                                  2026-05-12 | Día 40 | 7 Puentes
+                                                  2026-05-12 | Día 40 | 7 Arcos | Plan
+                                                  2026-05-12 | Día 40 | 7 Arcos
                                             5 | Referencia
                                             90 | Archivo           BD Main, BD Main OLD…
 ```
@@ -84,7 +84,7 @@ madres ni centra la fila (`Sidebar.tsx`, `shutFor`, `collapseToBranch`, `follow`
      en ningún lado durante ese rato (el Overview espera esa foto, `OverviewNav.tsx`).
    - La flecha de una carpeta (`1 | Preproducción`) cuenta solo los hijos que se ven (`treeNav.ts`).
    - El teclado como un solo árbol (`sidebarRows.ts`, `ROWS`) recorre lo dibujado: no cambia.
-   - **Antes de publicar**, una pasada en seco sobre VLLF y ERSO lista lo que queda en *Pages* adentro de carpetas de
+   - **Antes de publicar**, una pasada en seco sobre DEMO y FARO lista lo que queda en *Pages* adentro de carpetas de
      fichas y comprueba que ninguna página quede sin lugar.
 2. **Las fichas en el Panorama, con todo lo de *Pages*.** Una fila de *Scenes*, *Locations* o *Sets* abre la página de
    la ficha (la de la escena también: hoy abre la vista del mapa, `/map/scenes?scene=…`, que queda en la pestaña central
@@ -120,7 +120,7 @@ madres ni centra la fila (`Sidebar.tsx`, `shutFor`, `collapseToBranch`, `follow`
 
 ## 5. Parte 2 — El plan y el reporte del día, juntos en Rodaje
 
-Lo que hay: VLLF tiene 67 planes para 57 días (10 días con dos o más planes) y ERSO 35 para 33. **Todos** tienen su
+Lo que hay: DEMO tiene 67 planes para 57 días (10 días con dos o más planes) y FARO 35 para 33. **Todos** tienen su
 marca propia (`settings.entity.kind = 'plan'`) y el puntero a su día (`settings.entity.day`), que dejó el reacomodo de
 v0.276/v0.277. Ningún título de día de los dos proyectos tiene una parte «Plan» (revisado en la base).
 
@@ -141,11 +141,11 @@ nada:
 Las tres pasan a ignorar los planes. Después:
 
 1. **Dónde.** Cada plan pasa de `4 | Planeamiento › Semana NN` a la semana de su día en `Rodaje`, justo arriba de su
-   reporte. Los 4 planes de varias fechas de VLLF (`6 | Tablas y referencia › Planes por locación (varios días)`, sin
+   reporte. Los 4 planes de varias fechas de DEMO (`6 | Tablas y referencia › Planes por locación (varios días)`, sin
    marca) van al principio de `Rodaje`, en esa carpeta marcada como de planes: son planes de su locación, no de un día.
    `4 | Planeamiento`, vacía, va a la papelera.
 2. **Títulos (idea de Lega: el mismo nombre, uno dice Plan y el otro Reporte).** El plan toma el título de su día más
-   « | Plan» (`2026-05-12 | Día 40 | 7 Puentes | Plan`); con varios planes, « | Plan · Casa Rosada», « | Plan · Driving
+   « | Plan» (`2026-05-12 | Día 40 | 7 Arcos | Plan`); con varios planes, « | Plan · Casa Violeta», « | Plan · Driving
    Plates Puentes» (lo que agrega el título de Coda). El título viejo queda en el registro para deshacer, no como
    subtítulo (D793 sacó los que repetían el título). En la barra, la fila del plan lleva su etiqueta PLAN.
    **El reporte no suma « | Reporte»:** con la etiqueta del plan ya se distinguen, y el sufijo rompería tres cosas de
@@ -183,13 +183,13 @@ Las tres pasan a ignorar los planes. Después:
   Columnas: las de los campos que existan (*Shot Name*, escena, *Descripción*, *Decorado*, *Locación*, *Fecha Rodaje*,
   *INT/EXT*, *Consultas*, *Complejidad*, *Grupo*…), con filtro y orden, y los totales arriba (planos y escenas). Cada
   fila lleva al plano en su escena.
-- Es una pasada lineal (unos 260 planos en VLLF: milisegundos), guardada por foto de relaciones como `setIndex`.
+- Es una pasada lineal (unos 260 planos en DEMO: milisegundos), guardada por foto de relaciones como `setIndex`.
   Mientras el índice lee, dice *Reading…* (`relationIndex.ts`).
 - **Solo lee.** No se escribe en la tabla: se escribe en la escena. *Copy* la copia como tabla para pegar en una
   planilla (presupuesto, vendors).
 - La página `BD Main` va a `90 | Archivo` (fuera de las relaciones): deja de aparecer en *Other* y *Also named in*.
 
-## 7. Parte 4 — VLLF y ERSO
+## 7. Parte 4 — DEMO y FARO
 
 Recién después de publicar la parte 2 y subir `min_app_version` (las versiones abiertas hoy, 0.295 a 0.300, tienen el
 problema de *New day report* y *Tomorrow* apenas los planes están en Rodaje). Con las operaciones de la app, como el
@@ -203,22 +203,22 @@ reacomodo de v0.276, y registro para deshacer.
 - *Pending*: días repetidos y planes sin día.
 - El orden en la barra de cada semana.
 - *New day report* y *Tomorrow* simulados sobre la última semana de cada proyecto.
-- Diferencias esperadas: `Previs Ambulancia` pasa a ser una prueba y `BD Main` sale de *Other* / *Also named in*.
+- Diferencias esperadas: `Previs Furgoneta` pasa a ser una prueba y `BD Main` sale de *Other* / *Also named in*.
 
 Después: copia de seguridad, mover, esperar la sincronización y repetir la comparación sobre la base real.
 
 1. Los planes a `Rodaje` con sus títulos (parte 2): el del día con « | Plan». Lo que el título viejo decía y el del
-   día no (el lugar planeado, «SIN VFX», «ESMA Salon Dorado») queda como « · nota» («… | ESMA | Plan · ESMA Salon
+   día no (el lugar planeado, «SIN VFX», «ACMA Salon Azul») queda como « · nota» («… | ACMA | Plan · ACMA Salon
    Dorado»), así no se pierde nada del nombre; dos planes del mismo día se distinguen igual. `4 | Planeamiento` (con
    sus semanas: 16 carpetas, todas sin contenido, medido en la base) a la papelera.
-2. `BD Main` a `90 | Archivo` (en ERSO, `ERSO | BD Main` con sus 5 índices).
+2. `BD Main` a `90 | Archivo` (en FARO, `FARO | BD Main` con sus 5 índices).
 3. Nombres, en los dos: `1.2 | Locaciones y scoutings` → `1.2 | Locaciones` (los scoutings ya no están ahí);
    `5 | Rodaje` → `4 | Rodaje` y `6 | Tablas y referencia` → `5 | Referencia` (sin el número que deja libre
    Planeamiento). `1 | Preproducción` queda para notas y reuniones: sus tres carpetas siguen adentro, escondidas.
-   VLLF: `3 | Pruebas` → `3 | Pruebas y previs`. ERSO no tiene pruebas: se crea `3 | Pruebas y previs` y entra
-   `Previs Ambulancia` (hoy en Tablas); `2 | Scouting` → `2 | Scouting Reports`, como en VLLF. Renombrar no rompe
+   DEMO: `3 | Pruebas` → `3 | Pruebas y previs`. FARO no tiene pruebas: se crea `3 | Pruebas y previs` y entra
+   `Previs Furgoneta` (hoy en Tablas); `2 | Scouting` → `2 | Scouting Reports`, como en DEMO. Renombrar no rompe
    nada: los punteros y los links son por id, y los títulos de carpeta solo se leen para episodios y grupos de días.
-4. Los títulos de las escenas de VLLF: hecho el 2026-10-30 (D830).
+4. Los títulos de las escenas de DEMO: hecho el 2026-10-30 (D830).
 
 ## 8. Parte 5 — Ayuda, tutorial, documentos y versión
 
@@ -238,12 +238,12 @@ Después: copia de seguridad, mover, esperar la sincronización y repetir la com
 Cada parte sale entera (código, ayuda, pruebas), auditada por alguien que no la escribió, y publicada.
 
 1. Con la respuesta a la pregunta 2: la barra (parte 1), con su pasada en seco de lo que queda en *Pages*. **Hecha
-   (v0.302).** Pasada en seco sobre la base (2026-10-28): ERSO 226 escenas, 52 locaciones y 136 decorados; VLLF 142,
+   (v0.302).** Pasada en seco sobre la base (2026-10-28): FARO 226 escenas, 52 locaciones y 136 decorados; DEMO 142,
    45 y 66. En las dos, ninguna página sin lugar, y *Pages* esconde `1.1 | Desglose`, `1.2 | Locaciones y scoutings` y
-   `1.3 | Decorados` (en ERSO también los cinco episodios), a los que se llega con el ⋯ de su parte o episodio.
+   `1.3 | Decorados` (en FARO también los cinco episodios), a los que se llega con el ⋯ de su parte o episodio.
 2. El código del plan y el reporte juntos (parte 2): las tres funciones que ignoran planes, la red, *New day plan*,
    el orden. Publicar y subir `min_app_version`. **Hecha (v0.303).**
-3. El reacomodo de VLLF y ERSO (parte 4, puntos 1 a 3). **Hecho (2026-10-28, con `min_app_version` 0.303):** 117
+3. El reacomodo de DEMO y FARO (parte 4, puntos 1 a 3). **Hecho (2026-10-28, con `min_app_version` 0.303):** 117
    operaciones en una sola transacción, cada una con la fila como estaba; después, las 117 en la base tal cual, ninguna
    otra página cambiada y la pasada de la barra igual (ninguna página sin lugar, mismas fichas). El contenido de las
    páginas no se tocó.
@@ -253,15 +253,15 @@ Cada parte sale entera (código, ayuda, pruebas), auditada por alguien que no la
    locación, una prueba, consultas por departamento, plan y reporte de dos días y la mirada de post desde la escena.
    Desde la escena se llega con un clic a su desglose, sus scoutings, su plan y la sección exacta del reporte. Lo que
    cortaba la cadena se arregló en v0.305 (sección 12).
-6. Los títulos de las escenas de VLLF (parte 4, punto 4): hecho (D830).
+6. Los títulos de las escenas de DEMO (parte 4, punto 4): hecho (D830).
 
 ## 10. Preguntas que decide Lega
 
-1. **Los títulos de las escenas de VLLF.** Hoy son el comienzo de la descripción del primer plano. Opciones: (a) armados
-   solos con el decorado y el INT/EXT de sus planos (`059 | Puente Larralde · EXT`); (b) un nombre corto que escribe
+1. **Los títulos de las escenas de DEMO.** Hoy son el comienzo de la descripción del primer plano. Opciones: (a) armados
+   solos con el decorado y el INT/EXT de sus planos (`059 | Puente Laurel · EXT`); (b) un nombre corto que escribe
    Lega; (c) dejarlos. Recomendada: a, y después cada uno lo cambia si quiere. **Respondida (Lega, 2026-10-30, D830):
    ni a ni c.** El nombre de una escena no es su decorado: es el que Lega le pone en los planes de rodaje («Escena 004 |
-   EXT Día | 03 planos | Camina por la calle a su casa | Cleanup»). 66 escenas tomaron ese nombre; para 64 se escribió
+   EXT Día | 03 planos | Cruza la plaza con el perro | Cleanup»). 66 escenas tomaron ese nombre; para 64 se escribió
    uno en el mismo estilo a partir de la descripción, que Lega aprobó; las 12 sin descripción quedaron igual.
 2. **¿Se saca *Overview › Scouting*?** Recomendado: sí (sección 4, punto 6). **Respondida: sí** (Lega, 2026-10-27).
    Hecho en v0.302.

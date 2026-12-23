@@ -1334,7 +1334,7 @@ export class SupabaseRemote
   }
 
   async fetchTree(projectIds: string[], schemaVersion?: number | null, known?: number): Promise<PageRow[]> {
-    // Lo de siempre era bajar la lista entera en cada vuelta: casi 1 MB cada 10 s con ERSO y VLLF, la cuota de tráfico
+    // Lo de siempre era bajar la lista entera en cada vuelta: casi 1 MB cada 10 s con FARO y DEMO, la cuota de tráfico
     // del plan en pocos días. Con `changed_at` (versión 26) se baja solo lo que cambió y se suma a la copia; la lista
     // entera, solo cuando hace falta (Docs/Doc_Sincronizacion.md, «El árbol en cada vuelta»).
     const key = [...projectIds].sort().join(',');

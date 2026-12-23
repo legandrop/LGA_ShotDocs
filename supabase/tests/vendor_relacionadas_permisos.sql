@@ -132,7 +132,7 @@ $$;
 -- Datos
 -- ---------------------------------------------------------------------------------------------------
 -- o (dueña); e (miembro con Editar sobre PR: su app publica); c (miembro con Comentar sobre PR); g (invitado con Editar
--- y crear páginas sobre PR); v (invitado: el vendor Rojo); s (invitada: artista); n (cuenta nueva, sin membresía);
+-- y crear páginas sobre PR); v (invitado: el vendor Norte); s (invitada: artista); n (cuenta nueva, sin membresía);
 -- m (miembro con Comentar sobre el día D1, por *Share*); p (miembro con Editar sobre una sola página, PRE).
 update public.members set removed_at = now() where role = 'owner' and removed_at is null;
 insert into auth.users (id, email, aud, role, email_confirmed_at) values
@@ -314,11 +314,11 @@ do $$
 declare
   r jsonb;
 begin
-  -- La dueña arma Rojo (S1 y S2, Comentar) con v, antes de que haya relaciones.
+  -- La dueña arma Norte (S1 y S2, Comentar) con v, antes de que haya relaciones.
   perform pg_temp.check(pg_temp.sv('f2a0', format(
-    '[{"op":"create","name":"Rojo","code":"RJ","color":"#8e2e5a","level":"comment","add_scenes":["%s","%s"],"add_emails":["vr-v@test.invalid"]}]',
-    pg_temp.u('f2b2'), pg_temp.u('f2b3'))), 'ok', 'la dueña arma Rojo');
-  perform pg_temp.check(pg_temp.grants_of('f2a4'), 'f2b2:comment:Rojo,f2b3:comment:Rojo', 'v ve sus dos escenas');
+    '[{"op":"create","name":"Norte","code":"RJ","color":"#8e2e5a","level":"comment","add_scenes":["%s","%s"],"add_emails":["vr-v@test.invalid"]}]',
+    pg_temp.u('f2b2'), pg_temp.u('f2b3'))), 'ok', 'la dueña arma Norte');
+  perform pg_temp.check(pg_temp.grants_of('f2a4'), 'f2b2:comment:Norte,f2b3:comment:Norte', 'v ve sus dos escenas');
   perform pg_temp.check(pg_temp.skel('f2a4'), 'ESC,PRE', 'las secciones de sus escenas');
 
   -- e publica. Buenas: S1 → D1 (día), D2 (sin marca bajo reportes: vale como plan), P1 (plan), L1 (locación por la
@@ -383,7 +383,7 @@ declare
 begin
   -- Publicar armó lo de v: sus escenas con el nivel del vendor y lo relacionado con Ver.
   perform pg_temp.check(pg_temp.grants_of('f2a4'),
-    'f2b2:comment:Rojo,f2b3:comment:Rojo,f2b6:view:Rojo:r,f2bc:view:Rojo:r,f2bd:view:Rojo:r,f2be:view:Rojo:r,f2c1:view:Rojo:r,f2c3:view:Rojo:r',
+    'f2b2:comment:Norte,f2b3:comment:Norte,f2b6:view:Norte:r,f2bc:view:Norte:r,f2bd:view:Norte:r,f2be:view:Norte:r,f2c1:view:Norte:r,f2c3:view:Norte:r',
     'v ve sus escenas y lo relacionado, con Ver');
   perform pg_temp.check(pg_temp.sees('f2a4', 'f2bc'), '1', 'v ve el día D1');
   perform pg_temp.check(pg_temp.sees('f2a4', 'f2c7'), '0', 'pero no lo de adentro de D1: lo relacionado vale solo para su página');
@@ -434,9 +434,9 @@ begin
   perform pg_temp.as_user('f2a0');
   l := public.scene_vendors_list(pg_temp.u('f2e0'));
   perform pg_temp.as_postgres();
-  perform pg_temp.check((select v ->> 'related' from jsonb_array_elements(l -> 'vendors') v where v ->> 'name' = 'Rojo'), '6',
-    'Rojo ve seis páginas relacionadas');
-  perform pg_temp.check(jsonb_array_length((select v -> 'scenes' from jsonb_array_elements(l -> 'vendors') v where v ->> 'name' = 'Rojo'))::text,
+  perform pg_temp.check((select v ->> 'related' from jsonb_array_elements(l -> 'vendors') v where v ->> 'name' = 'Norte'), '6',
+    'Norte ve seis páginas relacionadas');
+  perform pg_temp.check(jsonb_array_length((select v -> 'scenes' from jsonb_array_elements(l -> 'vendors') v where v ->> 'name' = 'Norte'))::text,
     '2', 'y sigue teniendo dos escenas');
   perform pg_temp.check(pg_temp.run_as('f2a0', format(
     'select string_agg(right(page_id::text, 4), '','' order by page_id) from public.project_page_shares(%L) where user_id = %L',
@@ -459,37 +459,37 @@ begin
   perform pg_temp.check(pg_temp.sl('f2a1', 'f2b2', 'f2b2>f2bc:day,f2b2>f2bd:plan,f2b2>f2b6:location,f2b2>f2c1:scouting,f2b2>f2c3:test'),
     '{"ok": true, "added": 0, "removed": 1, "skipped": 0}', 'S1 sin P1');
   perform pg_temp.check(pg_temp.grants_of('f2a4'),
-    'f2b2:comment:Rojo,f2b3:comment:Rojo,f2b6:view:Rojo:r,f2bc:view:Rojo:r,f2bd:view:Rojo:r,f2c1:view:Rojo:r,f2c3:view:Rojo:r',
+    'f2b2:comment:Norte,f2b3:comment:Norte,f2b6:view:Norte:r,f2bc:view:Norte:r,f2bd:view:Norte:r,f2c1:view:Norte:r,f2c3:view:Norte:r',
     'v ya no ve P1');
   perform pg_temp.check(pg_temp.sees('f2a4', 'f2be'), '0', 'no ve P1');
 
-  -- Rojo pierde S1: se va lo que era solo de S1; D1 queda por S2.
-  perform pg_temp.check(pg_temp.sv('f2a0', format('[{"op":"update","id":"%s","remove_scenes":["%s"]}]', pg_temp.vid('Rojo'), pg_temp.u('f2b2'))),
-    'ok', 'Rojo sin S1');
-  perform pg_temp.check(pg_temp.grants_of('f2a4'), 'f2b3:comment:Rojo,f2bc:view:Rojo:r', 'v: S2 y D1');
+  -- Norte pierde S1: se va lo que era solo de S1; D1 queda por S2.
+  perform pg_temp.check(pg_temp.sv('f2a0', format('[{"op":"update","id":"%s","remove_scenes":["%s"]}]', pg_temp.vid('Norte'), pg_temp.u('f2b2'))),
+    'ok', 'Norte sin S1');
+  perform pg_temp.check(pg_temp.grants_of('f2a4'), 'f2b3:comment:Norte,f2bc:view:Norte:r', 'v: S2 y D1');
   perform pg_temp.check(pg_temp.skel('f2a4'), 'ESC,PRE,ROD,SEM', 'y sus secciones, sin las vacías');
   -- Bajar el vendor a Ver no toca lo relacionado (ya era Ver); subirlo tampoco lo sube.
-  perform pg_temp.check(pg_temp.sv('f2a0', format('[{"op":"update","id":"%s","level":"view"}]', pg_temp.vid('Rojo'))), 'ok', 'Rojo a Ver');
-  perform pg_temp.check(pg_temp.grants_of('f2a4'), 'f2b3:view:Rojo,f2bc:view:Rojo:r', 'todo con Ver');
-  perform pg_temp.check(pg_temp.sv('f2a0', format('[{"op":"update","id":"%s","level":"comment","add_scenes":["%s"]}]', pg_temp.vid('Rojo'), pg_temp.u('f2b2'))),
-    'ok', 'Rojo a Comentar, con S1 otra vez');
+  perform pg_temp.check(pg_temp.sv('f2a0', format('[{"op":"update","id":"%s","level":"view"}]', pg_temp.vid('Norte'))), 'ok', 'Norte a Ver');
+  perform pg_temp.check(pg_temp.grants_of('f2a4'), 'f2b3:view:Norte,f2bc:view:Norte:r', 'todo con Ver');
+  perform pg_temp.check(pg_temp.sv('f2a0', format('[{"op":"update","id":"%s","level":"comment","add_scenes":["%s"]}]', pg_temp.vid('Norte'), pg_temp.u('f2b2'))),
+    'ok', 'Norte a Comentar, con S1 otra vez');
   perform pg_temp.check(pg_temp.grants_of('f2a4'),
-    'f2b2:comment:Rojo,f2b3:comment:Rojo,f2b6:view:Rojo:r,f2bc:view:Rojo:r,f2bd:view:Rojo:r,f2c1:view:Rojo:r,f2c3:view:Rojo:r',
+    'f2b2:comment:Norte,f2b3:comment:Norte,f2b6:view:Norte:r,f2bc:view:Norte:r,f2bd:view:Norte:r,f2c1:view:Norte:r,f2c3:view:Norte:r',
     'las escenas con Comentar, lo relacionado con Ver');
 
   -- Sacar el correo saca todo; volver a ponerlo lo devuelve.
-  perform pg_temp.check(pg_temp.sv('f2a0', format('[{"op":"update","id":"%s","remove_emails":["vr-v@test.invalid"]}]', pg_temp.vid('Rojo'))),
-    'ok', 'v sale de Rojo');
+  perform pg_temp.check(pg_temp.sv('f2a0', format('[{"op":"update","id":"%s","remove_emails":["vr-v@test.invalid"]}]', pg_temp.vid('Norte'))),
+    'ok', 'v sale de Norte');
   perform pg_temp.check(pg_temp.grants_of('f2a4'), '(ninguno)', 'v sin nada');
   perform pg_temp.check(pg_temp.skel('f2a4'), '(ninguna)', 'ni secciones');
-  perform pg_temp.check(pg_temp.sv('f2a0', format('[{"op":"update","id":"%s","add_emails":["vr-v@test.invalid"]}]', pg_temp.vid('Rojo'))),
+  perform pg_temp.check(pg_temp.sv('f2a0', format('[{"op":"update","id":"%s","add_emails":["vr-v@test.invalid"]}]', pg_temp.vid('Norte'))),
     'ok', 'v vuelve');
   perform pg_temp.check(pg_temp.grants_of('f2a4'),
-    'f2b2:comment:Rojo,f2b3:comment:Rojo,f2b6:view:Rojo:r,f2bc:view:Rojo:r,f2bd:view:Rojo:r,f2c1:view:Rojo:r,f2c3:view:Rojo:r',
+    'f2b2:comment:Norte,f2b3:comment:Norte,f2b6:view:Norte:r,f2bc:view:Norte:r,f2bd:view:Norte:r,f2c1:view:Norte:r,f2c3:view:Norte:r',
     'y vuelve a ver todo');
   -- Volver a armar lo de alguien que ya tiene todo no saca ni reinicia nada.
   perform pg_temp.check(pg_temp.run_as('f2a0', format('select public.save_scene_vendors(%L, %L::jsonb) ->> ''reset''', pg_temp.u('f2e0'),
-    format('[{"op":"update","id":"%s","reinvite":["vr-v@test.invalid"]}]', pg_temp.vid('Rojo')))), '[]', 'armar de nuevo no reinicia nada');
+    format('[{"op":"update","id":"%s","reinvite":["vr-v@test.invalid"]}]', pg_temp.vid('Norte')))), '[]', 'armar de nuevo no reinicia nada');
 
   -- Una escena que ya no existe o está en la papelera: solo para borrar lo suyo.
   update public.pages set deleted_at = now() where id = pg_temp.u('f2b3');
@@ -507,7 +507,7 @@ $$;
 -- ---------------------------------------------------------------------------------------------------
 do $$
 begin
-  -- v (del equipo de Rojo) arma a Sofi con S2 y s: ve S2 y lo relacionado con S2 (D1), no lo de S1.
+  -- v (del equipo de Norte) arma a Sofi con S2 y s: ve S2 y lo relacionado con S2 (D1), no lo de S1.
   perform pg_temp.check(pg_temp.st('f2a4', format(
     '[{"op":"create","name":"Sofi","code":"SC","color":"#8e4a2e","level":"view","add_scenes":["%s"],"add_emails":["vr-s@test.invalid"]}]',
     pg_temp.u('f2b3'))), 'ok', 'v crea a Sofi');
@@ -518,17 +518,17 @@ begin
   perform pg_temp.check(pg_temp.sl('f2a1', 'f2b3', 'f2b3>f2bc:day,f2b3>f2be:plan')::jsonb ->> 'added', '1', 'S2 suma P1');
   perform pg_temp.check(pg_temp.grants_of('f2a5'), 'f2b3:view:Sofi,f2bc:view:Sofi:r,f2be:view:Sofi:r', 's ve P1');
   perform pg_temp.check(pg_temp.sees('f2a4', 'f2be'), '1', 'y v también');
-  -- Sacarle S2 a Rojo se la saca a Sofi, con lo relacionado.
-  perform pg_temp.check(pg_temp.sv('f2a0', format('[{"op":"update","id":"%s","remove_scenes":["%s"]}]', pg_temp.vid('Rojo'), pg_temp.u('f2b3'))),
-    'ok', 'Rojo sin S2');
+  -- Sacarle S2 a Norte se la saca a Sofi, con lo relacionado.
+  perform pg_temp.check(pg_temp.sv('f2a0', format('[{"op":"update","id":"%s","remove_scenes":["%s"]}]', pg_temp.vid('Norte'), pg_temp.u('f2b3'))),
+    'ok', 'Norte sin S2');
   perform pg_temp.check(pg_temp.grants_of('f2a5'), '(ninguno)', 's sin nada');
-  perform pg_temp.check(pg_temp.sv('f2a0', format('[{"op":"update","id":"%s","add_scenes":["%s"]}]', pg_temp.vid('Rojo'), pg_temp.u('f2b3'))),
-    'ok', 'Rojo con S2 otra vez');
+  perform pg_temp.check(pg_temp.sv('f2a0', format('[{"op":"update","id":"%s","add_scenes":["%s"]}]', pg_temp.vid('Norte'), pg_temp.u('f2b3'))),
+    'ok', 'Norte con S2 otra vez');
 
   -- n, alguien de afuera: una invitación del vendor. Publicar relaciones no le crea ni le cambia nada.
-  perform pg_temp.check(pg_temp.sv('f2a0', format('[{"op":"update","id":"%s","add_emails":["vr-n@test.invalid"]}]', pg_temp.vid('Rojo'))),
-    'ok', 'n en Rojo');
-  perform pg_temp.check(pg_temp.vinv('vr-n@test.invalid'), 'Rojo', 'n invitado');
+  perform pg_temp.check(pg_temp.sv('f2a0', format('[{"op":"update","id":"%s","add_emails":["vr-n@test.invalid"]}]', pg_temp.vid('Norte'))),
+    'ok', 'n en Norte');
+  perform pg_temp.check(pg_temp.vinv('vr-n@test.invalid'), 'Norte', 'n invitado');
   perform pg_temp.check((select count(*)::text from public.invitations where email = 'vr-n@test.invalid'), '1', 'una invitación');
   perform pg_temp.check(pg_temp.sl('f2a1', 'f2b3', 'f2b3>f2bc:day')::jsonb ->> 'removed', '1', 'S2 sin P1');
   perform pg_temp.check((select count(*)::text from public.invitations where email = 'vr-n@test.invalid'), '1', 'sigue una sola');
@@ -536,25 +536,25 @@ begin
   -- La acepta: las escenas del vendor con su nivel y lo relacionado de ese momento, con Ver.
   perform pg_temp.check(pg_temp.run_as('f2a6', 'select public.accept_invitations()::text'), '1', 'n acepta');
   perform pg_temp.check(pg_temp.grants_of('f2a6'),
-    'f2b2:comment:Rojo,f2b3:comment:Rojo,f2b6:view:Rojo:r,f2bc:view:Rojo:r,f2bd:view:Rojo:r,f2c1:view:Rojo:r,f2c3:view:Rojo:r',
+    'f2b2:comment:Norte,f2b3:comment:Norte,f2b6:view:Norte:r,f2bc:view:Norte:r,f2bd:view:Norte:r,f2c1:view:Norte:r,f2c3:view:Norte:r',
     'n entra con las escenas y lo relacionado');
   perform pg_temp.check(pg_temp.sees('f2a6', 'f2bf'), '0', 'n no ve la hermana D3');
   perform pg_temp.check(pg_temp.skel('f2a6'), 'ESC,LOCS,PRE,ROD,SCO,SEM,TST', 'las secciones de n');
 
-  -- m ya ve D1 con Comentar por *Share*: en Rojo no recibe nada sobre D1 y su permiso no se toca.
-  perform pg_temp.check(pg_temp.sv('f2a0', format('[{"op":"update","id":"%s","add_emails":["vr-m@test.invalid"]}]', pg_temp.vid('Rojo'))),
-    'ok', 'm en Rojo');
+  -- m ya ve D1 con Comentar por *Share*: en Norte no recibe nada sobre D1 y su permiso no se toca.
+  perform pg_temp.check(pg_temp.sv('f2a0', format('[{"op":"update","id":"%s","add_emails":["vr-m@test.invalid"]}]', pg_temp.vid('Norte'))),
+    'ok', 'm en Norte');
   perform pg_temp.check(pg_temp.grants_of('f2a7'),
-    'f2b2:comment:Rojo,f2b3:comment:Rojo,f2b6:view:Rojo:r,f2bc:comment:-,f2bd:view:Rojo:r,f2c1:view:Rojo:r,f2c3:view:Rojo:r',
+    'f2b2:comment:Norte,f2b3:comment:Norte,f2b6:view:Norte:r,f2bc:comment:-,f2bd:view:Norte:r,f2c1:view:Norte:r,f2c3:view:Norte:r',
     'm: D1 sigue siendo suyo');
-  perform pg_temp.check(pg_temp.sv('f2a0', format('[{"op":"update","id":"%s","remove_emails":["vr-m@test.invalid"]}]', pg_temp.vid('Rojo'))),
-    'ok', 'm sale de Rojo');
+  perform pg_temp.check(pg_temp.sv('f2a0', format('[{"op":"update","id":"%s","remove_emails":["vr-m@test.invalid"]}]', pg_temp.vid('Norte'))),
+    'ok', 'm sale de Norte');
   perform pg_temp.check(pg_temp.grants_of('f2a7'), 'f2bc:comment:-', 'y conserva su D1');
   -- c ve todo el proyecto con Comentar: en un vendor no recibe ningún permiso.
-  perform pg_temp.check(pg_temp.sv('f2a0', format('[{"op":"update","id":"%s","add_emails":["vr-c@test.invalid"]}]', pg_temp.vid('Rojo'))),
-    'ok', 'c en Rojo');
+  perform pg_temp.check(pg_temp.sv('f2a0', format('[{"op":"update","id":"%s","add_emails":["vr-c@test.invalid"]}]', pg_temp.vid('Norte'))),
+    'ok', 'c en Norte');
   perform pg_temp.check(pg_temp.grants_of('f2a2'), '(ninguno)', 'c no recibe nada');
-  perform pg_temp.check(pg_temp.sv('f2a0', format('[{"op":"update","id":"%s","remove_emails":["vr-c@test.invalid"]}]', pg_temp.vid('Rojo'))),
+  perform pg_temp.check(pg_temp.sv('f2a0', format('[{"op":"update","id":"%s","remove_emails":["vr-c@test.invalid"]}]', pg_temp.vid('Norte'))),
     'ok', 'c sale');
 end;
 $$;
@@ -601,11 +601,11 @@ insert into public.files (id, project_id, name, mime, size, created_by) values
 insert into public.page_files (page_id, file_id) values
   (pg_temp.u('f2c7'), pg_temp.u('f2f7')), (pg_temp.u('f2bc'), pg_temp.u('f2f8'));
 
--- Cuántas páginas relacionadas dice la lista que ve Rojo, y cuántas ve v de verdad (permisos relacionados sobre páginas
+-- Cuántas páginas relacionadas dice la lista que ve Norte, y cuántas ve v de verdad (permisos relacionados sobre páginas
 -- que la RLS le deja leer).
 create function pg_temp.rel_list() returns text language sql as $$
   select pg_temp.run_as('f2a0', format(
-    'select v ->> ''related'' from jsonb_array_elements(public.scene_vendors_list(%L) -> ''vendors'') v where v ->> ''name'' = ''Rojo''',
+    'select v ->> ''related'' from jsonb_array_elements(public.scene_vendors_list(%L) -> ''vendors'') v where v ->> ''name'' = ''Norte''',
     pg_temp.u('f2e0')));
 $$;
 create function pg_temp.rel_seen(who text) returns text language sql as $$
@@ -680,7 +680,7 @@ begin
   -- El día D2 pasa a ser una carpeta: al armar de nuevo ya no se da.
   perform pg_temp.check(pg_temp.sees('f2a4', 'f2bd'), '1', 'v ve D2');
   update public.pages set settings = '{"holds": "day"}' where id = pg_temp.u('f2bd');
-  perform pg_temp.check(pg_temp.sv('f2a0', format('[{"op":"update","id":"%s","reinvite":["vr-v@test.invalid"]}]', pg_temp.vid('Rojo'))),
+  perform pg_temp.check(pg_temp.sv('f2a0', format('[{"op":"update","id":"%s","reinvite":["vr-v@test.invalid"]}]', pg_temp.vid('Norte'))),
     'ok', 'se vuelve a armar lo de v');
   perform pg_temp.check(pg_temp.sees('f2a4', 'f2bd'), '0', 'D2 es una carpeta: ya no se da');
   perform pg_temp.check(pg_temp.sl('f2a1', 'f2b2', 'f2b2>f2bc:day,f2b2>f2bd:plan,f2b2>f2b6:location,f2b2>f2c3:test,f2b2>f2ca:set')::jsonb ->> 'skipped',
@@ -695,7 +695,7 @@ do $$
 begin
   -- S1: D1, L1, T1, SET1. S2: D1, SET3.
   perform pg_temp.check(pg_temp.grants_of('f2a4'),
-    'f2b2:comment:Rojo,f2b3:comment:Rojo,f2b6:view:Rojo:r,f2bc:view:Rojo:r,f2c1:comment:-,f2c3:view:Rojo:r,f2ca:view:Rojo:r,f2cc:view:Rojo:r',
+    'f2b2:comment:Norte,f2b3:comment:Norte,f2b6:view:Norte:r,f2bc:view:Norte:r,f2c1:comment:-,f2c3:view:Norte:r,f2ca:view:Norte:r,f2cc:view:Norte:r',
     'lo de v antes');
   perform pg_temp.check(pg_temp.rel_list(), '5', 'la lista: cinco');
   perform pg_temp.check(pg_temp.rel_seen('f2a4'), '5', 'y v ve cinco');
@@ -715,7 +715,7 @@ begin
   perform pg_temp.check(pg_temp.run_as('f2a0', format('update public.pages set deleted_at = null where id = %L returning ''ok''',
     pg_temp.u('f2b2'))), 'ok', 'la dueña restaura S1');
   perform pg_temp.check(pg_temp.grants_of('f2a4'),
-    'f2b2:comment:Rojo,f2b3:comment:Rojo,f2b6:view:Rojo:r,f2bc:view:Rojo:r,f2c1:comment:-,f2c3:view:Rojo:r,f2ca:view:Rojo:r,f2cc:view:Rojo:r',
+    'f2b2:comment:Norte,f2b3:comment:Norte,f2b6:view:Norte:r,f2bc:view:Norte:r,f2c1:comment:-,f2c3:view:Norte:r,f2ca:view:Norte:r,f2cc:view:Norte:r',
     'lo de v, otra vez');
   perform pg_temp.check(pg_temp.rel_list() || '/' || pg_temp.rel_seen('f2a4'), '5/5', 'cinco y cinco');
 
@@ -736,7 +736,7 @@ begin
   perform pg_temp.check(pg_temp.rel_list() || '/' || pg_temp.rel_seen('f2a4'), '5/5', 'T1 vuelve');
 
   -- Borrar el vendor saca todo lo del vendor; lo propio queda.
-  perform pg_temp.check(pg_temp.sv('f2a0', format('[{"op":"delete","id":"%s"}]', pg_temp.vid('Rojo'))), 'ok', 'la dueña borra Rojo');
+  perform pg_temp.check(pg_temp.sv('f2a0', format('[{"op":"delete","id":"%s"}]', pg_temp.vid('Norte'))), 'ok', 'la dueña borra Norte');
   perform pg_temp.check(pg_temp.grants_of('f2a6'), '(ninguno)', 'n sin nada');
   perform pg_temp.check(pg_temp.grants_of('f2a5'), '(ninguno)', 's sin nada');
   perform pg_temp.check(pg_temp.grants_of('f2a4'), 'f2c1:comment:-', 'v conserva solo lo suyo');

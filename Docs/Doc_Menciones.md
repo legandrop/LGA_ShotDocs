@@ -171,7 +171,7 @@ Medido en el código de `main` v0.108 y en la base de Wanka (solo lectura, 2026-
 
 - En el campo de un comentario nuevo, una respuesta o una edición, escribir `@` al comienzo o después de un espacio
   abre una lista **debajo de donde se escribe** (arriba del teclado en el teléfono). Una `@` en medio de una palabra
-  (`ana@wanka.tv`) no abre nada.
+  (`ana@estudio.test`) no abre nada.
 - La lista filtra mientras se escribe, por la parte del correo antes de la `@` y por el correo entero; muestra hasta 8
   personas: **el nombre corto en negrita** (`lega`) y el correo completo en gris. Con ↑ ↓ se elige, Enter o Tab la
   pone, Esc cierra la lista sin borrar lo escrito; con el mouse, un clic. Estas teclas van al registro
@@ -183,7 +183,7 @@ Medido en el código de `main` v0.108 y en la base de Wanka (solo lectura, 2026-
   `@rótulo` en el texto**: borrar `@lega` del texto saca la mención. Escribir `@lega` a mano, sin elegirlo de la
   lista, es solo texto (no avisa).
 - **El rótulo** es la parte del correo antes de la `@`, hasta 64 caracteres. Dos personas con la misma parte
-  (`ana@wanka.tv` y `ana@cliente.com`) se distinguen en la lista por el correo y en el comentario por el tooltip
+  (`ana@estudio.test` y `ana@cliente.com`) se distinguen en la lista por el correo y en el comentario por el tooltip
   (`data-tip`) con el correo; la base guarda a cada una por su id.
 - Mencionarse a uno mismo no avisa (la base lo descarta).
 - Tope: **20 personas por comentario**. La lista deja de ofrecer más y lo dice: *Up to 20 people per comment*.
@@ -796,7 +796,7 @@ en `set_comment_mentions` (6); sacar la validación del rótulo en el primer buc
   correcto y se reintenta sin duplicar.
 - **Versión vieja:** con la cola de la versión publicada (`src/sync/fixtures/v098/comments.ts`) que descarta la
   operación `mentions`, la versión nueva la recupera desde `meta` al abrir.
-- El campo: `@` al comienzo y después de un espacio abre la lista; en `ana@wanka.tv`, no; ↑ ↓ Enter Tab Esc; borrar el
+- El campo: `@` al comienzo y después de un espacio abre la lista; en `ana@estudio.test`, no; ↑ ↓ Enter Tab Esc; borrar el
   `@rótulo` saca la mención; escribir el rótulo a mano no menciona; tope de 20.
 - Pintar: un comentario con menciones activas, uno editado por una versión vieja (sin el rótulo), uno de un visitante
   con `@` (no se pinta) y uno importado con la forma de Coda (`@Nombre`).

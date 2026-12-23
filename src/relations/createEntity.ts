@@ -299,7 +299,7 @@ export function createGuard(ctx: GuardContext, want: CreateWant): GuardResult {
     if (!isLoc || !row.title.trim()) continue;
     if (locationForms(row.title).includes(wanted)) return { ok: false, ...placeOf(tree, row) };
   }
-  // Un nombre que ya es otro nombre escrito de una locación («Arenera» en «Otros nombres» de La Arenera, D526) tampoco se
+  // Un nombre que ya es otro nombre escrito de una locación («Alameda» en «Otros nombres» de La Alameda, D526) tampoco se
   // crea: también los que no cuentan por un conflicto (D533), que igual son de una locación existente.
   const writtenBy = (pageId: string | null) => (pageId ? tree.get(pageId) : undefined);
   for (const l of snap.registry.locations.values()) {

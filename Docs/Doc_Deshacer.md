@@ -455,10 +455,10 @@ otra sesión (medido).
 
 ### DH7 · Una línea de tiempo por proyecto
 
-**Qué pasaba:** escribiste en el proyecto MGTZD, cambiaste a ERSO y apretás ⌘Z.
+**Qué pasaba:** escribiste en el proyecto BRISA, cambiaste a FARO y apretás ⌘Z.
 
 **Las opciones:**
-- **A.** Cada proyecto tiene la suya: ⌘Z en ERSO no te lleva a MGTZD. Al volver a MGTZD sigue ahí.
+- **A.** Cada proyecto tiene la suya: ⌘Z en FARO no te lleva a BRISA. Al volver a BRISA sigue ahí.
 - **B.** Una sola para todo el workspace.
 
 **Elegí A** porque el reemplazo es de un proyecto y saltar de proyecto con un ⌘Z desorienta.

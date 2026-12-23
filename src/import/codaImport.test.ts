@@ -192,13 +192,13 @@ describe('importar la carpeta', () => {
     ]);
     return {
       manifest: {
-        doc: { id: 'DOC', name: 'MGTZD' },
+        doc: { id: 'DOC', name: 'BRISA' },
         // Desordenadas a propósito: el orden sale de `parentId` y `order`.
         pages: [
           page('s2', '002 | Segunda | Calle', 'uy', 1, ['bl-ddd']),
-          page('root', 'MGTZD | Planning', null, 0),
+          page('root', 'BRISA | Planning', null, 0),
           page('s1', '001 | Primera | Iglesia', 'uy', 0, ['bl-aaa', 'bl-bbb', 'bl-ccc']),
-          page('uy', 'Uruguay', 'root', 0),
+          page('uy', 'Bolivia', 'root', 0),
         ],
       },
       has: (p) => files.has(p),
@@ -220,7 +220,7 @@ describe('importar la carpeta', () => {
     devices.push(a);
     await a.engine.syncNow();
 
-    const result = await importCoda(makeFolder(), withJournal(a), { projectName: 'MGTZD (prueba)' });
+    const result = await importCoda(makeFolder(), withJournal(a), { projectName: 'BRISA (prueba)' });
     expect(result).toMatchObject({ pages: 4, files: 4, problems: [] });
     await a.media.idle();
     for (let i = 0; i < 4; i++) {
@@ -228,17 +228,17 @@ describe('importar la carpeta', () => {
       await a.engine.syncMedia();
     }
 
-    expect(server.projects.get(result.projectId)?.name).toBe('MGTZD (prueba)');
+    expect(server.projects.get(result.projectId)?.name).toBe('BRISA (prueba)');
     const pages = [...server.pages.values()].filter((p) => p.workspace_id === result.projectId);
     const byTitle = new Map(pages.map((p) => [p.title, p]));
-    expect(byTitle.get('Uruguay')?.parent_id).toBe(byTitle.get('MGTZD | Planning')?.id);
-    const scenes = pages.filter((p) => p.parent_id === byTitle.get('Uruguay')?.id).sort((x, y) => (x.sort_key < y.sort_key ? -1 : 1));
+    expect(byTitle.get('Bolivia')?.parent_id).toBe(byTitle.get('BRISA | Planning')?.id);
+    const scenes = pages.filter((p) => p.parent_id === byTitle.get('Bolivia')?.id).sort((x, y) => (x.sort_key < y.sort_key ? -1 : 1));
     expect(scenes.map((p) => p.title)).toEqual(['001 | Primera | Iglesia', '002 | Segunda | Calle']);
 
     // En Drive, en la carpeta del proyecto, con los mismos bytes.
     const drive = [...server.portero.drive.values()];
     expect(drive.map((d) => d.data.length).sort()).toEqual([3000, 4000, 5000, 6000]);
-    expect(new Set(drive.map((d) => d.folder))).toEqual(new Set(['LGA_ShotDocs/MGTZD (prueba)']));
+    expect(new Set(drive.map((d) => d.folder))).toEqual(new Set(['LGA_ShotDocs/BRISA (prueba)']));
     // Un nombre que no es de archivo (`bl-xyz`) queda como `bl-….png`.
     expect(drive.map((d) => d.name).sort()).toEqual(['bl-bbb.png', 'foto set.png', 'image.png', 'otra.png']);
 
@@ -693,10 +693,10 @@ describe('importar la carpeta', () => {
   it('el subtítulo de Coda va en cursiva arriba, salvo que repita el título (D793)', async () => {
     const { a } = await mediaDevice();
     const pages = [
-      { ...page('p1', 'D02_26.03.24_Autos Juan de Garay | Mar', null, 0), subtitle: 'D02_26.03.24_Autos Juan de Garay | Mar' },
-      { ...page('p2', 'D02 | 26.03.24 | Autos Juan de Garay | Mar', null, 1), subtitle: 'd02_26.03.24 Autos Juan de Garay | Mar' },
-      { ...page('p3', '2025-12-06 | Día 27 | Basavilbaso', null, 2), subtitle: 'D27 25.12.06 | Basavilbaso | Reporte' },
-      { ...page('p4', '2026-02-25 | Scouting | Florida', null, 3), subtitle: '26.02.25 | Scouting | Florida' },
+      { ...page('p1', 'D02_26.03.24_Autos Pedro de Luna | Mar', null, 0), subtitle: 'D02_26.03.24_Autos Pedro de Luna | Mar' },
+      { ...page('p2', 'D02 | 26.03.24 | Autos Pedro de Luna | Mar', null, 1), subtitle: 'd02_26.03.24 Autos Pedro de Luna | Mar' },
+      { ...page('p3', '2025-12-06 | Día 27 | Montelindo', null, 2), subtitle: 'D27 25.12.06 | Montelindo | Reporte' },
+      { ...page('p4', '2026-02-25 | Scouting | Magnolia', null, 3), subtitle: '26.02.25 | Scouting | Magnolia' },
     ];
     const result = await importCoda(smallFolder(pages, { p1: '<p>uno</p>', p2: '<p>dos</p>', p3: '<p>tres</p>', p4: '<p>cuatro</p>' }), withJournal(a));
     expect(result.problems).toEqual([]);
@@ -707,27 +707,27 @@ describe('importar la carpeta', () => {
       return xml;
     };
     const [p1, p2, p3, p4] = a.tree.roots(result.projectId).map((r) => r.id);
-    expect(await first(p1)).not.toContain('Garay');
-    expect(await first(p2)).not.toContain('Garay');
-    expect(await first(p4)).not.toContain('Florida');
+    expect(await first(p1)).not.toContain('Luna');
+    expect(await first(p2)).not.toContain('Luna');
+    expect(await first(p4)).not.toContain('Magnolia');
     // Un subtítulo con otra cosa (el reporte, el día de la semana) se queda.
-    expect(await first(p3)).toContain('<italic>D27 25.12.06 | Basavilbaso | Reporte</italic>');
+    expect(await first(p3)).toContain('<italic>D27 25.12.06 | Montelindo | Reporte</italic>');
   });
 
   it('subtitleRepeats: repite si no agrega ninguna palabra; las fechas y las jornadas en cualquier forma (D793)', () => {
-    expect(subtitleRepeats('7 Puentes Auto Rubio', 'D51 | 26.05.26 | 7 Puentes Auto Rubio')).toBe(true);
-    expect(subtitleRepeats('D00_26.03.11_Av Castanares', 'D00 | 26.03.11 | Av Castanares')).toBe(true);
-    expect(subtitleRepeats('D27 25.12.06 | Basavilbaso', '2025-12-06 | Día 27 | Basavilbaso')).toBe(true);
-    expect(subtitleRepeats('D49 26.02.03 | Mansión San Isidro | Martes', 'D49 26.02.03 | Mansión San Isidro')).toBe(false);
-    expect(subtitleRepeats('D09_26.04.02_Plaza de Mayo | Vie', 'D09 | 26.04.03 | Plaza de Mayo | Vie')).toBe(false);
-    expect(subtitleRepeats('D43 26.01.27 | COFA', 'D44 26.01.27 | COFA')).toBe(false);
-    expect(subtitleRepeats('D20_U1_26.04.16_ESMA', 'D20 | 26.04.16 | ESMA')).toBe(false);
+    expect(subtitleRepeats('7 Arcos Auto Nico', 'D51 | 26.05.26 | 7 Arcos Auto Nico')).toBe(true);
+    expect(subtitleRepeats('D00_26.03.11_Av Carpincho', 'D00 | 26.03.11 | Av Carpincho')).toBe(true);
+    expect(subtitleRepeats('D27 25.12.06 | Montelindo', '2025-12-06 | Día 27 | Montelindo')).toBe(true);
+    expect(subtitleRepeats('D49 26.02.03 | Mansión San Eladio | Martes', 'D49 26.02.03 | Mansión San Eladio')).toBe(false);
+    expect(subtitleRepeats('D09_26.04.02_Plaza de Abril | Vie', 'D09 | 26.04.03 | Plaza de Abril | Vie')).toBe(false);
+    expect(subtitleRepeats('D43 26.01.27 | TUMA', 'D44 26.01.27 | TUMA')).toBe(false);
+    expect(subtitleRepeats('D20_U1_26.04.16_ACMA', 'D20 | 26.04.16 | ACMA')).toBe(false);
     expect(subtitleRepeats('', 'Algo')).toBe(false);
     // Auditoría: una jornada que es parte del lugar no es la jornada del título; un signo de estado es contenido.
     expect(subtitleRepeats('Día 3', '26.03.24 | Galpón D3')).toBe(false);
-    expect(subtitleRepeats('COFA ✅', 'D44 26.01.27 | COFA')).toBe(false);
-    expect(subtitleRepeats('COFA ?', 'D44 26.01.27 | COFA')).toBe(false);
-    expect(subtitleRepeats('Calle Iglesia? Imprenta', 'D21 | 26.04.17 | Calle Iglesia? Imprenta | Vie')).toBe(true);
+    expect(subtitleRepeats('TUMA ✅', 'D44 26.01.27 | TUMA')).toBe(false);
+    expect(subtitleRepeats('TUMA ?', 'D44 26.01.27 | TUMA')).toBe(false);
+    expect(subtitleRepeats('Calle Capilla? Herrería', 'D21 | 26.04.17 | Calle Capilla? Herrería | Vie')).toBe(true);
     expect(subtitleRepeats('D37 26.01.18 |  |', 'D37 26.01.18 | sin lugar (2)')).toBe(true);
   });
 
@@ -771,8 +771,8 @@ describe('importar la carpeta', () => {
       },
     });
     expect(seen.map(([d, p]) => [d, p])).toEqual([
-      [0, 'MGTZD | Planning'],
-      [1, 'Uruguay'],
+      [0, 'BRISA | Planning'],
+      [1, 'Bolivia'],
       [2, '001 | Primera | Iglesia'],
       [3, '002 | Segunda | Calle'],
       [4, ''],
@@ -1313,16 +1313,16 @@ describe('HTML de Coda: direcciones sueltas', () => {
 
   it('una palabra pegada a una dirección que termina abierta (/, =, -) no entra en el link; tampoco www. ni un dominio con mayúscula', async () => {
     const html =
-      `<div><span>https://wanka.tv/</span><b>Luego</b><span> seguimos</span></div>` +
-      `<div><span>https://wanka.tv/</span><span>Sigue.</span></div>` +
+      `<div><span>https://estudio.test/</span><b>Luego</b><span> seguimos</span></div>` +
+      `<div><span>https://estudio.test/</span><span>Sigue.</span></div>` +
       `<div><span>https://x.com/?id=</span><b>Hola</b></div>` +
       `<div><span>https://x.com/plano-</span><b>final</b></div>` +
       `<div><span>https://x.com/</span><span>www.y.com/a</span></div>` +
       `<div><span>https://a.com/x.</span><span>Google.com es otra</span></div>`;
     const blocks = await convert(html);
     expect(shape(blocks)).toEqual([
-      ['paragraph', '[https://wanka.tv/\n](https://wanka.tv/)Luego seguimos'],
-      ['paragraph', '[https://wanka.tv/\n](https://wanka.tv/)Sigue.'],
+      ['paragraph', '[https://estudio.test/\n](https://estudio.test/)Luego seguimos'],
+      ['paragraph', '[https://estudio.test/\n](https://estudio.test/)Sigue.'],
       ['paragraph', '[https://x.com/?id=\n](https://x.com/?id=)Hola'],
       ['paragraph', '[https://x.com/plano-\n](https://x.com/plano-)final'],
       ['paragraph', '[https://x.com/\n](https://x.com/)www.y.com/a'],

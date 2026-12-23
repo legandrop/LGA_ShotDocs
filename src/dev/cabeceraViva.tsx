@@ -3,7 +3,7 @@
 // sintético de `relations/fixtures/proyectoSintetico.ts` (la forma del recorte de la maqueta S4, con nombres
 // inventados) y fotos dibujadas en el momento. Sirve para comparar con la maqueta en un navegador de verdad.
 //
-//   /src/dev/cabecera-viva.html?page=s027        la escena 105_027 (o cenade, d59, s026…)
+//   /src/dev/cabecera-viva.html?page=s027        la escena 105_027 (o cempro, d59, s026…)
 //   &collapsed=1                                   con la sección del día 59 colapsada para todos
 //   &ronda=1 / &lento=1                            casos de la auditoría / índice que nunca termina
 //   &days=1                                        el día de rodaje y Tomorrow (E5): ?page=d59&days=1
@@ -124,7 +124,7 @@ async function main() {
     return url.replace('sdmedia://', '');
   };
   const built = await buildProject(d, (label, pageId) => addPhoto(label, pageId), { days: params.get('days') === '1' });
-  // `?largo=1`: el Día 60 largo, con 24 fotos grandes arriba (como un día de ERSO): después de Prepare, lo agregado
+  // `?largo=1`: el Día 60 largo, con 24 fotos grandes arriba (como un día de FARO): después de Prepare, lo agregado
   // queda al final, miles de píxeles abajo.
   if (params.get('largo') === '1') {
     const blocks: Block[] = [{ h: 1, text: 'Info general:' }, { p: 'Llamado 7:00. Lluvia a la tarde.' }];
@@ -137,10 +137,10 @@ async function main() {
   // `?ronda=1`: los casos de la auditoría de la v0.238 (una escena con fichas mezcladas, un día con dos locaciones, el
   // plan de un día en que la escena ya tiene sección).
   if (params.get('ronda') === '1') {
-    await writeBlocks(d, built.ids.s025_010, [{ p: 'Locación real: CENADE' }, { row: ['VFX Cat', 'DMP 2.5D, CG'] }]);
-    const c020 = await d.tree.create(built.ids.s025, 'PRUEBA_105_025_020 Ambulancia', built.projectId);
+    await writeBlocks(d, built.ids.s025_010, [{ p: 'Locación real: CEMPRO' }, { row: ['VFX Cat', 'DMP 2.5D, CG'] }]);
+    const c020 = await d.tree.create(built.ids.s025, 'PRUEBA_105_025_020 Furgoneta', built.projectId);
     await writeBlocks(d, c020, [{ row: ['VFX Cat', 'No VFX'] }]);
-    const d82 = await d.tree.create(built.ids.rodaje, '2026-03-20 | Día 82 | CENADE + La Arenera', built.projectId);
+    const d82 = await d.tree.create(built.ids.rodaje, '2026-03-20 | Día 82 | CEMPRO + La Alameda', built.projectId);
     await writeBlocks(d, d82, [{ h: 1, text: 'Escena 105_029' }, { p: 'Retomas del primer plano.' }]);
     const plan59 = await d.tree.create(built.ids.d59, 'Plan | Día 59', built.projectId);
     await writeBlocks(d, plan59, [{ p: 'Orden: 105_027 primero.' }]);
@@ -177,10 +177,10 @@ async function main() {
     await owner.engine.syncNow();
     await d.engine.syncNow();
   }
-  // `?e19=1`: lo mismo con la locación del desglose (D709): las dos fichas del lunes dicen «Locacion Real: CENADE», y el reporte
+  // `?e19=1`: lo mismo con la locación del desglose (D709): las dos fichas del lunes dicen «Locacion Real: CEMPRO», y el reporte
   // de mañana lleva ese lugar en el título.
   if (params.get('e19') === '1') {
-    for (const id of [built.ids.s008, built.ids.s029]) await writeBlocks(owner, id, [{ table: [['Fecha Rodaje', '16/03/2026'], ['Locacion Real', 'CENADE']] }]);
+    for (const id of [built.ids.s008, built.ids.s029]) await writeBlocks(owner, id, [{ table: [['Fecha Rodaje', '16/03/2026'], ['Locacion Real', 'CEMPRO']] }]);
     await owner.engine.syncNow();
     await d.engine.syncNow();
   }

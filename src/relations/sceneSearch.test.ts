@@ -12,7 +12,7 @@ const TITLES: Record<string, string> = {
   '101_033C': '033C | Pasillo, contraplano',
   '102_027': '027 | El tren llega',
   '104_054A': '054A | Garita',
-  '105_027': '027 | La ambulancia empieza a zigzaguear',
+  '105_027': '027 | La furgoneta empieza a zigzaguear',
   '105_029': '029 | El fugitivo abre los ojos',
   '105_002': '002 | Títulos',
 };
@@ -21,12 +21,12 @@ function source(codes = Object.keys(TITLES), titles = TITLES): SearchSource {
   const registry = buildRegistry({
     scenes: codes.map((code) => ({ code, pageId: `p-${code}` })),
     locations: [
-      { name: 'CENADE', pageId: 'p-cenade' },
-      { name: 'La Arenera (estudio)', aliases: ['La Arenera (estudio)', 'La Arenera'], pageId: 'p-arenera' },
-      { name: 'Hotel Alvear', pageId: 'p-alvear' },
+      { name: 'CEMPRO', pageId: 'p-cempro' },
+      { name: 'La Alameda (estudio)', aliases: ['La Alameda (estudio)', 'La Alameda'], pageId: 'p-alameda' },
+      { name: 'Hotel Alvorada', pageId: 'p-alvorada' },
     ],
   });
-  const pages: Record<string, string> = { 'p-cenade': 'CENADE', 'p-arenera': 'La Arenera (estudio)', 'p-alvear': 'Hotel Alvear' };
+  const pages: Record<string, string> = { 'p-cempro': 'CEMPRO', 'p-alameda': 'La Alameda (estudio)', 'p-alvorada': 'Hotel Alvorada' };
   for (const c of codes) pages[`p-${c}`] = titles[c] ?? c;
   return { snap: { registry }, title: (id) => pages[id] };
 }
@@ -78,7 +78,7 @@ describe('searchScenes: cualquier forma del número, la escena exacta primero', 
     expect(list[1]).toMatchObject({ code: '105_027', why: 'digits' });
     expect(codes(searchScenes(src, '02', { near: ['102_027'] })).slice(0, 2)).toEqual(['105_002', '102_027']);
     expect(codes(searchScenes(src, 'zigza'))).toEqual(['105_027']);
-    expect(searchScenes(src, 'zigza')[0].title).toBe('La ambulancia empieza a zigzaguear');
+    expect(searchScenes(src, 'zigza')[0].title).toBe('La furgoneta empieza a zigzaguear');
     // Sin `loose` (la lupa): solo lo exacto; el título de una escena ya sale en las páginas.
     expect(searchScenes(src, 'zigza', { loose: false })).toEqual([]);
   });
@@ -105,7 +105,7 @@ describe('searchScenes: cualquier forma del número, la escena exacta primero', 
 describe('el `scene=` de una dirección (resolveSceneParam, v0.319)', () => {
   it('la interna, la de la post y el nombre de un plano abren la misma escena', () => {
     const src = source();
-    for (const q of ['105_027', '5027', '105-027', 'ERSO_5027_010', 'ERSO_105_027_010', 'ERSO_5027_0160_WAN']) expect(resolveSceneParam(src, q), q).toBe('105_027');
+    for (const q of ['105_027', '5027', '105-027', 'FARO_5027_010', 'FARO_105_027_010', 'FARO_5027_0160_VAL']) expect(resolveSceneParam(src, q), q).toBe('105_027');
     expect(resolveSceneParam(src, '1074')).toBe('101_074');
     expect(resolveSceneParam(src, '1069a')).toBe('101_069A');
     expect(resolveSceneParam(src, '105_999')).toBeNull();
@@ -115,7 +115,7 @@ describe('el `scene=` de una dirección (resolveSceneParam, v0.319)', () => {
   it('101 y 201 en el mismo proyecto: la forma de la post no adivina; la interna sí abre', () => {
     const src = source(['101_013', '201_013'], { '101_013': '013 | Uno', '201_013': '013 | Otro' });
     expect(resolveSceneParam(src, '1013')).toBeNull();
-    expect(resolveSceneParam(src, 'ERSO_1013_010')).toBeNull();
+    expect(resolveSceneParam(src, 'FARO_1013_010')).toBeNull();
     expect(resolveSceneParam(src, '201_013')).toBe('201_013');
     expect(codes(searchScenes(src, '1013', { loose: false }))).toEqual([]);
     // Con el episodio de la página, sí.
@@ -132,41 +132,41 @@ describe('el `scene=` de una dirección (resolveSceneParam, v0.319)', () => {
 describe('searchLocations', () => {
   const src = source();
   it('por nombre entero, por alias, por el principio y por una parte', () => {
-    expect(searchLocations(src, 'cenade').map((l) => [l.name, l.why])).toEqual([['CENADE', 'name']]);
-    expect(searchLocations(src, 'CENAD').map((l) => l.name)).toEqual(['CENADE']);
-    expect(searchLocations(src, 'arenera').map((l) => l.name)).toEqual(['La Arenera (estudio)']);
-    expect(searchLocations(src, 'alv').map((l) => [l.name, l.why])).toEqual([['Hotel Alvear', 'contains']]);
+    expect(searchLocations(src, 'cempro').map((l) => [l.name, l.why])).toEqual([['CEMPRO', 'name']]);
+    expect(searchLocations(src, 'CEMPR').map((l) => l.name)).toEqual(['CEMPRO']);
+    expect(searchLocations(src, 'alameda').map((l) => l.name)).toEqual(['La Alameda (estudio)']);
+    expect(searchLocations(src, 'alv').map((l) => [l.name, l.why])).toEqual([['Hotel Alvorada', 'contains']]);
     expect(searchLocations(src, 'x')).toEqual([]);
     // Menos de 3 letras, nada (con «la» o «de» subía media lista); y solo por el principio de una palabra (O5).
     expect(searchLocations(src, 'la')).toEqual([]);
     expect(searchLocations(src, 'ena')).toEqual([]);
-    expect(searchLocations(src, 'are').map((l) => l.name)).toEqual(['La Arenera (estudio)']);
+    expect(searchLocations(src, 'ala').map((l) => l.name)).toEqual(['La Alameda (estudio)']);
   });
 });
 
 describe('searchLocations con los otros nombres escritos (D536, B1 de la auditoría de E10)', () => {
-  // Como en ERSO: «Arenera» escrito (una palabra: vale donde se espera un lugar) y «Estudio» (genérico: solo como parte
+  // Como en FARO: «Alameda» escrito (una palabra: vale donde se espera un lugar) y «Estudio» (genérico: solo como parte
   // entera). La lupa lee lo buscado como un lugar.
   const registry = buildRegistry({
     scenes: [],
     locations: [
-      { name: 'La Arenera (estudio)', aliases: ['La Arenera'], dayTitleAliases: ['Arenera'], wholeAliases: ['Estudio'], pageId: 'p-arenera' },
-      { name: 'Estudio UnFilm', pageId: 'p-unfilm' },
+      { name: 'La Alameda (estudio)', aliases: ['La Alameda'], dayTitleAliases: ['Alameda'], wholeAliases: ['Estudio'], pageId: 'p-alameda' },
+      { name: 'Estudio UnMuelle', pageId: 'p-unmuelle' },
     ],
   });
-  const pages: Record<string, string> = { 'p-arenera': 'La Arenera (estudio)', 'p-unfilm': 'Estudio UnFilm' };
+  const pages: Record<string, string> = { 'p-alameda': 'La Alameda (estudio)', 'p-unmuelle': 'Estudio UnMuelle' };
   const src: SearchSource = { snap: { registry }, title: (id) => pages[id] };
   const names = (q: string) => searchLocations(src, q).map((l) => l.name);
 
   it('un nombre de una palabra dentro de la búsqueda lleva a su locación', () => {
-    expect(names('Arenera VA')).toEqual(['La Arenera (estudio)']);
-    expect(findEntities(src, 'Arenera VA').map((e) => [e.kind, e.ref])).toEqual([['loc', 'La Arenera (estudio)']]);
+    expect(names('Alameda VA')).toEqual(['La Alameda (estudio)']);
+    expect(findEntities(src, 'Alameda VA').map((e) => [e.kind, e.ref])).toEqual([['loc', 'La Alameda (estudio)']]);
   });
 
   it('el genérico cuenta solo como parte entera', () => {
-    expect(names('Estudio UnFilm')).toEqual(['Estudio UnFilm']);
-    expect(names('Estudio | Autos')).toEqual(['La Arenera (estudio)']);
-    expect(names('estudio de sonido')).not.toContain('La Arenera (estudio)');
+    expect(names('Estudio UnMuelle')).toEqual(['Estudio UnMuelle']);
+    expect(names('Estudio | Autos')).toEqual(['La Alameda (estudio)']);
+    expect(names('estudio de sonido')).not.toContain('La Alameda (estudio)');
   });
 });
 
@@ -177,10 +177,10 @@ describe('findEntities (la lupa ⌘K)', () => {
     // Un número que no existe va solo si alguna página lo nombra (está en Map › Pending).
     expect(findEntities(src, '105_120', { named: new Set(['105_120']) }).map((e) => [e.kind, e.ref])).toEqual([['pending', '105_120']]);
     expect(findEntities(src, '105_120')).toEqual([]);
-    expect(findEntities(src, 'cenade').map((e) => [e.kind, e.ref])).toEqual([['loc', 'CENADE']]);
-    expect(findEntities(src, '5027 cenade').map((e) => [e.kind, e.ref])).toEqual([
+    expect(findEntities(src, 'cempro').map((e) => [e.kind, e.ref])).toEqual([['loc', 'CEMPRO']]);
+    expect(findEntities(src, '5027 cempro').map((e) => [e.kind, e.ref])).toEqual([
       ['scene', '105_027'],
-      ['loc', 'CENADE'],
+      ['loc', 'CEMPRO'],
     ]);
     expect(findEntities(src, 'camioneta')).toEqual([]);
   });
@@ -214,7 +214,7 @@ describe('el orden sin episodio propio (un día de rodaje: O8 de la auditoría d
 });
 
 describe('tipeando un número en un día sin episodio propio (B1 de la auditoría de E11, D578)', () => {
-  // Como ERSO: 026 existe en 101, 102 y 105; 054 en 101, 102, 104 (con letra) y 105.
+  // Como FARO: 026 existe en 101, 102 y 105; 054 en 101, 102, 104 (con letra) y 105.
   const R = buildRegistry({
     scenes: ['101_026', '102_026', '105_026', '101_054', '102_054', '104_054A', '105_054', '105_025', '101_026A'].map((code, i) => ({ code, pageId: `p${i}` })),
     locations: [],

@@ -117,7 +117,7 @@ function fakeWorld() {
         const f = base.get(args.p_file_id ?? '');
         const level = f?.levels[user] ?? 0;
         if (!f || level === 0) return json(null);
-        return json({ id: args.p_file_id, project_id: PROJECT, project_name: 'Spot Coca', name: f.name, mime: f.mime, size: f.size, drive_id: f.drive_id, created_at: '2026-10-01T10:00:00Z', level, ...(f.created_by !== undefined ? { created_by: f.created_by } : {}) });
+        return json({ id: args.p_file_id, project_id: PROJECT, project_name: 'Spot Soda', name: f.name, mime: f.mime, size: f.size, drive_id: f.drive_id, created_at: '2026-10-01T10:00:00Z', level, ...(f.created_by !== undefined ? { created_by: f.created_by } : {}) });
       }
       if (url.pathname === '/rest/v1/rpc/set_file_drive') {
         const f = base.get(args.p_file_id ?? '');
@@ -374,7 +374,7 @@ describe('carpetas: crear el árbol', () => {
     expect(root).toMatchObject({ name: 'Referencias', mimeType: FOLDER, appProperties: { sdFile: F1 } });
     const carpetas = world.drive.get(root.parents[0]!)!;
     expect(carpetas.name).toBe('Carpetas');
-    expect(world.drive.get(carpetas.parents[0]!)!.name).toBe('Spot_Coca');
+    expect(world.drive.get(carpetas.parents[0]!)!.name).toBe('Spot_Soda');
     expect(world.base.get(F1)!.drive_id).toBe(first.root.id);
 
     expect(world.drive.get(first.dirs['Fotos/Dia 2']!)).toMatchObject({ name: 'Dia_2', parents: [first.dirs.Fotos] });
@@ -417,9 +417,9 @@ describe('carpetas: crear el árbol', () => {
     expect(folders()).toBe(before);
     const carpetas = world.drive.get(world.drive.get(tree.root.id)!.parents[0]!)!;
     expect(carpetas.name).toBe('Carpetas');
-    // La del proyecto ("Spot Coca") y la de la app, como siempre.
+    // La del proyecto ("Spot Soda") y la de la app, como siempre.
     const project = world.drive.get(carpetas.parents[0]!)!;
-    expect(project.name).toBe('Spot_Coca');
+    expect(project.name).toBe('Spot_Soda');
     expect(world.drive.get(project.parents[0]!)!.name).toBe('LGA_ShotDocs');
   });
 

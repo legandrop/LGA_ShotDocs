@@ -12,7 +12,7 @@ import { dayRef, GENERAL_SECTION, pageBlocks, sectionText, type DayRef, type Liv
 // - **Las escenas del día** salen de los títulos de sección del reporte (la más externa de cada escena): «shot» si
 //   tiene algo escrito o fotos, «prepared» si está vacía (la dejó *Prepare* o alguien que todavía no escribió), y
 //   «shot · not in plan» si el plan del día existe y no la nombra. Las escenas del plan sin sección: «planned · no
-//   section». Las secciones de arriba sin número y con fotos («Plates ambulancia») van con su aviso.
+//   section». Las secciones de arriba sin número y con fotos («Plates furgoneta») van con su aviso.
 // - **El plan de un día**: lo de adentro del día que no es el reporte (la página *Plan*, D400) y los planes de
 //   *Planeamiento* que son de ese día (`planDay.ts`, v0.277) → si no hay, las fichas
 //   del desglose cuyo campo *Fecha Rodaje* es esa fecha → si no, nada (se suma a mano en la tarjeta).
@@ -28,7 +28,7 @@ export type DayRow =
       code: string;
       part: string;
       scenePageId: string | null;
-      /** El título de la escena sin su número («La ambulancia empieza a zigzaguear»), en vivo. */
+      /** El título de la escena sin su número («La furgoneta empieza a zigzaguear»), en vivo. */
       sceneTitle: string;
       heading: string;
       place: Place;
@@ -109,11 +109,11 @@ export interface DayLive {
 /** Las palabras que van antes del número en un título de sección («Escena 105_029»), en el orden del proyecto. */
 const SCENE_WORD = /^\s*(escena|esc\.?|scene|sc\.?)\s/i;
 
-/** El título de una escena sin su número: «027 | La ambulancia…» → «La ambulancia…», «1013 | El vuelco» → «El vuelco». */
+/** El título de una escena sin su número: «027 | La furgoneta…» → «La furgoneta…», «1013 | El vuelco» → «El vuelco». */
 export function sceneTitleOf(title: string | undefined): string {
   if (!title) return '';
   const parts = title.split('|').map((p) => p.trim()).filter(Boolean);
-  // Sin el número de adelante («027 |», «1013 |») ni el código entero al final («| 105_027», la forma vieja de ERSO; O3
+  // Sin el número de adelante («027 |», «1013 |») ni el código entero al final («| 105_027», la forma vieja de FARO; O3
   // de la auditoría; o «| 1013», la de la post).
   const code = (p: string) => /^\d{3}[_-]\d{2,3}[A-Za-z]{0,2}$/.test(p) || /^[hH]?[1-9]\d{3}[A-Za-z]{0,2}$/.test(p);
   const rest = parts.filter((p, i) => !(i === 0 && /^[hH]?\d/.test(p) && parts.length > 1) && !(i > 0 && code(p)));
@@ -155,7 +155,7 @@ export function dayList(src: LiveSource): DayRef[] {
 
 /**
  * «Mañana» de un día (D788): el primer día de la lista con fecha estrictamente mayor; si esa fecha tiene varios reportes
- * («Día 06 | Los Laureles» y «Día 06 | Frente Ruso»), el que comparte una locación con hoy, o el primero. Un día sin
+ * («Día 06 | Los Ceibos» y «Día 06 | Frente Este»), el que comparte una locación con hoy, o el primero. Un día sin
  * fecha no sabe cuál es mañana: el siguiente de la lista, como antes.
  */
 export function tomorrowOf(days: readonly DayRef[], day: DayRef): DayRef | null {
@@ -238,7 +238,7 @@ export function planSceneLine(src: Pick<LiveSource, 'snap' | 'title'>, code: str
 
 /**
  * Las escenas que el desglose planea para esa fecha, por número, y el rótulo del campo como está escrito. Solo la escena y
- * lo de adentro de una escena: las copias de fichas pegadas en el plan de otro día (adentro de un día, como en ERSO) no
+ * lo de adentro de una escena: las copias de fichas pegadas en el plan de otro día (adentro de un día, como en FARO) no
  * cuentan. Lo usan la cabecera del día, *Tomorrow* y el plan nuevo de esa fecha (que las trae escritas, D820).
  */
 export function breakdownScenesOn(src: Pick<LiveSource, 'snap'>, date: string): { codes: string[]; label: string } {
@@ -474,7 +474,7 @@ export function linkTargetOf(src: LiveSource): LinkTarget {
 }
 
 /**
- * Cómo escribe el proyecto el título de la sección de una escena en un reporte («Escena» en un título 1, como ERSO): el
+ * Cómo escribe el proyecto el título de la sección de una escena en un reporte («Escena» en un título 1, como FARO): el
  * de mañana, el de hoy y los días de antes, el más cercano primero. Si ninguno tiene, la palabra del idioma de la app
  * y el nivel de los títulos de mañana (o 1).
  */

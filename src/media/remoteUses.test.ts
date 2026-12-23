@@ -6,7 +6,7 @@ import { RemoteError } from '../sync/types';
 import { MEDIA_SCHEME, mediaIdOf } from './queue';
 
 // D790: una página que este dispositivo ya había comparado y a la que le llegan fotos de otro dispositivo. Antes cada
-// foto quedaba «por mandar»: traer los planos de VLLF a sus escenas desde la PC mostraba en la Mac «Uploading 688
+// foto quedaba «por mandar»: traer los planos de DEMO a sus escenas desde la PC mostraba en la Mac «Uploading 688
 // changes…» y salían 688 `link_page_file` que no cambiaban nada (la base ya tenía cada uso). Ahora la comparación le
 // pregunta al servidor por esas páginas y solo manda lo que falta. Con el servidor en memoria, como openBaseline.test.ts.
 

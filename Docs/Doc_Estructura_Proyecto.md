@@ -1,9 +1,9 @@
 # Estructura estándar de un proyecto: escenas, locaciones y días relacionados
 
-**Estado (2026-10-08, ERSO a vivo):** método elegido y aplicado por primera vez a un proyecto grande importado de
-Coda (ERSO), con una reorganización hecha al importar (fuera de la app). Desde v0.236 la app sabe qué es cada página
+**Estado (2026-10-08, FARO a vivo):** método elegido y aplicado por primera vez a un proyecto grande importado de
+Coda (FARO), con una reorganización hecha al importar (fuera de la app). Desde v0.236 la app sabe qué es cada página
 («Tipo de página», abajo); desde v0.237 y v0.238 arma las relaciones en el dispositivo y las muestra en una cabecera
-viva. El 2026-10-08 ERSO pasó a vivo (D403 a D415): sus carpetas tienen tipo, los títulos de escena llevan `101_074`,
+viva. El 2026-10-08 FARO pasó a vivo (D403 a D415): sus carpetas tienen tipo, los títulos de escena llevan `101_074`,
 se borró lo que la importación había generado congelado (listas, fichas, primeras líneas de identidad, índices de
 carpeta) y el Mapa fue a la papelera. Una verificación aparte, que solo usa la fuente (lo escrito en Coda y lo que
 anotó la reorganización), da 28 de 28: 226 escenas, 52 locaciones y 73 días, y de los 1.762 pares página–entidad que
@@ -25,7 +25,7 @@ encontrar todo lo de una escena es arqueología.
 se filmaron ese día y dónde; el desglose dice qué decorado y qué locación están planeados para cada escena; el scouting
 cuelga de la locación que recorrió. Las listas inversas (los días de una escena, las escenas de una locación) no se
 mantienen a mano ni las escribe la importación: las arma la app en vivo (el índice de relaciones y la cabecera de la
-escena y de la locación, `Doc_Relaciones.md`). Las listas fechadas que generaba la reorganización de ERSO se borraron
+escena y de la locación, `Doc_Relaciones.md`). Las listas fechadas que generaba la reorganización de FARO se borraron
 al pasarlo a vivo (D403 a D414).
 
 No es una base de datos: no hay columnas, filtros, fórmulas ni vistas que el usuario edite. Todo es página, título,
@@ -61,12 +61,12 @@ relaciones (`graph: false`, D406; desde la v0.247 se marca con *Leave out of rel
   solo como forma alternativa que se reconoce); en un largo, `NNN`. Título de la página: `074 | <título corto> | 101_074`
   (adentro de la carpeta del episodio alcanza `074 | <título corto>`). La primera parte, de hasta 7 caracteres, alinea la columna de códigos de la lista (la app parte los
   títulos con `MAX_CODE_LENGTH`); el número completo en la tercera parte hace que buscar `101_074` encuentre la
-  escena (hoy sale después de las fichas `ERSO_101_074_010…`, que también lo llevan en el título; que salga primero está
+  escena (hoy sale después de las fichas `FARO_101_074_010…`, que también lo llevan en el título; que salga primero está
   en `Doc_Roadmap.md`, grupo R). La locación **no** va en el título de la escena: cambia y es muchos a muchos.
 - **La forma de la post (v0.319):** en una serie, la app muestra la escena como la escriben PipeSync y Flow, la última
   cifra del episodio y las 3 de la escena (`101_074` → `1074`), y entiende el título `1074 | <título corto>` adentro de
   la carpeta del episodio (solo ahí, y con su cifra), igual que `074 | <título corto> | 101_074`, y los planos
-  `ERSO_1074_010` (el inserto `ERSO_1074A-INS_010` es parte de la `101_074A`). El número que se guarda en la marca y con el que se
+  `FARO_1074_010` (el inserto `FARO_1074A-INS_010` es parte de la `101_074A`). El número que se guarda en la marca y con el que se
   compara sigue siendo el completo (`101_074`): una versión vieja de la app no entiende `1074`. *Create scene* titula la
   escena nueva de una serie con la forma de la post (`1028`). Un largo no cambia (`074`). Detalle:
   `Doc_Relaciones.md`, sección 2.
@@ -146,7 +146,7 @@ entero) y lo escribe `src/relations/entitySync.ts`. Nada de esto toca el documen
    de día, pero adentro de un grupo es día solo un reporte o lo que tiene fecha **y** número de día
    (`2026-02-19 | Día 59`): `Call sheets › 2026-02-19 | Call sheet` no es un día. Una subcarpeta con su propio tipo
    manda adentro suyo.
-3. Si no, **parte de** la entidad más cercana hacia arriba: las fichas `ERSO_105_027_010` son parte de su escena (nunca
+3. Si no, **parte de** la entidad más cercana hacia arriba: las fichas `FARO_105_027_010` son parte de su escena (nunca
    otra escena aunque tengan un número), el scouting de su locación, el planning de su día.
 4. Nada de la carpeta *Templates* ni ninguna plantilla es una entidad.
 
@@ -155,7 +155,7 @@ lo que se linkea sino un documento que se ordena como trabaja cada uno (una carp
 *Pruebas*). Van en las mismas claves: `entity: { kind: 'scouting' | 'test' | 'plan' }` en una página y `holds:
 'scouting' | 'test' | 'plan'` en una carpeta; una versión vieja las lee como un tipo que no conoce y no las pisa. Al subir
 por el árbol gana lo más cercano: una entidad (la página es parte de ella) o un documento (una página o una carpeta
-marcada), **a cualquier profundidad** (`2 | Scouting › Enero › 26.01.29 | Scouting | Palomar › Fotos`). Las entidades
+marcada), **a cualquier profundidad** (`2 | Scouting › Enero › 26.01.29 | Scouting | Colomar › Fotos`). Las entidades
 siguen como arriba (primer nivel y un grupo). La marca de documento no se escribe en cada página: lo de adentro la toma
 de la carpeta al leer, y sacarlo de la carpeta le saca el tipo; solo *Type* y las plantillas la escriben en una página.
 Un documento adentro de una entidad sigue siendo parte de ella (un scouting que quedó en su locación). Un scouting o una
@@ -165,9 +165,9 @@ prueba se conecta con las locaciones que nombra (título, campo *Locación* y t�
 (*Type › Day plan(s)*, plantilla *Day plan*) que vive donde lo ponga cada uno (`4 | Planeamiento › Semana 03`). Su día
 sale, en orden: el puntero `entity.day` de la página (lo escribe el reacomodo de un plan que estaba adentro de su día);
 un campo *Día* con un link al día; la fecha y la jornada del título o de sus campos *Fecha* y *Día*
-(`D03_26.03.25_Palomar`, `D03 25.11.03 | …`, `D19 11.26`). Se conecta si las dos apuntan al mismo día, o si hay una sola
+(`D03_26.03.25_Colomar`, `D03 25.11.03 | …`, `D19 11.26`). Se conecta si las dos apuntan al mismo día, o si hay una sola
 y apunta a un día único; dos días con la misma fecha (U1/U2) los desempata la unidad del título. Si se contradicen o
-empatan, no se conecta y va a *Overview › Pending* con los candidatos. Un plan con varias fechas («Plaza de Mayo | 21
+empatan, no se conecta y va a *Overview › Pending* con los candidatos. Un plan con varias fechas («Plaza de Abril | 21
 Mar | 2,3,4,11 Abr») no es de ningún día. Una fecha con plan y sin día todavía figura en *Shoot days* como planeada. La
 fecha `AA.MM.DD` se lee solo en ese orden (una fecha imposible no se lee al revés); `DD.MM` sin año, contra los días del
 proyecto. Un plan adentro de su día sigue siendo de ese día, y una subpágina de un plan, del día de su plan.

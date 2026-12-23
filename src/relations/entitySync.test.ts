@@ -34,7 +34,7 @@ async function breakdown(d: Device) {
   const desglose = await d.tree.create(null, '1.1 | Desglose');
   const ep = await d.tree.create(desglose, '105 | Episodio 5');
   const esc = await d.tree.create(ep, '027 | El vehículo comienza a zigzaguear');
-  const ficha = await d.tree.create(esc, 'ERSO_105_027_010 Ambulancia');
+  const ficha = await d.tree.create(esc, 'FARO_105_027_010 Furgoneta');
   const notas = await d.tree.create(desglose, 'Notas generales');
   return { desglose, ep, esc, ficha, notas };
 }
@@ -79,12 +79,12 @@ describe('crear, renombrar y mover', () => {
     const a = await device(new FakeServer());
     const locs = await a.tree.create(null, 'Locaciones');
     await markFolderHolds(a.tree, locs, 'location');
-    const cenade = await a.tree.create(locs, 'CENADE');
-    expect(entity(a, cenade)).toEqual({ kind: 'location' });
+    const cempro = await a.tree.create(locs, 'CEMPRO');
+    expect(entity(a, cempro)).toEqual({ kind: 'location' });
     const nueva = await a.tree.create(locs, '');
     expect(entity(a, nueva)).toBeUndefined();
     expect(pageKind(a.tree, nueva)).toMatchObject({ kind: 'location', source: 'folder' });
-    await a.tree.rename(nueva, 'La Arenera');
+    await a.tree.rename(nueva, 'La Alameda');
     expect(entity(a, nueva)).toEqual({ kind: 'location' });
   });
 
@@ -132,7 +132,7 @@ describe('crear, renombrar y mover', () => {
     const a = await device(new FakeServer());
     const t = await breakdown(a);
     await markFolderHolds(a.tree, t.desglose, 'scene');
-    const otra = await a.tree.create(t.esc, 'ERSO_105_027_020 Ambulancia');
+    const otra = await a.tree.create(t.esc, 'FARO_105_027_020 Furgoneta');
     expect(entity(a, otra)).toBeUndefined();
     expect(pageKind(a.tree, otra)).toMatchObject({ kind: 'part', of: t.esc });
   });
@@ -142,7 +142,7 @@ describe('crear, renombrar y mover', () => {
     const locs = await a.tree.create(null, 'Locaciones');
     await markFolderHolds(a.tree, locs, 'location');
     const id = crypto.randomUUID();
-    await a.tree.create(locs, 'CENADE', undefined, { id });
+    await a.tree.create(locs, 'CEMPRO', undefined, { id });
     expect(entity(a, id)).toBeUndefined();
   });
 });
@@ -205,7 +205,7 @@ describe('plantillas', () => {
     expect(entity(a, p)).toEqual({ kind: 'scene', code: '101_074' });
     const own = await a.tree.create(null, 'Mi locación', undefined, { templateId: BUILTIN_LOCATION });
     expect(templateEntity(a.tree, own)).toBe('location');
-    const q = await a.tree.create(null, 'CENADE');
+    const q = await a.tree.create(null, 'CEMPRO');
     await markFromTemplate(a.tree, q, own);
     expect(entity(a, q)).toEqual({ kind: 'location' });
     const r = await a.tree.create(null, 'Otra');
@@ -244,13 +244,13 @@ describe('compatibilidad y sincronización', () => {
     await a.engine.syncNow();
     server.online = false;
     await markFolderHolds(a.tree, locs, 'location');
-    const cenade = await a.tree.create(locs, 'CENADE');
-    expect(entity(a, cenade)).toEqual({ kind: 'location' });
+    const cempro = await a.tree.create(locs, 'CEMPRO');
+    expect(entity(a, cempro)).toEqual({ kind: 'location' });
     await a.engine.syncNow().catch(() => undefined);
-    expect(server.pages.get(cenade)).toBeUndefined();
+    expect(server.pages.get(cempro)).toBeUndefined();
     server.online = true;
     await a.engine.syncNow();
-    expect(server.pages.get(cenade)?.settings).toEqual({ entity: { kind: 'location' } });
+    expect(server.pages.get(cempro)?.settings).toEqual({ entity: { kind: 'location' } });
     expect(server.pages.get(locs)?.settings).toEqual({ holds: 'location' });
   });
 });
@@ -289,11 +289,11 @@ describe('la forma de la post en el título y una versión vieja abierta (v0.319
     expect(entity(a, nueva)).toEqual({ kind: 'scene', code: '101_015' });
   });
 
-  it('un largo (VLLF) no cambia: `009 | Aeroparque` sigue siendo 009 y `1013 | …` no es una escena con número', async () => {
+  it('un largo (DEMO) no cambia: `009 | Aeropuerto` sigue siendo 009 y `1013 | …` no es una escena con número', async () => {
     const a = await device(new FakeServer());
     const bd = await a.tree.create(null, 'Breakdown');
     await markFolderHolds(a.tree, bd, 'scene');
-    const s009 = await a.tree.create(bd, '009 | Aeroparque');
+    const s009 = await a.tree.create(bd, '009 | Aeropuerto');
     const cuatro = await a.tree.create(bd, '1013 | Otra cosa');
     expect(entity(a, s009)).toEqual({ kind: 'scene', code: '009' });
     expect(entity(a, cuatro)).toEqual({ kind: 'scene' });
@@ -304,13 +304,13 @@ describe('scouting y pruebas (Plan_Estructura_Etapas.md)', () => {
   it('la carpeta no escribe marca en lo de adentro; la página sí; mover adentro de una locación no la pisa', async () => {
     const d = await device(new FakeServer());
     const scouting = await d.tree.create(null, '2 | Scouting');
-    const s1 = await d.tree.create(scouting, '26.01.29 | Scouting | Palomar');
+    const s1 = await d.tree.create(scouting, '26.01.29 | Scouting | Colomar');
     await markFolderHolds(d.tree, scouting, 'scouting');
     expect(d.tree.get(scouting)?.settings?.holds).toBe('scouting');
     expect(entity(d, s1)).toBeUndefined();
     expect(pageKind(d.tree, s1)).toMatchObject({ kind: 'doc', doc: 'scouting', folder: scouting });
     // Una página creada adentro tampoco se marca: la toma de la carpeta al leer.
-    const s2 = await d.tree.create(scouting, '26.02.03 | Scouting | CENADE');
+    const s2 = await d.tree.create(scouting, '26.02.03 | Scouting | CEMPRO');
     expect(entity(d, s2)).toBeUndefined();
 
     const prueba = await d.tree.create(null, 'Comparación de técnicas');

@@ -7,7 +7,7 @@ al final). Toca los permisos (quién recibe qué bytes de
 una página) y el contrato de datos (qué viaja en `page_updates`), así que cada entrega va con sus pruebas de permisos y
 su auditoría. Lo medido está en prototipos fuera del repo (sección "Cómo se midió").
 
-**Prendido el 2026-11-06** (pedido de Lega): `clean_min_version` = 0.319, igual a `min_app_version`, con copia de seguridad antes. Al prenderlo había 2 invitados, 3 permisos Ver/Comentar vivos y 1128 páginas con lectores (ERSO 636, VLLF 492), sin ninguna base. **La prueba 7 (de punta a punta con usuarios de verdad) no se corrió:** queda para Lega, con un mail suyo de prueba. Para apagarlo: `clean_min_version = null` (no pierde nada, D4).
+**Prendido el 2026-11-06** (pedido de Lega): `clean_min_version` = 0.319, igual a `min_app_version`, con copia de seguridad antes. Al prenderlo había 2 invitados, 3 permisos Ver/Comentar vivos y 1128 páginas con lectores (FARO 636, DEMO 492), sin ninguna base. **La prueba 7 (de punta a punta con usuarios de verdad) no se corrió:** queda para Lega, con un mail suyo de prueba. Para apagarlo: `clean_min_version = null` (no pierde nada, D4).
 
 ## En corto
 
@@ -830,12 +830,12 @@ las imágenes viejas `sdfile://`; medir en el iPhone (prueba 6).
 
 ## Entrega 2: lo medido con el interruptor prendido (2026-11-06)
 
-Medido el mismo día en que se prendió, con las bases de ERSO y VLLF armándose (460 de 1128 a las 10:20 UTC), los
+Medido el mismo día en que se prendió, con las bases de FARO y DEMO armándose (460 de 1128 a las 10:20 UTC), los
 registros de la API (`edge_logs`) de las 24 horas anteriores y las filas reales de 25 páginas editadas en la semana.
 
 - **Lo que pesa una base en la red.** La API de Supabase comprime las respuestas (gzip: `content-encoding: gzip` con
   `Accept-Encoding`, que el navegador manda siempre). Una base en base64 comprimida viaja al **36 %** de sus bytes:
-  la de 22 KB promedio, unos 8 KB; las 1128 de ERSO y VLLF (unos 24 MB), unos 9 MB para cada dispositivo de un lector
+  la de 22 KB promedio, unos 8 KB; las 1128 de FARO y DEMO (unos 24 MB), unos 9 MB para cada dispositivo de un lector
   la primera vez. El tercio de más del base64 de la sección 4.5 no se paga.
 - **Cada cuánto pregunta un editor.** `clean_work` salió 21 veces en 3 horas (cada 2 minutos con la app quieta, en
   cada ciclo con actividad) y contesta poco; `push_clean_base` sube la base (subida: no cuenta en el tráfico de

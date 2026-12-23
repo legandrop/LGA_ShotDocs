@@ -247,7 +247,7 @@ describe('usar una plantilla propia: las anotaciones viajan con sus fotos', () =
     await sync(a);
     const home = a.tree.workspaceId;
     const tpl = await templateIn(a, home);
-    const other = await a.tree.createProject('MGTZD');
+    const other = await a.tree.createProject('BRISA');
     await sync(a);
     const foreign = await readOwnTemplate(deps(a), tpl, other);
     if (foreign.status !== 'ok') throw new Error(foreign.status);

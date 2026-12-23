@@ -260,14 +260,14 @@ describe('el botón New day report y su globito', () => {
     const deps = { tree: device.tree, docs: device.docs, engine: device.engine };
     const later = addDays(localDate(), 3);
     const plan = await planDayReport(deps, { parentId: folder, projectId: device.tree.workspaceId });
-    const planId = await createDayPlan(deps, plan, { date: later, day: 4, location: 'Casa Rosada' }, 'en');
+    const planId = await createDayPlan(deps, plan, { date: later, day: 4, location: 'Casa Violeta' }, 'en');
     const host = await open(device, planId);
     click(host.querySelector('.day-report-button'));
     await popoverReady();
     const [date, day, place] = inputs();
     expect(date.value).toBe(later);
     expect(day.value).toBe('4');
-    expect(place.value).toBe('Casa Rosada');
+    expect(place.value).toBe('Casa Violeta');
   });
 
   it('verificación de v0.306: cambiar la fecha vuelve a proponer el lugar; al título va solo el del plan de esa fecha', async () => {

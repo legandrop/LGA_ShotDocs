@@ -25,21 +25,21 @@ const PAGES = {
   '105_026': '26262626-2626-4626-8626-262626262626',
   '105_027': '27272727-2727-4727-8727-272727272727',
   '105_029': '29292929-2929-4929-8929-292929292929',
-  CENADE: 'cececece-cece-4ece-8ece-cececececece',
-  AEROPARQUE: 'aeaeaeae-aeae-4eae-8eae-aeaeaeaeaeae',
+  CEMPRO: 'cececece-cece-4ece-8ece-cececececece',
+  AEROPUERTO: 'aeaeaeae-aeae-4eae-8eae-aeaeaeaeaeae',
 };
 const R = buildRegistry({
   scenes: (['105_026', '105_027', '105_029'] as const).map((code) => ({ code, pageId: PAGES[code] })),
-  locations: [{ name: 'CENADE', pageId: PAGES.CENADE }],
+  locations: [{ name: 'CEMPRO', pageId: PAGES.CEMPRO }],
 });
 const byPage = new Map<string, { kind: 'scene' | 'loc' | 'set'; ref: string }>([
   [PAGES['105_026'], { kind: 'scene', ref: '105_026' }],
   [PAGES['105_027'], { kind: 'scene', ref: '105_027' }],
   [PAGES['105_029'], { kind: 'scene', ref: '105_029' }],
-  [PAGES.CENADE, { kind: 'loc', ref: 'CENADE' }],
-  [PAGES.AEROPARQUE, { kind: 'set', ref: 'Aeroparque' }],
+  [PAGES.CEMPRO, { kind: 'loc', ref: 'CEMPRO' }],
+  [PAGES.AEROPUERTO, { kind: 'set', ref: 'Aeropuerto' }],
 ]);
-const TITLES: Record<string, string> = { [PAGES['105_027']]: '027 | La ambulancia empieza a zigzaguear' };
+const TITLES: Record<string, string> = { [PAGES['105_027']]: '027 | La furgoneta empieza a zigzaguear' };
 const info: UnderlineInfo = {
   R,
   ep: null,
@@ -94,7 +94,7 @@ function page(): Y.Doc {
   const e = mount(doc, { underline: false });
   e.replaceBlocks(e.document, [
     { type: 'heading', props: { level: 1 }, content: 'Escena 105_027b' },
-    { type: 'paragraph', content: 'Repetir el plano 2 de la 5029a y la 105_026 queda para mañana. Escena 105_120 sin página. En CENADE.' },
+    { type: 'paragraph', content: 'Repetir el plano 2 de la 5029a y la 105_026 queda para mañana. Escena 105_120 sin página. En CEMPRO.' },
     { type: 'paragraph', content: ['Ver ', link('105_029', `/p/${PAGES['105_029']}`), ' y el año 2025.'] },
   ] as never);
   return doc;
@@ -136,7 +136,7 @@ describe('el subrayado pasivo', () => {
       '5029a:rel-u',
       '105_026:rel-u',
       'Escena 105_120:rel-u pend',
-      'CENADE:rel-u loc',
+      'CEMPRO:rel-u loc',
       // El link a 105_029 es una ficha, sin subrayado.
       '105_029:rel-chip scene',
     ]);
@@ -193,7 +193,7 @@ describe('el subrayado pasivo', () => {
     expect(drawn(e)).toContain('5029a:rel-u');
     expect(drawn(e)).toContain('105_026:rel-u');
     // Escribir un número nuevo: hasta medio segundo después no aparece (nada salta mientras se escribe).
-    const end = v.state.doc.resolve(drawnRange(e, 'CENADE').to).end();
+    const end = v.state.doc.resolve(drawnRange(e, 'CEMPRO').to).end();
     v.dispatch(v.state.tr.insertText(' Mañana la 105_029.', end));
     const cursor = v.state.selection.from;
     await tick(100);
@@ -215,7 +215,7 @@ describe('el subrayado pasivo', () => {
     await tick();
     const va = view(ea);
     // A tiene el cursor en el segundo párrafo.
-    const cursorAt = drawnRange(ea, 'CENADE').to;
+    const cursorAt = drawnRange(ea, 'CEMPRO').to;
     va.dispatch(va.state.tr.setSelection(TextSelection.create(va.state.doc, cursorAt)));
     // B escribe antes de lo de A y suma una mención nueva.
     eb.insertBlocks([{ type: 'paragraph', content: 'Nota de B: la 105_027 se repite.' }] as never, eb.document[0], 'before');
@@ -223,10 +223,10 @@ describe('el subrayado pasivo', () => {
     // En A, en el momento (antes del medio segundo): lo de antes en su lugar, y lo nuevo.
     const now = drawn(ea);
     expect(now).toContain('105_026:rel-u');
-    expect(now).toContain('CENADE:rel-u loc');
+    expect(now).toContain('CEMPRO:rel-u loc');
     expect(now).toContain('105_027:rel-u');
-    // El cursor de A sigue al lado de CENADE.
-    expect(va.state.doc.textBetween(va.state.selection.from - 6, va.state.selection.from + 1)).toBe('CENADE.');
+    // El cursor de A sigue al lado de CEMPRO.
+    expect(va.state.doc.textBetween(va.state.selection.from - 6, va.state.selection.from + 1)).toBe('CEMPRO.');
     // B no tiene nada (sin la extensión): lo de A no viaja.
     expect(b.getXmlFragment(CONTENT_FRAGMENT).toString()).not.toMatch(/rel-/);
   });
@@ -240,7 +240,7 @@ describe('el subrayado pasivo', () => {
     const tr = view(e).state.tr.insert(0, view(e).state.schema.nodes.blockContainer.create(null, view(e).state.schema.nodes.paragraph.create(null, view(e).state.schema.text('Nota nueva.'))));
     const after = tr.doc;
     const mapped = mapThroughReplace(set, before, after).find().map((d) => after.textBetween(d.from, d.to));
-    expect(mapped).toEqual(['Escena 105_027b', '5029a', '105_026', 'Escena 105_120', 'CENADE', '105_029']);
+    expect(mapped).toEqual(['Escena 105_027b', '5029a', '105_026', 'Escena 105_120', 'CEMPRO', '105_029']);
     // Sin cambios: el mismo conjunto.
     expect(mapThroughReplace(set, before, before)).toBe(set);
   });
@@ -335,8 +335,8 @@ describe('volver link un subrayado', () => {
     const e = mount(doc);
     await tick();
     const v = view(e);
-    expect(makeLinkAt(v, drawnRange(e, 'CENADE').from, 'CENADE')).toBe(true);
-    expect(doc.getXmlFragment(CONTENT_FRAGMENT).toString()).toContain(`<link href="/p/${PAGES.CENADE}">CENADE</link>`);
+    expect(makeLinkAt(v, drawnRange(e, 'CEMPRO').from, 'CEMPRO')).toBe(true);
+    expect(doc.getXmlFragment(CONTENT_FRAGMENT).toString()).toContain(`<link href="/p/${PAGES.CEMPRO}">CEMPRO</link>`);
     e.isEditable = false;
     expect(makeLinkAt(v, drawnRange(e, '105_026').from)).toBe(false);
   });
@@ -351,18 +351,18 @@ describe('volver link un subrayado', () => {
     const eb = mount(b, { underline: false });
     await tick();
     const va = view(ea);
-    // A abre el adelanto de CENADE: queda anclado.
-    const anchor = anchorOf(va.state, drawnRange(ea, 'CENADE').from, 'CENADE');
+    // A abre el adelanto de CEMPRO: queda anclado.
+    const anchor = anchorOf(va.state, drawnRange(ea, 'CEMPRO').from, 'CEMPRO');
     const old = anchor.from;
-    // B escribe arriba de todo, antes de CENADE.
+    // B escribe arriba de todo, antes de CEMPRO.
     eb.insertBlocks([{ type: 'paragraph', content: 'Nota de B, larga, que corre todo lo de abajo.' }] as never, eb.document[0], 'before');
     await tick(10);
-    // La posición vieja ya no es CENADE; la anclada sí.
-    expect(underlineAt(va.state, old)?.spec.ref).not.toBe('CENADE');
+    // La posición vieja ya no es CEMPRO; la anclada sí.
+    expect(underlineAt(va.state, old)?.spec.ref).not.toBe('CEMPRO');
     const at = locateUnderline(va.state, anchor);
     expect(at).not.toBeNull();
-    expect(makeLinkAt(va, at!, 'CENADE')).toBe(true);
-    expect(a.getXmlFragment(CONTENT_FRAGMENT).toString()).toContain(`<link href="/p/${PAGES.CENADE}">CENADE</link>`);
+    expect(makeLinkAt(va, at!, 'CEMPRO')).toBe(true);
+    expect(a.getXmlFragment(CONTENT_FRAGMENT).toString()).toContain(`<link href="/p/${PAGES.CEMPRO}">CEMPRO</link>`);
     // Si el bloque se borró, no hay dónde: no se linkea nada al azar.
     const gone = anchorOf(va.state, drawnRange(ea, '105_026').from, '105_026');
     eb.removeBlocks([eb.document[2]] as never);
@@ -393,7 +393,7 @@ describe('Assign desde el adelanto de un pendiente y el link de lo creado desde 
     expect(a.getXmlFragment(CONTENT_FRAGMENT).toString()).toContain(`<link href="/p/${PAGES['105_026']}">Escena 105_120</link>`);
     expect(b.getXmlFragment(CONTENT_FRAGMENT).toString()).toContain(`<link href="/p/${PAGES['105_026']}">Escena 105_120</link>`);
     // Con otro ref (el subrayado ya no dice eso), no.
-    expect(makeLinkAt(va, drawnRange(ea, 'CENADE').from, '105_120', { pageId: PAGES['105_026'] })).toBe(false);
+    expect(makeLinkAt(va, drawnRange(ea, 'CEMPRO').from, '105_120', { pageId: PAGES['105_026'] })).toBe(false);
   });
 
   it('el Undo del aviso del adelanto (D566): saca solo la marca puesta, en los dos dispositivos; lo que B escribió queda', async () => {
@@ -435,7 +435,7 @@ describe('Assign desde el adelanto de un pendiente y el link de lo creado desde 
     expect(doc.getXmlFragment(CONTENT_FRAGMENT).toString()).toContain(`<link href="/p/${PAGES['105_027']}">105_120</link>`);
     // Ya tiene link: no se vuelve a marcar ni se toma otro.
     expect(linkTextInBlock(v, { blockId: block, offset: at.offset }, '105_120', `/p/${PAGES['105_029']}`)).toBe(false);
-    expect(linkTextInBlock(v, { blockId: 'no-esta', offset: 0 }, 'CENADE', `/p/${PAGES.CENADE}`)).toBe(false);
+    expect(linkTextInBlock(v, { blockId: 'no-esta', offset: 0 }, 'CEMPRO', `/p/${PAGES.CEMPRO}`)).toBe(false);
   });
 
   it('linkTextInBlock con `shown`: reemplaza el número por el que se muestra (`5120`) y lo vuelve link, en un paso', async () => {
@@ -460,11 +460,11 @@ describe('la ficha de un link a una escena', () => {
     await tick(UNDERLINE_WAIT_MS + 80);
     const h = view(e).dom.querySelector('h1, [data-content-type="heading"]')!;
     expect(h.querySelector('.rel-chip')!.textContent).toBe('105_027');
-    expect(h.textContent).toBe('Escena 105_027 · La ambulancia empieza a zigzaguear');
+    expect(h.textContent).toBe('Escena 105_027 · La furgoneta empieza a zigzaguear');
     const v = view(e);
     v.dispatch(v.state.tr.insertText(' grúa', drawnRange(e, '105_027').to));
     await tick(UNDERLINE_WAIT_MS + 80);
-    expect(h.textContent).toBe('Escena 105_027 grúa · La ambulancia empieza a zigzaguear');
+    expect(h.textContent).toBe('Escena 105_027 grúa · La furgoneta empieza a zigzaguear');
     // El título en vivo no está en el documento.
     expect(doc.getXmlFragment(CONTENT_FRAGMENT).toString()).not.toContain('zigzaguear');
   });
@@ -484,7 +484,7 @@ describe('la ficha de un link a una escena', () => {
     expect(doc.getXmlFragment(CONTENT_FRAGMENT).toString()).toBe(xml);
     const para = old.document[1].content as { type: string; href?: string; content?: { text: string }[]; text?: string }[];
     expect(para.map((c) => (c.type === 'link' ? `[${c.content!.map((x) => x.text).join('')}](${c.href})` : c.text)).join('')).toBe(
-      `Repetir el plano 2 de la 5029a y la [105_026](/p/${PAGES['105_026']}) queda para mañana. Escena 105_120 sin página. En CENADE.`,
+      `Repetir el plano 2 de la 5029a y la [105_026](/p/${PAGES['105_026']}) queda para mañana. Escena 105_120 sin página. En CEMPRO.`,
     );
     // Y en la versión vieja el link es un link común: ni ficha ni subrayado.
     expect(view(old).dom.querySelector('.rel-chip, .rel-u')).toBeNull();
@@ -499,14 +499,14 @@ describe('el link a un decorado, en su violeta (D828)', () => {
     const events: PeekEvents = { hover, open: vi.fn(), isOpen: () => false, close: vi.fn(), select: vi.fn() };
     const e = mount(doc, { events });
     e.replaceBlocks(e.document, [
-      { type: 'paragraph', content: [link('Aeroparque', `/p/${PAGES.AEROPARQUE}`), ' y Aeroparque sin link.'] },
+      { type: 'paragraph', content: [link('Aeropuerto', `/p/${PAGES.AEROPUERTO}`), ' y Aeropuerto sin link.'] },
     ] as never);
     await tick(UNDERLINE_WAIT_MS + 80);
-    expect(drawn(e)).toEqual(['Aeroparque:rel-set']);
+    expect(drawn(e)).toEqual(['Aeropuerto:rel-set']);
     const chip = view(e).dom.querySelector<HTMLElement>('.rel-set')!;
-    expect(chip.textContent).toBe('Aeroparque');
+    expect(chip.textContent).toBe('Aeropuerto');
     expect(chip.dataset.rel).toBe('set');
-    expect(chip.closest('a')!.getAttribute('href')).toBe(`/p/${PAGES.AEROPARQUE}`);
+    expect(chip.closest('a')!.getAttribute('href')).toBe(`/p/${PAGES.AEROPUERTO}`);
     // No es una ficha con adelanto: ni la clase ni lo que la busca. Pasar el mouse de verdad por encima no lo abre.
     expect(chip.classList.contains('rel-chip')).toBe(false);
     const mouse = (type: string, x: number) => {
@@ -528,7 +528,7 @@ describe('el link a un decorado, en su violeta (D828)', () => {
   it('una versión con el esquema anterior ve el link de siempre, sin ficha y sin perder nada', async () => {
     const doc = new Y.Doc();
     const e = mount(doc);
-    e.replaceBlocks(e.document, [{ type: 'paragraph', content: ['Decorado: ', link('Aeroparque', `/p/${PAGES.AEROPARQUE}`)] }] as never);
+    e.replaceBlocks(e.document, [{ type: 'paragraph', content: ['Decorado: ', link('Aeropuerto', `/p/${PAGES.AEROPUERTO}`)] }] as never);
     await tick(UNDERLINE_WAIT_MS + 80);
     expect(view(e).dom.querySelector('.rel-set')).not.toBeNull();
     const xml = doc.getXmlFragment(CONTENT_FRAGMENT).toString();
@@ -539,15 +539,15 @@ describe('el link a un decorado, en su violeta (D828)', () => {
     await tick();
     expect(doc.getXmlFragment(CONTENT_FRAGMENT).toString()).toBe(xml);
     expect(view(old).dom.querySelector('.rel-set')).toBeNull();
-    expect(view(old).dom.querySelector(`a[href="/p/${PAGES.AEROPARQUE}"]`)!.textContent).toBe('Aeroparque');
+    expect(view(old).dom.querySelector(`a[href="/p/${PAGES.AEROPUERTO}"]`)!.textContent).toBe('Aeropuerto');
   });
 
   it('la foto del índice: un link a la página de un decorado lleva a ese decorado; las escenas y locaciones, como siempre', () => {
     const roles = new Map([['abierta', { entity: null, partOf: null, doc: null, ep: null, excluded: false, stage: 'breakdown' }]]);
-    const snap = { registration: { roles, sets: [{ name: 'Aeroparque', pageId: PAGES.AEROPARQUE }] }, registry: R };
+    const snap = { registration: { roles, sets: [{ name: 'Aeropuerto', pageId: PAGES.AEROPUERTO }] }, registry: R };
     const got = underlineInfo({ snap, title: () => undefined } as never, 'abierta')!;
-    expect(got.target(PAGES.AEROPARQUE)).toEqual({ kind: 'set', ref: 'Aeroparque' });
-    expect(got.target(PAGES.CENADE)).toEqual({ kind: 'loc', ref: 'CENADE' });
+    expect(got.target(PAGES.AEROPUERTO)).toEqual({ kind: 'set', ref: 'Aeropuerto' });
+    expect(got.target(PAGES.CEMPRO)).toEqual({ kind: 'loc', ref: 'CEMPRO' });
     expect(got.target(PAGES['105_027'])).toEqual({ kind: 'scene', ref: '105_027' });
     expect(got.target('otra')).toBeNull();
   });
@@ -615,7 +615,7 @@ describe('el adelanto: el toque, el mouse, elegir, editar y lo que lo cierra', (
     vi.useFakeTimers();
     touch(u, 'touchstart');
     vi.advanceTimersByTime(500);
-    expect(ev.open).toHaveBeenCalledWith(expect.objectContaining({ kind: 'loc', ref: 'CENADE' }));
+    expect(ev.open).toHaveBeenCalledWith(expect.objectContaining({ kind: 'loc', ref: 'CEMPRO' }));
     expect(touch(u, 'touchend').defaultPrevented).toBe(true);
     // Desplazar (el dedo se mueve) no es mantener apretado.
     ev.open.mockClear();
@@ -637,9 +637,9 @@ describe('el adelanto: el toque, el mouse, elegir, editar y lo que lo cierra', (
     expect(drawn(e).some((x) => x.startsWith('105_027:'))).toBe(false);
     // Lo de al lado sigue dibujado, y escribir pegado a un subrayado no lo apaga.
     expect(drawn(e)).toContain('5029a:rel-u');
-    const c = drawnRange(e, 'CENADE');
+    const c = drawnRange(e, 'CEMPRO');
     v.dispatch(v.state.tr.insertText('!', c.to));
-    expect(drawn(e)).toContain('CENADE:rel-u loc');
+    expect(drawn(e)).toContain('CEMPRO:rel-u loc');
     await tick(UNDERLINE_WAIT_MS + 50);
     expect(refs()).toContain('105_027:105_027');
   });
@@ -653,7 +653,7 @@ describe('el adelanto: el toque, el mouse, elegir, editar y lo que lo cierra', (
     // «105_02» ya no es 105_026: no queda subrayado con esa referencia; lo de al lado sigue.
     expect(drawn(e).some((x) => x.startsWith('105_02:'))).toBe(false);
     expect(drawn(e)).toContain('5029a:rel-u');
-    expect(drawn(e)).toContain('CENADE:rel-u loc');
+    expect(drawn(e)).toContain('CEMPRO:rel-u loc');
     await tick(UNDERLINE_WAIT_MS + 50);
     // Volver a leer: «105_02» no es nada (falta una cifra).
     expect([...v.dom.querySelectorAll('.rel-u')].map((x) => x.getAttribute('data-ref'))).not.toContain('105_026');
@@ -725,8 +725,8 @@ describe('el adelanto: el toque, el mouse, elegir, editar y lo que lo cierra', (
 
 describe('el subrayado con el contexto de lugar (D545)', () => {
   it('«Estudio» en la celda de Locacion Real se subraya (cuenta para la cabecera); en un párrafo o en Locacion Guion, no', () => {
-    const arenera = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
-    const R2 = buildRegistry({ scenes: [], locations: [{ name: 'La Arenera (estudio)', aliases: ['La Arenera (estudio)'], wholeAliases: ['Estudio'], pageId: arenera }] });
+    const alameda = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+    const R2 = buildRegistry({ scenes: [], locations: [{ name: 'La Alameda (estudio)', aliases: ['La Alameda (estudio)'], wholeAliases: ['Estudio'], pageId: alameda }] });
     const doc = new Y.Doc();
     const e = mount(doc, { underline: false });
     e.replaceBlocks(e.document, [
@@ -735,7 +735,7 @@ describe('el subrayado con el contexto de lugar (D545)', () => {
       { type: 'paragraph', content: 'Locación: Estudio' },
     ] as never);
     const pm = view(e).state.doc;
-    const built = buildUnderlines(pm, { ...info, R: R2, pageOf: () => arenera });
+    const built = buildUnderlines(pm, { ...info, R: R2, pageOf: () => alameda });
     const shownText = built.decos.map((d) => `${pm.textBetween(d.from, d.to)}@${pm.resolve(d.from).parent.textContent}`);
     expect(shownText).toEqual(['Estudio@Estudio | Autos', 'Estudio@Locación: Estudio']);
   });

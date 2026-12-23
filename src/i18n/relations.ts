@@ -251,7 +251,7 @@ export const relations = {
   'day.srcNone': { en: "no Plan page and no breakdown date: add scenes by hand", es: "sin página Plan ni fecha del desglose: sumá escenas a mano" },
   'day.addScene': { en: "Add scene", es: "Sumar escena" },
   'day.removeScene': { en: "Remove {code} from tomorrow", es: "Sacar {code} de mañana" },
-  'day.pickerPlaceholder': { en: "Number or title: 029, 5025, ambulance…", es: "Número o título: 029, 5025, ambulancia…" },
+  'day.pickerPlaceholder': { en: "Number or title: 029, 5025, van…", es: "Número o título: 029, 5025, furgoneta…" },
   'day.noMatch': { en: "No scene matches", es: "Ninguna escena coincide" },
   'day.prepare': { en: "Prepare tomorrow’s report", es: "Preparar el reporte de mañana" },
   'day.prepareHint': {

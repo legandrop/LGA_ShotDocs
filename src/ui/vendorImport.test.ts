@@ -78,9 +78,9 @@ function zip(files: Record<string, string | Uint8Array>, store = false): Uint8Ar
 
 /** Un .xlsx con una hoja de resumen oculta, una visible con el breakdown (encabezado en la fila 3) y una imagen grande. */
 function breakdownXlsx(store = false): Uint8Array {
-  const strings = ['EP', 'SHOTNAME', 'SUBCLIP', 'VENDOR', 'ERSO_1001_0100', 'Wanka', 'ERSO_1016_0300', '101_16A2-01-06', 'Boat, Net-Fx', 'ERSO_3001_0100'];
+  const strings = ['EP', 'SHOTNAME', 'SUBCLIP', 'VENDOR', 'FARO_1001_0100', 'Valle', 'FARO_1016_0300', '101_16A2-01-06', 'Lago, Sur-Fx', 'FARO_3001_0100'];
   const si = strings.map((s) => `<si><t>${s.replace(/&/g, '&amp;')}</t></si>`).join('');
-  const rich = '<si><r><t>Net </t></r><r><rPr><b/></rPr><t xml:space="preserve">VFX</t></r></si>';
+  const rich = '<si><r><t>Sur </t></r><r><rPr><b/></rPr><t xml:space="preserve">VFX</t></r></si>';
   const s = (i: number) => `t="s"><v>${i}</v></c>`;
   const sheet = `<worksheet><sheetData>
     <row r="1"><c r="A1" t="inlineStr"><is><t>Resumen &amp; notas</t></is></c></row>
@@ -103,7 +103,7 @@ function breakdownXlsx(store = false): Uint8Array {
   );
 }
 
-const ERSO_SCENES = [
+const FARO_SCENES = [
   { pageId: 'p1001', code: '101_001' },
   { pageId: 'p1016A', code: '101_016A' },
   { pageId: 'p1016B', code: '101_016B' },
@@ -121,7 +121,7 @@ describe('leer la planilla', () => {
       expect(rows[1]).toEqual([]);
       expect(rows[2][columnIndex('W')]).toBe('VENDOR');
       expect(rows[3][0]).toBe('101');
-      expect(rows[5][columnIndex('W')]).toBe('Net VFX');
+      expect(rows[5][columnIndex('W')]).toBe('Sur VFX');
     }
   });
 
@@ -134,13 +134,13 @@ describe('leer la planilla', () => {
   });
 
   it('un CSV con comillas, punto y coma y renglones de Windows', async () => {
-    const csv = '﻿Shot;Vendor;Notas\r\nERSO_1001_0100;"Wanka, Boat";"dice ""hola""\nen dos"\r\nERSO_1004_0100;Boat;\r\n';
+    const csv = '﻿Shot;Vendor;Notas\r\nFARO_1001_0100;"Valle, Lago";"dice ""hola""\nen dos"\r\nFARO_1004_0100;Lago;\r\n';
     const sheets = await readSpreadsheet(new Blob([csv]), 'planos.csv');
     expect(sheets[0].name).toBe('planos');
     expect(sheets[0].rows).toEqual([
       ['Shot', 'Vendor', 'Notas'],
-      ['ERSO_1001_0100', 'Wanka, Boat', 'dice "hola"\nen dos'],
-      ['ERSO_1004_0100', 'Boat', ''],
+      ['FARO_1001_0100', 'Valle, Lago', 'dice "hola"\nen dos'],
+      ['FARO_1004_0100', 'Lago', ''],
     ]);
     expect(parseCsv('a,b\n1,2')).toEqual([['a', 'b'], ['1', '2']]);
   });
@@ -162,10 +162,10 @@ describe('leer la planilla', () => {
 
 describe('escenas y vendors', () => {
   it('la escena sale del shot name, con o sin letra, y la clave del proyecto en la misma forma', () => {
-    expect(shotScene('ERSO_1016_0300')).toBe('1016');
-    expect(shotScene('ERSO_1033a_0100')).toBe('1033A');
+    expect(shotScene('FARO_1016_0300')).toBe('1016');
+    expect(shotScene('FARO_1033a_0100')).toBe('1033A');
     expect(shotScene('PROY_074_010')).toBe('074');
-    expect(shotScene('Comida con Rosenberg')).toBeNull();
+    expect(shotScene('Comida con Altamira')).toBeNull();
     expect(shotScene('1016')).toBeNull();
     expect(postKey('101_016A')).toBe('1016A');
     expect(postKey('103_012')).toBe('3012');
@@ -182,50 +182,50 @@ describe('escenas y vendors', () => {
   });
 
   it('los vendors de una celda, y los nombres parecidos', () => {
-    expect(splitVendors('Wanka, Net-Fx')).toEqual(['Wanka', 'Net-Fx']);
-    expect(splitVendors(' Boat ;  Many  Worlds/ ')).toEqual(['Boat', 'Many Worlds']);
-    expect(similarNames('Net-Fx', 'Net VFX')).toBe(true);
-    expect(similarNames('Net-Fx', 'NETFX')).toBe(true);
-    expect(similarNames('Boat', 'Wanka')).toBe(false);
-    expect(similarNames('MW', 'MX')).toBe(false);
-    expect(proposeCode('Wanka')).toBe('WAN');
-    expect(proposeCode('Boat')).toBe('BOAT');
-    expect(proposeCode('Many-Worlds')).toBe('MW');
-    expect(proposeCode('Net-Fx')).toBe('NFX');
+    expect(splitVendors('Valle, Sur-Fx')).toEqual(['Valle', 'Sur-Fx']);
+    expect(splitVendors(' Lago ;  Dos  Lunas/ ')).toEqual(['Lago', 'Dos Lunas']);
+    expect(similarNames('Sur-Fx', 'Sur VFX')).toBe(true);
+    expect(similarNames('Sur-Fx', 'SURFX')).toBe(true);
+    expect(similarNames('Lago', 'Valle')).toBe(false);
+    expect(similarNames('DL', 'MX')).toBe(false);
+    expect(proposeCode('Valle')).toBe('VAL');
+    expect(proposeCode('Lago')).toBe('LAGO');
+    expect(proposeCode('Dos-Lunas')).toBe('DL');
+    expect(proposeCode('Sur-Fx')).toBe('SFX');
   });
 
   it('lo propuesto: unir al vendor del proyecto, unir dos nombres de la planilla, o crear con el color libre', () => {
     const rows = shotRows(
-      [['Shot', 'Vendor'], ['ERSO_1001_0100', 'Wanka, Net-Fx'], ['ERSO_1001_0200', 'Net-Fx'], ['ERSO_1004_0100', 'Net VFX'], ['ERSO_1005_0100', 'boat']],
+      [['Shot', 'Vendor'], ['FARO_1001_0100', 'Valle, Sur-Fx'], ['FARO_1001_0200', 'Sur-Fx'], ['FARO_1004_0100', 'Sur VFX'], ['FARO_1005_0100', 'lago']],
       { header: 0, shot: 0, vendor: 1, letter: -1 },
     );
     const sources = sourcesOf(rows);
     expect(sources.map((s) => [s.key, s.shots, s.scenes])).toEqual([
-      ['net-fx', 2, 1],
-      ['boat', 1, 1],
-      ['net vfx', 1, 1],
-      ['wanka', 1, 1],
+      ['sur-fx', 2, 1],
+      ['lago', 1, 1],
+      ['sur vfx', 1, 1],
+      ['valle', 1, 1],
     ]);
-    const maps = defaultMappings(sources, [{ key: 'v-boat', name: 'Boat', code: 'BT' }], { presets: ['#a', '#b', '#c'], used: ['#a'] });
+    const maps = defaultMappings(sources, [{ key: 'v-lago', name: 'Lago', code: 'BT' }], { presets: ['#a', '#b', '#c'], used: ['#a'] });
     expect(maps).toEqual({
-      'net-fx': { mode: 'new', name: 'Net-Fx', code: 'NFX', color: '#b' },
-      boat: { mode: 'existing', vendor: 'v-boat' },
-      'net vfx': { mode: 'merge', into: 'net-fx' },
-      wanka: { mode: 'new', name: 'Wanka', code: 'WAN', color: '#c' },
+      'sur-fx': { mode: 'new', name: 'Sur-Fx', code: 'SFX', color: '#b' },
+      lago: { mode: 'existing', vendor: 'v-lago' },
+      'sur vfx': { mode: 'merge', into: 'sur-fx' },
+      valle: { mode: 'new', name: 'Valle', code: 'VAL', color: '#c' },
     });
-    expect(targetOf(maps, 'net vfx')).toBe('n:net-fx');
+    expect(targetOf(maps, 'sur vfx')).toBe('n:sur-fx');
     // Empatados: el segundo se une al primero, nunca los dos se crean (ni se unen entre sí).
     const tie = defaultMappings(
       [
-        { key: 'net vfx', name: 'Net VFX', shots: 1, scenes: 1 },
-        { key: 'net-fx', name: 'Net-Fx', shots: 1, scenes: 1 },
+        { key: 'sur vfx', name: 'Sur VFX', shots: 1, scenes: 1 },
+        { key: 'sur-fx', name: 'Sur-Fx', shots: 1, scenes: 1 },
       ],
       [],
       { presets: ['#a'], used: [] },
     );
-    expect(tie['net vfx'].mode).toBe('new');
-    expect(tie['net-fx']).toEqual({ mode: 'merge', into: 'net vfx' });
-    expect(targetOf(maps, 'boat')).toBe('v:v-boat');
+    expect(tie['sur vfx'].mode).toBe('new');
+    expect(tie['sur-fx']).toEqual({ mode: 'merge', into: 'sur vfx' });
+    expect(targetOf(maps, 'lago')).toBe('v:v-lago');
     expect(targetOf({ a: { mode: 'merge', into: 'b' }, b: { mode: 'merge', into: 'a' } }, 'a')).toBeNull();
     expect(targetOf({ a: { mode: 'skip' } }, 'a')).toBeNull();
   });
@@ -238,14 +238,14 @@ describe('lo que encontró la auditoría', () => {
       { pageId: 'p201', code: '201_016' },
       { pageId: 'p017', code: '101_017' },
     ]);
-    expect(resolveShot({ shot: 'ERSO_1016_0300', clip: '' }, index).kind).toBe('ambiguous');
-    expect(resolveShot({ shot: 'ERSO_1017_0100', clip: '' }, index)).toMatchObject({ kind: 'exact', scene: { pageId: 'p017' } });
+    expect(resolveShot({ shot: 'FARO_1016_0300', clip: '' }, index).kind).toBe('ambiguous');
+    expect(resolveShot({ shot: 'FARO_1017_0100', clip: '' }, index)).toMatchObject({ kind: 'exact', scene: { pageId: 'p017' } });
     // La misma página dos veces no es una repetición.
     const same = sceneIndex([{ pageId: 'p', code: '101_016' }, { pageId: 'p', code: '101_016' }]);
-    expect(resolveShot({ shot: 'ERSO_1016_0300', clip: '' }, same).kind).toBe('exact');
+    expect(resolveShot({ shot: 'FARO_1016_0300', clip: '' }, same).kind).toBe('exact');
     // Con letra: dos episodios con 016A tampoco se adivinan.
     const lettered = sceneIndex([{ pageId: 'a', code: '101_016A' }, { pageId: 'b', code: '201_016A' }]);
-    expect(resolveShot({ shot: 'ERSO_1016_0300', clip: '101_16A2-01-06' }, lettered).kind).toBe('ambiguous');
+    expect(resolveShot({ shot: 'FARO_1016_0300', clip: '101_16A2-01-06' }, lettered).kind).toBe('ambiguous');
   });
 
   it('el episodio 110 no tiene forma de post, y el clip tiene que ser del mismo episodio', () => {
@@ -257,44 +257,44 @@ describe('lo que encontró la auditoría', () => {
   });
 
   it('CSV con punto y coma y un renglón de resumen con coma arriba; comillas con espacio adelante', () => {
-    expect(parseCsv('Total: 1,234 planos\nSHOT;VENDOR\nERSO_1001_0100;Boat\nERSO_1002_0100;Wanka')).toEqual([
+    expect(parseCsv('Total: 1,234 planos\nSHOT;VENDOR\nFARO_1001_0100;Lago\nFARO_1002_0100;Valle')).toEqual([
       ['Total: 1,234 planos'],
       ['SHOT', 'VENDOR'],
-      ['ERSO_1001_0100', 'Boat'],
-      ['ERSO_1002_0100', 'Wanka'],
+      ['FARO_1001_0100', 'Lago'],
+      ['FARO_1002_0100', 'Valle'],
     ]);
-    expect(parseCsv('a, "Boat, Net-Fx"\n')).toEqual([['a', 'Boat, Net-Fx']]);
+    expect(parseCsv('a, "Lago, Sur-Fx"\n')).toEqual([['a', 'Lago, Sur-Fx']]);
   });
 
   it('un vendor del proyecto que se escribe parecido no es el mismo: se marca como sugerido', () => {
-    expect(sameVendor({ name: 'Net-Fx' }, 'NET FX')).toBe(true);
-    expect(sameVendor({ name: 'Framestore', code: 'FS' }, 'fs')).toBe(true);
-    expect(sameVendor({ name: 'Wanka' }, 'Wanko')).toBe(false);
+    expect(sameVendor({ name: 'Sur-Fx' }, 'SUR FX')).toBe(true);
+    expect(sameVendor({ name: 'Fiordos', code: 'FS' }, 'fs')).toBe(true);
+    expect(sameVendor({ name: 'Valle' }, 'Valla')).toBe(false);
   });
 
   it('nunca una cadena de uniones, y un código que ya tiene otro vendor no se repite', () => {
     const maps = defaultMappings(
       [
-        { key: 'netfx', name: 'NetFx', shots: 3, scenes: 1 },
-        { key: 'netfxs', name: 'NetFxs', shots: 2, scenes: 1 },
-        { key: 'netfxss', name: 'NetFxss', shots: 1, scenes: 1 },
-        { key: 'wanka', name: 'Wanka', shots: 1, scenes: 1 },
+        { key: 'surfx', name: 'SurFx', shots: 3, scenes: 1 },
+        { key: 'surfxs', name: 'SurFxs', shots: 2, scenes: 1 },
+        { key: 'surfxss', name: 'SurFxss', shots: 1, scenes: 1 },
+        { key: 'valle', name: 'Valle', shots: 1, scenes: 1 },
       ],
-      [{ key: 'v1', name: 'Otro estudio', code: 'WAN' }],
+      [{ key: 'v1', name: 'Otro estudio', code: 'VAL' }],
       { presets: ['#a', '#b'], used: [] },
     );
-    expect(maps.netfxs).toEqual({ mode: 'merge', into: 'netfx' });
-    expect(maps.netfxss).toEqual({ mode: 'merge', into: 'netfx' });
-    expect(maps.wanka).toMatchObject({ mode: 'new', code: 'WAN2' });
+    expect(maps.surfxs).toEqual({ mode: 'merge', into: 'surfx' });
+    expect(maps.surfxss).toEqual({ mode: 'merge', into: 'surfx' });
+    expect(maps.valle).toMatchObject({ mode: 'new', code: 'VAL2' });
   });
 
   it('una entidad que no existe queda como venía, el <t/> vacío no se traga el texto y las etiquetas con prefijo se leen', async () => {
-    const sheet = '<x:worksheet><x:sheetData><x:row r="1"><x:c r="A1" t="inlineStr"><x:is><x:t xml:space="preserve"/></x:is></x:c><x:c r="B1" t="inlineStr"><x:is><x:r><x:t>Bo</x:t></x:r><x:r><x:t>at &amp;#99999999;</x:t></x:r></x:is></x:c></x:row></x:sheetData></x:worksheet>';
+    const sheet = '<x:worksheet><x:sheetData><x:row r="1"><x:c r="A1" t="inlineStr"><x:is><x:t xml:space="preserve"/></x:is></x:c><x:c r="B1" t="inlineStr"><x:is><x:r><x:t>La</x:t></x:r><x:r><x:t>go &amp;#99999999;</x:t></x:r></x:is></x:c></x:row></x:sheetData></x:worksheet>';
     const book = '<x:workbook xmlns:r="r"><x:sheets><x:sheet name="S" sheetId="1" r:id="rId1"/></x:sheets></x:workbook>';
     const rels = '<Relationships><Relationship Id="rId1" Target="worksheets/sheet1.xml"/></Relationships>';
     const file = new Blob([zip({ 'xl/workbook.xml': book, 'xl/_rels/workbook.xml.rels': rels, 'xl/worksheets/sheet1.xml': sheet }) as BlobPart]);
     const [s1] = await readSpreadsheet(file, 'p.xlsx');
-    expect(s1.rows[0]).toEqual(['', 'Boat &#99999999;']);
+    expect(s1.rows[0]).toEqual(['', 'Lago &#99999999;']);
   });
 });
 
@@ -302,34 +302,34 @@ describe('el análisis', () => {
   const header = ['SHOTNAME', 'SUBCLIP', 'VENDOR'];
   const layout = { header: 0, shot: 0, vendor: 2, letter: 1 };
   const maps: Record<string, Mapping> = {
-    wanka: { mode: 'new', name: 'Wanka', code: 'WAN', color: '#a' },
-    boat: { mode: 'existing', vendor: 'v1' },
-    'net vfx': { mode: 'merge', into: 'wanka' },
+    valle: { mode: 'new', name: 'Valle', code: 'VAL', color: '#a' },
+    lago: { mode: 'existing', vendor: 'v1' },
+    'sur vfx': { mode: 'merge', into: 'valle' },
     nadie: { mode: 'skip' },
   };
   const rows = shotRows(
     [
       header,
-      ['ERSO_1001_0100', '', 'Wanka'],
-      ['ERSO_1001_0200', '', 'Boat, Net VFX'],
-      ['ERSO_1016_0200', '101_16A1-01-01_B', 'Wanka'],
-      ['ERSO_1016_0400', '101_16B-03-02', 'Boat'],
-      ['ERSO_1016_1000', '', 'Boat'],
-      ['ERSO_1038_0100', '101_38B-03-03', 'Nadie'],
-      ['ERSO_3001_0100', '103_01-02-04_A', 'Wanka'],
-      ['ERSO_3012_0100', '', ''],
-      ['ERSO_3012_0200', '', 'Boat'],
-      ['ERSO_3099_0100', '', ''],
-      ['Comida', '', 'Wanka'],
+      ['FARO_1001_0100', '', 'Valle'],
+      ['FARO_1001_0200', '', 'Lago, Sur VFX'],
+      ['FARO_1016_0200', '101_16A1-01-01_B', 'Valle'],
+      ['FARO_1016_0400', '101_16B-03-02', 'Lago'],
+      ['FARO_1016_1000', '', 'Lago'],
+      ['FARO_1038_0100', '101_38B-03-03', 'Nadie'],
+      ['FARO_3001_0100', '103_01-02-04_A', 'Valle'],
+      ['FARO_3012_0100', '', ''],
+      ['FARO_3012_0200', '', 'Lago'],
+      ['FARO_3099_0100', '', ''],
+      ['Comida', '', 'Valle'],
     ],
     layout,
   );
 
   it('cada plano a su escena: exacta, por la letra del clip, sin poder saber cuál, o sin página', () => {
-    const a = analyze(rows, ERSO_SCENES, maps, () => true);
+    const a = analyze(rows, FARO_SCENES, maps, () => true);
     expect(Object.fromEntries([...a.assign].map(([k, v]) => [k, [...v].sort()]))).toEqual({
-      p1001: ['n:wanka', 'v:v1'],
-      p1016A: ['n:wanka'],
+      p1001: ['n:valle', 'v:v1'],
+      p1016A: ['n:valle'],
       p1016B: ['v:v1'],
       p3012: ['v:v1'],
     });
@@ -344,8 +344,8 @@ describe('el análisis', () => {
   });
 
   it('lo que no se puede asignar va aparte, y lo demás de la escena sigue', () => {
-    const a = analyze(rows, ERSO_SCENES, maps, (pageId, t) => !(pageId === 'p1001' && t === 'v:v1') && pageId !== 'p3012');
-    expect([...a.assign.get('p1001')!]).toEqual(['n:wanka']);
+    const a = analyze(rows, FARO_SCENES, maps, (pageId, t) => !(pageId === 'p1001' && t === 'v:v1') && pageId !== 'p3012');
+    expect([...a.assign.get('p1001')!]).toEqual(['n:valle']);
     expect(a.assign.has('p3012')).toBe(false);
     expect(Object.fromEntries([...a.blocked].map(([k, v]) => [k, [...v]]))).toEqual({ p1001: ['v:v1'], p3012: ['v:v1'] });
   });

@@ -247,28 +247,28 @@ begin
     'nada quedó');
 
   -- Planificación: un vendor sin correos con dos escenas no comparte nada.
-  r := pg_temp.svs('f0a0', format('[{"op":"create","key":"k1","name":"DNEG","code":"DN","color":"#2e5a8e","level":"comment","add_scenes":[%s,%s]}]',
+  r := pg_temp.svs('f0a0', format('[{"op":"create","key":"k1","name":"DUNA","code":"DN","color":"#2e5a8e","level":"comment","add_scenes":[%s,%s]}]',
                                   to_json(pg_temp.u('f0b1')), to_json(pg_temp.u('f0b3'))));
-  perform pg_temp.check(r::jsonb -> 'keys' ->> 'k1', pg_temp.vid('DNEG')::text, 'la clave devuelve el id');
+  perform pg_temp.check(r::jsonb -> 'keys' ->> 'k1', pg_temp.vid('DUNA')::text, 'la clave devuelve el id');
   perform pg_temp.check(r::jsonb ->> 'pending', '[]', 'sin correos, nadie pendiente');
-  perform pg_temp.check((select count(*)::text from public.scene_vendor_scenes where vendor_id = pg_temp.vid('DNEG')), '2', 'dos escenas');
-  perform pg_temp.check((select count(*)::text from public.invitations where vendor_id = pg_temp.vid('DNEG')), '0', 'ninguna invitación');
+  perform pg_temp.check((select count(*)::text from public.scene_vendor_scenes where vendor_id = pg_temp.vid('DUNA')), '2', 'dos escenas');
+  perform pg_temp.check((select count(*)::text from public.invitations where vendor_id = pg_temp.vid('DUNA')), '0', 'ninguna invitación');
   perform pg_temp.check(pg_temp.run_as('f0a8', format('select public.page_has_outside_readers(%L)::text', pg_temp.u('f0b1'))),
     'false', 'un vendor sin correos no hace que la vean de afuera');
   -- Con Ver: no suma escenas a un vendor con Comentar, pero saca y baja.
-  perform pg_temp.check(pg_temp.sv('f0a3', format('[{"op":"update","id":"%s","add_scenes":["%s"]}]', pg_temp.vid('DNEG'), pg_temp.u('f0b4'))),
+  perform pg_temp.check(pg_temp.sv('f0a3', format('[{"op":"update","id":"%s","add_scenes":["%s"]}]', pg_temp.vid('DUNA'), pg_temp.u('f0b4'))),
     'error:level_not_allowed', 'con Ver no suma a uno con Comentar');
-  perform pg_temp.check(pg_temp.sv('f0a3', format('[{"op":"update","id":"%s","add_emails":["x@test.invalid"]}]', pg_temp.vid('DNEG'))),
+  perform pg_temp.check(pg_temp.sv('f0a3', format('[{"op":"update","id":"%s","add_emails":["x@test.invalid"]}]', pg_temp.vid('DUNA'))),
     'error:level_not_allowed', 'con Ver no le suma un correo');
-  perform pg_temp.check(pg_temp.sv('f0a3', format('[{"op":"update","id":"%s","name":"DNEG Ltd"}]', pg_temp.vid('DNEG'))),
+  perform pg_temp.check(pg_temp.sv('f0a3', format('[{"op":"update","id":"%s","name":"DUNA Ltd"}]', pg_temp.vid('DUNA'))),
     'ok', 'con Ver lo renombra');
-  perform pg_temp.check(pg_temp.sv('f0a3', format('[{"op":"update","id":"%s","name":"DNEG","level":"view"}]', pg_temp.vid('DNEG Ltd'))),
+  perform pg_temp.check(pg_temp.sv('f0a3', format('[{"op":"update","id":"%s","name":"DUNA","level":"view"}]', pg_temp.vid('DUNA Ltd'))),
     'ok', 'con Ver lo baja a Ver');
-  perform pg_temp.check(pg_temp.sv('f0a3', format('[{"op":"update","id":"%s","level":"comment"}]', pg_temp.vid('DNEG'))),
+  perform pg_temp.check(pg_temp.sv('f0a3', format('[{"op":"update","id":"%s","level":"comment"}]', pg_temp.vid('DUNA'))),
     'error:level_not_allowed', 'con Ver no lo sube');
-  perform pg_temp.check(pg_temp.sv('f0a2', format('[{"op":"update","id":"%s","level":"comment"}]', pg_temp.vid('DNEG'))),
+  perform pg_temp.check(pg_temp.sv('f0a2', format('[{"op":"update","id":"%s","level":"comment"}]', pg_temp.vid('DUNA'))),
     'ok', 'con Comentar lo sube a Comentar');
-  perform pg_temp.check(pg_temp.sv('f0a0', format('[{"op":"update","id":"%s"},{"op":"update","id":"%s"}]', pg_temp.vid('DNEG'), pg_temp.vid('DNEG'))),
+  perform pg_temp.check(pg_temp.sv('f0a0', format('[{"op":"update","id":"%s"},{"op":"update","id":"%s"}]', pg_temp.vid('DUNA'), pg_temp.vid('DUNA'))),
     'error:ops_invalid', 'el mismo vendor dos veces');
   perform pg_temp.check(pg_temp.sv('f0a0', format('[{"op":"update","id":"%s"}]', gen_random_uuid())),
     'error:vendor_not_found', 'un vendor que no existe');
@@ -280,7 +280,7 @@ $$;
 -- ---------------------------------------------------------------------------------------------------
 do $$
 declare
-  dn uuid := pg_temp.vid('DNEG');
+  dn uuid := pg_temp.vid('DUNA');
   op text := '[{"op":"update","id":"%s","add_scenes":["%s"]}]';
 begin
   perform pg_temp.check(pg_temp.sv('f0a0', format(op, dn, pg_temp.u('f0b5'))), 'error:page_invalid', 'sin la marca de escena');
@@ -299,7 +299,7 @@ begin
                                                    dn, pg_temp.u('f0b4'), pg_temp.u('f0b5'))),
     'error:page_invalid', 'una buena y una mala');
   perform pg_temp.check((select count(*)::text from public.scene_vendor_scenes where vendor_id = dn), '2', 'no entró S3');
-  perform pg_temp.check((select name from public.scene_vendors where id = dn), 'DNEG', 'no cambió el nombre');
+  perform pg_temp.check((select name from public.scene_vendors where id = dn), 'DUNA', 'no cambió el nombre');
   -- Un productor con la casilla suma escenas que ve.
   perform pg_temp.check(pg_temp.sv('f0a2', format(op, dn, pg_temp.u('f0b4'))), 'ok', 'el productor suma S3');
   perform pg_temp.check(pg_temp.sv('f0a2', format('[{"op":"update","id":"%s","remove_scenes":["%s"]}]', dn, pg_temp.u('f0b4'))),
@@ -312,7 +312,7 @@ $$;
 -- ---------------------------------------------------------------------------------------------------
 do $$
 declare
-  dn uuid := pg_temp.vid('DNEG');
+  dn uuid := pg_temp.vid('DUNA');
   r text;
   seq bigint;
 begin
@@ -328,7 +328,7 @@ begin
   perform pg_temp.check(r::jsonb ->> 'pending', '["vd-new@test.invalid"]', 'pendiente, en minúsculas');
   perform pg_temp.check((select jsonb_agg(x order by x)::text from jsonb_array_elements_text(r::jsonb -> 'reset') x),
     format('["%s", "%s"]', pg_temp.u('f0b1'), pg_temp.u('f0b3')), 'reinicia S1 y S2');
-  perform pg_temp.check(pg_temp.vinv('vd-new@test.invalid'), 'DNEG', 'la invitación del vendor');
+  perform pg_temp.check(pg_temp.vinv('vd-new@test.invalid'), 'DUNA', 'la invitación del vendor');
   perform pg_temp.check((select role || '|' || grants::text from public.invitations where email = 'vd-new@test.invalid'),
     'guest|[]', 'de invitado y sin páginas');
   perform pg_temp.check((pg_temp.reset_seq('f0b1') = pg_temp.update_seq('f0b1'))::text, 'true', 'S1 reiniciada');
@@ -347,7 +347,7 @@ begin
 
   -- Un invitado que ya entró: permisos del vendor con su nivel.
   perform pg_temp.check(pg_temp.sv('f0a0', format('[{"op":"update","id":"%s","add_emails":["vd-v@test.invalid"]}]', dn)), 'ok', 'suma a v');
-  perform pg_temp.check(pg_temp.grants_of('f0a6'), 'f0b1:comment:DNEG,f0b3:comment:DNEG', 'v ve S1 y S2 con Comentar');
+  perform pg_temp.check(pg_temp.grants_of('f0a6'), 'f0b1:comment:DUNA,f0b3:comment:DUNA', 'v ve S1 y S2 con Comentar');
   -- Quien ya ve más (Editar sobre el proyecto) no recibe permisos.
   perform pg_temp.check(pg_temp.sv('f0a0', format('[{"op":"update","id":"%s","add_emails":["vd-e@test.invalid"]}]', dn)), 'ok', 'suma a e');
   perform pg_temp.check(pg_temp.grants_of('f0a8'), '(ninguno)', 'e no recibe nada');
@@ -355,15 +355,15 @@ begin
     'error:email_exists', 'el mismo correo dos veces');
 
   -- Un correo, un solo vendor vivo: a otro no; moverlo en un guardado, sí.
-  perform pg_temp.check(pg_temp.sv('f0a0', format('[{"op":"create","name":"Framestore","code":"FS","color":"#774dcb","level":"view","add_scenes":["%s"],"add_emails":["vd-v@test.invalid"]}]',
+  perform pg_temp.check(pg_temp.sv('f0a0', format('[{"op":"create","name":"Fiordos","code":"FS","color":"#774dcb","level":"view","add_scenes":["%s"],"add_emails":["vd-v@test.invalid"]}]',
                                                    pg_temp.u('f0b4'))),
     'error:email_in_other_vendor', 'en dos vendors');
-  perform pg_temp.check((select count(*)::text from public.scene_vendors where name = 'Framestore'), '0', 'no quedó Framestore');
-  -- El productor de afuera (invitado con la casilla) crea Framestore con S3 y lleva a v de DNEG a Framestore.
-  perform pg_temp.check(pg_temp.sv('f0a5', format('[{"op":"update","id":"%s","remove_emails":["vd-v@test.invalid"]},{"op":"create","name":"Framestore","code":"FS","color":"#774dcb","level":"view","add_scenes":["%s"],"add_emails":["vd-v@test.invalid"]}]',
+  perform pg_temp.check((select count(*)::text from public.scene_vendors where name = 'Fiordos'), '0', 'no quedó Fiordos');
+  -- El productor de afuera (invitado con la casilla) crea Fiordos con S3 y lleva a v de DUNA a Fiordos.
+  perform pg_temp.check(pg_temp.sv('f0a5', format('[{"op":"update","id":"%s","remove_emails":["vd-v@test.invalid"]},{"op":"create","name":"Fiordos","code":"FS","color":"#774dcb","level":"view","add_scenes":["%s"],"add_emails":["vd-v@test.invalid"]}]',
                                                    dn, pg_temp.u('f0b4'))),
     'ok', 'mover v de un vendor a otro');
-  perform pg_temp.check(pg_temp.grants_of('f0a6'), 'f0b4:view:Framestore', 'v ve solo S3, con Ver');
+  perform pg_temp.check(pg_temp.grants_of('f0a6'), 'f0b4:view:Fiordos', 'v ve solo S3, con Ver');
   perform pg_temp.check((pg_temp.reset_seq('f0b4') = pg_temp.update_seq('f0b4'))::text, 'true', 'S3 reiniciada');
 end;
 $$;
@@ -373,18 +373,18 @@ $$;
 -- ---------------------------------------------------------------------------------------------------
 do $$
 declare
-  dn uuid := pg_temp.vid('DNEG');
+  dn uuid := pg_temp.vid('DUNA');
 begin
-  -- DNEG suma S3 mientras la invitación de vd-new sigue sin usar.
+  -- DUNA suma S3 mientras la invitación de vd-new sigue sin usar.
   perform pg_temp.check(pg_temp.sv('f0a2', format('[{"op":"update","id":"%s","add_scenes":["%s"]}]', dn, pg_temp.u('f0b4'))),
-    'ok', 'S3 a DNEG');
-  perform pg_temp.check(pg_temp.vinv('vd-new@test.invalid'), 'DNEG', 'la invitación sigue viva');
+    'ok', 'S3 a DUNA');
+  perform pg_temp.check(pg_temp.vinv('vd-new@test.invalid'), 'DUNA', 'la invitación sigue viva');
   perform pg_temp.as_postgres();
   insert into auth.users (id, email, aud, role, email_confirmed_at)
   values (pg_temp.u('f0ab'), 'vd-new@test.invalid', 'authenticated', 'authenticated', now());
   perform pg_temp.check(pg_temp.run_as('f0ab', 'select public.accept_invitations()::text'), '1', 'acepta una');
   perform pg_temp.check((select role from public.members where user_id = pg_temp.u('f0ab')), 'guest', 'entra como invitado');
-  perform pg_temp.check(pg_temp.grants_of('f0ab'), 'f0b1:comment:DNEG,f0b3:comment:DNEG,f0b4:comment:DNEG',
+  perform pg_temp.check(pg_temp.grants_of('f0ab'), 'f0b1:comment:DUNA,f0b3:comment:DUNA,f0b4:comment:DUNA',
     'las tres escenas de ahora, con Comentar');
   perform pg_temp.check(pg_temp.vinv('vd-new@test.invalid'), '(ninguna)', 'la invitación se usó');
   perform pg_temp.check((pg_temp.run_as('f0a0', format('select (public.scene_vendors_list(%L) -> %L)::text', pg_temp.u('f0e0'), 'vendors')) like '%"vd-new@test.invalid", "state": "joined"%')::text,
@@ -399,24 +399,24 @@ $$;
 -- ---------------------------------------------------------------------------------------------------
 do $$
 declare
-  dn uuid := pg_temp.vid('DNEG');
-  fs uuid := pg_temp.vid('Framestore');
+  dn uuid := pg_temp.vid('DUNA');
+  fs uuid := pg_temp.vid('Fiordos');
 begin
   perform pg_temp.check(pg_temp.sv('f0a0', format('[{"op":"update","id":"%s","remove_scenes":["%s"]}]', dn, pg_temp.u('f0b3'))),
     'ok', 'saca S2');
-  perform pg_temp.check(pg_temp.grants_of('f0ab'), 'f0b1:comment:DNEG,f0b4:comment:DNEG', 'sin S2');
+  perform pg_temp.check(pg_temp.grants_of('f0ab'), 'f0b1:comment:DUNA,f0b4:comment:DUNA', 'sin S2');
   perform pg_temp.check(pg_temp.sv('f0a0', format('[{"op":"update","id":"%s","level":"view"}]', dn)), 'ok', 'baja a Ver');
-  perform pg_temp.check(pg_temp.grants_of('f0ab'), 'f0b1:view:DNEG,f0b4:view:DNEG', 'con Ver');
-  -- Un correo pendiente en Framestore, y v sale de Framestore.
+  perform pg_temp.check(pg_temp.grants_of('f0ab'), 'f0b1:view:DUNA,f0b4:view:DUNA', 'con Ver');
+  -- Un correo pendiente en Fiordos, y v sale de Fiordos.
   perform pg_temp.check(pg_temp.sv('f0a0', format('[{"op":"update","id":"%s","add_emails":["vd-pend@test.invalid"],"remove_emails":["vd-v@test.invalid"]}]', fs)),
     'ok', 'pendiente adentro, v afuera');
   perform pg_temp.check(pg_temp.grants_of('f0a6'), '(ninguno)', 'v ya no ve nada');
-  perform pg_temp.check(pg_temp.vinv('vd-pend@test.invalid'), 'Framestore', 'invitación de Framestore');
+  perform pg_temp.check(pg_temp.vinv('vd-pend@test.invalid'), 'Fiordos', 'invitación de Fiordos');
   -- Volver a invitar renueva la misma.
   perform pg_temp.check(pg_temp.sv('f0a0', format('[{"op":"update","id":"%s","reinvite":["vd-pend@test.invalid"]}]', fs)), 'ok', 'reinvitar');
   perform pg_temp.check((select count(*)::text from public.invitations where email = 'vd-pend@test.invalid'), '1', 'una sola invitación');
-  -- Borrar Framestore: la invitación muere y el registro ya no la acepta.
-  perform pg_temp.check(pg_temp.sv('f0a0', format('[{"op":"delete","id":"%s"}]', fs)), 'ok', 'borra Framestore');
+  -- Borrar Fiordos: la invitación muere y el registro ya no la acepta.
+  perform pg_temp.check(pg_temp.sv('f0a0', format('[{"op":"delete","id":"%s"}]', fs)), 'ok', 'borra Fiordos');
   perform pg_temp.check(pg_temp.vinv('vd-pend@test.invalid'), '(ninguna)', 'sin invitación');
   perform pg_temp.check((private.hook_before_user_created('{"user": {"email": "vd-pend@test.invalid"}}') ? 'error')::text, 'true',
     'el registro no la acepta');
@@ -424,9 +424,9 @@ begin
     'un vendor borrado no se toca');
   -- Su correo puede ir a otro vendor.
   perform pg_temp.check(pg_temp.sv('f0a0', format('[{"op":"update","id":"%s","add_emails":["vd-pend@test.invalid"]}]', dn)),
-    'ok', 'a DNEG');
-  -- Borrar DNEG: vd-new pierde todo.
-  perform pg_temp.check(pg_temp.sv('f0a0', format('[{"op":"delete","id":"%s"}]', dn)), 'ok', 'borra DNEG');
+    'ok', 'a DUNA');
+  -- Borrar DUNA: vd-new pierde todo.
+  perform pg_temp.check(pg_temp.sv('f0a0', format('[{"op":"delete","id":"%s"}]', dn)), 'ok', 'borra DUNA');
   perform pg_temp.check(pg_temp.grants_of('f0ab'), '(ninguno)', 'vd-new ya no ve nada');
   perform pg_temp.check(pg_temp.vinv('vd-pend@test.invalid'), '(ninguna)', 'vd-pend tampoco');
   perform pg_temp.check(pg_temp.run_as('f0a0', format('select count(*)::text from public.pages_with_outside_readers(%L)', pg_temp.u('f0e0'))),

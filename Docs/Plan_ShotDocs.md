@@ -126,7 +126,7 @@ a sus ramas hermanas.
 - **Lo compartido llega por su propio camino:** hoy el árbol se pide por proyecto propio
   (`workspace_id in (...)`). Lo que otros comparten con el usuario va en otra consulta, y la app lo
   muestra como proyecto ajeno: no se crean páginas en la raíz de un proyecto que no es propio.
-- **Links legibles:** `/p/064-cubiertos-pegados-3f9c2a` (el título más un pedazo del id). Lo que manda
+- **Links legibles:** `/p/064-platos-apilados-3f9c2a` (el título más un pedazo del id). Lo que manda
   es el id: renombrar la página no rompe el link (D-13).
 - **Filtraciones a evitar:**
   - El breadcrumb de quien recibe el share arranca en la página compartida.

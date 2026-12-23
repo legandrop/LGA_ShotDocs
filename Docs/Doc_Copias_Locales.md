@@ -605,7 +605,7 @@ Kept automatically          1.6 GB of 2 GB  ▓▓▓▓▓▓▓░░         
 
 Available offline           1.2 GB
   Escena 12 · 14 pages      Ready · updated 5 min ago     [⋯]
-  Proyecto ERSO             Downloading 340 of 620        [⋯]
+  Proyecto FARO             Downloading 340 of 620        [⋯]
                             (⋯: Update now, Edit…, Remove)
 
 Only copy on this device    120 MB (2 files)             [⋯]
@@ -767,8 +767,8 @@ archivo liberado detenido aunque esté en Drive con su marca. Es interna (por un
 **Límites (plan gratis):** 100.000 pedidos por día al Worker para toda la cuenta, y el Durable Object tiene su
 propio tope diario. Cada pedido al Worker hace **varios** al Durable Object (el secreto del pase, `file:<id>`, las
 puntas de la caché: `portero/src/index.ts`). Bajar una marca cuesta un pase y uno o más pedidos a `/m/` por archivo
-(uno cada 16 MiB): ERSO entero (2459 archivos, 5,7 GB) serían unos 5500 pedidos al Worker (el 5,5 % de un día) y
-bastantes más al Durable Object. **Se mide con ERSO antes de cerrar la entrega 1**, con el contador del panel de
+(uno cada 16 MiB): FARO entero (2459 archivos, 5,7 GB) serían unos 5500 pedidos al Worker (el 5,5 % de un día) y
+bastantes más al Durable Object. **Se mide con FARO antes de cerrar la entrega 1**, con el contador del panel de
 Cloudflare. Liberar, un `/verify` cada 15 archivos. Mantener al día, solo lo nuevo. Drive no cobra por bajar;
 Cloudflare no cobra el tráfico de un Worker.
 
@@ -802,7 +802,7 @@ Cloudflare no cobra el tráfico de un Worker.
 - **El estimado de la nítida** puede errarle un 30 %: la reserva y el freno por archivo (sección 3.5) lo cubren.
 - **Restauración de la base con originales liberados:** depende de que el portero recuerde la subida o, desde la
   entrega 2, de la búsqueda por la marca.
-- **Cuota de Cloudflare compartida** con el resto de la cuenta, y la del Durable Object: se mide con ERSO.
+- **Cuota de Cloudflare compartida** con el resto de la cuenta, y la del Durable Object: se mide con FARO.
 - **Share** deja de estar en las fotos y videos viejos del propio teléfono (sección 5.4).
 - **Fuera de esta tanda:** si el dueño reconecta Drive con otra cuenta de Google, lo liberado en todos los
   dispositivos queda solo en la cuenta anterior (no se pierde, y `/verify` impide liberar más); convendría avisarle
@@ -1042,7 +1042,7 @@ cambios". Todas quedaron en el cuerpo:
 | 9: partes huérfanas | 2.1 (parte y entrada en la misma transacción; limpieza) |
 | 10: comentarios de a una página | 3.6 (función de solo lectura nueva, o cada 6 horas) |
 | 11: imágenes `sdfile://` | 1, 3.2, 3.3 |
-| 12: límites del Durable Object; `/verify` de 20 | 10 (15 por pedido; medir con ERSO) |
+| 12: límites del Durable Object; `/verify` de 20 | 10 (15 por pedido; medir con FARO) |
 | 13: suma de varios workspaces | 5.1 (2 GB por workspace) |
 | 14: "free" no es lo libre del disco; `QuotaExceededError`; número negativo | 3.4, 3.5, 6 |
 | 15: el botón no contaba lo liberable | 3.4 |

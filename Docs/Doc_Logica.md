@@ -20,7 +20,7 @@ cada locación; notas y reuniones), los
 scoutings, las pruebas, cada semana de rodaje con el plan y el reporte de cada día, la referencia. El *Overview*
 (*Panorama*) **no tiene páginas propias y no se edita**: junta lo que dicen esas páginas, y cada escena, locación o
 decorado abre un resumen con links a cada página que habla de eso. Cada página vive en un solo lugar: *Pages*. (La v0.302
-había pasado las escenas, locaciones y decorados al *Overview*, D813 parte 1; Lega lo vio con VLLF y no tenía sentido:
+había pasado las escenas, locaciones y decorados al *Overview*, D813 parte 1; Lega lo vio con DEMO y no tenía sentido:
 el Panorama tiene que armarse solo, D815.) Un proyecto nuevo arranca con esas carpetas vacías (D817), y las carpetas
 de Escenas y Locaciones muestran arriba *New scene* / *New location* y una tabla armada sola (D818). Un clic en la
 foto de una fila abre sus fotos, y ahí *Use as thumbnail* elige la que muestra la tabla (D824); una página abierta desde
@@ -34,8 +34,8 @@ con lo que lee arma índices que se actualizan solos.
 **Entidades**, las cosas a las que se linkea:
 
 - **Escena** (*Scene*): una escena del guion con su número (`105_027` en una serie, `074` en un largo).
-- **Locación** (*Location*): el lugar físico donde se filma, el que se scoutea (`CENADE`, `Palomar`).
-- **Decorado** (*Set*): el lugar de la historia (`Ambulancia | Ruta INT`). Se puede filmar en varias locaciones y una
+- **Locación** (*Location*): el lugar físico donde se filma, el que se scoutea (`CEMPRO`, `Colomar`).
+- **Decorado** (*Set*): el lugar de la historia (`Furgoneta | Ruta INT`). Se puede filmar en varias locaciones y una
   locación aloja varios (entidad desde v0.294, D804). Desde v0.308 (D818) su página vive **adentro de su locación** (*New
   set* en la cabecera de la locación, o *Create page* desde la escena que lo nombra) y se filma ahí; mover una página
   no le cambia el tipo (se marca antes de moverla).
@@ -47,7 +47,7 @@ qué etapa se las nombró (lo que nombra un scouting está scouteado; un plan, p
 eso vive donde la persona quiera y se conecta por su contenido, no por estar adentro de una locación o un día (D778,
 D780).
 
-**Parte de**: una página sin marca adentro de una entidad es parte de ella. Las fichas `ERSO_105_027_010` adentro de la
+**Parte de**: una página sin marca adentro de una entidad es parte de ella. Las fichas `FARO_105_027_010` adentro de la
 escena `105_027` son suyas (nunca otra escena, aunque tengan número), y las fotos adentro de un día, de ese día. Un
 documento que quedó adentro de una entidad también sigue siendo de ella.
 
@@ -64,13 +64,13 @@ que crean. Para saber qué es una página, la app sube por el árbol y **gana lo
    días, una página sin fecha ni número de día (`Semana 03`) es un grupo, y adentro es día lo que tiene fecha **y**
    número de día, o un reporte.
 3. Subiendo, si aparece primero una entidad, la página es parte de ella; si aparece una carpeta de documentos, es ese
-   documento **a cualquier profundidad** (`Planes por locación › Palomar › plan`).
+   documento **a cualquier profundidad** (`Planes por locación › Colomar › plan`).
 
 La marca de documento no se escribe en cada página: mover un plan de carpeta le cambia el tipo. Sacar una entidad de su
 carpeta no le quita la marca. Una carpeta de días es la carpeta de reportes del día: marcar una marca la otra.
 
 **Los planes al lado de su reporte (v0.303, D813).** Desde la parte 2 de `Plan_Fichas_Cuaderno.md` el plan de cada día
-puede vivir en la carpeta de días, justo arriba de su reporte (`2026-05-12 | Día 40 | 7 Puentes | Plan`). Ahí la
+puede vivir en la carpeta de días, justo arriba de su reporte (`2026-05-12 | Día 40 | 7 Arcos | Plan`). Ahí la
 carpeta dice «días», así que el plan se reconoce **por su marca propia** (`entity.kind = 'plan'`, la escriben *New day
 plan*, la plantilla *Day plan* y el reacomodo) y, sin marca, por una parte del título que es «Plan» o «Plan · …» (la
 red de `kind.ts`; al confirmar el título recibe la marca de plan, nunca la de día). Esto invierte, para los planes en
@@ -98,7 +98,7 @@ escrito.
 La app lee cada página como la búsqueda (el **índice**, en el dispositivo, también sin red) y anota qué entidades nombra
 cada bloque: en un **título de sección** (lo de abajo, fotos incluidas, es de esa entidad), en el **texto** o con un
 **link** (la señal más fuerte). También lee **campos** «rótulo: valor»: una tabla de dos columnas (como las fichas de
-Coda), un título como *Consultas* con su texto abajo o un renglón `Locación: CENADE` (rótulos en `fields.ts`).
+Coda), un título como *Consultas* con su texto abajo o un renglón `Locación: CEMPRO` (rótulos en `fields.ts`).
 
 **Escena.**
 
@@ -106,13 +106,13 @@ Coda), un título como *Consultas* con su texto abajo o un renglón `Locación: 
   episodio de la carpeta (`027 | título` adentro de `105`) o completo como última parte (`027 | título | 105_027`).
 - Un título de sección que la nombra (`Escena 105_027`) abre su sección: así un reporte se reparte entre sus escenas
   sin cortarlo.
-- En el texto cuentan las formas fuertes (`105_027`, `105-027`, `5027b`, `ERSO_105_027_010`) y «Escena 27» dentro de
+- En el texto cuentan las formas fuertes (`105_027`, `105-027`, `5027b`, `FARO_105_027_010`) y «Escena 27» dentro de
   su episodio, no años ni horas. `/e 027` lo deja como link.
 
 **Locación.**
 
 - Su nombre es el título entero de su página, y cada parte si lo separan ` / ` o ` | `; un paréntesis nunca cuenta.
-- *Otros nombres* (un renglón `Otros nombres: Arenera, Estudio Autos` en su página): uno de dos palabras o más cuenta
+- *Otros nombres* (un renglón `Otros nombres: Alameda, Estudio Autos` en su página): uno de dos palabras o más cuenta
   en cualquier texto; uno de una palabra, o común como «Estudio», solo donde se espera un lugar, el **título de un día**
   y el **campo *Locación***. Un nombre que escriben dos locaciones no cuenta para ninguna.
 - El lugar de un día es el que nombra **su título** (D398); si no nombra ninguno, *Link to a location…* lo arregla.
@@ -130,11 +130,11 @@ nombra en su campo *Decorado*.
 
 - Una escena está **filmada** un día si el reporte tiene una sección suya con algo escrito o fotos, **preparada** si
   la sección está vacía, y solo **nombrada** si aparece en el texto.
-- Plan → día, en orden: el puntero que dejó el reacomodo de ERSO y VLLF; un campo *Día* con link al día; la fecha y la
-  jornada del título o de los campos *Fecha* y *Día* (`D03_26.03.25_Palomar`: jornada 3, 25 de marzo de 2026). Se
+- Plan → día, en orden: el puntero que dejó el reacomodo de FARO y DEMO; un campo *Día* con link al día; la fecha y la
+  jornada del título o de los campos *Fecha* y *Día* (`D03_26.03.25_Colomar`: jornada 3, 25 de marzo de 2026). Se
   conecta si las dos apuntan al mismo día, o si hay una sola y el día es único; dos días de la misma fecha los desempata
   la unidad (U1, U2). El año sale de los días vecinos, no se inventa.
-- Un plan con varias fechas (`Plaza de Mayo | 21 Mar | 2,3,4,11 Abr`) es de su locación, no de un día. Una fecha con
+- Un plan con varias fechas (`Plaza de Abril | 21 Mar | 2,3,4,11 Abr`) es de su locación, no de un día. Una fecha con
   plan y sin reporte figura como planeada, y se conecta sola cuando se crea el reporte.
 - Un día sin plan toma como planeadas las escenas cuyas fichas dicen esa fecha en *Fecha Rodaje*.
 
@@ -220,23 +220,23 @@ carpeta.
 escena es de su desglose.
 
 **Desglose.** En una serie, una carpeta por episodio (`105`) y adentro cada escena (`027 | La camioneta frena` es
-`105_027`), con la plantilla *Scene*. Las fichas van adentro de la escena (`ERSO_105_027_010`) o en su página, bajo un
+`105_027`), con la plantilla *Scene*. Las fichas van adentro de la escena (`FARO_105_027_010`) o en su página, bajo un
 título 1 *Planos* con un título 2 por plano (D785), con una tabla de dos columnas: *Shot Name*, *Decorado* (el nombre
 exacto o un link), *Locación*, *Fecha Rodaje* (`06/03/2026`), *INT/EXT* y *Consultas*. De ahí salen el decorado, dónde
 y cuándo está planeada y la pregunta abierta.
 
-**Locaciones y decorados.** Una página por lugar, con su nombre canónico (`La Arenera (estudio)`), plantilla *Location*,
+**Locaciones y decorados.** Una página por lugar, con su nombre canónico (`La Alameda (estudio)`), plantilla *Location*,
 sus *Otros nombres* y sus coordenadas. Una página por decorado, con su nombre de guion y un campo *Locación* que diga
 dónde se filma; las escenas lo nombran en su campo *Decorado*.
 
 **Scouting.** En `2 | Scouting Reports`, plantilla *Tech scout* o *Creative scout*. La fecha al principio del título
-(`26.01.29 | Scouting | Palomar`) o en *Fecha*; las locaciones en *Locación*, en el título o como títulos de sección,
+(`26.01.29 | Scouting | Colomar`) o en *Fecha*; las locaciones en *Locación*, en el título o como títulos de sección,
 uno por lugar con su nombre exacto.
 
 **Pruebas.** En `3 | Pruebas y previs`, plantilla *Test report*, con *Fecha* (opcional) y *Locación*; las escenas, por número.
 
 **Rodaje.** En `4 | Rodaje › Semana 03`, *New day report* crea el día con la forma de los otros y el lugar
-(`2026-02-19 | Día 59 | CENADE`: la locación escrita o la del plan de esa fecha, nunca la de ayer sin tocar, D814; del
+(`2026-02-19 | Día 59 | CEMPRO`: la locación escrita o la del plan de esa fecha, nunca la de ayer sin tocar, D814; del
 título lee la app dónde se filmó) y copia del anterior la unidad, el equipo y la cámara. Desde una semana nueva
 (`Semana 04`, vacía) el día va adentro y sigue el número de las anteriores. Cada escena abre su sección
 con `Escena 105_027` y lo filmado debajo; la primera sección sin número (*Info general*) es del día. La víspera,
@@ -246,10 +246,10 @@ con `Escena 105_027` y lo filmado debajo; la primera sección sin número (*Info
 de *New day report*, o el menú ⋯) o *Plan tomorrow* (la tarjeta *Tomorrow*) crean el plan del día justo arriba de su
 reporte, con su mismo nombre y « | Plan», y la plantilla *Day plan* (*Fecha*, *Día*, *Locación*); las escenas, por
 número. En la barra quedan uno arriba del otro, cada fila con su etiqueta PLAN o REPORT al principio (D815; un plan con
-nota muestra la nota, «Casa Rosada», en lugar del lugar, que ya dice su reporte): ↑/↓ pasan del plan al reporte. Los planes de una locación para varias
-fechas van en una carpeta de planes aparte (Type › Day plans), al principio de Rodaje. VLLF y ERSO se reacomodaron así
+nota muestra la nota, «Casa Violeta», en lugar del lugar, que ya dice su reporte): ↑/↓ pasan del plan al reporte. Los planes de una locación para varias
+fechas van en una carpeta de planes aparte (Type › Day plans), al principio de Rodaje. DEMO y FARO se reacomodaron así
 el 2026-10-28 (parte 4): `4 | Planeamiento` ya no existe (está en la papelera, vacía), y cada plan tomó el nombre de su
-día con « | Plan» y, como nota, lo que su título viejo decía y el del día no (`… | ESMA | Plan · ESMA Salon Dorado`).
+día con « | Plan» y, como nota, lo que su título viejo decía y el del día no (`… | ACMA | Plan · ACMA Salon Azul`).
 
 ## 7. Lo que todavía no hace o está a medias
 

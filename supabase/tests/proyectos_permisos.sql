@@ -57,8 +57,8 @@ begin
   assert (select name from public.workspaces where id = current_setting('test.ws_a')::uuid) = 'My project',
     'el primer proyecto no tiene el nombre de fábrica';
 
-  update public.workspaces set name = 'MGTZD' where id = current_setting('test.ws_a')::uuid;
-  assert (select name from public.workspaces where id = current_setting('test.ws_a')::uuid) = 'MGTZD',
+  update public.workspaces set name = 'BRISA' where id = current_setting('test.ws_a')::uuid;
+  assert (select name from public.workspaces where id = current_setting('test.ws_a')::uuid) = 'BRISA',
     'A no puede renombrar su proyecto';
 
   begin

@@ -37,7 +37,7 @@ async function main() {
   const server = new FakeServer();
   const A = await makeDevice(server);
   await A.engine.syncNow();
-  const p = await A.tree.createProject('ERSO prueba');
+  const p = await A.tree.createProject('FARO prueba');
   const index = await A.tree.create(null, 'Index', p);
   const shooting = await A.tree.create(null, 'Shooting', p);
   for (let i = 1; i <= 45; i++) await A.tree.create(shooting, `Day ${String(i).padStart(2, '0')}`, p);

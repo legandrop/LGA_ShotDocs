@@ -57,7 +57,7 @@ async function setup(opts: { editable?: boolean } = {}) {
   const services = {
     workspace: { config, client: { auth: {} } },
     client: { auth: {} },
-    user: { id: device.remote.userId, email: 'lega@wanka.tv' },
+    user: { id: device.remote.userId, email: 'lega@estudio.test' },
     db: device.db,
     tree: device.tree,
     docs: device.docs,

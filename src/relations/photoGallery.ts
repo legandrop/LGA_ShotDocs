@@ -54,7 +54,7 @@ export interface GalleryWords {
   techScout: string;
   creativeScout: string;
   scouting: string;
-  /** El arte de un decorado («Art · Negocio de Telas»; la maqueta: «Art (sets)»). */
+  /** El arte de un decorado («Art · Negocio de Lanas»; la maqueta: «Art (sets)»). */
   art: string;
 }
 
@@ -110,7 +110,7 @@ const ddmm = (m: number, d: number) => `${String(d).padStart(2, '0')}/${String(m
 
 /**
  * La fecha de un scouting como «dd/mm»: el campo *Date* / *Fecha* de la página (la plantilla lo trae), o el principio del
- * título (`2026-01-06`, `260106`, `26.01.06`, las formas de ERSO), o un «06/01» en el título. Vacío si no dice.
+ * título (`2026-01-06`, `260106`, `26.01.06`, las formas de FARO), o un «06/01» en el título. Vacío si no dice.
  */
 export function scoutDateOf(src: LiveSource, pageId: string, title: string): string {
   for (const f of fieldValues(src.snap.fields.get(pageId), ['date', 'fecha', 'fecha scouting', 'scout date'])) {

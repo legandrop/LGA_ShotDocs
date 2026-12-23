@@ -2,8 +2,8 @@ import { SEPARATOR, type BlockMeta, type SearchUnit } from '../search/extract';
 import { blocksOf } from './pageRelations';
 
 // Los campos de una página: «rótulo: valor» (Docs/Doc_Relaciones.md, sección 3, «Campos»). Una ficha de desglose
-// importada de una tabla de Coda es una tabla de dos columnas («Shot Name | ERSO_105_027_010», «Locacion Guion |
-// Ambulancia | Ruta INT» con su link, «Fecha Rodaje | 06/03/2026») y unos títulos con su texto debajo («Descripción»,
+// importada de una tabla de Coda es una tabla de dos columnas («Shot Name | FARO_105_027_010», «Locacion Guion |
+// Furgoneta | Ruta INT» con su link, «Fecha Rodaje | 06/03/2026») y unos títulos con su texto debajo («Descripción»,
 // «Consultas»). La cabecera viva lee de acá la pregunta abierta, los decorados, INT/EXT y las coordenadas; el día (E5),
 // la fecha de rodaje de cada ficha y la pregunta abierta para el reporte de mañana.
 //

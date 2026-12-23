@@ -43,7 +43,7 @@ describe('el decorado como entidad', () => {
     const { d, built, src } = await setup();
     expect(kindReader(d.tree).kindOf(built.ids.set_int)).toMatchObject({ kind: 'set' });
     const s = await src();
-    expect(s.snap.registration.sets.map((x) => x.name)).toEqual(['Ambulancia | Ruta INT', 'Ambulancia | Ruta EXT', 'Camioneta | Banquina']);
+    expect(s.snap.registration.sets.map((x) => x.name)).toEqual(['Furgoneta | Ruta INT', 'Furgoneta | Ruta EXT', 'Camioneta | Banquina']);
     expect(setIndex(s).rows.map((r) => r.pageId)).toEqual([built.ids.set_int, built.ids.set_ext, built.ids.set_auto]);
   });
 
@@ -51,16 +51,16 @@ describe('el decorado como entidad', () => {
     const { built, src } = await setup(false);
     const s = await src();
     expect(s.snap.registration.sets).toEqual([]);
-    expect(locationLive(s, 'La Arenera (estudio)').sets.map((x) => x.pageId)).toContain(built.ids.set_int);
+    expect(locationLive(s, 'La Alameda (estudio)').sets.map((x) => x.pageId)).toContain(built.ids.set_int);
   });
 
   it('la cabecera: sus escenas (por el link de las fichas), dónde se filma y los días de esas escenas', async () => {
     const { built, src } = await setup();
     const s = await src();
     const v = setLive(s, built.ids.set_int);
-    expect(v.name).toBe('Ambulancia | Ruta INT');
+    expect(v.name).toBe('Furgoneta | Ruta INT');
     expect(v.scenes.map((x) => x.code)).toContain('105_027');
-    expect(v.locs).toEqual([{ name: 'La Arenera (estudio)', pageId: built.ids.arenera }]);
+    expect(v.locs).toEqual([{ name: 'La Alameda (estudio)', pageId: built.ids.alameda }]);
     // Los días salen de los reportes con sección de sus escenas.
     const days = sceneLive(s, '105_027').days.map((x) => x.day.pageId);
     expect(v.days.map((x) => x.day.pageId).every((id) => days.includes(id))).toBe(true);
@@ -70,15 +70,15 @@ describe('el decorado como entidad', () => {
   it('las dos cabeceras dicen lo mismo: la locación lista sus decorados también marcados', async () => {
     const { built, src } = await setup();
     const s = await src();
-    expect(locationLive(s, 'La Arenera (estudio)').sets.map((x) => x.pageId)).toContain(built.ids.set_int);
-    expect(locationLive(s, 'CENADE').sets.map((x) => x.pageId)).toEqual(expect.arrayContaining([built.ids.set_ext, built.ids.set_auto]));
+    expect(locationLive(s, 'La Alameda (estudio)').sets.map((x) => x.pageId)).toContain(built.ids.set_int);
+    expect(locationLive(s, 'CEMPRO').sets.map((x) => x.pageId)).toEqual(expect.arrayContaining([built.ids.set_ext, built.ids.set_auto]));
     // Y la escena, su renglón *Set*.
     expect(sceneLive(s, '105_027').sets.map((x) => x.pageId)).toContain(built.ids.set_int);
   });
 
   it('se nombra por el valor entero de un campo o por uno de sus otros nombres; el texto suelto no cuenta', async () => {
     const { d, built, src } = await setup();
-    await writeBlocks(d, built.ids.set_auto, [{ table: [['Locacion Real', 'CENADE'], ['Otros nombres', 'Banquina']] }]);
+    await writeBlocks(d, built.ids.set_auto, [{ table: [['Locacion Real', 'CEMPRO'], ['Otros nombres', 'Banquina']] }]);
     const byField = await d.tree.create(null, 'Notas de arte', built.projectId);
     await writeBlocks(d, byField, [{ table: [['Decorado', 'Camioneta | Banquina']] }]);
     const byAlias = await d.tree.create(null, 'Lista de utilería', built.projectId);
@@ -98,18 +98,18 @@ describe('el decorado como entidad', () => {
 
   it('un nombre que escribieron dos decorados no es de ninguno', async () => {
     const { d, built, src } = await setup();
-    await writeBlocks(d, built.ids.set_int, [{ table: [['Locacion Real', 'La Arenera'], ['Otros nombres', 'Ambulancia']] }]);
-    await writeBlocks(d, built.ids.set_ext, [{ table: [['Locacion Real', 'CENADE'], ['Otros nombres', 'Ambulancia']] }]);
+    await writeBlocks(d, built.ids.set_int, [{ table: [['Locacion Real', 'La Alameda'], ['Otros nombres', 'Furgoneta']] }]);
+    await writeBlocks(d, built.ids.set_ext, [{ table: [['Locacion Real', 'CEMPRO'], ['Otros nombres', 'Furgoneta']] }]);
     const s = await src();
-    expect(setIndex(s).named('Ambulancia')).toBeNull();
-    expect(setIndex(s).named('Ambulancia | Ruta EXT')).toBe(built.ids.set_ext);
+    expect(setIndex(s).named('Furgoneta')).toBeNull();
+    expect(setIndex(s).named('Furgoneta | Ruta EXT')).toBe(built.ids.set_ext);
   });
 
   it('la locación no repite en Also named in un decorado que ya está en su renglón Sets', async () => {
     const { d, built, src } = await setup();
-    await writeBlocks(d, built.ids.set_int, [{ table: [['Locacion Real', 'La Arenera']] }, { p: 'También se probó en CENADE.' }]);
-    await writeBlocks(d, built.ids.cenade, [{ table: [['Decorados', 'Ambulancia | Ruta INT']] }]);
-    const v = locationLive(await src(), 'CENADE');
+    await writeBlocks(d, built.ids.set_int, [{ table: [['Locacion Real', 'La Alameda']] }, { p: 'También se probó en CEMPRO.' }]);
+    await writeBlocks(d, built.ids.cempro, [{ table: [['Decorados', 'Furgoneta | Ruta INT']] }]);
+    const v = locationLive(await src(), 'CEMPRO');
     expect(v.sets.some((x) => x.pageId === built.ids.set_int)).toBe(true);
     expect(v.also.some((x) => x.pageId === built.ids.set_int)).toBe(false);
   });
@@ -121,10 +121,10 @@ describe('el decorado como entidad', () => {
       await d.tree.create(built.ids.ep5, `${i} | escena ${i}`, built.projectId);
       codes.push(`105_0${i}`);
     }
-    await writeBlocks(d, built.ids.cenade, [{ table: [['Decorados', 'Ambulancia | Ruta INT']] }, { p: codes.join(', ') }]);
+    await writeBlocks(d, built.ids.cempro, [{ table: [['Decorados', 'Furgoneta | Ruta INT']] }, { p: codes.join(', ') }]);
     const s = await src();
-    expect(locationLive(s, 'CENADE').sets.some((x) => x.pageId === built.ids.set_int)).toBe(true);
-    expect(setLive(s, built.ids.set_int).locs.some((l) => l.name === 'CENADE')).toBe(true);
+    expect(locationLive(s, 'CEMPRO').sets.some((x) => x.pageId === built.ids.set_int)).toBe(true);
+    expect(setLive(s, built.ids.set_int).locs.some((l) => l.name === 'CEMPRO')).toBe(true);
   });
 
   it('una página adentro de un decorado que nombra la escena no se repite en Also named in', async () => {

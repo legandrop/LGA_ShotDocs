@@ -234,10 +234,10 @@ describe('On-Set Report en la raíz: la tira', () => {
     let host = await open(device, a);
     click(host.querySelector('.template-strip [data-template="onset"]'));
     await waitFor(dialogEl);
-    setInput(field('name')!, '  Reportes   ERSO  ');
+    setInput(field('name')!, '  Reportes   FARO  ');
     submit();
     await waitFor(() => device.tree.get(a)?.title);
-    expect(device.tree.get(device.tree.get(a)!.parent_id!)?.title).toBe('Reportes ERSO');
+    expect(device.tree.get(device.tree.get(a)!.parent_id!)?.title).toBe('Reportes FARO');
     unmountAll();
     for (const r of roots.splice(0)) act(() => r.unmount());
 
@@ -380,7 +380,7 @@ describe('On-Set Report en la raíz: Apply template… y las propias', () => {
     const { device } = await setup();
     const home = device.tree.workspaceId;
     const tpl = await customizeBuiltin(deps(device), 'onset', home, 'en');
-    await device.tree.rename(tpl, 'ERSO report');
+    await device.tree.rename(tpl, 'FARO report');
     const page = await device.tree.create(null, '');
     const host = await open(device, page);
     click([...host.querySelectorAll('.template-chip')].find((b) => b.textContent === 'More…'));

@@ -71,7 +71,7 @@ afterEach(async () => {
 // El rato pedido y, después, a que termine lo que quedó en marcha (src/test/settle.ts).
 const wait = (ms = 20) => act(() => settled(ms));
 
-function services(d: Device, client: unknown = { auth: {} }, email = 'lega@wanka.tv'): Services {
+function services(d: Device, client: unknown = { auth: {} }, email = 'lega@estudio.test'): Services {
   const config = { url: 'https://znlvpuddswymxpffgvbz.supabase.co', publishableKey: 'sb_publishable_test', name: 'Wanka', localKey: WANKA_LOCAL_KEY, storage: legacyStorageNames(WANKA_LOCAL_KEY) };
   return {
     workspace: { config, client },
@@ -146,7 +146,7 @@ async function setup(opts: { editable?: boolean; client?: unknown } = {}): Promi
   devices.push(device);
   const pageId = await device.tree.create(null, 'Reporte del rodaje');
   await device.engine.syncNow();
-  await saveSettings('lega@wanka.tv', { provider: 'anthropic', model: 'claude-haiku-4-5', models: [] }, KEY);
+  await saveSettings('lega@estudio.test', { provider: 'anthropic', model: 'claude-haiku-4-5', models: [] }, KEY);
   const doc = await device.docs.open(pageId, { seed: true });
   const ed = mountEditor(doc);
   ed.replaceBlocks(ed.document, BLOCKS as PartialBlock[]);
@@ -240,7 +240,7 @@ describe('el panel, entrega A3 (Suggest caption)', () => {
     expect(sent.messages[0].content[0]).toEqual({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: 'RkFLRS1KUEVH' } });
     expect(sent.system).toContain('Write the caption in Spanish.');
     // Nada de la página, ni el nombre del archivo, ni su dirección, ni el workspace, ni el correo, ni la clave.
-    for (const secret of ['Presupuesto', 'Medir el set', 'IMG_4521', 'sdmedia', '0f8fad5b', 'Wanka', 'lega@wanka.tv', 'Reporte del rodaje', KEY])
+    for (const secret of ['Presupuesto', 'Medir el set', 'IMG_4521', 'sdmedia', '0f8fad5b', 'Wanka', 'lega@estudio.test', 'Reporte del rodaje', KEY])
       expect(calls[0].body).not.toContain(secret);
     expect(host.textContent).toContain('Sent 1024 × 768 px');
     // La vista previa: el pie limpio, en un campo que se puede retocar.
@@ -347,7 +347,7 @@ describe('el panel, entrega A3 (Suggest caption)', () => {
     await until(host, 'Back');
     expect(button(host, 'Try again')).toBeTruthy();
     // La persona elige OpenAI en los ajustes y los cierra.
-    await saveSettings('lega@wanka.tv', { provider: 'openai', model: 'gpt-5.4-mini', models: [] }, 'sk-proj-OTRA-clave-1234567890');
+    await saveSettings('lega@estudio.test', { provider: 'openai', model: 'gpt-5.4-mini', models: [] }, 'sk-proj-OTRA-clave-1234567890');
     await act(async () => {
       openAssistantSettings();
     });
@@ -366,7 +366,7 @@ describe('el panel, entrega A3 (Suggest caption)', () => {
     const { host, ed } = await setup();
     const { calls } = provider('Un pie');
     // Un modelo local en la máquina.
-    await saveSettings('lega@wanka.tv', { provider: 'compatible', baseUrl: 'http://localhost:11434/v1', model: 'llava', models: [] });
+    await saveSettings('lega@estudio.test', { provider: 'compatible', baseUrl: 'http://localhost:11434/v1', model: 'llava', models: [] });
     await act(async () => {
       openAssistantSettings();
     });
@@ -378,7 +378,7 @@ describe('el panel, entrega A3 (Suggest caption)', () => {
     expect(host.textContent).toContain('Send this photo to localhost:11434?');
     await click(button(host, 'Send photo'));
     await until(host, 'Apply');
-    await saveSettings('lega@wanka.tv', { provider: 'compatible', baseUrl: 'https://openrouter.ai/api/v1', model: 'x/y', models: [] }, 'sk-or-OTRA-clave-1234567890');
+    await saveSettings('lega@estudio.test', { provider: 'compatible', baseUrl: 'https://openrouter.ai/api/v1', model: 'x/y', models: [] }, 'sk-or-OTRA-clave-1234567890');
     await act(async () => {
       openAssistantSettings();
     });

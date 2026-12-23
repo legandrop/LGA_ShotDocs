@@ -42,7 +42,7 @@ beforeAll(() => {
 });
 
 const KEY = 'sk-ant-api03-COLA-secreta-55555';
-const EMAIL = 'lega@wanka.tv';
+const EMAIL = 'lega@estudio.test';
 const WS = WANKA_LOCAL_KEY;
 const roots: Root[] = [];
 const devices: Device[] = [];

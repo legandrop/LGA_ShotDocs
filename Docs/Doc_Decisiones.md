@@ -46,7 +46,7 @@ Dentro de la autorización vigente para que cada workspace conserve su identidad
 
 - **D-12 · Proyectos** (2026-09-29). Lo que en Coda es un *doc* acá es un **proyecto**: un árbol de
   páginas propio. Son las filas de `workspaces` (cada usuario tiene los que quiera; el primero arranca
-  como "My project" y se renombra; el de Lega es "MGTZD"). Se cambia de proyecto sin salir de la página,
+  como "My project" y se renombra; el de Lega es "BRISA"). Se cambia de proyecto sin salir de la página,
   con un selector arriba de la barra lateral (la opción A de las que se diseñaron): un clic o Ctrl+K (desde
   v0.054, Ctrl/⌘+K abre la búsqueda del proyecto, que también lista los proyectos; ver `Doc_Buscar.md`),
   buscar, flechas y Enter; en el teléfono sube como hoja desde abajo. Crear y renombrar proyectos entra en
@@ -55,7 +55,7 @@ Dentro de la autorización vigente para que cada workspace conserve su identidad
   (D-18) cambia quién los crea: solo el dueño y los admins del workspace, y un usuario nuevo ya no recibe
   "My project".
 - **D-13 · Links legibles** (2026-09-29, para la fase 2). Las direcciones de página llevan el título y un
-  pedazo del id (`/p/064-cubiertos-pegados-3f9c2a`); el id es lo que cuenta, así que renombrar no rompe
+  pedazo del id (`/p/064-platos-apilados-3f9c2a`); el id es lo que cuenta, así que renombrar no rompe
   un link compartido. Con varios workspaces (D-18), el link también tiene que decir de qué workspace es.
 
 - **D-14 · Texto Script (Guion)** (2026-09-29). Un tipo de texto para pegar y escribir guiones: tipografía
@@ -182,7 +182,7 @@ Dentro de la autorización vigente para que cada workspace conserve su identidad
   [*Replace*, *Rename*, *Delete*]; todos los botones del mismo tamaño y el mismo relleno. (4) **Sin *Toggle preview*** en
   ninguna de las dos (Lega: "afuera, el nombre del archivo no importa").
 - **D-26 · Convertir las fotos-bloque: función escondida, sin entrada en la interfaz** (2026-10-01, Lega). La app no
-  tiene usuarios, las únicas fotos-bloque son de proyectos de prueba (que Lega va a borrar) y ERSO se reimporta con
+  tiene usuarios, las únicas fotos-bloque son de proyectos de prueba (que Lega va a borrar) y FARO se reimporta con
   las fotos en línea (entrega 4): nunca va a haber fotos viejas para convertir. *Convert photos to inline* sale del
   menú de la página (con sus textos y su entrada de ayuda); el código (`convertPhotos.ts`) y sus pruebas quedan,
   sin nada que lo llame, por si alguna vez entra algo con fotos sueltas. `Doc_Fotos_En_Linea.md`, "Cómo quedó
@@ -652,10 +652,10 @@ Dentro de la autorización vigente para que cada workspace conserve su identidad
 - **D384 · El índice del proyecto se guarda entero en el dispositivo** (2026-10-08; E1, Lega la puede cambiar). El texto
   de cada bloque y lo de cada bloque para las relaciones, con la marca `version:cursor` de la página, en `meta`
   (`searchIndex:`); al abrir la app solo se lee lo que cambió, también para ⌘K. Una página con ediciones sin subir se
-  relee igual. 7 MB para un proyecto como ERSO. La otra opción: guardar solo las referencias (cada inicio volvería a
+  relee igual. 7 MB para un proyecto como FARO. La otra opción: guardar solo las referencias (cada inicio volvería a
   abrir todos los documentos para la búsqueda).
 - **D385 · «Escena/Sc/plano/toma» cuentan como palabra entera delante del número** (2026-10-08; E1, Lega la puede
-  cambiar). En la maqueta «disc 27» valía como «sc 27». En ERSO no cambia nada. La otra opción: la regla de la maqueta.
+  cambiar). En la maqueta «disc 27» valía como «sc 27». En FARO no cambia nada. La otra opción: la regla de la maqueta.
 - **D386 · El progreso de la primera lectura se muestra solo con 20 páginas o más por leer** (2026-10-08; E1, Lega la
   puede cambiar). «Reading 340 of 921…» en un renglón después del árbol, pegado al borde de abajo de la barra lateral, chico y
   apagado, con un tooltip; se va solo. Una
@@ -678,7 +678,7 @@ Dentro de la autorización vigente para que cada workspace conserve su identidad
   otra opción: plegada solo la del día (C7 B2), abierta en escena y locación.
 - **D395 · «No VFX» solo con un campo o una celda que lo dice entero, y para la escena entera solo si lo dice la escena
   o todas sus fichas con texto** (2026-10-08; E3, corregida al auditar la v0.238; Lega la puede cambiar). «No VFX» o
-  «VFX…: No VFX»; una frase que lo nombra de pasada no cuenta. Una ficha «No VFX» al lado de otras con DMP o CG (ERSO
+  «VFX…: No VFX»; una frase que lo nombra de pasada no cuenta. Una ficha «No VFX» al lado de otras con DMP o CG (FARO
   105_062) dice «No VFX in 1 of 4 cards», no «No VFX»; una ficha sin texto no cuenta. La otra opción: una sola ficha
   marca la escena (afirmaba de más).
 - **D396 · La tira de fotos de la cabecera muestra la cantidad, sin «All N · by source»** (2026-10-08; E3, Lega la puede
@@ -694,7 +694,7 @@ Dentro de la autorización vigente para que cada workspace conserve su identidad
   solo mientras dura el resaltado.
 - **D400 · Lo de adentro de un día que no es su reporte (un plan, una hoja de llamado) dice «planeada», nunca
   filmada** (2026-10-08; E3, Lega la puede cambiar). La cabecera de la escena lo muestra como «planned in «Plan | Día
-  60»» y la locación no cuenta esa escena en ese día. En ERSO, los 35 plannings son «parte de» su día y nombran 115
+  60»» y la locación no cuenta esa escena en ese día. En FARO, los 35 plannings son «parte de» su día y nombran 115
   escenas. La otra opción: sumarlos como menciones del día (parecería filmada).
 - **D401 · Quien no ve el proyecto entero lee las ausencias como «you can see»** (2026-10-08; corrección de la auditoría
   de E3, O1; Lega la puede cambiar). Un invitado a una rama (sin ser dueño, admin ni tener permiso sobre el proyecto)
@@ -704,7 +704,7 @@ Dentro de la autorización vigente para que cada workspace conserve su identidad
   corrección de la auditoría de E3, B2; Lega la puede cambiar). Nada de ceros ni de «No report section» hasta que la
   lectura termina; el punto «Reading…» va también en el renglón (el teléfono arranca plegado, D394). La otra opción:
   «Reading…» en lugar de cada cifra (un renglón largo que no dice nada).
-- **D403 · En ERSO los días se marcan por bloque, no en `2 | Rodaje`** (2026-10-08; E4, Lega la puede cambiar).
+- **D403 · En FARO los días se marcan por bloque, no en `2 | Rodaje`** (2026-10-08; E4, Lega la puede cambiar).
   *Type* → *Shoot days* en `Bloque 1`, `Bloque 2` y `Europa`: en su primer nivel alcanza la fecha y salen los 73 días.
   Con `2 | Rodaje` los bloques son grupos y adentro de un grupo un día pide fecha y número: los 14 «Sin reporte» quedan
   afuera (59 de 73). *New day report* desde un día crea en su bloque. Revertir: *Nothing in particular* en cada bloque y
@@ -712,7 +712,7 @@ Dentro de la autorización vigente para que cada workspace conserve su identidad
 - **D404 · Escenas y locaciones se marcan en la carpeta de arriba** (2026-10-08; E4, Lega la puede cambiar).
   `1.1 | Desglose` → *Scenes* (los cinco episodios quedan grupos solos) y `1.2 | Locaciones y scoutings` → *Locations*
   (los scoutings, «parte de» su locación). `1.3 | Decorados` no se marca: decorado no es locación (ES3).
-- **D405 · Los títulos de escena de ERSO llevan `101_074`** (2026-10-08; E4, Lega la puede cambiar). Solo la tercera
+- **D405 · Los títulos de escena de FARO llevan `101_074`** (2026-10-08; E4, Lega la puede cambiar). Solo la tercera
   parte: `074 | título | 101-074` → `074 | título | 101_074`, 226 títulos. El motor no lo necesita (saca el número del
   corto y el episodio), pero lo visible va en la forma canónica (D368). El número guardado no cambia.
 - **D406 · `graph: false` solo en `90 | Archivo`** (2026-10-08; E4, Lega la puede cambiar). El backup de BD Main
@@ -723,7 +723,7 @@ Dentro de la autorización vigente para que cada workspace conserve su identidad
   (99 falsas); Planning repite el árbol. Fecha, Día y Locación los lee *New day report*. En los 15 días generados se va la
   ficha entera y su nota.
 - **D408 · Se borran las primeras líneas de identidad de escena y de locación** (2026-10-08; E4, Lega la puede
-  cambiar). La de locación («Basavilbaso · también: Basavilbaso 1, Basavilbaso 2») relacionaba lugares que el armado
+  cambiar). La de locación («Montelindo · también: Montelindo 1, Montelindo 2») relacionaba lugares que el armado
   separó. Los alias quedan en la reorganización para cuando la app tenga alias de locación. Efecto: ⌘K ya no encuentra
   la escena por `101-074` (roadmap R).
 - **D409 · Lo generado se borra; lo escrito por alguien se queda** (2026-10-08; E4, Lega la puede cambiar). Fichas,
@@ -740,35 +740,35 @@ Dentro de la autorización vigente para que cada workspace conserve su identidad
   cambiar). Las marcas con clics en el menú *Type*; el renombre, la limpieza y el Mapa por el gancho de desarrollo
   (`__shotdocsDev`), una transacción de Yjs por página, siempre con ensayo antes; la verificación, desde un perfil de
   navegador nuevo que baja todo del servidor. La otra opción: escribir en la base por SQL (salta las reglas de la app).
-- **D414 · ERSO pasa a vivo después de E1, E2 y E3 en `main`** (2026-10-08; E4). Sin el motor no hay verificación y sin
+- **D414 · FARO pasa a vivo después de E1, E2 y E3 en `main`** (2026-10-08; E4). Sin el motor no hay verificación y sin
   la cabecera no se ve el resultado.
 - **D415 · La foto de antes se toma después de las marcas; antes de escribir nada, la foto sin marcas y el ensayo**
   (2026-10-08; E4, al ejecutar). Sin marcas el motor no reconoce entidades y la comparación con la simulación no dice
-  nada; para saber si ERSO había cambiado antes de escribir alcanzan el emparejado del árbol (921 de 921) y el ensayo de
+  nada; para saber si FARO había cambiado antes de escribir alcanzan el emparejado del árbol (921 de 921) y el ensayo de
   la limpieza, igual página por página (365 de 365). La foto con marcas dio 18 bien y 10 mal (la simulación, 17 y 11): el
   Mapa ya no tenía la frase «Todo lo demás lo arma el mapa», reemplazada por otra el mismo día, y se fue a la papelera.
 - **D416 · Un paréntesis no da alias de locación; el nombre sin él, solo con dos palabras o más y sin compartir**
   (2026-10-08; corrección de la auditoría de E4, hallazgo 1; Lega la puede cambiar). Qué pasaba: el registro tomaba
   como alias lo de adentro del paréntesis y el nombre sin él. `Europa (plates)` volvía locación a «plates» (cualquier
-  reporte de VFX: «2 plates de humo negro», «Plates ambulancia»), cinco «… (Europa)» compartían «Europa» y `Lübben
-  (Europa)` tomaba el «Lübben» del guion. En ERSO, 36 pares página–locación sin respaldo: la escena 101_074 «planeada
-  en Europa (plates)» y esa locación con 14 días ajenos. Medido sobre ERSO real contra la reorganización como única
-  verdad: sin ningún alias del paréntesis, 0 falsos pero se pierden «La Arenera» y otros nombres (50 de 58 días con su
-  lugar por el título); con el nombre sin paréntesis si no se comparte, 5 falsos («Lübben»); sumando el paréntesis
-  único que no es palabra común, 6 («Claridge»). Elegí el nombre sin paréntesis solo con dos palabras o más y sin
+  reporte de VFX: «2 plates de humo negro», «Plates furgoneta»), cinco «… (Europa)» compartían «Europa» y `Lümmen
+  (Europa)` tomaba el «Lümmen» del guion. En FARO, 36 pares página–locación sin respaldo: la escena 101_074 «planeada
+  en Europa (plates)» y esa locación con 14 días ajenos. Medido sobre FARO real contra la reorganización como única
+  verdad: sin ningún alias del paréntesis, 0 falsos pero se pierden «La Alameda» y otros nombres (50 de 58 días con su
+  lugar por el título); con el nombre sin paréntesis si no se comparte, 5 falsos («Lümmen»); sumando el paréntesis
+  único que no es palabra común, 6 («Magnolia»). Elegí el nombre sin paréntesis solo con dos palabras o más y sin
   compartir: 0 falsos, 131 de 176 «planeada en» bien (antes 133, con 17 de más; ahora 6 de más, ninguna por alias).
-  Una sola palabra suele ser la ciudad o el sustantivo de la historia; en el texto, «Inquilinato», «Brandemburgo» y
-  «Lübben» solos no se reconocen hasta que existan los alias de locación (en el título de un día, sí: D417). Revertir:
+  Una sola palabra suele ser la ciudad o el sustantivo de la historia; en el texto, «Conventillo», «Blankenburgo» y
+  «Lümmen» solos no se reconocen hasta que existan los alias de locación (en el título de un día, sí: D417). Revertir:
   volver a sumar el paréntesis y el nombre sin él en `locationFromTitle` (`src/relations/register.ts`).
 - **D417 · El nombre sin paréntesis de una sola palabra vale solo para el lugar de un día por su título** (2026-10-08;
   re-verificación de E4, R1; decidida sin Lega, la puede cambiar). Qué pasaba: con D416, tres días
-  verdaderos según la reorganización perdieron su lugar (D398): «Día 73 | Inquilinato», «Día 78 | Lubben Puente y
-  calle» y «Día 79 | Brandemburgo»; sus locaciones decían que ningún día las nombra en el título y sus escenas
-  mostraban esos días sin lugar. Los falsos de «Lübben» que motivaron D416 venían del texto del guion, no de títulos de
+  verdaderos según la reorganización perdieron su lugar (D398): «Día 73 | Conventillo», «Día 78 | Lummen Puente y
+  calle» y «Día 79 | Blankenburgo»; sus locaciones decían que ningún día las nombra en el título y sus escenas
+  mostraban esos días sin lugar. Los falsos de «Lümmen» que motivaron D416 venían del texto del guion, no de títulos de
   día. Opciones: dejarlo así (tres días sin lugar), volver a la regla de antes en todos lados (vuelven los falsos del
   texto) o aceptar la palabra sola solo en el título de un día. Elegí la última: si ninguna otra locación comparte ese
   nombre, cuenta en el título de un día (`dayTitleAliases` en el registro, `scan(…, { dayTitle: true })` en `dayRef`) y
-  en ningún otro texto. Medido sobre ERSO real: de los 70 días con locación en la reorganización, 57 la reciben por su título y
+  en ningún otro texto. Medido sobre FARO real: de los 70 días con locación en la reorganización, 57 la reciben por su título y
   0 reciben una falsa (como antes de D416; los otros 13 usan otro nombre y esperan los alias), 0 pares nuevos
   sin respaldo (28 de 28). Revertir: sacar `dayTitle: true` en `dayRef` (`src/relations/liveView.ts`).
 - **D419 · Un campo de una página es una fila de una tabla de dos columnas (cualquier rótulo), o un título o un
@@ -781,11 +781,11 @@ Dentro de la autorización vigente para que cada workspace conserve su identidad
   opción: hasta el próximo título de su nivel o mayor, como las secciones (se tragaría los subtítulos de una ficha).
 - **D421 · Las tablas guardan en el índice la fila y la columna de cada celda** (`BlockMeta.cells` y `cols`;
   2026-10-08; E3b). Sin eso una celda vacía corre los valores de toda la ficha. Sube `CACHE_FORMAT` a 2: la primera vez
-  después de actualizar, el dispositivo relee cada página una vez (como la primera lectura; medido en ERSO: 4,6 s en
+  después de actualizar, el dispositivo relee cada página una vez (como la primera lectura; medido en FARO: 4,6 s en
   la PC, ~23 s con la CPU ×4). Una versión vieja abierta (v0.238) y la nueva alternando sobre el mismo dispositivo se
   pisan la caché: cada una relee todo al recargar después de la otra (no se pierde nada; cada una descarta el formato
   ajeno); se termina cuando la vieja se actualiza, y `min_app_version` lo acota. La otra opción: emparejar las unidades
-  de a dos (falla con la celda vacía de *Notas*, que ERSO tiene).
+  de a dos (falla con la celda vacía de *Notas*, que FARO tiene).
 - **D422 · La pregunta abierta de la escena es la primera de su desglose (la escena, después sus fichas en el orden del
   árbol); dos fichas con el mismo primer renglón cuentan como una («in 2 cards»); tocarla abre la ficha con la pregunta
   resaltada** (2026-10-08; E3b, Lega la puede cambiar). Un valor «—», «n/a» o vacío no es una pregunta. La maqueta
@@ -797,11 +797,11 @@ Dentro de la autorización vigente para que cada workspace conserve su identidad
 - **D424 · Los decorados de una locación son su propio campo *Sets* y las páginas sueltas (sin tipo y fuera de escenas,
   locaciones y días) cuyo campo *Locacion Real* la nombra; esas páginas salen de «Also named in»** (2026-10-08; E3b, Lega
   la puede cambiar). Es la tabla «Decorados» de Coda. «La nombra» es por su nombre o por un alias que el registro
-  reconoce y que no comparte otra locación (corrección de la auditoría, B1: en ERSO «Europa» le daba los 15 decorados
+  reconoce y que no comparte otra locación (corrección de la auditoría, B1: en FARO «Europa» le daba los 15 decorados
   de Europa a las seis locaciones «… (Europa)»); la regla de alias es la del registro, no se deriva del título. Un campo
   de lugar dice dónde se filma, como el título de un día: valen los alias de lugar del registro (`locDayTitleAlias`,
-  D417), así «Locacion Real: Lübben» es de `Lübben (Europa)` si ninguna otra comparte «Lübben». La fila *Sets* aparece solo si hay alguno; la nota de la maqueta
-  «no art photos or art links in ERSO» no va (habla de ERSO, no de la app).
+  D417), así «Locacion Real: Lümmen» es de `Lümmen (Europa)` si ninguna otra comparte «Lümmen». La fila *Sets* aparece solo si hay alguno; la nota de la maqueta
+  «no art photos or art links in FARO» no va (habla de FARO, no de la app).
 - **D425 · INT/EXT de la escena: los valores distintos de su desglose, hasta 3, separados por coma** (2026-10-08; E3b,
   Lega la puede cambiar). La maqueta mostraba solo el de la primera ficha; con fichas INT y EXT eso diría algo falso.
 - **D426 · *Where* de una locación: las primeras coordenadas escritas en la locación o en sus scoutings (o un campo
@@ -812,7 +812,7 @@ Dentro de la autorización vigente para que cada workspace conserve su identidad
   la ubicación: queda para cuando Lega lo pida).
 - **D427 · Una ficha en la etapa *Breakdown* se titula con su *Shot Name* y muestra su *Descripción*** (2026-10-08;
   E3b, Lega la puede cambiar), como la maqueta. Sin esos campos, el título de la ficha y sus primeros renglones sin las
-  tablas (antes salía el texto de la tabla, «Shot Name ERSO_… INT/EXT…»).
+  tablas (antes salía el texto de la tabla, «Shot Name FARO_… INT/EXT…»).
 - **D428 · Las filas que salen de campos aparecen solo cuando hay un valor, también mientras el índice lee**
   (2026-10-08; E3b). Nunca dicen «ninguno» ni «0 questions»: sería afirmar una ausencia que el dispositivo puede no
   saber todavía (D402) o que un invitado no puede ver (D401).
@@ -832,13 +832,13 @@ Dentro de la autorización vigente para que cada workspace conserve su identidad
 - **D432 · *Tomorrow* es el día siguiente por fecha entre los días que la persona ve; si no hay, no hay tarjeta**
   (2026-10-08; E5, Lega la puede cambiar). Crear el reporte de mañana desde la tarjeta queda en el roadmap. Un día se
   nombra corto en los botones y en la tarjeta: «Día 58», o su fecha («10/03») si el título no tiene número de día (los
-  «Sin reporte» de ERSO), con el título entero en el tooltip solo entonces; en el teléfono, *Live* y *Collapse* quedan
+  «Sin reporte» de FARO), con el título entero en el tooltip solo entonces; en el teléfono, *Live* y *Collapse* quedan
   siempre a la vista (corrección de la auditoría, B2 y O10).
 - **D433 · Lo que se saca o se suma a la lista de mañana se recuerda en el dispositivo, como diferencia con el plan**
   (2026-10-08; E5, Lega la puede cambiar). No va al documento ni a la base: es la preparación de quien prepara; si el
   plan cambia, lo ajustado se sigue aplicando encima. La otra opción: escribirlo en la página *Plan* (tocaría lo de otro).
 - **D434 · El título que agrega *Prepare* usa la palabra y el nivel que ya usa el proyecto** (2026-10-08; E5): el de las
-  secciones de escena de mañana, de hoy o del día anterior más cercano («Escena», título 1 en ERSO); si ninguno tiene,
+  secciones de escena de mañana, de hoy o del día anterior más cercano («Escena», título 1 en FARO); si ninguno tiene,
   «Escena» o «Scene» por el idioma de la app y el nivel de los títulos de mañana. El número va como link a la escena
   (`/p/<id>`), sin el título de la escena.
 - **D435 · *Prepare* agrega antes del renglón vacío del final (si lo hay) y solo para escenas con una página que la
@@ -871,7 +871,7 @@ Dentro de la autorización vigente para que cada workspace conserve su identidad
   maqueta.
 - **D439 · En el editor de un reporte, al lado del link de un título que lleva a una escena, su título en vivo; debajo,
   la primera pregunta abierta de su desglose** (2026-10-08; E5, Lega la puede cambiar). Para cualquier título con link a
-  una escena (no hay marca de «preparado» en el documento; los títulos sin link de ERSO no la muestran, como la
+  una escena (no hay marca de «preparado» en el documento; los títulos sin link de FARO no la muestran, como la
   maqueta). Son decoraciones: no se guardan, no se copian, no se imprimen; tocar la pregunta abre la ficha.
 - **D440 · Las preguntas abiertas del día: hasta 3, con la ficha y la categoría** (2026-10-08; E5). La maqueta mostraba
   solo la categoría; la ficha dice de dónde sale (como la escena, D422).
@@ -909,7 +909,7 @@ Dentro de la autorización vigente para que cada workspace conserve su identidad
   E6, Lega la puede cambiar). El botón quedaba encima de la barra; la maqueta del flujo ya tenía el micrófono en ella.
 - **D453 · Una letra de unidad pegada (`1080p`, `1080i`, `4050K`, `2030h`) no hace escena en el texto si no existe la
   escena con esa letra** (2026-10-08; E6; auditoría de la v0.237). Con el subrayado se vería en cualquier reporte de VFX.
-  En ERSO no cambia nada.
+  En FARO no cambia nada.
 - **D454 · El adelanto de un pendiente solo dice que no existe; *Create* y *Assign* quedan para E7** (2026-10-08; E6).
 - **D455 · El adelanto con el mouse se abre solo después de un movimiento real del puntero** (2026-10-09; E6, B1 de su
   auditoría). Al dibujarse el subrayado a los 500 ms, debajo del puntero quieto, Chromium manda `pointerover` al elemento
@@ -929,7 +929,7 @@ Dentro de la autorización vigente para que cada workspace conserve su identidad
   Firefox de la Mac queda el botón *Make it a link* del adelanto. Anotado en `Doc_Relaciones.md`, sección 14.
 - **D460 · «la 5029h» (una parte con letra `p`, `i`, `k` o `h` sin escena propia) ya no se reconoce en el texto**
   (2026-10-09; E6, O7). Es el precio de D453: esas letras son mucho más a menudo unidades (`1080p`, `2030h`) que partes. Con «Escena»,
-  «plano» o en un título se sigue reconociendo; si existe la escena con esa letra, también. En ERSO no cambia nada.
+  «plano» o en un título se sigue reconociendo; si existe la escena con esa letra, también. En FARO no cambia nada.
 - **D466 · En la escena, una fuente por sección de reporte («Día 59 · Escena 105_027b»), no una por día** (2026-10-08;
   E8). La maqueta juntaba el día; el encargo pedía la sección, y una sección es un lugar exacto (el Día 76 tiene dos).
 - **D467 · El carrete recibe todas las fotos de la galería aunque haya una fuente elegida** (2026-10-08; E8), empezando
@@ -944,14 +944,14 @@ Dentro de la autorización vigente para que cada workspace conserve su identidad
 - **D472 · Técnico o creativo sale del título; la fecha, del campo *Date*/*Fecha* o del principio del título**
   (2026-10-08; E8). Sin tipo en el título, «Scouting».
 - **D473 · Con más de una ficha con fotos, una fuente por ficha con su plano** (2026-10-08; E8; la maqueta: un solo
-  «Breakdown»). En ERSO la 105_027 tiene dos fichas con una foto cada una.
+  «Breakdown»). En FARO la 105_027 tiene dos fichas con una foto cada una.
 - **D474 · Ir a una foto pasa el id por un módulo aparte (`photoTarget.ts`), no por el pedido de la búsqueda**
   (2026-10-09; corrección de E8, B1): así el editor y `ResultRequest` no cambian (los tocan otros frentes). La foto en
   línea se resalta sola y queda centrada aunque crezca al cargar.
 - **D475 · Dos fuentes del mismo tipo con exactamente las mismas fotos son una sola** (2026-10-09; O1): la misma
   imagen en dos fichas era dos botones con la misma foto.
 - **D476 · En la miniatura, el rótulo corto (el día; el tipo y la fecha del scouting); el entero, en el selector**
-  (2026-10-09; O1). El arte de un decorado: «Art · Negocio de Telas» (O2).
+  (2026-10-09; O1). El arte de un decorado: «Art · Negocio de Lanas» (O2).
 - **D477 · En el teléfono el selector de fuentes es un renglón que se desliza de costado** (2026-10-09; O1): eran 6
   renglones a 390 px. La página no se desliza.
 - **D486 · El mapa se abre desde una fila *Map* arriba de *Pages* en la barra lateral, en `/map/<pestaña>`**
@@ -972,8 +972,8 @@ Dentro de la autorización vigente para que cada workspace conserve su identidad
 - **D491 · Mientras el índice lee, el mapa dice «Reading 340 of 921…» y no muestra ceros** (2026-10-08; E9), como la
   cabecera (D402): los números de las pestañas aparecen si no son cero o si ya está todo leído.
 - **D492 · *Copy map* copia texto legible y *Copy JSON* el formato `shotdocs.map` versión 1; sin descargar un archivo**
-  (2026-10-08; E9, Lega la puede cambiar). La maqueta tenía un botón que bajaba `erso_map.json`. El texto (48 KB en
-  ERSO) es lo que se pega en un chat; el JSON (538 KB, compacto, páginas una vez con `pageUrl`) es para un programa o el
+  (2026-10-08; E9, Lega la puede cambiar). La maqueta tenía un botón que bajaba `faro_map.json`. El texto (48 KB en
+  FARO) es lo que se pega en un chat; el JSON (538 KB, compacto, páginas una vez con `pageUrl`) es para un programa o el
   MCP. Formato documentado en `Doc_Relaciones.md`, sección 12.
 - **D493 · La lupa pone arriba *Scenes and locations*: escenas solo por su número (cualquier forma, con el lector),
   locaciones por nombre o parte, y un número que no existe solo si alguna página lo nombra** (2026-10-08; E9). El título
@@ -1080,7 +1080,7 @@ rigen hoy porque nada de eso se construye.
 
 ### D581 · «Repartir por escenas» no mueve ni copia texto: la escena muestra su parte
 **Qué pasaba:** el roadmap (R.6) pedía repartir un reporte por escenas con prueba de conservación y deshacer. El punto
-venía de la propuesta P2 (b6: mover cada sección a la escena) y de la especificación de ERSO (D-ERSO-10), y D355 (ES8: el
+venía de la propuesta P2 (b6: mover cada sección a la escena) y de la especificación de FARO (D-FARO-10), y D355 (ES8: el
 reporte no se parte) ya lo había descartado; el diseño aprobado muestra en la escena cada sección suya, en vivo.
 **Las opciones:** A) mover cada sección a una subpágina de la escena y dejar un link; B) copiarla a la escena y dejar
 el día; C) no escribir: la escena muestra su parte (cabecera viva, fotos por fuente y carrete, mapa) y R.6 se cierra.
@@ -1089,7 +1089,7 @@ insertado en un bloque borrado; medido en E5), rompe el ancla de los comentarios
 lectura del día, y no es atómico entre dos documentos; B duplica el texto, lo cuenta dos veces en el índice y envejece
 (la lista congelada que Lega rechazó el 2026-10-08). C da lo que pide el pedido: ir de la escena a cada reporte y ver sus
 fotos, sin tocar nada.
-**Reemplaza** el punto R.6 del roadmap y a D-ERSO-10 (especificación de ERSO, «roadmap de la app»).
+**Reemplaza** el punto R.6 del roadmap y a D-FARO-10 (especificación de FARO, «roadmap de la app»).
 **Si preferís otra:** Lega puede cambiarlo cuando quiera. B es lo único razonable que escribe; su protocolo está en el
 plan de R6, anexo A (24–34 h, riesgo alto).
 
@@ -1098,7 +1098,7 @@ plan de R6, anexo A (24–34 h, riesgo alto).
 secciones que no son de una escena no se reparten solos.
 **Las opciones:** A) reglas nuevas para repartir esos casos; B) dejarlos a la vista, que ya los lee: número pelado en
 títulos, secciones a cualquier nivel, y las sin número con fotos a *Map › Pending* con *Assign*.
-**Elegí B** porque en ERSO son 18 títulos sin «Escena», 11 escenas en títulos de segundo nivel y 6 secciones sin escena con
+**Elegí B** porque en FARO son 18 títulos sin «Escena», 11 escenas en títulos de segundo nivel y 6 secciones sin escena con
 72 fotos, y la vista los da bien (139/139 secciones; el mapa 131/131 escena × día, más 9 subtítulos reales; 0 falsos).
 Faltaba una prueba que lo fije: D583.
 **Si preferís otra:** A solo tiene sentido si Lega elige mover o copiar en D581.
@@ -1107,7 +1107,7 @@ Faltaba una prueba que lo fije: D583.
 **Qué pasaba:** «con prueba de conservación» pedía asegurar que nada se pierde ni se duplica. Sin escritura, lo que se
 puede perder es una sección que la vista no muestre, o una foto que cruce a una escena que no es la suya.
 **Las opciones:** A) cerrar solo en los docs; B) docs + prueba + oración en la ayuda; C) además, R.6b ahora.
-**Elegí B:** `src/relations/sectionCoverage.test.ts` fija, sobre un día sintético con los casos raros de ERSO, que cada
+**Elegí B:** `src/relations/sectionCoverage.test.ts` fija, sobre un día sintético con los casos raros de FARO, que cada
 sección de escena aparece una vez en cada escena que nombra con el mismo lugar en la cabecera y en el mapa, que las fotos
 son un **conjunto** (ninguna se pierde, ninguna de la parte general ni de una sección sin escena llega a una escena, y las
 que llegan a dos son solo las previstas), que lo que no es de ninguna escena queda en *Pending* y que armar las vistas no
@@ -1121,7 +1121,7 @@ encuentre nada.
 **Qué pasaba:** lo único que el reparto daba y la vista no es leer la sección entera sin ir al día (el extracto corta a
 280 caracteres).
 **Las opciones:** A) construirlo ahora; B) dejarlo diseñado en el roadmap; C) descartarlo.
-**Elegí B** porque en ERSO la mediana es 1 sección por escena y solo 18 de 117 escenas tienen secciones en dos días o
+**Elegí B** porque en FARO la mediana es 1 sección por escena y solo 18 de 117 escenas tienen secciones en dos días o
 más: hoy un clic ya lleva al lugar exacto, abierto y resaltado. Vale la pena cuando un proyecto nuevo junte muchas partes
 por escena; con el diseño escrito, construirlo no pide otra etapa de diseño.
 **Si preferís otra:** A, con el diseño de `Doc_Relaciones.md` sección 16: 14–20 h, riesgo medio-bajo (solo lectura).
@@ -1152,7 +1152,7 @@ cambia.
 
 ### D588 · Un reporte escrito de corrido no se parte solo; si aparece, *Make it a section* solo inserta un título (regla «si aparece», no vigente hoy)
 **Qué pasaba:** la otra cara de «repartir» es un reporte sin títulos de escena, con renglones que empiezan con el número.
-La escena lo ve como «named in the text» (un renglón), sin las fotos de abajo. En ERSO hay 0 casos.
+La escena lo ve como «named in the text» (un renglón), sin las fotos de abajo. En FARO hay 0 casos.
 **Las opciones:** A) nada por ahora (*Prepare*, *Today* y `/e` ya dejan títulos); B) *Make it a section*: insertar un
 título `Escena 105_027` (link) antes del renglón, solo inserta, como *Prepare*; C) convertir el renglón en título (cambia
 el tipo de bloque: borra y crea, y pierde lo que otro escribe en él).
@@ -1160,7 +1160,7 @@ el tipo de bloque: borra y crea, y pierde lo que otro escribe en él).
 **Si preferís otra:** B son 6–9 h reutilizando `prepareDay.ts`.
 
 - **D526 · Los otros nombres de una locación se escriben en su página, como un campo** (2026-10-09; E10): un renglón
-  «Otros nombres: Arenera, Estudio» o la fila «Also known as» / «Otros nombres» de su tabla, leído por `fields.ts`. Es
+  «Otros nombres: Alameda, Estudio» o la fila «Also known as» / «Otros nombres» de su tabla, leído por `fields.ts`. Es
   texto del documento: se escribe en el teléfono, anda sin red, se sincroniza y se exporta; una versión vieja lo ve como un
   renglón. Descartado: un ajuste de la página (invisible en la página y en el `.md`) o una lista central del proyecto.
 - **D527 · Rótulos y separadores** (2026-10-09; E10): `also known as`, `aka`, `a.k.a.`, `other names`, `alias`, `aliases`,
@@ -1176,14 +1176,14 @@ el tipo de bloque: borra y crea, y pierde lo que otro escribe en él).
   (*Locacion Real*, *Location*, *Locación*; tabla, renglón o título) en cualquier página. *Locacion Guion* no: es el
   decorado de la historia. La mención sigue siendo de texto (`placeUnits`, clave de caché propia).
 - **D531 · «Parte entera» para un genérico** (2026-10-09; E10): entre el borde o un separador (`|`, `,`, `;`, `/`, `+`,
-  `·`, paréntesis, `:`, « - ») solo espacios o `?!.`. «Estudio | Autos», «Europa ?» sí; «Estudio UnFilm» no.
+  `·`, paréntesis, `:`, « - ») solo espacios o `?!.`. «Estudio | Autos», «Europa ?» sí; «Estudio UnMuelle» no.
 - **D532 · Las abreviaturas se resuelven solo con nombres escritos** (2026-10-09; E10): ninguna regla de parecido decide;
   una regla así solo ordenaría sugerencias en *Link to a location…* (D539).
 - **D533 · Conflictos: nombre > escrito > derivado** (2026-10-09; E10): el nombre de una locación nunca se le da a otra; dos
   escritos iguales no cuentan para ninguna; un escrito tapa al derivado igual de otra (el nombre sin paréntesis, una parte
   del título). No depende del orden del árbol.
 - **D534 · El conflicto se avisa en la cabecera de las dos locaciones** (2026-10-09; E10): un renglón apagado con un toque a
-  la otra («“Europa” is also another name of Brandemburgo (Europa) — not used for either»). Pasivo: no salta nada al
+  la otra («“Europa” is also another name of Blankenburgo (Europa) — not used for either»). Pasivo: no salta nada al
   escribir.
 - **D535 · Los genéricos suman su versión en inglés** (2026-10-09; E10): `studio, europe, center, centre, house`.
 - **D536 · Los nombres escritos se ven en el Map, la lupa, el `/l` y «also written»** (2026-10-09; E10):
@@ -1201,12 +1201,12 @@ el tipo de bloque: borra y crea, y pierde lo que otro escribe en él).
   heredada de una carpeta: marcada, deshabilitada, «By folder».
 - **D541 · Lo que queda afuera se nota** (2026-10-09; E10): rótulo `LEFT OUT` en el árbol (solo la página marcada) y, en
   una escena, locación o día de adentro, «Left out of relations · by “90 | Archivo”» donde iba la cabecera.
-- **D542 · Qué nombres se cargan en ERSO** (2026-10-09; E10): solo los que hacen falta (20 en 14 locaciones), sacados de
-  `mapa.json` con un guion, en castellano, primer renglón de cada página; «Centro CABA» no (la verdad dice que no es un
-  lugar), «Mansión Rosenberg» sí (escrita «Rosenberg», D562).
-- **D543 · ERSO se carga con la app, una sola vez y con copia antes** (2026-10-09; E10): ensayo en memoria sin escribir, copia de la
+- **D542 · Qué nombres se cargan en FARO** (2026-10-09; E10): solo los que hacen falta (20 en 14 locaciones), sacados de
+  `mapa.json` con un guion, en castellano, primer renglón de cada página; «Centro Viejo» no (la verdad dice que no es un
+  lugar), «Mansión Altamira» sí (escrita «Altamira», D562).
+- **D543 · FARO se carga con la app, una sola vez y con copia antes** (2026-10-09; E10): ensayo en memoria sin escribir, copia de la
   base, escribir con `addAliasesInDoc` por el gancho de desarrollo y verificar desde un dispositivo nuevo.
-- **D544 · Cuándo se da por bueno en ERSO** (2026-10-09; E10): faltan ≤ 1 «planeada en», 69 de 70 días con lugar,
+- **D544 · Cuándo se da por bueno en FARO** (2026-10-09; E10): faltan ≤ 1 «planeada en», 69 de 70 días con lugar,
   decorados como la verdad, 0 pares sin respaldo y 0 pares nuevos que la verdad no respalde (revisados uno por uno).
 - **D545 · El subrayado usa el mismo contexto de lugar** (2026-10-09; E10): lo que cuenta en un campo de locación se
   subraya, y lo que se subraya cuenta.
@@ -1223,7 +1223,7 @@ el tipo de bloque: borra y crea, y pierde lo que otro escribe en él).
   la página y una carpeta de arriba tienen la marca, la casilla se ve heredada.
 - **D561 · *Create location* tampoco crea un nombre en conflicto** (2026-10-09; E10): además de las formas, compara con los
   nombres escritos que no cuentan (D533): son de una locación que existe.
-- **D562 · En ERSO se escribe «Rosenberg», no «Mansión Rosenberg»** (2026-10-09; E10, ensayo): «Mansión Rosenberg» es
+- **D562 · En FARO se escribe «Altamira», no «Mansión Altamira»** (2026-10-09; E10, ensayo): «Mansión Altamira» es
   también el nombre de la historia (el decorado) en una ficha y en el reporte del Día 46; con dos palabras contaba en el
   texto y daba 3 pares falsos (C10). Con una palabra cuenta solo donde se espera un lugar (el título del Día 54).
 - **D563 · *Link to a location…* solo con permiso de editar la locación** (2026-10-09; E10): el selector lista solo las
@@ -1285,8 +1285,8 @@ el tipo de bloque: borra y crea, y pierde lo que otro escribe en él).
   ve el proyecto entero (si no, mañana puede estar donde no ve). Si preferís otra: el día siguiente siempre
   (`proposeTomorrow` en `tomorrowNew.ts`, `LOOKAHEAD_DAYS`).
 - **D574 · El título del reporte de mañana tiene la forma del de hoy, sin la locación** (2026-10-09; E11). Qué pasaba: *New
-  day report* titula `2026-02-21 | Day 61` en el idioma de la app; los días de ERSO dicen `2026-04-06 | Día 81 | Farmacia
-  Fanfarria`. Elegí la palabra, el separador y los ceros del de hoy (`2026-04-07 | Día 82`) y no copiar lo de después: es
+  day report* titula `2026-02-21 | Day 61` en el idioma de la app; los días de FARO dicen `2026-04-06 | Día 81 | Farmacia
+  Mirasol`. Elegí la palabra, el separador y los ceros del de hoy (`2026-04-07 | Día 82`) y no copiar lo de después: es
   la locación de hoy, y el título es de donde la cabecera saca el lugar del día (D398); mañana puede ser otro. Sin esa
   forma, el de *New day report*. Si preferís otra: copiar la locación de hoy al título.
 - **D575 · Crear el reporte de mañana con las garantías de *Prepare*** (2026-10-09; E11). Qué pasaba: crear en un paso
@@ -1307,7 +1307,7 @@ el tipo de bloque: borra y crea, y pierde lo que otro escribe en él).
   una parte no la ve.
 - **D578 · Tipeando un número en un día, también primero el episodio del plan** (2026-10-09; corrección de E11, B1 de la
   auditoría). Qué pasaba: D570 ordenaba solo la lista vacía; al tipear `026` en un día de 105, el lector probaba los
-  episodios en orden (101, 102…) y salían `101_026A` o `101_026` antes que `105_026` (en ERSO, `054` daba 101, 102 y
+  episodios en orden (101, 102…) y salían `101_026A` o `101_026` antes que `105_026` (en FARO, `054` daba 101, 102 y
   104_054A antes que 105_054), y elegir el primero asignaba la escena equivocada. Las opciones: dejarlo (el número
   completo `105_026` igual funciona) o que la búsqueda exacta use el mismo orden que la lista. Elegí lo segundo: sin
   episodio propio, `exact()` prueba primero los episodios de las escenas cercanas (`nearEpisodes`: el plan, las secciones
@@ -1402,7 +1402,7 @@ el tipo de bloque: borra y crea, y pierde lo que otro escribe en él).
   cualquier estado (la base, `comments_view`, más los de la cola del dispositivo): el adelanto propone como la que queda
   la que tiene comentarios, y si las dos tienen, el botón queda apagado con «Both pages have comments…». Se mira al abrir
   el adelanto, al empezar y otra vez justo antes de la papelera: uno que aparece en el medio frena ahí y A queda con la
-  copia y B viva («Someone commented on «B» while merging…»). ERSO: 0 comentarios en páginas de escena.
+  copia y B viva («Someone commented on «B» while merging…»). FARO: 0 comentarios en páginas de escena.
 - **D677 · Sin migración: el puntero es una pista** (2026-10-09; E16, auditoría del plan, punto 1). `settings.merged =
   { into, seq, at }` va por `patch_page_settings` (como cualquier ajuste) antes de mandar B a la papelera con `tree.trash`
   (sus políticas, triggers y versión mínima de siempre). Nadie en la base confía en él y la app lo valida al leerlo (C2):
@@ -1483,12 +1483,12 @@ el tipo de bloque: borra y crea, y pierde lo que otro escribe en él).
   unión (B entra a la papelera: «ya no son dos»). Ahora, ocupado, calla salvo «Se cortó la red: la unión sigue sola cuando
   vuelva». La prueba montada (O9) también afirma que *Pending* no ofrece *Finish* mientras la unión corre.
 - **D709 · La locación en el título del reporte de mañana, cuando todas las fichas de esa fecha dicen la misma** (2026-10-09;
-  E19, la opción B de D631). Medido en `mapa.json` de ERSO (la verdad independiente; solo lectura): de 73 días, 12 tienen
+  E19, la opción B de D631). Medido en `mapa.json` de FARO (la verdad independiente; solo lectura): de 73 días, 12 tienen
   páginas con esa *Fecha Rodaje* (son los días «Sin reporte», los que se planean con el desglose) y en **11 de esos 12** las
   fichas dicen un solo lugar, igual al del título; el 12.º (15/03/2026) dice dos. Elegí hacerlo: `plannedPlace` pide que
   **todas** las páginas con esa fecha tengan un campo de locación, que cada valor sea una locación del registro y que sean
   la misma; si no, sin lugar. Y solo cuando el título de hoy lleva un lugar (la forma del proyecto: `2026-04-06 | Día 81 |
-  Farmacia Fanfarria`): un proyecto cuyos días no llevan lugar no lo gana. La tarjeta lo muestra antes de crear. Si
+  Farmacia Mirasol`): un proyecto cuyos días no llevan lugar no lo gana. La tarjeta lo muestra antes de crear. Si
   preferís otra: dejarlo como D574 (nunca la locación).
 - **D710 · El menú ⋯ cabe en 320 px con «POR CARPETA»** (2026-10-09; E19, v0.250 (13)). El renglón más largo mide 341 px
   y a 320 se salía 43. Elegí: hasta 356 px de pantalla el rótulo baja a dos renglones (el estado no se parte), el menú de
@@ -1538,7 +1538,7 @@ el tipo de bloque: borra y crea, y pierde lo que otro escribe en él).
 
 ### D601 · Abrir una página en un dispositivo nuevo no vuelve a registrar las fotos que ya usa
 **Qué pasaba:** en un dispositivo nuevo, abrir una página durante la primera sincronización ponía en la cola un aviso
-«esta página usa esta foto» por cada foto del documento, antes de comparar la página con el servidor. En ERSO, el Día 59:
+«esta página usa esta foto» por cada foto del documento, antes de comparar la página con el servidor. En FARO, el Día 59:
 «Uploading 52 changes…», después «41 changes not uploaded», y 52 `link_page_file` que no cambiaban ninguna fila.
 **Las opciones:** A) que la pastilla no los cuente (se seguirían mandando: mentiría el conteo); B) no anotarlos al abrir y
 dejarlos a la comparación del motor (pierde la línea base: una foto borrada antes de la primera comparación nunca se
@@ -1631,7 +1631,7 @@ la papelera como todo.
 **Qué pasaba:** D574 no copia la locación de hoy al título de mañana; se pidió evaluar si sumarla es barato.
 **Las opciones:** A) dejarlo; B) ponerla solo cuando **todas** las escenas del plan de mañana tienen en su ficha la misma
 *Locación real* y el registro la reconoce (≈40 líneas y sus pruebas, sin tocar el lector).
-**Elegí A por ahora, sin hacerlo:** medido en `mapa.json` de ERSO, de 73 días solo 12 tienen fichas con esa fecha; en 11 las
+**Elegí A por ahora, sin hacerlo:** medido en `mapa.json` de FARO, de 73 días solo 12 tienen fichas con esa fecha; en 11 las
 fichas dan un solo lugar y coincide con el del título, y en 1 dan varios. Es correcto cuando hay dato pero sirve poco; queda
 en el roadmap.
 **Si preferís otra:** B, en `nextDayTitle` con un argumento más.
@@ -1829,7 +1829,7 @@ lo que este dispositivo escribió o movió cuando se puede reconocer como propio
 antes de recibir el movimiento de B, no ve el aviso aunque esas letras queden dentro del contenedor borrado.
 **Probado:** reconocer un `blockContainer` borrado cuyo id sigue vivo y usar los autores propios persistidos permite
 avisar al rearmar el motor con el mismo IndexedDB, sin avisar por un borrado común. Pero el costo del prototipo en la
-página más grande de ERSO por bytes fue 105,15 ms de media (20 revisiones tras dos de calentamiento, 2.072.235 bytes).
+página más grande de FARO por bytes fue 105,15 ms de media (20 revisiones tras dos de calentamiento, 2.072.235 bytes).
 **Elegí** no activar esa ampliación: supera el límite de 50 ms fijado en C3 por la propuesta auditada. Queda como
 residuo aceptado de esta entrega, con su punto del roadmap. El aviso durante la sesión y el guardado sin GC siguen.
 
@@ -1897,7 +1897,7 @@ existe con un link público (como el Mapa). Arriba y no al pie del árbol: en un
 
 ### D745 · Por episodio, uno abierto a la vez, recordado por proyecto en el dispositivo (2026-10-17)
 **Elegí:** un renglón por episodio con su cantidad; con un solo grupo (un largo, un episodio) las escenas van directo.
-De fábrica la sección abierta y los episodios cerrados (ERSO ocupa 6 renglones). **Un episodio abierto a la vez**:
+De fábrica la sección abierta y los episodios cerrados (FARO ocupa 6 renglones). **Un episodio abierto a la vez**:
 abrir otro cierra el anterior, así *Pages* no queda cientos de filas más abajo. Lo plegado se guarda por proyecto en el
 dispositivo (`localStorage`), como lo abierto del árbol; no sigue a la cuenta. Abrir una escena abre su episodio y lleva
 su fila a la vista (también al abrir el cajón del teléfono).
@@ -1940,7 +1940,7 @@ su registro, «isn’t in the pages you can see», nunca que no existe (D401).
 
 ### D752 · Muchas escenas: de a 60, sin virtualizar (2026-10-17)
 **Elegí:** cada lista de la barra dibuja 60 filas y «Show 60 more»; la escena abierta se dibuja siempre. Con los
-episodios cerrados de fábrica ERSO (226) dibuja 6 renglones; un episodio de 58 abre en 30–130 ms. Virtualizar complicaba
+episodios cerrados de fábrica FARO (226) dibuja 6 renglones; un episodio de 58 abre en 30–130 ms. Virtualizar complicaba
 el foco, el desplazamiento del árbol y el cajón del teléfono sin necesidad medida.
 
 ### D753 · Sin atajo, sin paso de tutorial, sin escribir nada (2026-10-17)
@@ -2188,10 +2188,10 @@ se conectan con las locaciones que nombran (título, campo *Locación*, títulos
 *Creative scout*, *Test report* nueva, la cabecera de la locación y *Overview › Scouting* por fecha. Los planes y los
 decorados siguen en las partes 3 y 4 del plan.
 
-### D779 · ERSO y VLLF reacomodados por etapas, sin reimportar (2026-10-25)
+### D779 · FARO y DEMO reacomodados por etapas, sin reimportar (2026-10-25)
 **Pedido de Lega:** hacer el reacomodo con los archivos que ya están en el Drive (no volver a importar ni subir nada).
 **Quedó:** con las operaciones de la app (`move`, `rename`, `setSetting`), en los dos proyectos: carpeta `2 | Scouting`
-(*Scouting reports*) con los scoutings por fecha (10 en ERSO, 29 en VLLF), `3 | Pruebas` (*Test reports*) en VLLF con
+(*Scouting reports*) con los scoutings por fecha (10 en FARO, 29 en DEMO), `3 | Pruebas` (*Test reports*) en DEMO con
 «Autos: comparación de técnicas» y «Puestas de cámara», y `2 | Rodaje` / `3 | Tablas y referencia` renombradas `5 |` y
 `6 |` para dejar lugar a las etapas. Prueba en seco antes (las locaciones de cada scouting fuera de su locación: ninguna
 perdida) y verificación después sobre la base real (cada uno es documento, tiene su locación y está en su cabecera). Los
@@ -2203,20 +2203,20 @@ carpetas nuevas están en la raíz, no adentro de la de locaciones); queda subir
 **Decidido** (`Plan_Estructura_Etapas.md`, decisión 4, con la auditoría de flujo contra Coda): el plan es un documento
 (`entity`/`holds` = `'plan'`); su día sale del puntero `entity.day`, de un campo *Día* con link o de la fecha y la
 jornada del título; si se contradicen o empatan no se pega a ninguno y va a *Pending* (en Coda hay unos 7 planes con
-fecha y jornada que no coinciden, como el D43 de ERSO). `AA.MM.DD` se lee solo así; `DD.MM` sin año, contra los días.
+fecha y jornada que no coinciden, como el D43 de FARO). `AA.MM.DD` se lee solo así; `DD.MM` sin año, contra los días.
 El reacomodo escribe el puntero con el día donde estaba cada plan, así nada cambia de día al moverlo.
 
 ### D781 · Las tablas de las páginas, con el borde del Overview (2026-10-25)
 **Pedido de Lega:** los bordes de las tablas se veían casi blancos en el tema oscuro. **Quedó:** un borde apagado
 alrededor con las esquinas redondeadas y líneas suaves entre celdas, como las tablas del Overview, en oscuro y en claro.
 
-### D782 · Los planes de ERSO y VLLF, en *Planeamiento* (2026-10-25)
+### D782 · Los planes de FARO y DEMO, en *Planeamiento* (2026-10-25)
 **Pedido de Lega:** los planes como en Coda, separados de los reportes. **Quedó:** con las operaciones de la app, carpeta
-`4 | Planeamiento` (*Day plans*) en los dos proyectos: VLLF con sus 12 semanas (67 planes) y ERSO con sus 2 bloques (35).
-Cada plan lleva el puntero `entity.day` al día donde estaba y un título como en Coda (`D03_26.03.25_Palomar Dagmar | Mie`
-en VLLF, `D03 25.11.03 | Ferro Escalada` en ERSO). Se comparó el plan de cada día antes y después (68 + 73 días): sin
+`4 | Planeamiento` (*Day plans*) en los dos proyectos: DEMO con sus 12 semanas (67 planes) y FARO con sus 2 bloques (35).
+Cada plan lleva el puntero `entity.day` al día donde estaba y un título como en Coda (`D03_26.03.25_Colomar Delfina | Mie`
+en DEMO, `D03 25.11.03 | Patio Aldana` en FARO). Se comparó el plan de cada día antes y después (68 + 73 días): sin
 diferencias. Para deshacer: el puntero es el día de origen y el título viejo es «Plan | » más lo que sigue a la fecha (en
-ERSO, «Plan | Día NN · …»). Los dos planes «D44 | COFA» de ERSO son los que la importación pegó al Día 44; en Coda uno era
+FARO, «Plan | Día NN · …»). Los dos planes «D44 | TUMA» de FARO son los que la importación pegó al Día 44; en Coda uno era
 el D43 (falta revisarlo con Lega).
 
 
@@ -2238,7 +2238,7 @@ comentarios o están compartidas aparte. Los nombres repetidos llevan «· 2», 
 
 ### D786 · Traer los planos de todo el proyecto desde *Pending* (2026-10-26)
 **Decidido** (sin preguntar, como pide Lega): *Overview › Pending* ofrece hacerlo con todas las escenas a la vez, solo al
-dueño o a un admin, con *Stop*. Así ERSO y VLLF se pasan con un clic, sin reimportar.
+dueño o a un admin, con *Stop*. Así FARO y DEMO se pasan con un clic, sin reimportar.
 
 ### D787 · El turquesa, solo para «estás acá»: links con raya y botones sin relleno (2026-10-26)
 **Pedido de Lega:** el turquesa le gusta en la ruta (el «BLOQUE 1» arriba del título) pero no en los links subrayados
@@ -2251,7 +2251,7 @@ anillo de foco pasa a `--accent-text` (el de relleno daba 2,8:1 en claro). Los r
 
 ### D788 · La tarjeta *Tomorrow* ofrece solo lo que falta (2026-10-26)
 **Pedido de Lega:** el botón *Prepare tomorrow's report* aparecía aunque el reporte de mañana ya estuviera preparado, y
-en ERSO el Día 05 · Frente Ruso apuntaba como «mañana» al Día 05 · Los Laureles (el siguiente de la lista, misma fecha).
+en FARO el Día 05 · Frente Este apuntaba como «mañana» al Día 05 · Los Ceibos (el siguiente de la lista, misma fecha).
 **Eligió los estados del mockup:** «mañana» es el primer día con fecha mayor (a igual fecha, el que comparte locación);
 los otros reportes de la misma fecha salen como *Same day*. Completo: un renglón «prepared · N of N scenes» con *Open*,
 sin botón; parcial: ✓ en las escenas con sección y «Add the N missing scenes»; vacío: el botón de siempre; día pasado (la
@@ -2283,16 +2283,16 @@ Detalle en `Doc_Sincronizacion.md`, "Estado visible".
 ### D792 · En la barra, la jornada antes que la fecha; los planes con «|» (2026-10-27)
 **Pedido de Lega:** en Planeamiento la barra mostraba `24/03 D02`; tiene que ser `D02 24/03`. Cambia el orden de D789
 (el resto queda igual: fecha violeta, lugar azul si es una locación, lo demás apagado). Además, un día de la semana
-(`Lun`, `Mier`, `Sab`) o una unidad (`U2`) nunca es el lugar: va a la nota. Los títulos de los planes de VLLF pasan de
-`D02_26.03.24_Autos Juan de Garay | Mar` a `D02 | 26.03.24 | Autos Juan de Garay | Mar` (con unidad,
-`D20 | U2 | 26.04.16 | Aeroparque | Jue`): con `_` la barra no los leía como fecha. Renombrados los 65 desde la app.
+(`Lun`, `Mier`, `Sab`) o una unidad (`U2`) nunca es el lugar: va a la nota. Los títulos de los planes de DEMO pasan de
+`D02_26.03.24_Autos Pedro de Luna | Mar` a `D02 | 26.03.24 | Autos Pedro de Luna | Mar` (con unidad,
+`D20 | U2 | 26.04.16 | Aeropuerto | Jue`): con `_` la barra no los leía como fecha. Renombrados los 65 desde la app.
 
 ### D793 · La importación de Coda no repite el título (2026-10-27)
 **Pedido de Lega:** las páginas importadas empezaban con su título otra vez. Era el subtítulo de Coda, que entraba en
 cursiva como primer renglón y casi siempre repetía el título (a veces con la fecha en otra forma, o solo el lugar).
 Ahora no se pone si no agrega nada (`subtitleRepeats`: todas sus palabras están en el título, con las fechas y las
-jornadas en cualquier forma). Sacados de ERSO y VLLF los 93 que ya estaban. Quedan 180 que suman algo (`Reporte`, el
-día de la semana, otra fecha u otra jornada, como `D43 26.01.27 | COFA | Lunes` bajo `D44 26.01.27 | COFA`): Lega
+jornadas en cualquier forma). Sacados de FARO y DEMO los 93 que ya estaban. Quedan 180 que suman algo (`Reporte`, el
+día de la semana, otra fecha u otra jornada, como `D43 26.01.27 | TUMA | Lunes` bajo `D44 26.01.27 | TUMA`): Lega
 decidió dejarlos como están (2026-10-27).
 
 ### D794 · En la barra, el foco del teclado se ve como el clic, y sin tooltip del nombre (2026-10-27)
@@ -2316,7 +2316,7 @@ y entre una y otra va un salto de Shift+Enter (el mismo párrafo), no un párraf
 por una: una captura del guion no tiene color (saturación media menor a 1 sobre 255) y más del 60 % de sus píxeles son
 casi blancos; acertó en las 36 imágenes que Lega ya había acomodado a mano. Con dos fotos seguidas, *Arrange in rows*
 las estira a media página: se dejan en un tercio, como las acomodó Lega. Hechos a mano por Lega dos scoutings de
-VLLF; aplicado a otros dos para que Lega lo apruebe antes de seguir con el resto.
+DEMO; aplicado a otros dos para que Lega lo apruebe antes de seguir con el resto.
 
 ### D796 · Un link de Drive escrito pasa a tarjeta, la tarjeta elige su ancho y los links van del color del texto (2026-10-27)
 **Pedido de Lega:** en Coda muchas veces el link a un video de Drive estaba dos veces, escrito y como embebido; en la
@@ -2334,7 +2334,7 @@ grandes. La grilla es de Google (otro origen) y no se le puede cambiar el tamañ
 achica entera al 60 %, solo en las carpetas. **Corregido en v0.287:** Lega quiere que en el mismo espacio entren cinco
 archivos por fila, no dos más chicos; Google pone las columnas según el ancho del iframe al cargar, así que la grilla se
 arma siempre con 1100 px (`FOLDER_GRID_WIDTH`) y se achica al ancho de la tarjeta (`folderGridFit`).
-Además, en Iglesia Santa Cruz los links `drive.google.com/open?id=…` de «Fotos de locación» y «Escaneo de locación»
+Además, en Iglesia Santa Rita los links `drive.google.com/open?id=…` de «Fotos de locación» y «Escaneo de locación»
 eran carpetas (lo dice la redirección de Drive, sin sesión) y la tarjeta los tomaba como archivo («No hay una vista
 previa disponible»): se cambiaron por `drive.google.com/drive/folders/<id>`. Que la app lo reconozca sola queda
 pendiente (tendría que preguntarlo el portero).
@@ -2345,8 +2345,8 @@ pendiente (tendría que preguntarlo el portero).
 están. Antes de cualquier encabezado van **dos renglones vacíos**, así cada sección queda separada de la anterior (salvo
 el primer bloque de la página). Un **«Plano NN:»** lleva un renglón vacío arriba y su texto **debajo**, con Shift+Enter,
 nunca seguido en el mismo renglón. Y una **imagen nunca comparte renglón con texto**: en Coda no se notaba, en la app
-sí; va con Shift+Enter antes o después. Es formato de datos, no de la app: se aplicó en los 29 scoutings de VLLF y queda
-anotado en `Doc_Importar_Coda.md` para Planeamiento de VLLF y para ERSO.
+sí; va con Shift+Enter antes o después. Es formato de datos, no de la app: se aplicó en los 29 scoutings de DEMO y queda
+anotado en `Doc_Importar_Coda.md` para Planeamiento de DEMO y para FARO.
 
 ### D799 · «Arrange in rows» con fotos de renglones contiguos, y páginas de guion altas en una fila (2026-10-27)
 **Pedido de Lega:** poder elegir dos o más fotos que están en renglones contiguos (una debajo de la otra, con Shift+Enter
@@ -2354,14 +2354,14 @@ o con Enter) y que «Arrange in rows» se prenda y las ponga en una sola fila; a
 en el mismo renglón. Entre las elegidas solo puede haber saltos de renglón, espacios o renglones vacíos; con texto, otra
 foto o un título en el medio no se juntan. **En los datos:** las capturas del guion chicas van una por renglón (nunca
 dos lado a lado), y las páginas de guion enteras (altas) que van seguidas se ponen en una fila; una captura chica
-antes o después queda en su renglón. Se aplica a los scoutings de VLLF y queda anotado para Planeamiento y ERSO.
+antes o después queda en su renglón. Se aplica a los scoutings de DEMO y queda anotado para Planeamiento y FARO.
 
 ### D800 · Hasta seis fotos por fila al acomodar, y las páginas de guion cortas también en fila (2026-10-27)
-**Pedido de Lega:** seis páginas de guion seguidas (Embotellamiento Sarandí, escena 120) tienen que poder ir en una
+**Pedido de Lega:** seis páginas de guion seguidas (Embotellamiento Abedul, escena 120) tienen que poder ir en una
 sola fila, y *Arrange in rows* las partía en dos de tres: tenía un tope de 4 por fila. Sube a 6 **solo cuando toda la
 fila son verticales**; con fotos comunes o mezcladas sigue en 4 (si no, la cuenta armaba pocas filas muy bajas). En un
 teléfono, seis páginas en una fila se ven chiquitas (unos 51 × 71 px cada una). Además, en los datos, una página de guion cortada
-(más ancha que alta, como la segunda de la escena 37 de Pizzería Santa María, ancho/alto 1,42) cuenta como página y va
+(más ancha que alta, como la segunda de la escena 37 de Pizzería Santa Ana, ancho/alto 1,42) cuenta como página y va
 en la fila con la anterior: el corte para separar capturas chicas pasa de 1,2 a 1,5 (las tablas del desglose de varias
 escenas están en 1,7 o más).
 
@@ -2482,10 +2482,10 @@ solo en el Panorama, con lo automático arriba y lo propio editable abajo; *Page
 reporte de cada día van uno al lado del otro en Rodaje; `BD Main` se reemplaza por una tabla de planos generada
 (*Overview › Shots*). Plan, partes y preguntas abiertas: `Plan_Fichas_Cuaderno.md`. Con «Sí, arrancá» (2026-10-27)
 Lega aprobó el plan y sacar *Overview › Scouting* de la barra (pregunta 2). La parte 1 (la barra) salió en v0.302; los
-títulos de las escenas de VLLF (pregunta 1) siguen abiertos. La parte 2 (el plan al lado del reporte) salió en v0.303:
+títulos de las escenas de DEMO (pregunta 1) siguen abiertos. La parte 2 (el plan al lado del reporte) salió en v0.303:
 en la carpeta de días un plan se reconoce por su marca o por una parte « | Plan» del título, lo contrario de la decisión
 3 de `Plan_Estructura_Etapas.md` para los planes que viven en Rodaje. La parte 3 (*Overview › Shots*, la tabla de
-planos que reemplaza a `BD Main`) salió en v0.304. En la mudanza de VLLF y ERSO (parte 4), cada plan toma el nombre de su
+planos que reemplaza a `BD Main`) salió en v0.304. En la mudanza de DEMO y FARO (parte 4), cada plan toma el nombre de su
 día con « | Plan», y lo que su título viejo decía y el del día no (el lugar planeado, «SIN VFX») queda como « · nota»:
 no se pierde nada del nombre.
 
@@ -2504,7 +2504,7 @@ B) nunca ponerla (como antes: hay que escribirla a mano en el título). Se cambi
 (`src/templates/dayReportCreate.ts`).
 
 ### D815 · El Panorama de solo lectura: todas las páginas en Páginas (2026-10-28)
-**Qué pasó:** Lega miró VLLF después de D813 y no entendió la barra: `1 | Preproducción` quedaba vacía (sus carpetas
+**Qué pasó:** Lega miró DEMO después de D813 y no entendió la barra: `1 | Preproducción` quedaba vacía (sus carpetas
 de desglose, locaciones y decorados se escondían de *Pages* y vivían en el *Overview*), no sabía dónde estaba lo que
 anota en preproducción, y en cada semana de Rodaje el plan y el reporte del mismo día se veían iguales (la etiqueta
 PLAN iba al final y se cortaba). Su idea, que es la buena: **se escribe en las páginas, y el Panorama se arma solo a
@@ -2514,7 +2514,7 @@ propias ni se edita. Una escena abre su vista del mapa; una locación o un decor
 página, siempre abierta, con links), y su nombre abre la página en *Pages*; un día de *Shoot days* abre su página, que se
 ve en su semana. Sin «+» ni ⋯ en el *Overview*: se crea en *Pages* o con `/e` y `/l`. En la semana de Rodaje cada fila
 empieza con PLAN o REPORT, y un plan con nota muestra la nota. Se queda lo demás de D813: el plan al lado de su
-reporte (parte 2), *Overview › Shots* en lugar de `BD Main` (parte 3), la mudanza de VLLF y ERSO (parte 4) y sin
+reporte (parte 2), *Overview › Shots* en lugar de `BD Main` (parte 3), la mudanza de DEMO y FARO (parte 4) y sin
 *Overview › Scouting* en la barra. En la base no cambió nada: la parte 1 nunca movió páginas.
 
 ### D816 · PLN y REP, chicos y alineados con la semana (2026-10-28)
@@ -2539,7 +2539,7 @@ es una página adentro de su locación**: se crea con *New set* en la cabecera d
 del decorado que nombra la escena, y se filma en la locación de arriba. Una locación dice qué escenas van ahí en su
 campo *Escenas*; la escena dice su locación en su campo, y una locación escrita que todavía no existe se crea con *Create
 page* desde la escena. Mover una página no le cambia el tipo (antes, un decorado arrastrado adentro de una locación
-pasaba a leerse como un scouting). En VLLF y ERSO cada decorado se marca como decorado y, si tiene una sola locación
+pasaba a leerse como un scouting). En DEMO y FARO cada decorado se marca como decorado y, si tiene una sola locación
 conocida, pasa adentro de ella; los demás quedan en `1.3 | Decorados`. Una revisión independiente mostró que un
 decorado sin página no existe para la app: por eso siempre tiene página. El *Overview* empieza por Escenas; sus listas
 desplegables (D806, D807) quedan como están: sacarlas lo decide Lega.
@@ -2633,21 +2633,21 @@ Reemplaza la raya turquesa de D787. Lo que la app reconoce (escena, locación, d
 su color. Al imprimir y en el PDF, también con puntitos.
 
 ### D830 · El nombre de una escena es el de los planes de rodaje (2026-10-30)
-**Pregunta:** cómo se titulan las escenas de VLLF (pregunta 1 de `Plan_Fichas_Cuaderno.md`): hasta acá eran el comienzo
+**Pregunta:** cómo se titulan las escenas de DEMO (pregunta 1 de `Plan_Fichas_Cuaderno.md`): hasta acá eran el comienzo
 de la descripción del primer plano, del Coda.
-**Eligió Lega:** el nombre corto que él les pone en los planes de rodaje, de lo que pasa en la escena («004 | Camina por
-la calle a su casa», «037 | Rubio va al baño»), no el decorado (que se repite: siete serían «Esma | Salon Dorado»). Para
+**Eligió Lega:** el nombre corto que él les pone en los planes de rodaje, de lo que pasa en la escena («004 | Cruza la
+plaza con el perro», «037 | Nico busca las llaves»), no el decorado (que se repite: siete serían «Acma | Salon Azul»). Para
 las escenas sin nombre en ningún plan, uno en el mismo estilo armado de su descripción, que revisó y aprobó. Aplicado en
-VLLF: 130 renombres (solo el título; el contenido no se toca), 12 escenas sin descripción quedan como estaban. En la
-misma charla aprobó que la columna *Breakdown* de *Preproducción › Decorados* (los planos, `VLLF_180_010_Aeroparque`)
-pase a llamarse **Planos**, con cada link acortado a su código, y que ERSO se revise para lo mismo (su columna *BD Main*);
+DEMO: 130 renombres (solo el título; el contenido no se toca), 12 escenas sin descripción quedan como estaban. En la
+misma charla aprobó que la columna *Breakdown* de *Preproducción › Decorados* (los planos, `DEMO_180_010_Aeropuerto`)
+pase a llamarse **Planos**, con cada link acortado a su código, y que FARO se revise para lo mismo (su columna *BD Main*);
 queda por hacer desde la app.
 
-### D831 · Los reportes de otro supervisor que faltaban en ERSO (2026-11-05)
-**Pregunta:** Lega no encontraba reportes de la escena 104_011 de ERSO y sospechaba nombres de escena mal escritos en los
+### D831 · Los reportes de otro supervisor que faltaban en FARO (2026-11-05)
+**Pregunta:** Lega no encontraba reportes de la escena 104_011 de FARO y sospechaba nombres de escena mal escritos en los
 reportes que hizo otro supervisor en un segundo doc de Coda.
 **Qué pasaba:** los nombres estaban bien (forma corta: «4-11» = 104_011, coincide con la *Fecha Rodaje* del desglose). Lo
-que faltaba era el contenido: en el Coda principal, los días 62 a 67 (La Candelaria) eran la plantilla vacía, y así
+que faltaba era el contenido: en el Coda principal, los días 62 a 67 (La Magdalena) eran la plantilla vacía, y así
 entraron («… (en blanco)»). **Decidido:** se escribió en esos seis días el contenido del otro doc (114 fotos), sin tocar
 su primer renglón ni su ficha; los números de escena pasan al formato del proyecto («Escena 104_011», «104_011 plano 1»)
 con su marca «→ Escena …»; las que no están en el desglose (104_015A, 104_043, 104_048) entran como escenas «Solo en
@@ -2656,15 +2656,15 @@ reportes», y 105_006A va a la sección de 105_006 (la regla de la letra de la i
 contenido anterior y del exportado, fuera del repo.
 
 ### D832 · La limpieza completa de un reporte de rodaje importado de Coda (2026-11-05)
-**Pedido de Lega:** en los reportes de ERSO quedaron muchas secciones de la plantilla sin llenar (planos y escenas sin
+**Pedido de Lega:** en los reportes de FARO quedaron muchas secciones de la plantilla sin llenar (planos y escenas sin
 nombre ni contenido, subtítulos vacíos) y los títulos con tamaños desparejos. Pidió probar en uno o dos días antes de
-hacer todos y, al verlos, que estuvieran también las fotos acomodadas como en los scoutings de VLLF, que los títulos de
+hacer todos y, al verlos, que estuvieran también las fotos acomodadas como en los scoutings de DEMO, que los títulos de
 escena y de plano no lleven los colores de Coda (la escena ya tiene su color automático), y que el procedimiento quede
 escrito entero para hacerlo de una la próxima vez, sin que tenga que recordar ninguna regla. **Quedó:** la limpieza de
 `Doc_Importar_Coda.md` («Reportes de rodaje: la limpieza completa»): secciones de plantilla vacías afuera (también
 «Cámara testigo» tal como viene en la plantilla), títulos en 1, 2 y 3 sin saltar niveles, sin colores de Coda en los
 títulos de nivel 1 (menos «Info general») y 2, fotos a un tercio en filas de a tres, capturas del guion y tiras del
-desglose a la mitad, y dos renglones vacíos antes de cada título. Aplicada primero en ERSO, días 36 y 81, y con el
+desglose a la mitad, y dos renglones vacíos antes de cada título. Aplicada primero en FARO, días 36 y 81, y con el
 visto bueno de Lega en todos (D833).
 
 ### D833 · «Info general» siempre violeta, y sus renglones sin llenar se quedan (2026-11-05)
@@ -2673,33 +2673,33 @@ visto bueno de Lega en todos (D833).
 «Script report:» estaban vacíos en muchos reportes. **Decidido por Lega:** «Info general» va **siempre** con fondo
 violeta, como regla (si le falta, se le pone); y esos renglones vacíos **se quedan**: tendrían que estar llenos, y así
 queda a la vista que alguien se olvidó de hacerlo. Anotado en `Doc_Importar_Coda.md` («Reportes de rodaje: la limpieza
-completa», paso 3). Con este sí, la limpieza de D832 se aplicó a los 73 reportes de ERSO.
+completa», paso 3). Con este sí, la limpieza de D832 se aplicó a los 73 reportes de FARO.
 
 ### D834 · Subtítulos escritos como texto pasan a título, y ningún subtítulo lleva color (2026-11-05)
-**Pregunta:** en los reportes de otro supervisor (sobre todo los días de Roy) algunos subtítulos de la plantilla estaban
+**Pregunta:** en los reportes de otro supervisor (sobre todo sus días) algunos subtítulos de la plantilla estaban
 escritos como texto en negrita («Sup notes previa:», «Fotos extras en set», «Clean Plate», «Altura, pan, tilt en cada
 toma»), y los subtítulos de nivel 3 de su plantilla tenían el resaltado amarillo de Coda. **Decidido por Lega:** esos
 párrafos (solo el subtítulo, sin nada después de los dos puntos, salvo «Locación Guion: <decorado>», que en los
 reportes va siempre en el título) **pasan a título**, con el nivel que les toca (2 bajo la escena o en «Info general», 3
 dentro de un plano), y
 **ningún título, de ningún nivel, lleva color de Coda**, salvo «Info general» (D833). Anotado en `Doc_Importar_Coda.md`
-(«Reportes de rodaje: la limpieza completa», pasos 2 y 3); aplicado en ERSO (16 párrafos en 9 reportes, 37 subtítulos
+(«Reportes de rodaje: la limpieza completa», pasos 2 y 3); aplicado en FARO (16 párrafos en 9 reportes, 37 subtítulos
 amarillos).
 
-### D835 · Lo que faltaba de los docs de los supervisores de ERSO (2026-11-05)
+### D835 · Lo que faltaba de los docs de los supervisores de FARO (2026-11-05)
 **Pedido de Lega:** traer lo que solo estaba en los docs de Coda de los supervisores. **Quedó:** el Día 58 (era la
 plantilla vacía) con el reporte entero del otro supervisor, conservando su ficha; su escena «h3-02B» pasa a 103_002B y,
 como no está en el desglose, su marca va a la página de 103_002 «(sección 103_002B)», la regla de la letra de D831. El
-Día 57 suma la versión del otro supervisor sin reemplazar la que había: el uso de la cámara testigo, la nota de la herida,
-las fotos extras y el plano 1 de 104_066 (el degüello) antes del plano 5; las dos descripciones de la escena y las dos
+Día 57 suma la versión del otro supervisor sin reemplazar la que había: el uso de la cámara testigo, una nota de la escena,
+las fotos extras y el plano 1 de 104_066 antes del plano 5; las dos descripciones de la escena y las dos
 notas previas quedan juntas, y a la segunda descripción se le saca la «x » de la plantilla. Donde chocaban, Lega eligió
-lo del otro supervisor: «Cámara testigo» pierde el «No se usó» que había, y la nota pasa a «Asesinato de Hitler. Se
-plantean dos situaciones:» (la cama acuchillada y el degüello son dos versiones). El Día 59 suma las 4 fotos
-finales de los plates de la ambulancia, y el scouting de La Candelaria la sección «Concepts arte». Después, la limpieza
+lo del otro supervisor: «Cámara testigo» pierde el «No se usó» que había, y la nota pasa a decir que se
+plantean dos situaciones (son dos versiones de la misma escena). El Día 59 suma las 4 fotos
+finales de los plates de la furgoneta, y el scouting de La Magdalena la sección «Concepts arte». Después, la limpieza
 de D832 a D834 a los tres días y las reglas de fotos al scouting.
 
 ### D836 · Los planes del día de rodaje se limpian con el mismo criterio que los reportes (2026-11-05)
-**Pregunta:** Lega propuso dejar los planes del día («| Plan», 35 en ERSO) con las mismas reglas que los reportes. Su
+**Pregunta:** Lega propuso dejar los planes del día («| Plan», 35 en FARO) con las mismas reglas que los reportes. Su
 plantilla es otra (secciones del día, un título por plano con su imagen y su ficha, subtítulos de nivel 4) y las reglas
 de los reportes aplicadas tal cual se equivocaban (por ejemplo, tomaban «Cámara testigo» de «Necesidades rodaje», que es
 un ítem, por un subtítulo). **Decidido por Lega, con capturas del Día 28:** nivel 1 para las secciones del día (Notas /
@@ -2707,33 +2707,33 @@ pendientes, Notas, Pendientes, Tareas rodaje, Tareas post rodaje, Necesidades ro
 de adentro de un plano (Descripción, VFX Task, Sup Notes TXT, Consultas, Locacion Real); el decorado que agrupa planos
 (siempre arriba, en la ficha del día) deja de ser título y pasa a un renglón en negrita; todas las imágenes a un tercio, también la del plano; las secciones del día vacías se borran; y lo
 demás como en los reportes (ningún título con color, dos renglones vacíos antes de cada título). Anotado en
-`Doc_Importar_Coda.md` («Planes del día de rodaje»); aplicado y verificado en los 35 planes de ERSO.
+`Doc_Importar_Coda.md` («Planes del día de rodaje»); aplicado y verificado en los 35 planes de FARO.
 
 ### D837 · El link desde PipeSync va a la escena, y el proyecto se nombra por su código (2026-11-05)
 **Pregunta:** cómo saltar desde PipeSync (la tarjeta de un plano, la tabla de producción) a Shot Docs. **Decidido con
 Lega, sobre el plan del 2026-11-05:** el link va al **panorama de la escena**, no al plano: los nombres de los planos no
-coinciden entre las dos apps (`ERSO_1066_0160_WAN` en Flow, `ERSO_101_066_010` en el desglose) y el número de escena sí
+coinciden entre las dos apps (`FARO_1066_0160_VAL` en Flow, `FARO_101_066_010` en el desglose) y el número de escena sí
 se puede sacar del de Flow. La dirección es la de la vista de escena del Panorama con el proyecto y el workspace
-(`/map/scenes?project=ERSO&scene=1066`); el proyecto se nombra por su id, su nombre o la primera palabra del nombre,
+(`/map/scenes?project=FARO&scene=1066`); el proyecto se nombra por su id, su nombre o la primera palabra del nombre,
 porque PipeSync solo sabe el código, y solo se elige si hay uno (no se adivina; si hay más, la vista los nombra). Se
-cuenta sobre los proyectos que ve la persona: quien ve «ERSO prueba» y no «ERSO | Serie» cae en el primero; por eso el
+cuenta sobre los proyectos que ve la persona: quien ve «FARO prueba» y no «FARO | Serie» cae en el primero; por eso el
 aviso de una escena que no está nombra el proyecto. La resolución vive en Shot Docs: PipeSync
 no guarda ids de Shot Docs. Primera parte hecha en v0.317 (`Doc_Link_Escena.md`); el resto, en `Doc_Roadmap.md`.
 
-### D838 · Los reportes y los planes del día de VLLF, con el mismo criterio que ERSO (2026-11-05)
-**Pedido de Lega:** dejar prolijos los reportes de rodaje y los planes del día de VLLF, igual que los de ERSO. Los
-reportes tienen la misma plantilla que los de ERSO y llevan la limpieza de D832 a D834 (más dos títulos que Coda dejaba
-en otro nivel). Los planes no: tienen la plantilla de los scoutings de VLLF, y las reglas de D836 los arruinaban (todos
+### D838 · Los reportes y los planes del día de DEMO, con el mismo criterio que FARO (2026-11-05)
+**Pedido de Lega:** dejar prolijos los reportes de rodaje y los planes del día de DEMO, igual que los de FARO. Los
+reportes tienen la misma plantilla que los de FARO y llevan la limpieza de D832 a D834 (más dos títulos que Coda dejaba
+en otro nivel). Los planes no: tienen la plantilla de los scoutings de DEMO, y las reglas de D836 los arruinaban (todos
 sus títulos salían como decorados). **Decidido por Lega, con capturas de los planes de los días 09 y 02 y de los
-reportes de los días 09 y 54 U2:** en los planes de VLLF, nivel 1 para las secciones del día y cada escena, adentro los
+reportes de los días 09 y 54 U2:** en los planes de DEMO, nivel 1 para las secciones del día y cada escena, adentro los
 niveles comprimidos a 2 y 3 sin cambiar su orden, afuera las secciones del día vacías (salvo que su título diga algo
 que no está en otro lado de la página: escenas sin sección propia, «Estudio») y el «Indicaciones:» + «-» sin
 llenar, y las fotos como en los reportes: la tira del desglose y la captura del guion de cada escena a la mitad (en
-ERSO todo iba a un tercio). Anotado en `Doc_Importar_Coda.md` («Planes del día de VLLF»); aplicado y verificado en los
-68 reportes y los 71 planes de VLLF.
+FARO todo iba a un tercio). Anotado en `Doc_Importar_Coda.md` («Planes del día de DEMO»); aplicado y verificado en los
+68 reportes y los 71 planes de DEMO.
 
 ### D839 · Un plan del día muestra lo que se planeó; los planos y decorados repetidos se corrigen así (2026-11-05)
-**Pregunta:** los planes de ERSO tenían decorados repetidos entre días y planos repetidos dentro de una misma página.
+**Pregunta:** los planes de FARO tenían decorados repetidos entre días y planos repetidos dentro de una misma página.
 Se cruzaron con los DIT de cada día, las planillas de script, los planes de rodaje y los mails. La causa casi siempre:
 en Coda el renglón del decorado era texto copiado de la plantilla y nadie lo actualizaba al mover un día, y la tabla de
 planos tiene una fila por acción con el mismo código. **Decidido por Lega:** (1) **un plan del día muestra lo que se
@@ -2742,17 +2742,17 @@ día (lo filmado ya está en el reporte). Un decorado mal copiado, que nunca fue
 **Dos acciones con el mismo código van en una sola ficha:** las fotos de las dos en una fila, las filas de la tabla
 que faltaban, «Descripción» con «Acción 1» y «Acción 2» (la fila «Descripción» de la tabla sale, y «Acción 2» enlaza a
 esa acción en su escena), y lo demás de la segunda como «Acción 2: …»; un duplicado exacto se borra. Si las dos filas son escenas distintas (2-17A y 2-17B), la segunda toma su código. (3) **La ficha que
-falta en un plan se suma** desde la página de su escena, con las filas de los planes. Aplicado en ERSO: decorados de
+falta en un plan se suma** desde la página de su escena, con las filas de los planes. Aplicado en FARO: decorados de
 los días 33, 35 y 52; fichas nuevas en los días 33 y 35; fichas unidas en los días 17 y 36; duplicado fuera en el 37;
-notas en los días 18, 20, 21 y 31; el Día 46 era el 47 (30/01); el plan «COFA (2)» era del Día 43; el plan vacío «sin
+notas en los días 18, 20, 21 y 31; el Día 46 era el 47 (30/01); el plan «TUMA (2)» era del Día 43; el plan vacío «sin
 lugar (2)» del Día 37 a la papelera.
 
-### D840 · Códigos de ERSO en la forma de la post (2026-11-05)
-**Pregunta:** ERSO numeraba las escenas `101_013` y los planos `ERSO_101_066_010`, y la post y PipeSync los escriben
+### D840 · Códigos de FARO en la forma de la post (2026-11-05)
+**Pregunta:** FARO numeraba las escenas `101_013` y los planos `FARO_101_066_010`, y la post y PipeSync los escriben
 distinto. **Decidido por Lega:** escena `1013` en vez de `101_013` (la última cifra del episodio y las 3 de la escena) y
-plano `ERSO_1066_010` en vez de `ERSO_101_066_010`, igual que en la post y en PipeSync. El código interno sigue
+plano `FARO_1066_010` en vez de `FARO_101_066_010`, igual que en la post y en PipeSync. El código interno sigue
 `101_013` (la marca de la página, el registro y el orden), y la app entiende y muestra la forma de la post. El link de
-escena abre con las dos formas. Un inserto es parte de su escena (`1033A-INS` → `101_033A`). VLLF (un largo) no cambia.
+escena abre con las dos formas. Un inserto es parte de su escena (`1033A-INS` → `101_033A`). DEMO (un largo) no cambia.
 Implementado en v0.319 (`Doc_Relaciones.md`, sección 2).
 
 ### D841 · El color de cada proyecto, el punto en los tabs y Ctrl/⌘+clic en la lista de proyectos (2026-11-05)
@@ -2785,12 +2785,12 @@ unos 15 px no cambia nada. (5) «1/4» sobre la vertical sola de una fila llena 
 entra, baja a la fila de abajo, igual que el tirador. Detalle: `Doc_Fotos_En_Linea.md`, «Filas con la misma altura».
 
 ### D846 · Las demás páginas, con las mismas reglas de títulos, imágenes y colores (2026-11-05)
-**Pedido de Lega:** que en VLLF y ERSO todo lo que no es reporte ni plan quede prolijo con las reglas de títulos,
+**Pedido de Lega:** que en DEMO y FARO todo lo que no es reporte ni plan quede prolijo con las reglas de títulos,
 imágenes y colores. **Decidido** (Lega dormía; anotado para que lo vea): escenas y lugares con las fotos a un tercio y
-aire; toda página empieza en título 1 sin saltar niveles; en los scoutings de VLLF, acomodados a mano por Lega, las
+aire; toda página empieza en título 1 sin saltar niveles; en los scoutings de DEMO, acomodados a mano por Lega, las
 fotos no se tocan y salen los colores de los títulos (el texto ya dice «Sin VFX»); una captura con texto chico o un
 plano de planta a la mitad, un storyboard o una foto histórica a un tercio; los colores adentro de las tablas y los
-links de Drive no se tocan; una plantilla de modelo y una tabla de Coda aplanada en títulos («Previs Ambulancia») quedan
+links de Drive no se tocan; una plantilla de modelo y una tabla de Coda aplanada en títulos («Previs Furgoneta») quedan
 como están. Detalle en `Doc_Importar_Coda.md`, «Las demás páginas».
 
 ### D843 · *Share scenes*: compartir escenas de un proyecto con un vendor, entrega B-1 (2026-11-06)
@@ -2852,7 +2852,7 @@ es de dueño y admins, D843 (3)). Un dueño o admin sin permiso sobre el proyect
 mostrarle el pedido sería contarle que existe; tampoco podría darlo. Quien creó el proyecto siendo miembro común tampoco
 (puede compartirlo con *Share*, no darlo como escena): un proyecto que solo comparte un miembro no le llega a nadie. (4)
 El nombre del link se resuelve **al leer** los pendientes, **solo entre los proyectos que puede compartir quien mira y
-antes de comparar el nombre entero** (si no, que «erso» no le llegue a un admin le diría que existe otro «Érso» que no ve),
+antes de comparar el nombre entero** (si no, que «faro» no le llegue a un admin le diría que existe otro «Fáro» que no ve),
 con la regla del link (el nombre entero gana a la primera palabra); si nombra dos, una fila por proyecto y decidir una
 cierra las dos. Si salió por la primera palabra, quien decide elige la escena a mano y confirma «the link asked for X,
 you're giving Y»; con el id o el nombre entero y la escena encontrada, la lista queda fija. Quien ve una parte del
@@ -2882,16 +2882,16 @@ las bases limpias** (la restauración las tiraba igual). (5) Sin paso en los rec
 se vea. Detalle: `Doc_Sincronizacion.md`, «El ciclo en reposo y las listas cada minuto», y `Doc_Privacidad_Borrado.md`,
 «Entrega 2».
 
-### D849 · El nombre de una escena dice dónde pasa; ERSO, con los reportes (2026-11-08)
-**Pedido de Lega:** que las escenas de ERSO queden nombradas como las de VLLF (D830): hasta acá eran el comienzo de la
-descripción del desglose («1034 | Un taxi viaja por París. El Ruso y el…»). **Qué pasaba:** ERSO no tiene nombres en
+### D849 · El nombre de una escena dice dónde pasa; FARO, con los reportes (2026-11-08)
+**Pedido de Lega:** que las escenas de FARO queden nombradas como las de DEMO (D830): hasta acá eran el comienzo de la
+descripción del desglose («1034 | Un micro cruza la ruta. El Chofer y el…»). **Qué pasaba:** FARO no tiene nombres en
 los planes de rodaje; lo más parecido es la «Descripción de la escena» corta de cada sección de los reportes, en 117
 escenas. **Decidido:** (1) El nombre sale de esa descripción corta (acortada) y, donde no hay, de un borrador en el
 mismo estilo a partir de la descripción; tres escenas sin descripción en ningún lado quedan con su decorado. (2) Al ver
 la primera vuelta, Lega agregó una regla para todos los proyectos: **el nombre dice dónde pasa la escena cuando la acción
-no lo deja claro**, porque el lugar define el efecto (en un auto hay croma; el frente del Arrabal no es su salón): «En el
-auto, Otto le da el salvoconducto», «Bar: Ruso nervioso oye a Hitler en la radio». Si la acción ya lo dice («sale de la
-farmacia», «duerme como un tronco»), no se agrega. Cortos: unos 40 caracteres, 45 como máximo. (3) Aplicado en ERSO:
+no lo deja claro**, porque el lugar define el efecto (en un auto hay croma; el frente del Arsenal no es su salón): «En el
+auto, Nora le da la llave», «Bar: el Chofer oye su nombre en la radio». Si la acción ya lo dice («sale de la
+panadería», «se queda dormido en el sillón»), no se agrega. Cortos: unos 40 caracteres, 45 como máximo. (3) Aplicado en FARO:
 229 renombres, solo el título, con el código adelante como antes y ningún « | » dentro del nombre (la barra lateral parte
 el título por ahí); el contenido, el código interno y los links no se
 tocan.
@@ -2971,23 +2971,23 @@ búsquedas y se lleva el texto; sin resultados en la página se ofrece *Search t
 filtrándose por nombre. Detalle: `Doc_Buscar.md`, «Buscar en la página o en el proyecto».
 
 ### D855 · Importar vendors desde una planilla (2026-11-09)
-**Pedido de Lega:** sumar a los vendors la asignación desde un breakdown en Excel (el de ERSO, 839 planos), sacando de
-cada plano solo la escena (del shot name) y el vendor. **Decidido con Lega:** (1) *Net-Fx* y *Net VFX* son el mismo
-vendor; (2) *Wanka* (el estudio de Lega) se crea como vendor; (3) las escenas de la planilla sin página en el proyecto
+**Pedido de Lega:** sumar a los vendors la asignación desde un breakdown en Excel (el de FARO, 839 planos), sacando de
+cada plano solo la escena (del shot name) y el vendor. **Decidido con Lega:** (1) *Sur-Fx* y *Sur VFX* son el mismo
+vendor; (2) *Valle* (el estudio propio) se crea como vendor; (3) las escenas de la planilla sin página en el proyecto
 (seguramente surgieron en post) se listan durante la importación, aclarando que no tienen reporte, y no se importan;
 (4) una segunda importación suma y, si una escena cambió de vendor, lo reemplaza con confirmación, sin borrar nunca;
 (5) maqueta primero, aprobada con «sí, implementá». **Decidido en la maqueta y aceptado:** la escena sale del shot name
-(`ERSO_1016_0300` → 1016), no de la columna ESC (en ERSO, 533 filas no coinciden); si el proyecto tiene la escena solo
+(`FARO_1016_0300` → 1016), no de la columna ESC (en FARO, 533 filas no coinciden); si el proyecto tiene la escena solo
 con letra, la letra sale del clip (`101_16A2-01-06` → 1016A); una celda con dos vendors se parte por la coma; un nombre
 que se escribe casi igual a otro se propone como el mismo; los reemplazos vienen desmarcados; los vendors nuevos nacen
 sin correos; aplicar solo marca en la tabla, y *Save* guarda. **Decidido en la implementación:** sin librería y sin subir
-nada (el .xlsx se lee en el dispositivo, solo el índice del zip y las hojas: la planilla de ERSO pesa 323 MB por las
+nada (el .xlsx se lee en el dispositivo, solo el índice del zip y las hojas: la planilla de FARO pesa 323 MB por las
 miniaturas); en vez de recordar los nombres unidos, cada importación los vuelve a proponer por la escritura parecida (sin
 tabla nueva en la base); un vendor nuevo se crea aunque la planilla no le deje ninguna escena con página. Detalle:
 `Doc_Compartir_Escenas.md`, sección 13.
 
 ### D857 · Un vendor ve lo relacionado con sus escenas y las secciones del proyecto (2026-12-21)
-**Pedido de Lega**, al compartirle VLLF a una persona como vendor (40 escenas), que veía una lista plana de escenas:
+**Pedido de Lega**, al compartirle DEMO a una persona como vendor (40 escenas), que veía una lista plana de escenas:
 «debería tener solo acceso a los reportes que tienen que ver con los shots asignados a ese vendor. Las jornadas que
 incluyen a esos shots. Lo mismo con preproducción, lo mismo con scouting, lo mismo con pruebas. Si en pruebas no tienen
 nada asignado, no se mostrará esa sección para no mostrar una sección vacía, pero sí tiene que ver todas las secciones

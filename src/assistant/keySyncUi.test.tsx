@@ -20,7 +20,7 @@ import { SignOutOthersDialog } from './SignOutOthersDialog';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
-const EMAIL = 'lega@wanka.tv';
+const EMAIL = 'lega@estudio.test';
 const UID = 'uid-lega';
 const KEY = 'sk-ant-api03-CLAVE-de-la-ventana-a1B2';
 const ANT = { provider: 'anthropic' as const, model: 'claude-haiku-4-5', models: [{ id: 'claude-haiku-4-5', name: 'Claude Haiku 4.5' }] };

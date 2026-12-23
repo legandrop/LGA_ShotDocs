@@ -283,7 +283,7 @@ quedan alineadas arriba).
 
 ## Calidad en la página (v0.058)
 
-**El problema** (lo vio Lega con MGTZD importado de Coda): en la página las fotos se veían borrosas y en el
+**El problema** (lo vio Lega con BRISA importado de Coda): en la página las fotos se veían borrosas y en el
 carrete, nítidas. **Era nuestro, no de la exportación.** `scripts/coda-export.mjs` baja la dirección tal cual
 viene en el HTML de Coda (el blob `codahosted.io/.../blobs/bl-…`, sin parámetros de tamaño), y en la base las 32
 fotos del proyecto tienen su tamaño original: casi todas de 2900 a 3840 px de ancho y de 0,5 a 1,4 MB (las
@@ -378,7 +378,7 @@ miniatura estirada a 1100 px no se lee y la nítida sí.
 
 **Costos:** en el dispositivo, unos 130 a 350 KB por foto vista grande (menos la chica), con el tope de 150 MB.
 En la red, la primera vez en cada dispositivo sin el original, el original entero por el portero (las de
-MGTZD, ~1 MB; una de teléfono, 2 a 5 MB); después, nada. Cloudflare: un pedido por foto (el plan gratis da
+BRISA, ~1 MB; una de teléfono, 2 a 5 MB); después, nada. Cloudflare: un pedido por foto (el plan gratis da
 100.000 por día). Supabase: nada (no se guarda ni se baja nada más de ahí). Se descartó guardar una versión
 mediana en Supabase: ~250 KB por foto llenaría el GB del plan gratis con unas 4000 fotos del workspace, y hace
 falta migración y generarla en el dispositivo que tiene el original (las ya subidas quedarían sin ella).

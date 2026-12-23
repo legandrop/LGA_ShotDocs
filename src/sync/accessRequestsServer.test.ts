@@ -87,7 +87,7 @@ describe('el servidor en memoria: el tope de pedidos por día', () => {
   it('el tope es por persona: otra no se entera', async () => {
     const { server, guest } = await setup();
     const other = '00000000-0000-4000-8000-0000000000a4';
-    server.addMember(other, 'member', 'otro@wanka.tv');
+    server.addMember(other, 'member', 'otro@estudio.test');
     const second = await makeDevice(server, undefined, undefined, undefined, undefined, { id: other });
     devices.push(second);
     for (let i = 0; i < 20; i++) await guest.remote.requestAccess(random());
@@ -188,7 +188,7 @@ describe('el servidor en memoria: un archivo en la papelera de Drive', () => {
     expect(await decide.pending()).toEqual([]);
     await expect(decide.decide(server.accessRequests[0].id, true, scene, 'view')).rejects.toMatchObject({ message: 'request_not_found' });
     const other = '00000000-0000-4000-8000-0000000000a4';
-    server.addMember(other, 'member', 'otro@wanka.tv');
+    server.addMember(other, 'member', 'otro@estudio.test');
     const second = await makeDevice(server, undefined, undefined, undefined, undefined, { id: other });
     devices.push(second);
     expect(await second.remote.requestAccess(FILE)).toBe('sent');

@@ -65,7 +65,7 @@ function rowOf(scene: string, place: Place, fields: FieldValue[], shot: string):
   for (const f of fields) {
     const text = oneLine(f.text);
     if (emptyValue(text)) continue;
-    // El *Shot Name* que ya está en el nombre de la fila (`PRUEBA_105_029_010` en «PRUEBA_105_029_010 Ambulancia» o en
+    // El *Shot Name* que ya está en el nombre de la fila (`PRUEBA_105_029_010` en «PRUEBA_105_029_010 Furgoneta» o en
     // «… · 2») no es una columna; uno distinto sí (no se pierde nada).
     if (SHOT_KEYS.has(f.key) && normLabel(shot).includes(normLabel(text))) continue;
     // Un mismo rótulo dos veces en el mismo plano: se juntan.

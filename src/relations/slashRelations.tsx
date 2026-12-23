@@ -288,7 +288,7 @@ export function relationSlash(env: { editor: Editor; services: Services; pageId:
           onItemClick: () => insertPageLink(editor, o.name, o.pageId!),
         };
       });
-    // Crear solo si nada empieza con lo escrito (mientras se tipea «cen» de CENADE no se ofrece «Create location «Cen»»).
+    // Crear solo si nada empieza con lo escrito (mientras se tipea «cen» de CEMPRO no se ofrece «Create location «Cen»»).
     const fq = fold(q).replace(/\s+/g, ' ').trim();
     const starts = [...R.locations.values()].some((l) => [l.name, ...l.aliases].some((a) => fold(a).startsWith(fq)));
     if (fq.length >= 3 && !starts) items.push(createItem(p, { kind: 'location', name: q }, q));

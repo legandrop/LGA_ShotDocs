@@ -6,16 +6,16 @@ por dos revisiones independientes (código y flujo contra Coda); las decisiones 
 
 ## 1. Por qué
 
-Las importaciones de ERSO y VLLF desarmaron la forma en que Lega trabaja. En Coda los dos proyectos separan las etapas
+Las importaciones de FARO y DEMO desarmaron la forma en que Lega trabaja. En Coda los dos proyectos separan las etapas
 arriba de todo:
 
-| Etapa | ERSO en Coda | VLLF en Coda |
+| Etapa | FARO en Coda | DEMO en Coda |
 |---|---|---|
 | Breakdown | `BD Main` (tabla de fichas) y `Locaciones` (en realidad, decorados: columna *Locacion Guion*) | Lo mismo, en el doc `EEI` |
-| Scouting | `ERSO \| Scouting Reports`: 10 por fecha | `Scouting`: 28 por fecha (doc `VLLF VFX Reports`) |
+| Scouting | `FARO \| Scouting Reports`: 10 por fecha | `Scouting`: 28 por fecha (doc `DEMO VFX Reports`) |
 | Pruebas | — | `Pruebas` (comparación de técnicas) y *Puestas de cámara* |
-| Planeamiento | `ERSO \| Rodaje Planning`: un plan por jornada, con separadores de semana y de bloque | `Info` › semana › un plan por jornada; `sin orden`: planes de una locación para varias fechas |
-| Rodaje | `ERSO \| Rodaje Reportes` › semana › un reporte por jornada | `Reportes` › semana › un reporte por jornada |
+| Planeamiento | `FARO \| Rodaje Planning`: un plan por jornada, con separadores de semana y de bloque | `Info` › semana › un plan por jornada; `sin orden`: planes de una locación para varias fechas |
+| Rodaje | `FARO \| Rodaje Reportes` › semana › un reporte por jornada | `Reportes` › semana › un reporte por jornada |
 | Referencia | `Tasks`, `Assets`, `Plates Europa`, `Timeline` | `Info` (links y dudas), `CONSIDERACIONES para los reportes`, `Calendar`, `Timeline` |
 
 La importación puso cada scouting adentro de su locación y cada plan adentro de su día, porque la app sacaba de ahí
@@ -82,7 +82,7 @@ sin dejar marcas pegadas. Solo lo escriben la plantilla y *Type* en la página.
 |---|---|
 | Página → escena | El número de escena en el texto o el título (como hoy). |
 | Página → locación | El nombre o un «Otro nombre» de la locación (como hoy). |
-| Página → decorado | **Solo** el valor de un campo de decorado (*Locación Guion*, *Decorado*, *Set*) o un link a su página, con el valor entero igual al título o a un «Otro nombre». Nunca el texto libre ni las partes del título («Comedor», «Auto Rubio», «Plaza de Mayo» chocan con locaciones y palabras comunes). |
+| Página → decorado | **Solo** el valor de un campo de decorado (*Locación Guion*, *Decorado*, *Set*) o un link a su página, con el valor entero igual al título o a un «Otro nombre». Nunca el texto libre ni las partes del título («Comedor», «Auto Nico», «Plaza de Abril» chocan con locaciones y palabras comunes). |
 | Scouting o prueba → sus locaciones (pueden ser varias) | Un link a la locación o el campo *Locación*; las que nombra el título; los títulos de sección que son exactamente una locación. |
 | Plan → su día | Ver abajo. |
 
@@ -96,7 +96,7 @@ sin dejar marcas pegadas. Solo lo escriben la plantilla y *Type* en la página.
 4. Se conecta solo si la fecha y la jornada apuntan al mismo día, o si hay una sola de las dos y apunta a un día
    único. Dos días con la misma fecha (unidades U1/U2): desempata la unidad del título. Si se contradicen o empatan,
    no se conecta y va a *Overview › Pending* con sus candidatos.
-5. Un plan con dos fechas o más, o sin fecha, es un plan de su locación (como «Plaza de Mayo | 21 Mar | 2,3,4,11
+5. Un plan con dos fechas o más, o sin fecha, es un plan de su locación (como «Plaza de Abril | 21 Mar | 2,3,4,11
    Abr»): no se pega a ningún día.
 6. Un plan cuya fecha no tiene día todavía (se planea antes de filmar) muestra sus escenas «planeadas para el 25/03» y
    el Overview muestra esa fecha; cuando se crea el reporte de ese día, se conectan solos.
@@ -129,22 +129,22 @@ nada. Después de cada parte publicada se sube `min_app_version` (LEY 1).
 Permisos: un permiso sobre una locación hoy alcanza a sus scoutings porque están adentro. Al mover los scoutings fuera,
 deja de alcanzarlos (los permisos siguen el árbol). Se anota en la ayuda de compartir y se prueba.
 
-## 7. ERSO y VLLF
+## 7. FARO y DEMO
 
 Se reacomodan en la app, sin volver a importar, con las operaciones de la app (no por SQL). La regla del handover «en
-ERSO real solo se lee» se levanta para esta tanda (LEY 1), con copia de seguridad antes.
+FARO real solo se lee» se levanta para esta tanda (LEY 1), con copia de seguridad antes.
 
 - Se crean las carpetas de etapa con su tipo, incluida `6 | Tablas y referencia` (las tablas, tasks, assets, plates y
-  la página *Info* de VLLF) y `4 | Planeamiento › Sin orden` (los planes de varias fechas).
+  la página *Info* de DEMO) y `4 | Planeamiento › Sin orden` (los planes de varias fechas).
 - Cada scouting sale de su locación a `2 | Scouting`, y las pruebas a `3 | Pruebas`. A **todos** se les agrega arriba
   el link a la locación donde estaban (el campo *Locación*): los alias que cargó la importación son frágiles.
 - Cada plan sale de su día a `4 | Planeamiento › Semana NN`, y se le agrega arriba el link a ese día (el campo *Día*):
-  así las erratas de fecha de Coda no lo despegan. Los títulos: los de Coda; en los 24 planes de ERSO sin año se
+  así las erratas de fecha de Coda no lo despegan. Los títulos: los de Coda; en los 24 planes de FARO sin año se
   completa la fecha como `AA.MM.DD` (como hizo Lega desde el bloque 2) y el original queda en el subtítulo.
 - `1.3 | Decorados` se marca *Sets*.
 - Antes de escribir nada, una prueba en seco sobre una copia del árbol: scoutings por locación, escenas planeadas,
   filmadas y scouteadas por día y por escena, antes y después. Las diferencias tienen que dar cero o estar explicadas
-  una por una (el plan D43 de ERSO, pegado al Día 44; `Reconquista` y `Bar Berlin (Claridge)`, que pueden ser el mismo
+  una por una (el plan D43 de FARO, pegado al Día 44; `Contraviento` y `Bar Dublin (Magnolia)`, que pueden ser el mismo
   lugar). Recién ahí: copia de seguridad, mover, esperar la sincronización y repetir la comparación sobre la base real.
 - Lo que está en la papelera adentro de una locación o un día se queda ahí.
 
@@ -153,22 +153,22 @@ ERSO real solo se lee» se levanta para esta tanda (LEY 1), con copia de segurid
 Cada parte se publica entera (código, *Type*, plantilla, Overview, cabecera, ayuda), probada y auditada, y después se
 sube `min_app_version`.
 
-1. **El lector**: tipos nuevos, regla de lo más cercano, etapa por tipo. Sin cambios a la vista: las relaciones de ERSO
-   y VLLF simulados tienen que dar iguales antes y después.
+1. **El lector**: tipos nuevos, regla de lo más cercano, etapa por tipo. Sin cambios a la vista: las relaciones de FARO
+   y DEMO simulados tienen que dar iguales antes y después.
 2. **Scouting y pruebas**: *Type*, scouting → locaciones, cabecera, *Overview › Scouting*, galería, plantillas, ayuda.
-   Después se mueven los scoutings y pruebas de ERSO y VLLF. **Las partes 1 y 2 salieron juntas en v0.275 (D778)**: el
+   Después se mueven los scoutings y pruebas de FARO y DEMO. **Las partes 1 y 2 salieron juntas en v0.275 (D778)**: el
    lector solo no se podía probar sin *Type*. La etapa de una prueba es la del scouting (no se sumó `test` a `Stage`).
    Un link a la locación cuenta solo en el campo *Locación*; uno en el cuerpo del texto la nombra (*Also named in*). Una
    página índice (más de 20 escenas y locaciones) no toma la locación de sus títulos de sección. **Antes de mover nada en
-   ERSO y VLLF se sube `min_app_version` a 0.275**: una versión vieja lee una carpeta de documentos adentro de una de
+   FARO y DEMO se sube `min_app_version` a 0.275**: una versión vieja lee una carpeta de documentos adentro de una de
    locaciones como locación y le escribe la marca (auditoría de v0.275).
 3. **Planes**: *Type*, *Day plan*, plan → día, cabecera del día, *Tomorrow*, *Prepare*, el `/`, *Shoot days*,
    *Pending*, ayuda. Después se mueven los planes.
 4. **Decorados**: portar D423 y D424, *Type*, cabecera, *Overview › Sets*, ayuda. Después se marca `1.3 | Decorados`.
    **Salió en v0.294 (D804).** La cabecera no tiene etapas ni fotos propias (lo de cada escena está en su página).
-   *Copy overview* y *Copy JSON* todavía no llevan los decorados. Antes de marcar `1.3 | Decorados` en ERSO y VLLF se
+   *Copy overview* y *Copy JSON* todavía no llevan los decorados. Antes de marcar `1.3 | Decorados` en FARO y DEMO se
    sube `min_app_version` a 0.294.
-5. `6 | Tablas y referencia` y lo que queda suelto en ERSO y VLLF.
+5. `6 | Tablas y referencia` y lo que queda suelto en FARO y DEMO.
 
 ## 9. Decisiones
 

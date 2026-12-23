@@ -1,6 +1,6 @@
 // Importar vendors desde una planilla (Docs/Doc_Compartir_Escenas.md, sección 13, D855). Todo pasa en el dispositivo:
 // se lee un .xlsx o un .csv, se encuentra la hoja con los planos (el encabezado con «SHOT» y «VENDOR», aunque haya filas
-// de resumen arriba), y de cada plano salen la escena (del shot name: `ERSO_1016_0300` → 1016) y sus vendors (la celda
+// de resumen arriba), y de cada plano salen la escena (del shot name: `FARO_1016_0300` → 1016) y sus vendors (la celda
 // se parte por la coma). Si el proyecto tiene esa escena solo con letra (1016A y 1016B), la letra sale del clip
 // (`101_16A2-01-06` → 1016A). El resultado no toca nada: la ventana lo muestra y, al aplicar, queda marcado en la
 // ventana de vendors hasta *Save*.
@@ -269,7 +269,7 @@ export function pickSheet(sheets: Sheet[]): number {
 
 /* ---------- Escenas ---------- */
 
-/** El shot name: `<prefijo>_<escena>_<plano>` (`ERSO_1016_0300`, `ERSO_1033A_0100`, `PROY_074_010`). */
+/** El shot name: `<prefijo>_<escena>_<plano>` (`FARO_1016_0300`, `FARO_1033A_0100`, `PROY_074_010`). */
 const SHOT = /^[A-Za-z][A-Za-z0-9-]*_(\d{3,4})([A-Za-z]{0,2})_[A-Za-z0-9]+$/;
 
 /** La escena de un shot name en la forma de la post (`1016`, `1033A`, `074`), o `null`. */
@@ -324,7 +324,7 @@ function distance(a: string, b: string): number {
   }
   return d[b.length];
 }
-/** Dos nombres que son el mismo vendor escrito distinto: iguales sin signos, o a una letra (`Net-Fx` y `Net VFX`). */
+/** Dos nombres que son el mismo vendor escrito distinto: iguales sin signos, o a una letra (`Sur-Fx` y `Sur VFX`). */
 export function similarNames(a: string, b: string): boolean {
   const x = norm(a);
   const y = norm(b);
@@ -339,8 +339,8 @@ export function sameVendor(v: { name: string; code?: string }, name: string): bo
   return (!!norm(v.name) && norm(v.name) === norm(name)) || (!!v.code && norm(v.code) === norm(name));
 }
 
-/** El código que se propone: una palabra corta entera (BOAT), una larga en 3 letras (WAN), varias por iniciales (MW), y
- * si la última es una sigla, la inicial más la sigla (Net-Fx → NFX). */
+/** El código que se propone: una palabra corta entera (LAGO), una larga en 3 letras (VAL), varias por iniciales (DL), y
+ * si la última es una sigla, la inicial más la sigla (Sur-Fx → SFX). */
 export function proposeCode(name: string): string {
   const words = name.toUpperCase().replace(/[^A-Z0-9 -]/g, '').split(/[\s-]+/).filter(Boolean);
   if (words.length === 0) return '';
@@ -411,7 +411,7 @@ export function sourcesOf(rows: ShotRow[]): Source[] {
 }
 
 /** Lo que se propone para cada nombre: un vendor del proyecto que se escribe igual o casi; si no, otro nombre de la
- * planilla más usado y casi igual (`Net VFX` → `Net-Fx`); si no, crearlo con código y el primer color libre. */
+ * planilla más usado y casi igual (`Sur VFX` → `Sur-Fx`); si no, crearlo con código y el primer color libre. */
 export function defaultMappings(sources: Source[], vendors: ExistingVendor[], colors: { presets: readonly string[]; used: Iterable<string> }): Record<string, Mapping> {
   const used = new Set(colors.used);
   const codes = new Set(vendors.map((v) => v.code).filter(Boolean));
@@ -438,7 +438,7 @@ export function defaultMappings(sources: Source[], vendors: ExistingVendor[], co
   return out;
 }
 
-/** Un código que no tenga otro vendor: si está, se le cambia el final por una cifra (`BOAT` → `BOA2`). */
+/** Un código que no tenga otro vendor: si está, se le cambia el final por una cifra (`LAGO` → `LAG2`). */
 function uniqueCode(code: string, taken: Set<string>): string {
   let out = code;
   for (let n = 2; out && taken.has(out) && n < 10; n++) out = code.slice(0, 3) + n;

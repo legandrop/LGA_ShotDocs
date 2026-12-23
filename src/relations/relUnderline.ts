@@ -515,7 +515,7 @@ export function relUnderlineExtension(info: () => UnderlineInfo | null, events: 
         // Lo que llega de Yjs (otro dispositivo, deshacer, rehacer) reemplaza el documento entero (y-prosemirror,
         // `_typeChanged`): corrido así, no quedaría nada dibujado hasta la próxima lectura (un parpadeo). Se arma de nuevo
         // en el momento, con lo reconocido de antes para lo que no cambió; en una página enorme (armar tardó más de
-        // `SLOW_MS`: *BD Main* de ERSO), se corre solo por el tramo que cambió y se vuelve a leer medio segundo después.
+        // `SLOW_MS`: *BD Main* de FARO), se corre solo por el tramo que cambió y se vuelve a leer medio segundo después.
         if (tr.getMeta(ySyncPluginKey)) return lastCost < SLOW_MS ? compute(tr.doc) : { set: mapThroughReplace(value.set, old.doc, tr.doc), sig: '' };
         // Lo que se escribe acá se corre con lo dibujado: sin parpadeo, hasta que se vuelve a leer. Lo que la edición tocó
         // por dentro se saca: su referencia ya no vale (O5).

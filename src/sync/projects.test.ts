@@ -59,10 +59,10 @@ describe('proyectos', () => {
     const server = new FakeServer();
     const a = await device(server);
     const b = await device(server);
-    await a.tree.renameProject(server.workspaceId, 'MGTZD');
+    await a.tree.renameProject(server.workspaceId, 'BRISA');
     await a.engine.syncNow();
     await b.engine.syncNow();
-    expect(b.tree.project(server.workspaceId)?.name).toBe('MGTZD');
+    expect(b.tree.project(server.workspaceId)?.name).toBe('BRISA');
   });
 
   it('un proyecto rechazado no se pierde: queda a la vista con sus páginas y se puede reintentar', async () => {
@@ -105,13 +105,13 @@ describe('proyectos', () => {
     const a = await device(server);
     server.online = false;
     const other = await a.tree.createProject('Nuevo');
-    await a.tree.renameProject(server.workspaceId, 'MGTZD');
+    await a.tree.renameProject(server.workspaceId, 'BRISA');
     expect(a.tree.projects().map((p) => p.id).sort()).toEqual([server.workspaceId, other].sort());
-    expect(a.tree.project(server.workspaceId)?.name).toBe('MGTZD');
+    expect(a.tree.project(server.workspaceId)?.name).toBe('BRISA');
     server.online = true;
     await a.engine.syncNow();
-    expect(server.projects.get(server.workspaceId)?.name).toBe('MGTZD');
-    expect(a.tree.projects().map((p) => p.name)).toEqual(['MGTZD', 'Nuevo']);
+    expect(server.projects.get(server.workspaceId)?.name).toBe('BRISA');
+    expect(a.tree.projects().map((p) => p.name)).toEqual(['BRISA', 'Nuevo']);
   });
 
   it('el color del proyecto se elige sin red, sube y llega a los otros dispositivos; el de fábrica lo deja sin elegir', async () => {

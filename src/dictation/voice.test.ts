@@ -18,7 +18,7 @@ import { forgetVoiceKey, readVoiceKey, resolveVoice, saveVoiceSettings } from '.
 // con el primer pedazo confirmado antes de *Recording* (C5), los cortes, el tope; los adaptadores de transcripción con
 // sus formatos y el plan B a WAV (C4); la segunda clave de *Voice*; y la transcripción de la cola, que nunca borra.
 
-const EMAIL = 'lega@wanka.tv';
+const EMAIL = 'lega@estudio.test';
 const WS = 'wanka';
 const OPENAI_KEY = 'sk-proj-VOZ-secreta-123456789';
 

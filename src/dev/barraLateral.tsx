@@ -3,8 +3,8 @@
 // login ni red, con el proyecto sintético de las relaciones (escenas, locaciones y días): sirve para mirar los títulos
 // de la barra lateral (Overview, Pages), las partes de *Overview* y su selección contra la de una página. `?map` abre el mapa; `?muchas`
 // suma 120 escenas al episodio 5 y una rama *Preproducción › Decorados* con 80 páginas, para ver qué queda pegado arriba
-// al bajar (D771). `?compartir` abre encima *Share scenes* (v0.331), con dos vendors; DNEG con dos artistas y un correo
-// que sumó su equipo (D854). `?equipo` abre la app como Vera, del equipo de DNEG: su ⋯ del proyecto ofrece *Share all
+// al bajar (D771). `?compartir` abre encima *Share scenes* (v0.331), con dos vendors; DUNA con dos artistas y un correo
+// que sumó su equipo (D854). `?equipo` abre la app como Vera, del equipo de DUNA: su ⋯ del proyecto ofrece *Share all
 // scenes…* y *Share scenes with artists…*. `?vendor` abre un proyecto con la forma de DEMO como Nora, del vendor «Norte» con
 // tres escenas (D857): la barra con las secciones y lo relacionado con sus escenas; `?vendor&comparte`, el mismo proyecto
 // como la dueña con *Share scenes* abierto (la línea «Also sees N related pages…»). `?vendor&integradas` lo abre en una
@@ -103,19 +103,19 @@ async function main() {
       return id;
     };
     const sc = await doc(null, '3 | Scouting', 'scouting');
-    await doc(sc, '260106 | Scouting técnico VFX | CENADE');
-    await doc(sc, '260107 | Scouting técnico VFX | La Arenera (estudio)');
-    await doc(sc, '260109 | Scouting técnico VFX | Senade Ezeiza');
+    await doc(sc, '260106 | Scouting técnico VFX | CEMPRO');
+    await doc(sc, '260107 | Scouting técnico VFX | La Alameda (estudio)');
+    await doc(sc, '260109 | Scouting técnico VFX | Sempro Eliseo');
     const pl = await doc(null, '4 | Planeamiento', 'plan');
     const bloque = await doc(pl, 'Bloque 2');
-    await doc(bloque, 'D37 26.01.18 | CENADE');
+    await doc(bloque, 'D37 26.01.18 | CEMPRO');
     await doc(bloque, 'D37 26.01.18 | sin lugar (2)');
-    await doc(bloque, 'D38 26.01.19 | La Arenera');
+    await doc(bloque, 'D38 26.01.19 | La Alameda');
     localStorage.setItem('shotdocs-expanded', JSON.stringify([sc, pl, bloque, built.ids.rodaje]));
   }
   // `?proyectos`: varios proyectos con nombres largos, para ver el menú de proyectos (que se lean los nombres enteros).
   if (new URLSearchParams(location.search).has('proyectos')) {
-    for (const name of ['MGTZD comercial Mercado Libre segunda tanda', 'ERSO | El Robo del Siglo', 'Prueba color de proyecto con nombre largo', 'VLLF'])
+    for (const name of ['BRISA comercial Marca Blanca segunda tanda', 'FARO | La Casa del Cabo', 'Prueba color de proyecto con nombre largo', 'DEMO'])
       await A.tree.createProject(name);
   }
   let vera: Device | null = null;
@@ -124,10 +124,10 @@ async function main() {
     for (const k of ['s027', 's029']) await A.tree.setPatch(built.ids[k], { settings: { entity: { kind: 'scene', code: k } } });
     await A.engine.syncNow();
     await A.remote.saveSceneVendors(built.projectId, [
-      { op: 'create', key: 'dn', name: 'DNEG', code: 'DN', color: '#2e5a8e', level: 'comment', add_scenes: [built.ids.s027, built.ids.s029], add_emails: ['vera@vendor.test'] },
-      { op: 'create', key: 'fs', name: 'Framestore', code: 'FS', color: '#774dcb', level: 'view', add_scenes: [built.ids.s027], add_emails: [] },
+      { op: 'create', key: 'dn', name: 'DUNA', code: 'DN', color: '#2e5a8e', level: 'comment', add_scenes: [built.ids.s027, built.ids.s029], add_emails: ['vera@vendor.test'] },
+      { op: 'create', key: 'fs', name: 'Fiordos', code: 'FS', color: '#774dcb', level: 'view', add_scenes: [built.ids.s027], add_emails: [] },
     ]);
-    // El equipo de DNEG (Vera): suma a Celia y arma dos artistas, uno con correo.
+    // El equipo de DUNA (Vera): suma a Celia y arma dos artistas, uno con correo.
     vera = await makeDevice(server, crypto.randomUUID(), '0.021', {}, undefined, { id: 'vera', email: 'vera@vendor.test' });
     await vera.remote.saveVendorTeam(built.projectId, [
       { op: 'team', add_emails: ['celia@vendor.test'] },

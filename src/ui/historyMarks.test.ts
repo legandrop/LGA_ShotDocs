@@ -40,7 +40,7 @@ async function page() {
   const ed = mountEditor(doc, 'A');
   ed.replaceBlocks(ed.document, [
     { type: 'heading', content: 'Escena 64' },
-    { type: 'paragraph', content: 'Ramón suelta los cubiertos.' },
+    { type: 'paragraph', content: 'Tomás suelta los cuadernos.' },
     { type: 'paragraph', content: 'Plano general de la mesa.' },
     { type: 'paragraph', content: 'Nota que se borra.' },
   ] as PartialBlock[]);
@@ -48,7 +48,7 @@ async function page() {
   await settle();
   const first = rows.length;
   who = 'bea';
-  ed.updateBlock(ed.document[1], { content: 'Ramón suelta los cubiertos y se levanta.' });
+  ed.updateBlock(ed.document[1], { content: 'Tomás suelta los cuadernos y se levanta.' });
   ed.updateBlock(ed.document[2], { type: 'heading', props: { level: 2 } } as never);
   undoManager(ed).stopCapturing();
   await settle();

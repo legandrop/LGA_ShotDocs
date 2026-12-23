@@ -38,7 +38,7 @@ beforeAll(() => {
 });
 
 const KEY = 'sk-ant-api03-DICTADO-secreta-77777';
-const EMAIL = 'lega@wanka.tv';
+const EMAIL = 'lega@estudio.test';
 const roots: Root[] = [];
 const devices: Device[] = [];
 const offTargets: (() => void)[] = [];

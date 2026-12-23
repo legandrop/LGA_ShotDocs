@@ -13,7 +13,7 @@ import { fold, recognizedAlone, type AliasNote, type LocationInput } from './rea
 //   escrito tapa a un derivado igual de otra locación (nadie escribió el derivado). Los conflictos de lo escrito quedan
 //   como notas para la cabecera (D534).
 //
-// La app no inventa nombres: las abreviaturas de los títulos de día («Edif Ministe Hall») se resuelven solo si alguien
+// La app no inventa nombres: las abreviaturas de los títulos de día («Edif Municip Hall») se resuelven solo si alguien
 // las escribió (D532). Escribirlos en un documento: `aliasWrite.ts`.
 
 /** Un nombre escrito tiene como mucho esto (más largo, es una oración: no cuenta). */
@@ -80,9 +80,9 @@ export function aliasesFromFields(page: PageFields | null | undefined, name?: st
 export const withoutParens = (name: string): string => name.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
 
 /**
- * El nombre sin el paréntesis, si puede ser alias (D416): de dos palabras o más («La Arenera» de `La Arenera (estudio)`,
- * «Bar Berlin» de `Bar Berlin (Claridge)`). Una sola palabra suele ser la ciudad o el sustantivo que el guion usa para la
- * historia («Lübben» de `Lübben (Europa)`: «un auto que viene de Berlín hacia Lübben» es el decorado, no donde se
+ * El nombre sin el paréntesis, si puede ser alias (D416): de dos palabras o más («La Alameda» de `La Alameda (estudio)`,
+ * «Bar Dublin» de `Bar Dublin (Magnolia)`). Una sola palabra suele ser la ciudad o el sustantivo que el guion usa para la
+ * historia («Lümmen» de `Lümmen (Europa)`: «un auto que viene de Dublín hacia Lümmen» es el decorado, no donde se
  * filmó), y no cuenta en el texto. Además, se descarta si lo comparte otra locación.
  */
 export function bareLocationName(name: string): string | null {
@@ -93,7 +93,7 @@ export function bareLocationName(name: string): string | null {
 /**
  * Suma a cada locación su nombre sin el paréntesis cuando ninguna otra locación lo comparte (como nombre o igual). De
  * dos palabras o más es alias en todos lados (D416); de una sola, solo donde se espera un lugar (D417):
- * «2026-03-11 | Día 73 | Inquilinato» es el lugar del día, «…hacia Lübben» en un párrafo no nombra a `Lübben (Europa)`.
+ * «2026-03-11 | Día 73 | Conventillo» es el lugar del día, «…hacia Lümmen» en un párrafo no nombra a `Lümmen (Europa)`.
  */
 export function withBareNames(locations: LocationInput[]): LocationInput[] {
   const uses = new Map<string, number>();

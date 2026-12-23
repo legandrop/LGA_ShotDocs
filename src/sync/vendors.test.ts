@@ -106,13 +106,13 @@ const CHECKS: Record<VendorMutant, Check> = {
   },
   levelSet: {
     run: async (e) => {
-      const id = await vendor(e, 'DNEG', 'view');
+      const id = await vendor(e, 'DUNA', 'view');
       return (await failure(e.as('quinn').saveSceneVendors(e.P, [{ op: 'update', id, level: 'comment' }]))) === 'level_not_allowed';
     },
   },
   levelAdd: {
     run: async (e) => {
-      const id = await vendor(e, 'DNEG', 'comment', [e.s1]);
+      const id = await vendor(e, 'DUNA', 'comment', [e.s1]);
       const err = await failure(e.as('quinn').saveSceneVendors(e.P, [{ op: 'update', id, add_scenes: [e.s2] }]));
       return err === 'level_not_allowed' && e.server.vendors[0].scenes.length === 1;
     },
@@ -130,22 +130,22 @@ const CHECKS: Record<VendorMutant, Check> = {
   },
   emailOne: {
     run: async (e) => {
-      await vendor(e, 'DNEG', 'view', [e.s1], ['nora@x.test']);
+      await vendor(e, 'DUNA', 'view', [e.s1], ['nora@x.test']);
       const err = await failure(e.owner.saveSceneVendors(e.P, [create('FS', 'view', [e.s2], ['nora@x.test'])]));
       return err === 'email_in_other_vendor' && e.server.vendors.filter((v) => !v.deleted_at).length === 1;
     },
   },
   allOrNothing: {
     run: async (e) => {
-      const id = await vendor(e, 'DNEG', 'view', [e.s1]);
+      const id = await vendor(e, 'DUNA', 'view', [e.s1]);
       const err = await failure(e.owner.saveSceneVendors(e.P, [{ op: 'update', id, name: 'Otro', add_scenes: [e.s2, e.loose] }]));
       const v = e.server.vendors[0];
-      return err === 'page_invalid' && v.name === 'DNEG' && v.scenes.length === 1;
+      return err === 'page_invalid' && v.name === 'DUNA' && v.scenes.length === 1;
     },
   },
   syncRemove: {
     run: async (e) => {
-      const id = await vendor(e, 'DNEG', 'comment', [e.s1, e.s2], ['vera@vendor.test']);
+      const id = await vendor(e, 'DUNA', 'comment', [e.s1, e.s2], ['vera@vendor.test']);
       const had = levelOf(e, 'vera', e.s2) === 'comment';
       await e.owner.saveSceneVendors(e.P, [{ op: 'update', id, remove_scenes: [e.s2] }]);
       return had && levelOf(e, 'vera', e.s2) === null && levelOf(e, 'vera', e.s1) === 'comment';
@@ -153,14 +153,14 @@ const CHECKS: Record<VendorMutant, Check> = {
   },
   syncLevel: {
     run: async (e) => {
-      const id = await vendor(e, 'DNEG', 'comment', [e.s1], ['vera@vendor.test']);
+      const id = await vendor(e, 'DUNA', 'comment', [e.s1], ['vera@vendor.test']);
       await e.owner.saveSceneVendors(e.P, [{ op: 'update', id, level: 'view' }]);
       return levelOf(e, 'vera', e.s1) === 'view';
     },
   },
   deleteRevokes: {
     run: async (e) => {
-      const id = await vendor(e, 'DNEG', 'view', [e.s1], ['nora@x.test']);
+      const id = await vendor(e, 'DUNA', 'view', [e.s1], ['nora@x.test']);
       const had = liveVendorInvites(e, 'nora@x.test').length === 1;
       await e.owner.saveSceneVendors(e.P, [{ op: 'delete', id }]);
       e.server.addMember('nora', 'guest', 'nora@x.test');
@@ -171,19 +171,19 @@ const CHECKS: Record<VendorMutant, Check> = {
   },
   outside: {
     run: async (e) => {
-      await vendor(e, 'DNEG', 'view', [e.s1], ['nora@x.test']);
+      await vendor(e, 'DUNA', 'view', [e.s1], ['nora@x.test']);
       return (await e.owner.pagesWithOutsideReaders(e.P)).get(e.s1) === 1 && (await e.as('eli').pageHasOutsideReaders(e.s1));
     },
   },
   membersHide: {
     run: async (e) => {
-      await vendor(e, 'DNEG', 'view', [e.s1], ['nora@x.test']);
+      await vendor(e, 'DUNA', 'view', [e.s1], ['nora@x.test']);
       return !(await e.owner.listInvitations())!.some((i) => i.email === 'nora@x.test');
     },
   },
   acceptNow: {
     run: async (e) => {
-      const id = await vendor(e, 'DNEG', 'comment', [e.s1], ['nora@x.test']);
+      const id = await vendor(e, 'DUNA', 'comment', [e.s1], ['nora@x.test']);
       await e.owner.saveSceneVendors(e.P, [{ op: 'update', id, add_scenes: [e.s2] }]);
       const n = await e.as('nora', 'nora@x.test').acceptInvitations();
       return (
@@ -205,41 +205,41 @@ const CHECKS: Record<VendorMutant, Check> = {
   },
   guardLevel: {
     run: async (e) => {
-      const id = await vendor(e, 'DNEG', 'comment', [e.s1], ['vera@vendor.test']);
+      const id = await vendor(e, 'DUNA', 'comment', [e.s1], ['vera@vendor.test']);
       await e.owner.share('vera', { pageId: e.s1 }, 'view');
       await e.owner.saveSceneVendors(e.P, [{ op: 'update', id, remove_emails: ['vera@vendor.test'] }]);
       return levelOf(e, 'vera', e.s1) === 'view';
     },
   },
-  // S1 pierde la marca mientras DNEG no tiene correos: cargarle a Vera no se la da, y la lista la marca.
+  // S1 pierde la marca mientras DUNA no tiene correos: cargarle a Vera no se la da, y la lista la marca.
   sceneOk: {
     run: async (e) => {
-      const id = await vendor(e, 'DNEG', 'view', [e.s1]);
+      const id = await vendor(e, 'DUNA', 'view', [e.s1]);
       e.server.pages.get(e.s1)!.settings = {} as PageSettings;
       await e.owner.saveSceneVendors(e.P, [{ op: 'update', id, add_emails: ['vera@vendor.test'] }]);
       const list = await e.owner.sceneVendorsList(e.P);
       return levelOf(e, 'vera', e.s1) === null && list.vendors[0].scenes[0].ok === false;
     },
   },
-  // Vera ya tiene Ver sobre S1 por *Share*: DNEG (Comentar) no se toma ese permiso, y sacarla de DNEG no se lo lleva.
+  // Vera ya tiene Ver sobre S1 por *Share*: DUNA (Comentar) no se toma ese permiso, y sacarla de DUNA no se lo lleva.
   ownGrant: {
     run: async (e) => {
       await e.owner.share('vera', { pageId: e.s1 }, 'view');
-      const id = await vendor(e, 'DNEG', 'comment', [e.s1], ['vera@vendor.test']);
+      const id = await vendor(e, 'DUNA', 'comment', [e.s1], ['vera@vendor.test']);
       await e.owner.saveSceneVendors(e.P, [{ op: 'update', id, remove_emails: ['vera@vendor.test'] }]);
       return levelOf(e, 'vera', e.s1) === 'view';
     },
   },
   ownEmail: {
     run: async (e) => {
-      const id = await vendor(e, 'DNEG', 'view', [e.s1]);
+      const id = await vendor(e, 'DUNA', 'view', [e.s1]);
       const err = await failure(e.as('gina', 'gina@prod.test').saveSceneVendors(e.P, [{ op: 'update', id, add_emails: ['Gina@prod.test'] }]));
       return err === 'own_email';
     },
   },
   deletedProject: {
     run: async (e) => {
-      await vendor(e, 'DNEG', 'view', [e.s1], ['nora@x.test']);
+      await vendor(e, 'DUNA', 'view', [e.s1], ['nora@x.test']);
       e.server.deletedProjects.set(e.P, { at: new Date().toISOString(), by: 'owner' });
       return (await e.as('nora', 'nora@x.test').acceptInvitations()) === 0 && levelOf(e, 'nora', e.s1) === null;
     },
@@ -269,15 +269,15 @@ describe('Vendors: las reglas del servidor en memoria', () => {
     expect((await e.as('quinn').sceneVendorsList(e.P)).cap).toBe(1);
     expect((await e.as('gina').sceneVendorsList(e.P)).admin).toBe(false);
     expect(await failure(e.as('eli').sceneVendorsList(e.P))).toBe('not_allowed');
-    await vendor(e, 'DNEG', 'view', [e.s1], ['vera@vendor.test']);
+    await vendor(e, 'DUNA', 'view', [e.s1], ['vera@vendor.test']);
     expect(await failure(e.as('vera').sceneVendorsList(e.P))).toBe('not_allowed');
   });
 
   it('planificación sin correos; un correo nuevo queda pendiente y reinicia; un miembro recibe permisos del vendor', async () => {
     const e = await env();
-    const r1 = await e.owner.saveSceneVendors(e.P, [create('DNEG', 'comment', [e.s1, e.s2])]);
-    const id = r1.keys.DNEG;
-    expect(r1).toEqual({ keys: { DNEG: id }, reset: [], pending: [] });
+    const r1 = await e.owner.saveSceneVendors(e.P, [create('DUNA', 'comment', [e.s1, e.s2])]);
+    const id = r1.keys.DUNA;
+    expect(r1).toEqual({ keys: { DUNA: id }, reset: [], pending: [] });
     expect((await e.owner.pagesWithOutsideReaders(e.P)).size).toBe(0);
     const r2 = await e.as('gina').saveSceneVendors(e.P, [{ op: 'update', id, add_emails: [' Nora@X.test '] }]);
     expect(r2.pending).toEqual(['nora@x.test']);
@@ -302,7 +302,7 @@ describe('Vendors: las reglas del servidor en memoria', () => {
 
   it('mover un correo de un vendor a otro en un guardado', async () => {
     const e = await env();
-    const dn = await vendor(e, 'DNEG', 'comment', [e.s1], ['vera@vendor.test']);
+    const dn = await vendor(e, 'DUNA', 'comment', [e.s1], ['vera@vendor.test']);
     const r = await e.owner.saveSceneVendors(e.P, [
       { op: 'update', id: dn, remove_emails: ['vera@vendor.test'] },
       create('FS', 'view', [e.s2], ['vera@vendor.test']),

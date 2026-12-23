@@ -501,7 +501,7 @@ describe('la línea de tiempo', () => {
 
   it('cada proyecto con su orden: ⌘Z en otro proyecto no te lleva', async () => {
     const { d, ids, app, timeline } = await setup(['A']);
-    const other = await d.tree.createProject('MGTZD');
+    const other = await d.tree.createProject('BRISA');
     const X = await d.tree.create(null, 'X', other);
     await app.go(ids[0]);
     type(app.editor!, 'uno');

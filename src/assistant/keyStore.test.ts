@@ -31,24 +31,24 @@ async function dump(): Promise<string> {
 
 describe('la clave en el dispositivo', () => {
   it('se guarda cifrada (nunca en claro en la base) y se descifra justo antes de un pedido', async () => {
-    const saved = await saveSettings('Lega@Wanka.tv', settings, KEY);
-    expect(saved).toMatchObject({ email: 'lega@wanka.tv', provider: 'anthropic', model: 'claude-haiku-4-5', hasKey: true });
+    const saved = await saveSettings('Lega@Estudio.test', settings, KEY);
+    expect(saved).toMatchObject({ email: 'lega@estudio.test', provider: 'anthropic', model: 'claude-haiku-4-5', hasKey: true });
     expect(JSON.stringify(saved)).not.toContain(KEY);
     expect(await dump()).not.toContain(KEY);
     expect(await dump()).not.toContain('CLAVE-de-prueba');
-    expect(await readKey('lega@wanka.tv', ANT)).toBe(KEY);
+    expect(await readKey('lega@estudio.test', ANT)).toBe(KEY);
     // Lo que ve la app de los ajustes no trae la clave.
-    const loaded = await loadSettings('LEGA@wanka.tv');
+    const loaded = await loadSettings('LEGA@estudio.test');
     expect(loaded).toMatchObject({ hasKey: true, model: 'claude-haiku-4-5' });
     expect(JSON.stringify(loaded)).not.toContain(KEY);
   });
 
   it('es por correo: otro correo en el mismo dispositivo no la ve', async () => {
-    await saveSettings('lega@wanka.tv', settings, KEY);
-    expect(await loadSettings('otro@wanka.tv')).toBeNull();
-    expect(await readKey('otro@wanka.tv', ANT)).toBe('');
-    expect(await hasAssistantKey('otro@wanka.tv')).toBe(false);
-    expect(await hasAssistantKey('lega@wanka.tv')).toBe(true);
+    await saveSettings('lega@estudio.test', settings, KEY);
+    expect(await loadSettings('otro@estudio.test')).toBeNull();
+    expect(await readKey('otro@estudio.test', ANT)).toBe('');
+    expect(await hasAssistantKey('otro@estudio.test')).toBe(false);
+    expect(await hasAssistantKey('lega@estudio.test')).toBe(true);
   });
 
   it('guardar sin clave nueva conserva la de antes; una cadena vacía la saca (un modelo local)', async () => {

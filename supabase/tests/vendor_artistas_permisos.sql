@@ -125,7 +125,7 @@ $$;
 -- ---------------------------------------------------------------------------------------------------
 -- Datos
 -- ---------------------------------------------------------------------------------------------------
--- o (dueña); t (invitado, productor de DNEG); c (invitado, coordinador que suma t); s (invitada, artista); x (invitado,
+-- o (dueña); t (invitado, productor de DUNA); c (invitado, coordinador que suma t); s (invitada, artista); x (invitado,
 -- de otro vendor); m (miembro con Comentar sobre PR, sin vendor); n (cuenta nueva, sin membresía).
 update public.members set removed_at = now() where role = 'owner' and removed_at is null;
 insert into auth.users (id, email, aud, role, email_confirmed_at) values
@@ -181,19 +181,19 @@ $$;
 -- ---------------------------------------------------------------------------------------------------
 do $$
 begin
-  -- La dueña arma DNEG (S1, S2, S3; Comentar; t) y Otro (S4; x).
+  -- La dueña arma DUNA (S1, S2, S3; Comentar; t) y Otro (S4; x).
   perform pg_temp.check(pg_temp.sv('f1a0', format(
-    '[{"op":"create","name":"DNEG","code":"DN","color":"#2e5a8e","level":"comment","add_scenes":["%s","%s","%s"],"add_emails":["va-t@test.invalid"]},
+    '[{"op":"create","name":"DUNA","code":"DN","color":"#2e5a8e","level":"comment","add_scenes":["%s","%s","%s"],"add_emails":["va-t@test.invalid"]},
       {"op":"create","name":"Otro","color":"#774dcb","level":"comment","add_scenes":["%s"],"add_emails":["va-x@test.invalid"]}]',
-    pg_temp.u('f1b1'), pg_temp.u('f1b2'), pg_temp.u('f1b3'), pg_temp.u('f1b4'))), 'ok', 'la dueña arma DNEG y Otro');
-  perform pg_temp.check(pg_temp.grants_of('f1a1'), 'f1b1:comment:DNEG,f1b2:comment:DNEG,f1b3:comment:DNEG', 't ve DNEG');
+    pg_temp.u('f1b1'), pg_temp.u('f1b2'), pg_temp.u('f1b3'), pg_temp.u('f1b4'))), 'ok', 'la dueña arma DUNA y Otro');
+  perform pg_temp.check(pg_temp.grants_of('f1a1'), 'f1b1:comment:DUNA,f1b2:comment:DUNA,f1b3:comment:DUNA', 't ve DUNA');
 
   perform pg_temp.check(pg_temp.vteam('f1a1'), 'true', 't es del equipo');
   perform pg_temp.check(pg_temp.vteam('f1a4'), 'true', 'x es del equipo de Otro');
   perform pg_temp.check(pg_temp.vteam('f1a5'), 'false', 'm no');
   perform pg_temp.check(pg_temp.vteam('f1a0'), 'false', 'la dueña no es de ningún equipo');
 
-  perform pg_temp.check(pg_temp.team('f1a1')::jsonb #>> '{vendor,name}', 'DNEG', 't lee su vendor');
+  perform pg_temp.check(pg_temp.team('f1a1')::jsonb #>> '{vendor,name}', 'DUNA', 't lee su vendor');
   perform pg_temp.check((pg_temp.team('f1a1') like '%Otro%')::text, 'false', 't nunca ve Otro');
   perform pg_temp.check((pg_temp.team('f1a1') like '%va-x@%')::text, 'false', 't nunca ve los correos de Otro');
   perform pg_temp.check(pg_temp.team('f1a1')::jsonb ->> 'me', 'va-t@test.invalid', 'me');
@@ -213,14 +213,14 @@ do $$
 begin
   -- t suma a c: ve las tres escenas, y el correo queda marcado como del equipo.
   perform pg_temp.check(pg_temp.st('f1a1', '[{"op":"team","add_emails":["VA-C@test.invalid"]}]'), 'ok', 't suma a c');
-  perform pg_temp.check(pg_temp.grants_of('f1a2'), 'f1b1:comment:DNEG,f1b2:comment:DNEG,f1b3:comment:DNEG', 'c ve DNEG');
-  perform pg_temp.check((select by_team::text from public.scene_vendor_emails where vendor_id = pg_temp.vid('DNEG') and email = 'va-c@test.invalid'),
+  perform pg_temp.check(pg_temp.grants_of('f1a2'), 'f1b1:comment:DUNA,f1b2:comment:DUNA,f1b3:comment:DUNA', 'c ve DUNA');
+  perform pg_temp.check((select by_team::text from public.scene_vendor_emails where vendor_id = pg_temp.vid('DUNA') and email = 'va-c@test.invalid'),
     'true', 'c, sumado por el equipo');
-  perform pg_temp.check((select by_team::text from public.scene_vendor_emails where vendor_id = pg_temp.vid('DNEG') and email = 'va-t@test.invalid'),
+  perform pg_temp.check((select by_team::text from public.scene_vendor_emails where vendor_id = pg_temp.vid('DUNA') and email = 'va-t@test.invalid'),
     'false', 't, sumado por el proyecto');
   perform pg_temp.check(pg_temp.vteam('f1a2'), 'true', 'c es del equipo');
   -- Y c, a su vez, maneja lo mismo.
-  perform pg_temp.check(pg_temp.team('f1a2')::jsonb #>> '{vendor,name}', 'DNEG', 'c lee DNEG');
+  perform pg_temp.check(pg_temp.team('f1a2')::jsonb #>> '{vendor,name}', 'DUNA', 'c lee DUNA');
 
   -- Lo que sumó el proyecto no lo saca el equipo; el propio, tampoco.
   perform pg_temp.check(pg_temp.st('f1a2', '[{"op":"team","remove_emails":["va-t@test.invalid"]}]'), 'error:email_locked',
@@ -251,7 +251,7 @@ begin
   perform pg_temp.check(
     (select case when r like 'error:%' then r else 'ok' end
      from pg_temp.run_as('f1a1', format('select public.save_vendor_team(%L, %L::jsonb, %L)::text', pg_temp.u('f1e0'),
-       '[{"op":"team","reinvite":["va-c@test.invalid"]}]', pg_temp.vid('DNEG'))) r),
+       '[{"op":"team","reinvite":["va-c@test.invalid"]}]', pg_temp.vid('DUNA'))) r),
     'ok', 'el mismo vendor en la ventana');
 end;
 $$;
@@ -273,7 +273,7 @@ begin
 
   -- Solo escenas del vendor; nunca más nivel que el vendor; ni campos raros.
   perform pg_temp.check(pg_temp.st('f1a1', format('[{"op":"create","name":"Mal","color":"#2e5a8e","level":"view","add_scenes":["%s"]}]',
-    pg_temp.u('f1b4'))), 'error:page_invalid', 'S4 no es de DNEG');
+    pg_temp.u('f1b4'))), 'error:page_invalid', 'S4 no es de DUNA');
   perform pg_temp.check(pg_temp.st('f1a1', format('[{"op":"create","name":"Mal","color":"#2e5a8e","level":"view","add_scenes":["%s"]}]',
     pg_temp.u('f1b6'))), 'error:page_invalid', 'una locación');
   perform pg_temp.check(pg_temp.st('f1a1', '[{"op":"create","name":"Mal","color":"#2e5a8e","level":"edit"}]'), 'error:vendor_invalid',
@@ -318,7 +318,7 @@ begin
   perform pg_temp.check(jsonb_array_length(l -> 'vendors')::text, '2', 'solo los dos vendors, sin los artistas');
   perform pg_temp.check((select string_agg(a ->> 'name', ',' order by a ->> 'name')
                          from jsonb_array_elements(l -> 'vendors') v, jsonb_array_elements(v -> 'artists') a
-                         where v ->> 'name' = 'DNEG'), 'Roto,Sofi', 'los artistas debajo de DNEG');
+                         where v ->> 'name' = 'DUNA'), 'Roto,Sofi', 'los artistas debajo de DUNA');
   perform pg_temp.check((select e ->> 'by_team' from jsonb_array_elements(l -> 'vendors') v, jsonb_array_elements(v -> 'emails') e
                          where e ->> 'email' = 'va-c@test.invalid'), 'true', 'c, marcado');
 
@@ -333,12 +333,12 @@ begin
   perform pg_temp.check(pg_temp.st('f1a1', format('[{"op":"update","id":"%s","add_emails":["va-s@test.invalid"]}]', pg_temp.vid('Sofi'))),
     'ok', 't vuelve a sumar a s');
   -- El proyecto saca a quien sumó el equipo.
-  perform pg_temp.check(pg_temp.sv('f1a0', format('[{"op":"update","id":"%s","remove_emails":["va-c@test.invalid"]}]', pg_temp.vid('DNEG'))),
+  perform pg_temp.check(pg_temp.sv('f1a0', format('[{"op":"update","id":"%s","remove_emails":["va-c@test.invalid"]}]', pg_temp.vid('DUNA'))),
     'ok', 'la dueña saca a c');
   perform pg_temp.check(pg_temp.grants_of('f1a2'), '(ninguno)', 'c afuera');
 
-  -- Bajar DNEG a Ver baja a sus artistas, y el equipo no los puede subir.
-  perform pg_temp.check(pg_temp.sv('f1a0', format('[{"op":"update","id":"%s","level":"view"}]', pg_temp.vid('DNEG'))), 'ok', 'DNEG a Ver');
+  -- Bajar DUNA a Ver baja a sus artistas, y el equipo no los puede subir.
+  perform pg_temp.check(pg_temp.sv('f1a0', format('[{"op":"update","id":"%s","level":"view"}]', pg_temp.vid('DUNA'))), 'ok', 'DUNA a Ver');
   perform pg_temp.check((select level from public.scene_vendors where id = pg_temp.vid('Sofi')), 'view', 'Sofi a Ver');
   perform pg_temp.check(pg_temp.grants_of('f1a3'), 'f1b1:view:Sofi,f1b2:view:Sofi', 's ve con Ver');
   perform pg_temp.check(pg_temp.st('f1a1', format('[{"op":"update","id":"%s","level":"comment"}]', pg_temp.vid('Sofi'))),
@@ -346,19 +346,19 @@ begin
   perform pg_temp.check(pg_temp.st('f1a1', '[{"op":"create","name":"Alto","color":"#2e5a8e","level":"comment"}]'),
     'error:level_not_allowed', 'ni crea uno con Comentar');
 
-  -- Sacarle S1 a DNEG se la saca a Sofi.
-  perform pg_temp.check(pg_temp.sv('f1a0', format('[{"op":"update","id":"%s","remove_scenes":["%s"]}]', pg_temp.vid('DNEG'), pg_temp.u('f1b1'))),
-    'ok', 'DNEG sin S1');
+  -- Sacarle S1 a DUNA se la saca a Sofi.
+  perform pg_temp.check(pg_temp.sv('f1a0', format('[{"op":"update","id":"%s","remove_scenes":["%s"]}]', pg_temp.vid('DUNA'), pg_temp.u('f1b1'))),
+    'ok', 'DUNA sin S1');
   perform pg_temp.check(pg_temp.scenes_of('Sofi'), 'f1b2', 'Sofi sin S1');
   perform pg_temp.check(pg_temp.grants_of('f1a3'), 'f1b2:view:Sofi', 's sin S1');
-  perform pg_temp.check(pg_temp.grants_of('f1a1'), 'f1b2:view:DNEG,f1b3:view:DNEG', 't sin S1');
+  perform pg_temp.check(pg_temp.grants_of('f1a1'), 'f1b2:view:DUNA,f1b3:view:DUNA', 't sin S1');
 
   -- Borrar a un artista desde el proyecto.
   perform pg_temp.check(pg_temp.sv('f1a0', format('[{"op":"delete","id":"%s"}]', pg_temp.vid('Roto'))), 'ok', 'la dueña borra Roto');
   perform pg_temp.check(pg_temp.vinv('va-n@test.invalid'), '(ninguna)', 'la invitación de n ya no vale');
 
-  -- Borrar DNEG borra a sus artistas: nadie del vendor ve nada, y el equipo deja de serlo.
-  perform pg_temp.check(pg_temp.sv('f1a0', format('[{"op":"delete","id":"%s"}]', pg_temp.vid('DNEG'))), 'ok', 'la dueña borra DNEG');
+  -- Borrar DUNA borra a sus artistas: nadie del vendor ve nada, y el equipo deja de serlo.
+  perform pg_temp.check(pg_temp.sv('f1a0', format('[{"op":"delete","id":"%s"}]', pg_temp.vid('DUNA'))), 'ok', 'la dueña borra DUNA');
   perform pg_temp.check(pg_temp.grants_of('f1a3'), '(ninguno)', 's sin nada');
   perform pg_temp.check(pg_temp.grants_of('f1a1'), '(ninguno)', 't sin nada');
   perform pg_temp.check(coalesce(pg_temp.vid('Sofi')::text, 'borrada'), 'borrada', 'Sofi borrada');

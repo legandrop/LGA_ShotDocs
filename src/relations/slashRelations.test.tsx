@@ -111,8 +111,8 @@ describe('lo escrito después de /', () => {
     expect(parseSlashQuery('e5027')).toEqual({ mode: 'scene', q: '5027' });
     expect(parseSlashQuery('Escena 105-027')).toEqual({ mode: 'scene', q: '105-027' });
     expect(parseSlashQuery('sc cami')).toEqual({ mode: 'scene', q: 'cami' });
-    expect(parseSlashQuery('l cen')).toEqual({ mode: 'location', q: 'cen' });
-    expect(parseSlashQuery('Locación la arenera')).toEqual({ mode: 'location', q: 'la arenera' });
+    expect(parseSlashQuery('l cem')).toEqual({ mode: 'location', q: 'cem' });
+    expect(parseSlashQuery('Locación la alameda')).toEqual({ mode: 'location', q: 'la alameda' });
     expect(parseSlashQuery('l2')).toEqual({ mode: 'normal' });
   });
 
@@ -138,7 +138,7 @@ describe('el / en el editor', () => {
     const slash = relationSlash({ editor: e as never, services: services(d), pageId: () => built.ids.notas, tr: t as never });
     const items = slash.items('e 027')!;
     expect(items[0].title).toBe('5027');
-    expect(items[0].subtext).toContain('La ambulancia empieza a zigzaguear');
+    expect(items[0].subtext).toContain('La furgoneta empieza a zigzaguear');
     expect(slash.items('e5027')![0].title).toBe('5027');
     expect(slash.items('escena 105-027')![0].title).toBe('5027');
     expect(slash.items('e zigza')!.map((i) => i.title)).toEqual(['5027']);
@@ -241,16 +241,16 @@ describe('el / en el editor', () => {
     setSlashDraft(null);
   });
 
-  it('en un día, /e sin nada: primero las escenas del día; /l cen deja «CENADE» con link; en un título también', async () => {
+  it('en un día, /e sin nada: primero las escenas del día; /l cen deja «CEMPRO» con link; en un título también', async () => {
     const { d, built } = await world();
     const { e } = await editorOn(d, built.ids.d59);
     const slash = relationSlash({ editor: e as never, services: services(d), pageId: () => built.ids.d59, tr: t as never });
     expect(slash.items('e ')![0].title).toBe('5027');
-    const loc = slash.items('l cen')!;
-    expect(loc[0].title).toBe('CENADE');
+    const loc = slash.items('l cem')!;
+    expect(loc[0].title).toBe('CEMPRO');
     const id = typeLine(e, 'Plates ', 'heading');
     loc[0].onItemClick();
-    expect(inline(e, id)).toBe(`Plates [CENADE](/p/${built.ids.cenade}) `);
+    expect(inline(e, id)).toBe(`Plates [CEMPRO](/p/${built.ids.cempro}) `);
     expect(e.getBlock(id)!.type).toBe('heading');
   });
 
@@ -361,20 +361,20 @@ describe('el / en el editor', () => {
     const { d, built } = await world({ team: true });
     const { e } = await editorOn(d, built.ids.notas);
     const slash = relationSlash({ editor: e as never, services: services(d), pageId: () => built.ids.notas, tr: t as never });
-    expect(slash.items('l cen')!.map((i) => i.title)).toEqual(['CENADE']);
-    expect(slash.items('l planta bernal')!.map((i) => i.title)).toEqual(['Create location «Planta bernal»']);
+    expect(slash.items('l cem')!.map((i) => i.title)).toEqual(['CEMPRO']);
+    expect(slash.items('l planta cardal')!.map((i) => i.title)).toEqual(['Create location «Planta cardal»']);
     expect(slash.items('l casa')!.at(-1)!.subtext).toContain('won’t be recognized in text by itself');
   });
 
-  it('D557: el subtítulo de una locación con muchos nombres dice dos y cuántos más; «/l arenera» la encuentra por lo escrito', async () => {
+  it('D557: el subtítulo de una locación con muchos nombres dice dos y cuántos más; «/l alameda» la encuentra por lo escrito', async () => {
     const { d, built } = await world({ team: true });
     const { e } = await editorOn(d, built.ids.notas);
     const slash = relationSlash({ editor: e as never, services: services(d), pageId: () => built.ids.notas, tr: t as never });
-    expect(slash.items('l la arenera')![0].subtext).toBe('Location · La Arenera');
-    await writeBlocks(d, built.ids.arenera, [{ p: 'Otros nombres: Arenera VA, Estudio, Estudio Autos' }]);
+    expect(slash.items('l la alameda')![0].subtext).toBe('Location · La Alameda');
+    await writeBlocks(d, built.ids.alameda, [{ p: 'Otros nombres: Alameda VA, Estudio, Estudio Autos' }]);
     // Se aplica 2 s después de escribir (D537).
-    await until(() => slash.items('l la arenera')![0].subtext === 'Location · La Arenera · Arenera VA · +2', 'el subtítulo con lo escrito', 500);
-    expect(slash.items('l arenera va')!.map((i) => i.title)).toEqual(['La Arenera (estudio)']);
+    await until(() => slash.items('l la alameda')![0].subtext === 'Location · La Alameda · Alameda VA · +2', 'el subtítulo con lo escrito', 500);
+    expect(slash.items('l alameda va')!.map((i) => i.title)).toEqual(['La Alameda (estudio)']);
   });
 
   it('sin red: «Keep as text» (otro dispositivo puede haberla creado)', async () => {

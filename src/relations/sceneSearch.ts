@@ -174,8 +174,8 @@ export function searchScenes(
 
 /**
  * La escena exacta que nombra el `scene=` de una dirección del Panorama (Docs/Doc_Link_Escena.md), o `null`: el código
- * interno (`101_013`), la forma de la post (`1013`, la que copia *Copy link*), el nombre de un plano (`ERSO_1066_010`,
- * `ERSO_101_066_010`) o cualquier forma que entienda la lupa, con el mismo lector.
+ * interno (`101_013`), la forma de la post (`1013`, la que copia *Copy link*), el nombre de un plano (`FARO_1066_010`,
+ * `FARO_101_066_010`) o cualquier forma que entienda la lupa, con el mismo lector.
  */
 export function resolveSceneParam(src: SearchSource, q: string): string | null {
   if (src.snap.registry.scenes.has(q)) return q;
@@ -191,12 +191,12 @@ export function searchLocations(src: SearchSource, query: string, options: { lim
   const add = (name: string, why: LocationOption['why']) => {
     if (!out.some((o) => o.name === name)) out.push({ name, pageId: visible(src, R.locations.get(name)?.pageId), why });
   };
-  // Quien busca en la lupa busca un lugar: los nombres de una palabra («Arenera VA») y los genéricos como parte entera
+  // Quien busca en la lupa busca un lugar: los nombres de una palabra («Alameda VA») y los genéricos como parte entera
   // cuentan como en el título de un día (D536, B1 de la auditoría de E10).
   for (const h of scan(R, q, { heading: true, dayTitle: true })) if (h.kind === 'loc') add(h.ref, 'name');
   const fq = fold(q);
   // Desde 3 letras: con «la» o «de» subían media lista de locaciones arriba de las páginas (O5 de la auditoría). Por el
-  // principio del nombre, y después por el principio de una de sus palabras («alv» → Hotel Alvear).
+  // principio del nombre, y después por el principio de una de sus palabras («alv» → Hotel Alvorada).
   if (fq.length >= 3 && /\p{L}/u.test(fq)) {
     const names = [...R.locations.values()];
     const forms = (l: (typeof names)[number]) => [l.name, ...l.aliases].map(fold);

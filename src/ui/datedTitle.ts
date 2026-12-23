@@ -27,11 +27,11 @@ export interface DatedTitle {
   note: string | null;
   /**
    * El plan de una jornada al lado de su reporte (D813): el título tiene una parte «Plan» o «Plan · …», que no es el lugar
-   * ni va a la nota (la fila lleva la etiqueta PLAN); de «Plan · Casa Rosada» queda «Casa Rosada», y de «Plan · 2», nada.
+   * ni va a la nota (la fila lleva la etiqueta PLAN); de «Plan · Casa Violeta» queda «Casa Violeta», y de «Plan · 2», nada.
    */
   plan?: true;
   /**
-   * Lo que sigue a «Plan ·» (`Casa Rosada`, `Driving plates`): lo que distingue a un plan de los otros del mismo día. La
+   * Lo que sigue a «Plan ·» (`Casa Violeta`, `Driving plates`): lo que distingue a un plan de los otros del mismo día. La
    * fila de un plan al lado de su reporte lo muestra en lugar del lugar (D815). Nunca el número de *Create another*.
    */
   planNote?: string;
@@ -45,7 +45,7 @@ const ONLY_JORNADA = /^(?:d[ií]a|day|d)\s*0*(\d{1,3})$/i;
 // Las fechas como las escribe Lega: `2025-11-05`, `26.01.18`, `260106`, `05.11`.
 const DATES = /\d{4}-\d{2}-\d{2}|\d{2}[._ ]\d{2}[._ ]\d{2}|\d{6}|\d{1,2}\.\d{1,2}/g;
 // Una parte que es solo el día de la semana (`Lun`, `Mier`, `Sábado`) o la unidad (`U2`): va a la nota, nunca es el lugar
-// (`D02 | 26.03.24 | Autos Juan de Garay | Mar` → el lugar es «Autos Juan de Garay», D792).
+// (`D02 | 26.03.24 | Autos Pedro de Luna | Mar` → el lugar es «Autos Pedro de Luna», D792).
 const WEEKDAY =
   /^(?:lu(?:n(?:es)?)?|ma(?:r(?:t(?:es)?)?)?|mi(?:e(?:r(?:c(?:oles)?)?)?)?|ju(?:e(?:v(?:es)?)?)?|vi(?:e(?:r(?:nes)?)?)?|s[aá](?:b(?:ado)?)?|do(?:m(?:ingo)?)?|mon|tue|wed|thu|fri|sat|sun|u\d{1,2})\.?$/i;
 const isWeekday = (part: string) => WEEKDAY.test(part.normalize('NFD').replace(/\p{M}/gu, ''));

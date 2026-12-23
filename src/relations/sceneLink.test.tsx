@@ -102,12 +102,12 @@ function mount(d: Device, start: string): HTMLElement {
   return host;
 }
 
-/** La serie de prueba con el nombre «ERSO | Serie de prueba» y otro proyecto, «VLLF», elegido en el dispositivo. */
+/** La serie de prueba con el nombre «FARO | Serie de prueba» y otro proyecto, «DEMO», elegido en el dispositivo. */
 async function twoProjects(): Promise<{ d: Device; built: Built; other: string; otherPage: string }> {
   const d = await makeDevice(new FakeServer());
   devices.push(d);
-  const built = await buildProject(d, fakePhoto, { days: true, name: 'ERSO | Serie de prueba' });
-  const other = await d.tree.createProject('VLLF');
+  const built = await buildProject(d, fakePhoto, { days: true, name: 'FARO | Serie de prueba' });
+  const other = await d.tree.createProject('DEMO');
   const otherPage = await d.tree.create(null, 'Notas', other);
   storeProject(STORAGE, d.remote.userId, other);
   return { d, built, other, otherPage };
@@ -117,29 +117,29 @@ const storedProjectOf = (userId: string) => (JSON.parse(localStorage.getItem(STO
 
 describe('projectFromParam', () => {
   const projects = [
-    { id: '0f8fad5b-d9cb-469f-a165-70867728950e', name: 'ERSO | Serie' },
-    { id: '1f8fad5b-d9cb-469f-a165-70867728950e', name: 'Villaflor' },
+    { id: '0f8fad5b-d9cb-469f-a165-70867728950e', name: 'FARO | Serie' },
+    { id: '1f8fad5b-d9cb-469f-a165-70867728950e', name: 'Valdemar' },
     { id: '2f8fad5b-d9cb-469f-a165-70867728950e', name: 'Árbol Negro' },
-    { id: '3f8fad5b-d9cb-469f-a165-70867728950e', name: 'MOR' },
-    { id: '4f8fad5b-d9cb-469f-a165-70867728950e', name: 'MOR 2' },
+    { id: '3f8fad5b-d9cb-469f-a165-70867728950e', name: 'LUX' },
+    { id: '4f8fad5b-d9cb-469f-a165-70867728950e', name: 'LUX 2' },
   ];
 
   it('por id, por nombre entero o por su primera palabra, sin mayúsculas ni tildes', () => {
     expect(projectFromParam(projects, '1F8FAD5B-D9CB-469F-A165-70867728950E')).toBe(projects[1].id);
-    expect(projectFromParam(projects, 'erso')).toBe(projects[0].id);
-    expect(projectFromParam(projects, 'ERSO | Serie')).toBe(projects[0].id);
-    expect(projectFromParam(projects, '  villaflor ')).toBe(projects[1].id);
+    expect(projectFromParam(projects, 'faro')).toBe(projects[0].id);
+    expect(projectFromParam(projects, 'FARO | Serie')).toBe(projects[0].id);
+    expect(projectFromParam(projects, '  valdemar ')).toBe(projects[1].id);
     expect(projectFromParam(projects, 'arbol negro')).toBe(projects[2].id);
   });
 
   it('el nombre entero gana a la primera palabra; dos con la misma palabra no se adivinan', () => {
-    expect(projectFromParam(projects, 'MOR')).toBe(projects[3].id);
-    expect(projectFromParam([projects[4], { id: '5f8fad5b-d9cb-469f-a165-70867728950e', name: 'MOR | B' }], 'MOR')).toBeNull();
-    expect(projectFromParam([...projects, { id: '6f8fad5b-d9cb-469f-a165-70867728950e', name: 'Villaflor' }], 'Villaflor')).toBeNull();
+    expect(projectFromParam(projects, 'LUX')).toBe(projects[3].id);
+    expect(projectFromParam([projects[4], { id: '5f8fad5b-d9cb-469f-a165-70867728950e', name: 'LUX | B' }], 'LUX')).toBeNull();
+    expect(projectFromParam([...projects, { id: '6f8fad5b-d9cb-469f-a165-70867728950e', name: 'Valdemar' }], 'Valdemar')).toBeNull();
   });
 
   it('lo que no está, vacío, o un id que no es de ningún proyecto: ninguno', () => {
-    expect(projectFromParam(projects, 'VLLF')).toBeNull();
+    expect(projectFromParam(projects, 'DEMO')).toBeNull();
     expect(projectFromParam(projects, '   ')).toBeNull();
     expect(projectFromParam(projects, '9f8fad5b-d9cb-469f-a165-70867728950e')).toBeNull();
     expect(projectFromParam(projects, 'x'.repeat(201))).toBeNull();
@@ -150,8 +150,8 @@ describe('el link a una escena', () => {
   it('abre la escena de ese proyecto aunque el dispositivo tenga otro elegido, y lo deja elegido', async () => {
     const { d, built } = await twoProjects();
     // La forma de PipeSync: el código del proyecto y el número en cualquier forma (`5027` = 105_027).
-    const host = mount(d, '/map/scenes?project=ERSO&scene=5027');
-    await shown(() => expect(host.querySelector('.mp-sh')?.textContent).toContain('5027La ambulancia'));
+    const host = mount(d, '/map/scenes?project=FARO&scene=5027');
+    await shown(() => expect(host.querySelector('.mp-sh')?.textContent).toContain('5027La furgoneta'));
     expect(storedProjectOf(d.remote.userId)).toBe(built.projectId);
     // Al salir del Panorama, el inicio sigue en ese proyecto.
     act(() => navigate('/'));
@@ -161,14 +161,14 @@ describe('el link a una escena', () => {
 
   it('la escena en cualquier forma abre la misma: interna, de la post, el nombre de un plano o de su inserto (v0.319)', async () => {
     const { d } = await twoProjects();
-    const host = mount(d, '/map/scenes?project=ERSO&scene=104_008');
+    const host = mount(d, '/map/scenes?project=FARO&scene=104_008');
     await shown(() => expect(host.querySelector('.mp-sh')?.textContent).toContain('4008'));
-    for (const q of ['105_027', '5027', 'ERSO_5027_010', 'ERSO_105_027_010', 'ERSO_5027A-INS_010', 'ERSO_105_027A-INS_010']) {
+    for (const q of ['105_027', '5027', 'FARO_5027_010', 'FARO_105_027_010', 'FARO_5027A-INS_010', 'FARO_105_027A-INS_010']) {
       // Entre una y otra, otra escena: que la vista cambie de verdad.
-      act(() => navigate('/map/scenes?project=ERSO&scene=104_008'));
+      act(() => navigate('/map/scenes?project=FARO&scene=104_008'));
       await shown(() => expect(host.querySelector('.mp-sh')?.textContent).toContain('4008'));
-      act(() => navigate(`/map/scenes?project=ERSO&scene=${q}`));
-      await shown(() => expect(host.querySelector('.mp-sh')?.textContent).toContain('5027La ambulancia'));
+      act(() => navigate(`/map/scenes?project=FARO&scene=${q}`));
+      await shown(() => expect(host.querySelector('.mp-sh')?.textContent).toContain('5027La furgoneta'));
     }
   });
 
@@ -195,9 +195,9 @@ describe('el link a una escena', () => {
 
   it('dos proyectos que empiezan igual: no se adivina, se nombran los dos; uno que no está no muestra el valor', async () => {
     const { d, other } = await twoProjects();
-    await d.tree.createProject('ERSO (copia)');
-    const host = mount(d, '/map/scenes?project=erso&scene=105_027');
-    await shown(() => expect(host.querySelector('.mp-empty')?.textContent).toBe('“erso” matches more than one project: ERSO | Serie de prueba · ERSO (copia). Open the one you want from the project list.'));
+    await d.tree.createProject('FARO (copia)');
+    const host = mount(d, '/map/scenes?project=faro&scene=105_027');
+    await shown(() => expect(host.querySelector('.mp-empty')?.textContent).toBe('“faro” matches more than one project: FARO | Serie de prueba · FARO (copia). Open the one you want from the project list.'));
     expect(host.querySelector('.mp-sh')).toBeNull();
     expect(storedProjectOf(d.remote.userId)).toBe(other);
     act(() => navigate(`/map/scenes?project=${encodeURIComponent('Your session expired, call this number now to keep your account')}&scene=1`));
@@ -208,11 +208,11 @@ describe('el link a una escena', () => {
 
   it('una escena que no está nombra el proyecto; en una página manda la página aunque la dirección diga otro proyecto', async () => {
     const { d, built, other, otherPage } = await twoProjects();
-    const host = mount(d, '/map/scenes?project=ERSO&scene=105_999');
-    await shown(() => expect(host.querySelector('.mp-scene .mp-empty')?.textContent).toBe('105_999 isn’t a scene of ERSO | Serie de prueba.'));
+    const host = mount(d, '/map/scenes?project=FARO&scene=105_999');
+    await shown(() => expect(host.querySelector('.mp-scene .mp-empty')?.textContent).toBe('105_999 isn’t a scene of FARO | Serie de prueba.'));
     // En una página manda la página, aunque la dirección diga otro proyecto.
     storeProject(STORAGE, d.remote.userId, other);
-    act(() => navigate(`${pagePath(otherPage)}?project=ERSO`));
+    act(() => navigate(`${pagePath(otherPage)}?project=FARO`));
     await act(() => settled(30));
     expect(storedProjectOf(d.remote.userId)).toBe(other);
     expect(storedProjectOf(d.remote.userId)).not.toBe(built.projectId);
@@ -225,7 +225,7 @@ describe('el link a una escena', () => {
     const host = mount(d, pagePath(built.ids.notas));
     await act(() => settled(30));
     act(() => navigate('/map/scenes?scene=105_027'));
-    await shown(() => expect(host.querySelector('.mp-sh')?.textContent).toContain('5027La ambulancia'));
+    await shown(() => expect(host.querySelector('.mp-sh')?.textContent).toContain('5027La furgoneta'));
     const button = [...host.querySelectorAll<HTMLButtonElement>('.mp-sbar .mp-btn')].find((b) => b.textContent === 'Copy link');
     expect(button).toBeTruthy();
     await act(async () => button!.click());
@@ -240,7 +240,7 @@ describe('el link a una escena', () => {
     // Abierto con otro proyecto elegido, el link copiado vuelve a esa escena.
     storeProject(STORAGE, d.remote.userId, d.tree.projects().find((p) => p.id !== built.projectId)!.id);
     act(() => navigate(url.pathname + url.search));
-    await shown(() => expect(host.querySelector('.mp-sh')?.textContent).toContain('5027La ambulancia'));
+    await shown(() => expect(host.querySelector('.mp-sh')?.textContent).toContain('5027La furgoneta'));
     expect(storedProjectOf(d.remote.userId)).toBe(built.projectId);
   });
 });

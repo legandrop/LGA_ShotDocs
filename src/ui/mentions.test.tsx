@@ -104,8 +104,8 @@ async function workspace(options: { mentions?: boolean } = {}) {
   const server = new FakeServer();
   if (options.mentions === false) server.enableImportedComments();
   else server.enableMentions();
-  server.addMember(ANA, 'member', 'ana@wanka.tv');
-  server.addMember(BETO, 'member', 'beto@wanka.tv');
+  server.addMember(ANA, 'member', 'ana@estudio.test');
+  server.addMember(BETO, 'member', 'beto@estudio.test');
   server.addMember(CLIENTA, 'guest', 'clienta@cliente.com');
   const owner = await makeDevice(server);
   devices.push(owner);
@@ -147,7 +147,7 @@ describe('el texto de las menciones', () => {
   it('el @ abre la lista al comienzo o después de un espacio, no en medio de un correo', () => {
     expect(mentionQuery('@be', 3)).toEqual({ start: 0, query: 'be' });
     expect(mentionQuery('hola @', 6)).toEqual({ start: 5, query: '' });
-    expect(mentionQuery('ana@wanka.tv', 12)).toBeNull();
+    expect(mentionQuery('ana@estudio.test', 12)).toBeNull();
     expect(mentionQuery('@be to', 6)).toBeNull();
     expect(mentionQuery('sin arroba', 10)).toBeNull();
   });
@@ -167,7 +167,7 @@ describe('el texto de las menciones', () => {
     const bom = String.fromCharCode(0xfeff);
     expect(cleanLabel(`je${zw}fa`)).toBe('jefa');
     expect(cleanLabel(`a${rtl}b${bom}c d@e`)).toBe('abcde');
-    expect(labelForEmail(`ana${zw}@wanka.tv`)).toBe('ana');
+    expect(labelForEmail(`ana${zw}@estudio.test`)).toBe('ana');
   });
 
   it('pinta cada mención activa (gana el rótulo más largo) y las de Coda como @Nombre', () => {
@@ -200,9 +200,9 @@ describe('el campo de un comentario', () => {
     await wait(80);
     const options = () => [...host.querySelectorAll('.mention-list [role=option]')].map((o) => o.textContent);
     // Ana (miembro) ve a la dueña y a Beto; la clienta no comentó todavía.
-    expect(options()).toEqual(['betobeto@wanka.tv', 'ownerowner@test']);
+    expect(options()).toEqual(['betobeto@estudio.test', 'ownerowner@test']);
     await typeIn(textarea, 'Mirá @b');
-    expect(options()).toEqual(['betobeto@wanka.tv']);
+    expect(options()).toEqual(['betobeto@estudio.test']);
     await key(textarea, 'ArrowDown');
     await key(textarea, 'Enter');
     expect(textarea.value).toBe('Mirá @beto ');
@@ -218,7 +218,7 @@ describe('el campo de un comentario', () => {
     expect(server.mentions).toMatchObject([{ user_id: BETO, label: 'beto' }]);
     const body = host.querySelector('.comment-body')!;
     expect(body.querySelector('.mention')?.textContent).toBe('@beto');
-    expect(body.querySelector('.mention')?.getAttribute('data-tip')).toBe('beto@wanka.tv');
+    expect(body.querySelector('.mention')?.getAttribute('data-tip')).toBe('beto@estudio.test');
   });
 
   it('Esc cierra la lista sin borrar lo escrito ni cancelar; escribir el rótulo a mano no menciona', async () => {
@@ -274,7 +274,7 @@ describe('el campo de un comentario', () => {
 
   it('a quien no se avisó lo ve quien escribió, debajo del comentario', async () => {
     const { server, brief, device } = await workspace();
-    server.addMember('00000000-0000-4000-8000-0000000000a9', 'member', 'lucia@wanka.tv');
+    server.addMember('00000000-0000-4000-8000-0000000000a9', 'member', 'lucia@estudio.test');
     const ana = await device(ANA);
     await ana.comments.add(brief, null, '@lucia mirá', null, [{ userId: '00000000-0000-4000-8000-0000000000a9', label: 'lucia' }]);
     await ana.engine.syncNow();

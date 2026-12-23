@@ -789,7 +789,7 @@ async function importPage(
   blocks = checkForeignImages(blocks, (url, kept) => {
     note(kept ? 'import.linked' : 'import.dropped', { url: shortUrl(url) });
   });
-  // El subtítulo de Coda, en cursiva arriba. Si repite el título (en Coda los planes y los scoutings de VLLF tenían los dos
+  // El subtítulo de Coda, en cursiva arriba. Si repite el título (en Coda los planes y los scoutings de DEMO tenían los dos
   // iguales, o con la fecha escrita de otra forma), no: la página empezaba con su título dos veces (D793).
   if (page.subtitle?.trim() && !subtitleRepeats(page.subtitle, page.name)) {
     blocks.unshift({ type: 'paragraph', content: [{ type: 'text', text: page.subtitle.trim(), styles: { italic: true } }], children: [] });
@@ -838,7 +838,7 @@ const marks = (text: string) => new Set(text.normalize('NFC').replace(SEPARATORS
 
 /**
  * El subtítulo de Coda no agrega nada al título: todas sus palabras y sus signos están en él (`D02_26.03.24_Autos | Mar`
- * bajo `D02 | 26.03.24 | Autos | Mar`, `26.02.25 | Scouting | Florida` bajo `2026-02-25 | Scouting | Florida`, o solo
+ * bajo `D02 | 26.03.24 | Autos | Mar`, `26.02.25 | Scouting | Magnolia` bajo `2026-02-25 | Scouting | Magnolia`, o solo
  * el lugar). Uno que suma algo (`Reporte`, el día de la semana, otra fecha u otra jornada, `✅`) no lo repite (D793).
  */
 export function subtitleRepeats(subtitle: string, title: string): boolean {

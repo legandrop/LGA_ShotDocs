@@ -167,8 +167,8 @@ const mark = (code: string) => ({ settings: { entity: { kind: 'scene', code } } 
 // ---------------------------------------------------------------------------------------------------------------------
 
 /**
- * Un workspace chico: P «ERSO | Serie» (carpeta de escenas › s1 › ficha, s2, s3 sin marca, s4 con una locación adentro),
- * EX «Érso» (xs), M2 «MOR 2» y M3 «MOR 3», Q «Quinta» (de Cris, miembro común). Vera (invitada, Comentar sobre s1), Hugo
+ * Un workspace chico: P «FARO | Serie» (carpeta de escenas › s1 › ficha, s2, s3 sin marca, s4 con una locación adentro),
+ * EX «Fáro» (xs), M2 «LUX 2» y M3 «LUX 3», Q «Quinta» (de Cris, miembro común). Vera (invitada, Comentar sobre s1), Hugo
  * (invitado sin nada), Ada (admin con 4 sobre P), Nora (admin sin nada), Cris, Walter (Ver sobre todo P).
  */
 async function small() {
@@ -180,10 +180,10 @@ async function small() {
   devices.push(owner);
   await owner.engine.syncNow();
   const t = owner.tree;
-  const P = await t.createProject('ERSO | Serie');
-  const EX = await t.createProject('Érso');
-  const M2 = await t.createProject('MOR 2');
-  const M3 = await t.createProject('MOR 3');
+  const P = await t.createProject('FARO | Serie');
+  const EX = await t.createProject('Fáro');
+  const M2 = await t.createProject('LUX 2');
+  const M3 = await t.createProject('LUX 3');
   const Q = await t.createProject('Quinta');
   const folder = await t.create(null, 'Escenas', P);
   await t.setPatch(folder, { settings: { holds: 'scene' } as unknown as PageSettings });
@@ -239,9 +239,9 @@ const CHECKS: Record<SceneRequestMutant, { also?: SceneRequestMutant[]; run: (e:
   },
   dedup: {
     run: async (e) => {
-      await e.as('vera').requestSceneAccess(byText('ERSO', '1066'));
-      await e.as('vera').requestSceneAccess(byText('Érso ', 'erso_1066_010'.toUpperCase()));
-      await e.as('vera').requestSceneAccess(byText('erso', ' ERSO_1066_010 '));
+      await e.as('vera').requestSceneAccess(byText('FARO', '1066'));
+      await e.as('vera').requestSceneAccess(byText('Fáro ', 'faro_1066_010'.toUpperCase()));
+      await e.as('vera').requestSceneAccess(byText('faro', ' FARO_1066_010 '));
       return e.rowOf('vera').length === 2;
     },
   },
@@ -259,7 +259,7 @@ const CHECKS: Record<SceneRequestMutant, { also?: SceneRequestMutant[]; run: (e:
   },
   listExact: {
     run: async (e) => {
-      await e.as('vera').requestSceneAccess(byText('ERSO', '1066'));
+      await e.as('vera').requestSceneAccess(byText('FARO', '1066'));
       return JSON.stringify(await e.list(e.owner.userId)) === JSON.stringify(['vera:EX:1066']);
     },
   },
@@ -333,9 +333,9 @@ const CHECKS: Record<SceneRequestMutant, { also?: SceneRequestMutant[]; run: (e:
     },
   },
   shareFirst: {
-    // «erso»: EX se llama así entero, pero Ada no lo comparte; para ella es P por la primera palabra, y lo decide desde P.
+    // «faro»: EX se llama así entero, pero Ada no lo comparte; para ella es P por la primera palabra, y lo decide desde P.
     run: async (e) => {
-      await e.as('vera').requestSceneAccess(byText('erso', '1066'));
+      await e.as('vera').requestSceneAccess(byText('faro', '1066'));
       const listed = JSON.stringify(await e.list('ada')) === JSON.stringify(['vera:P:1066']);
       const id = e.rowOf('vera')[0].id;
       return listed && (await failure(e.as('ada').accessRequestsRemote().decideScene!(id, false, e.P, null, 'view'))) === '';
@@ -343,17 +343,17 @@ const CHECKS: Record<SceneRequestMutant, { also?: SceneRequestMutant[]; run: (e:
   },
   projectText: {
     run: async (e) => {
-      await e.as('vera').requestSceneAccess(byText('mor', '001'));
-      await e.as('vera').requestSceneAccess(byText('ERSO | Serie', '1013'));
+      await e.as('vera').requestSceneAccess(byText('lux', '001'));
+      await e.as('vera').requestSceneAccess(byText('FARO | Serie', '1013'));
       await e.as('vera').requestSceneAccess(byId(e.P, '1066'));
       const items = (await e.owner.accessRequestsRemote().pending({ scenes: true })).filter((r) => r.scene);
       const of = (text: string) => items.filter((r) => r.scene!.text === text).map((r) => r.scene);
       return (
         JSON.stringify(of('001')) === JSON.stringify([
-          { projectId: [e.M2, e.M3].sort()[0], text: '001', linkText: 'mor', exact: false },
-          { projectId: [e.M2, e.M3].sort()[1], text: '001', linkText: 'mor', exact: false },
+          { projectId: [e.M2, e.M3].sort()[0], text: '001', linkText: 'lux', exact: false },
+          { projectId: [e.M2, e.M3].sort()[1], text: '001', linkText: 'lux', exact: false },
         ]) &&
-        JSON.stringify(of('1013')) === JSON.stringify([{ projectId: e.P, text: '1013', linkText: 'erso | serie', exact: true }]) &&
+        JSON.stringify(of('1013')) === JSON.stringify([{ projectId: e.P, text: '1013', linkText: 'faro | serie', exact: true }]) &&
         JSON.stringify(of('1066')) === JSON.stringify([{ projectId: e.P, text: '1066', linkText: null, exact: true }])
       );
     },
@@ -441,13 +441,13 @@ describe('Pedir una escena: las reglas del servidor en memoria', () => {
   it('pedir: siempre `sent`, el texto normalizado, lo mal formado no deja fila', async () => {
     const e = await small();
     const vera = e.as('vera');
-    for (const target of [byId(e.P, '1066'), byId(crypto.randomUUID(), '1066'), byText('  ÉRSO  ', '1066'), byText('Nada que exista', '1'), byId(e.P, '9999')]) {
+    for (const target of [byId(e.P, '1066'), byId(crypto.randomUUID(), '1066'), byText('  FÁRO  ', '1066'), byText('Nada que exista', '1'), byId(e.P, '9999')]) {
       expect(await vera.requestSceneAccess(target)).toBe('sent');
     }
-    expect(e.rowOf('vera').map((r) => r.project_text).filter(Boolean)).toEqual(['erso', 'nada que exista']);
+    expect(e.rowOf('vera').map((r) => r.project_text).filter(Boolean)).toEqual(['faro', 'nada que exista']);
     for (const bad of [
       { projectId: null, projectText: null, scene: '1' },
-      { projectId: e.P, projectText: 'ERSO', scene: '1' },
+      { projectId: e.P, projectText: 'FARO', scene: '1' },
       byText('   ', '1'),
       byText('a'.repeat(201), '1'),
       byId(e.P, '  '),
@@ -461,15 +461,15 @@ describe('Pedir una escena: las reglas del servidor en memoria', () => {
   it('la lista: el id, el nombre entero gana a la primera palabra, una palabra que nombra dos da una fila por proyecto', async () => {
     const e = await small();
     await e.as('vera').requestSceneAccess(byId(e.P, '1066'));
-    await e.as('vera').requestSceneAccess(byText('erso', '1066'));
-    await e.as('vera').requestSceneAccess(byText('ERSO | Serie', 'ERSO_1066_010'));
-    await e.as('vera').requestSceneAccess(byText('mor', '001'));
+    await e.as('vera').requestSceneAccess(byText('faro', '1066'));
+    await e.as('vera').requestSceneAccess(byText('FARO | Serie', 'FARO_1066_010'));
+    await e.as('vera').requestSceneAccess(byText('lux', '001'));
     await e.as('hugo').requestSceneAccess(byId(e.Q, '001'));
     await e.as(e.owner.userId).requestSceneAccess(byId(e.P, '1013'));
-    expect(await e.list(e.owner.userId)).toEqual(['vera:EX:1066', 'vera:M2:001', 'vera:M3:001', 'vera:P:1066', 'vera:P:ERSO_1066_010']);
-    // Ada comparte solo P (el pedido de la dueña no: ella ve P entero): para ella «erso» es P por la primera palabra (EX,
+    expect(await e.list(e.owner.userId)).toEqual(['vera:EX:1066', 'vera:M2:001', 'vera:M3:001', 'vera:P:1066', 'vera:P:FARO_1066_010']);
+    // Ada comparte solo P (el pedido de la dueña no: ella ve P entero): para ella «faro» es P por la primera palabra (EX,
     // que se llama así entero, no lo comparte). Nora, Cris, un invitado: nada.
-    expect(await e.list('ada')).toEqual(['vera:P:1066', 'vera:P:1066', 'vera:P:ERSO_1066_010']);
+    expect(await e.list('ada')).toEqual(['vera:P:1066', 'vera:P:1066', 'vera:P:FARO_1066_010']);
     expect(await e.list('nora')).toEqual([]);
     expect(await e.list('cris')).toEqual([]);
     expect(await e.list('hugo')).toEqual([]);
@@ -496,9 +496,9 @@ describe('Pedir una escena: las reglas del servidor en memoria', () => {
     const id2 = e.rowOf('vera').find((r) => r.scene_text === '1013')!.id;
     expect(await remote.decideScene!(id2, true, e.P, e.s1, 'view')).toBe('accepted');
     expect(e.levelOf('vera', e.s1)).toBe('comment');
-    // «mor»: se da desde M2 y sale de la lista de las dos.
-    await e.as('vera').requestSceneAccess(byText('mor', '001'));
-    const id3 = e.rowOf('vera').find((r) => r.project_text === 'mor')!.id;
+    // «lux»: se da desde M2 y sale de la lista de las dos.
+    await e.as('vera').requestSceneAccess(byText('lux', '001'));
+    const id3 = e.rowOf('vera').find((r) => r.project_text === 'lux')!.id;
     expect(await remote.decideScene!(id3, true, e.M2, e.ms2, 'comment')).toBe('accepted');
     expect(await e.list(e.owner.userId)).toEqual([]);
   });
@@ -558,20 +558,20 @@ describe('lo que manda la app', () => {
     expect(/regexp_split_to_table\(k, '\[\[:space:\]\|·_\/-\]\+'\)/.test(sql)).toBe(true);
     // Lo que la base no toca, la app tampoco: otras marcas quedan (no coincide con nada, el lado seguro).
     expect(projectTextKey('Ő\u00a0x')).toBe('ő\u00a0x');
-    expect(projectTextKey(' \t ÉRSO \n| Serie  ')).toBe('erso | serie');
-    expect(projectTextCode('mor_2')).toBe('mor');
+    expect(projectTextKey(' \t FÁRO \n| Serie  ')).toBe('faro | serie');
+    expect(projectTextCode('lux_2')).toBe('lux');
     expect(projectTextCode('| a')).toBe('a');
   });
 
   it('el proyecto del link: un id tal cual, un nombre como texto comparable (como la base y projectKey)', () => {
     const id = '0F8FAD5B-D9CB-469F-A165-70867728950E';
     expect(sceneTarget(id, ' 1066 ')).toEqual({ projectId: id.toLowerCase(), projectText: null, scene: '1066' });
-    expect(sceneTarget('  ÉRSO   |  Serie ', 'ERSO_1066_010')).toEqual({ projectId: null, projectText: 'erso | serie', scene: 'ERSO_1066_010' });
+    expect(sceneTarget('  FÁRO   |  Serie ', 'FARO_1066_010')).toEqual({ projectId: null, projectText: 'faro | serie', scene: 'FARO_1066_010' });
     expect(projectTextKey('Ñandú')).toBe('nandu');
-    expect(sceneTarget('ERSO', '')).toBeNull();
+    expect(sceneTarget('FARO', '')).toBeNull();
     expect(sceneTarget('', '1066')).toBeNull();
-    expect(sceneTarget('ERSO', '1'.repeat(81))).toBeNull();
-    expect(sceneAskedId(sceneTarget('ERSO', 'ERSO_1066_010')!)).toBe(sceneAskedId(sceneTarget('erso', 'erso_1066_010')!));
+    expect(sceneTarget('FARO', '1'.repeat(81))).toBeNull();
+    expect(sceneAskedId(sceneTarget('FARO', 'FARO_1066_010')!)).toBe(sceneAskedId(sceneTarget('faro', 'faro_1066_010')!));
   });
 
   it('los pedidos de escenas se piden con la base en la 29 y solo para dueño o admin', () => {
@@ -590,7 +590,7 @@ describe('lo que manda la app', () => {
 let n = 0;
 const fakePhoto = async () => `0000${String(++n).padStart(4, '0')}-aaaa-4bbb-8ccc-dddddddddddd`;
 
-/** La serie de prueba «ERSO | Serie de prueba» del dueño, con la base en la 29 (o `schema`) y el interruptor prendido. */
+/** La serie de prueba «FARO | Serie de prueba» del dueño, con la base en la 29 (o `schema`) y el interruptor prendido. */
 async function series(schema = 29, clean = true) {
   const server = new FakeServer();
   server.enableTeam();
@@ -603,7 +603,7 @@ async function series(schema = 29, clean = true) {
   }
   const owner = await makeDevice(server);
   devices.push(owner);
-  const built = await buildProject(owner, fakePhoto, { days: true, indexPage: false, name: 'ERSO | Serie de prueba' });
+  const built = await buildProject(owner, fakePhoto, { days: true, indexPage: false, name: 'FARO | Serie de prueba' });
   await owner.engine.syncNow();
   return { server, owner, built };
 }
@@ -620,7 +620,7 @@ async function deviceOf(server: FakeServer, uid: string, email: string): Promise
 describe('la pantalla sin acceso del link de una escena', () => {
   it('un proyecto que no ve: lo mismo exista o no, sin nada del proyecto ni de la escena; Request access y «Request sent»', async () => {
     const { server, owner, built } = await series();
-    // Mario ve otro proyecto (una página), no ERSO.
+    // Mario ve otro proyecto (una página), no FARO.
     const otro = await owner.tree.createProject('Otro');
     const nota = await owner.tree.create(null, 'Notas', otro);
     await owner.engine.syncNow();
@@ -628,27 +628,27 @@ describe('la pantalla sin acceso del link de una escena', () => {
     server.grant('mario', { pageId: nota }, 'view');
     const mario = await deviceOf(server, 'mario', 'mario@test');
 
-    const real = mount(mario, <Shell />, '/map/scenes?project=ERSO&scene=5029');
+    const real = mount(mario, <Shell />, '/map/scenes?project=FARO&scene=5029');
     await until(() => real.querySelector('.scene-request'), 'la pantalla sin acceso');
     const screen = real.querySelector<HTMLElement>('.mp')!;
     expect(screen.querySelector('.scene-request p')!.textContent).toBe(`${t('page.sceneNoAccess')} ${t('page.sceneRequestAsk')}`);
-    expect(screen.textContent).not.toMatch(/ERSO|5029|Serie/);
+    expect(screen.textContent).not.toMatch(/FARO|5029|Serie/);
     const html = screen.innerHTML;
     // Uno que no existe: la misma pantalla.
     act(() => navigate('/map/scenes?project=NOPE&scene=5029'));
     await wait();
     expect(real.querySelector('.mp')!.innerHTML).toBe(html);
-    act(() => navigate('/map/scenes?project=ERSO&scene=5029'));
+    act(() => navigate('/map/scenes?project=FARO&scene=5029'));
     await wait();
 
     await click(button(t('file.request'), real));
     await until(() => real.querySelector('.scene-request')?.textContent === t('page.sceneRequestSent'), 'Request sent');
-    expect(server.sceneAccessRequests).toEqual([expect.objectContaining({ user_id: 'mario', project_id: null, project_text: 'erso', scene_text: '5029', state: 'pending' })]);
+    expect(server.sceneAccessRequests).toEqual([expect.objectContaining({ user_id: 'mario', project_id: null, project_text: 'faro', scene_text: '5029', state: 'pending' })]);
     // Le llega al dueño, con el proyecto de verdad.
     const items = await new FakeRemote(server, '0.021').accessRequestsRemote().pending({ scenes: true });
-    expect(items.map((r) => r.scene)).toEqual([{ projectId: built.projectId, text: '5029', linkText: 'erso', exact: false }]);
+    expect(items.map((r) => r.scene)).toEqual([{ projectId: built.projectId, text: '5029', linkText: 'faro', exact: false }]);
     // El dispositivo recuerda que lo pidió: otra vez, «You asked for access on…» y Ask again.
-    const again = mount(mario, <Shell />, '/map/scenes?project=ERSO&scene=5029');
+    const again = mount(mario, <Shell />, '/map/scenes?project=FARO&scene=5029');
     await until(() => again.querySelector('.scene-request'), 'otra vez');
     expect(button(t('file.requestAgain'), again)).toBeTruthy();
   });
@@ -665,7 +665,7 @@ describe('la pantalla sin acceso del link de una escena', () => {
     await until(() => host.querySelector('.ov-nav'), 'Overview');
     act(() => navigate(`/map/scenes?project=${built.projectId}&scene=5029`));
     await until(() => host.querySelector('.mp-scene .scene-request'), 'la pantalla sin acceso en la escena');
-    expect(host.querySelector('.mp-scene')!.textContent).not.toMatch(/fugitivo|Arenera|isn’t/);
+    expect(host.querySelector('.mp-scene')!.textContent).not.toMatch(/fugitivo|Alameda|isn’t/);
     await click(button(t('file.request'), host));
     await until(() => host.querySelector('.scene-request')?.textContent === t('page.sceneRequestSent'), 'Request sent');
     expect(server.sceneAccessRequests).toEqual([expect.objectContaining({ user_id: 'vera', project_id: built.projectId, project_text: null, scene_text: '5029' })]);
@@ -687,14 +687,14 @@ describe('la pantalla sin acceso del link de una escena', () => {
     const vera = await deviceOf(server, 'vera', 'vera@vendor.test');
     const host = mount(vera, <Shell />, pagePath(built.ids.s027));
     await until(() => host.querySelector('.ov-nav'), 'Overview');
-    // «ERSO» coincide acá solo por la primera palabra: puede nombrar otro proyecto que Vera no ve. Va el texto.
-    act(() => navigate('/map/scenes?project=ERSO&scene=5029'));
+    // «FARO» coincide acá solo por la primera palabra: puede nombrar otro proyecto que Vera no ve. Va el texto.
+    act(() => navigate('/map/scenes?project=FARO&scene=5029'));
     await until(() => host.querySelector('.mp-scene .scene-request'), 'la pantalla sin acceso');
     await click(button(t('file.request'), host));
     await until(() => host.querySelector('.scene-request')?.textContent === t('page.sceneRequestSent'), 'Request sent');
-    expect(server.sceneAccessRequests).toEqual([expect.objectContaining({ user_id: 'vera', project_id: null, project_text: 'erso', scene_text: '5029' })]);
+    expect(server.sceneAccessRequests).toEqual([expect.objectContaining({ user_id: 'vera', project_id: null, project_text: 'faro', scene_text: '5029' })]);
     // El nombre entero: el id del proyecto.
-    act(() => navigate(`/map/scenes?project=${encodeURIComponent('ERSO | Serie de prueba')}&scene=5025`));
+    act(() => navigate(`/map/scenes?project=${encodeURIComponent('FARO | Serie de prueba')}&scene=5025`));
     await until(() => button(t('file.request'), host), 'el botón otra vez');
     await click(button(t('file.request'), host));
     await until(() => server.sceneAccessRequests.length === 2, 'el segundo pedido');
@@ -740,7 +740,7 @@ describe('la pantalla sin acceso del link de una escena', () => {
     const { server } = await series(28);
     server.addMember('mario', 'member', 'mario@test');
     const mario = await deviceOf(server, 'mario', 'mario@test');
-    const host = mount(mario, <NoProjectsOpen />, '/map/scenes?project=ERSO&scene=5029');
+    const host = mount(mario, <NoProjectsOpen />, '/map/scenes?project=FARO&scene=5029');
     await until(() => host.querySelector('.scene-request'), 'la pantalla');
     expect(host.querySelector('.scene-request')!.textContent).toBe(t('page.sceneNoAccess'));
     expect(button(t('file.request'), host)).toBeUndefined();
@@ -750,9 +750,9 @@ describe('la pantalla sin acceso del link de una escena', () => {
     const { server } = await series();
     server.addMember('mario', 'member', 'mario@test');
     const mario = await deviceOf(server, 'mario', 'mario@test');
-    const host = mount(mario, <NoProjectsOpen />, '/map/scenes?project=ERSO&scene=5029');
+    const host = mount(mario, <NoProjectsOpen />, '/map/scenes?project=FARO&scene=5029');
     await until(() => button(t('file.request'), host), 'Request access');
-    expect(host.textContent).not.toMatch(/ERSO|5029/);
+    expect(host.textContent).not.toMatch(/FARO|5029/);
     await click(button(t('file.request'), host));
     await until(() => host.querySelector('.scene-request')?.textContent === t('page.sceneRequestSent'), 'Request sent');
     expect(server.sceneAccessRequests).toHaveLength(1);
@@ -798,13 +798,13 @@ async function decider(opts: { clean?: boolean } = {}) {
 describe('la ventana de decidir el pedido de una escena', () => {
   it('la escena del link elegida, qué es y cuántas lleva adentro; Give access da Ver con la marca escrita antes', async () => {
     const { server, owner, built, inbox, ask } = await decider();
-    const r = await ask(byText('ERSO | Serie de prueba', 'ERSO_5029_010'));
+    const r = await ask(byText('FARO | Serie de prueba', 'FARO_5029_010'));
     expect(requestKey(r)).toBe(`${r.id}:${built.projectId}`);
     let closed = false;
     const host = mount(owner, <AccessRequestDialog request={r} onClose={() => (closed = true)} />, '/', inbox);
     await until(() => host.querySelector('.scene-request-form'), 'la ventana');
-    expect(host.textContent).toContain(t('requests.asksScene', { email: 'vera@vendor.test', scene: 'ERSO_5029_010', project: 'ERSO | Serie de prueba' }));
-    expect(host.querySelector('.scene-request-link')!.textContent).toBe(t('requests.sceneLinkSaid', { project: 'erso | serie de prueba' }));
+    expect(host.textContent).toContain(t('requests.asksScene', { email: 'vera@vendor.test', scene: 'FARO_5029_010', project: 'FARO | Serie de prueba' }));
+    expect(host.querySelector('.scene-request-link')!.textContent).toBe(t('requests.sceneLinkSaid', { project: 'faro | serie de prueba' }));
     // El nombre entero y la escena encontrada: la lista queda fija en ella, sin confirmación.
     const select = host.querySelector<HTMLSelectElement>('.scene-request-form select')!;
     expect(select.value).toBe(built.ids.s029);
@@ -823,12 +823,12 @@ describe('la ventana de decidir el pedido de una escena', () => {
 
   it('por la primera palabra del nombre: el texto del link, la escena a mano y la confirmación «asked for X, giving Y»', async () => {
     const { server, owner, built, inbox, ask } = await decider();
-    const r = await ask(byText('ERSO', '5029'));
-    expect(r.scene).toMatchObject({ projectId: built.projectId, linkText: 'erso', exact: false });
+    const r = await ask(byText('FARO', '5029'));
+    expect(r.scene).toMatchObject({ projectId: built.projectId, linkText: 'faro', exact: false });
     let closed = false;
     const host = mount(owner, <AccessRequestDialog request={r} onClose={() => (closed = true)} />, '/', inbox);
     await until(() => host.querySelector('.scene-request-form'), 'la ventana');
-    expect(host.querySelector('.scene-request-link')!.textContent).toBe(t('requests.sceneByWord', { project: 'erso' }));
+    expect(host.querySelector('.scene-request-link')!.textContent).toBe(t('requests.sceneByWord', { project: 'faro' }));
     // La escena existe en este proyecto, pero no se elige sola: el link puede nombrar otro proyecto.
     const select = host.querySelector<HTMLSelectElement>('.scene-request-form select')!;
     expect(select.value).toBe('');
@@ -851,7 +851,7 @@ describe('la ventana de decidir el pedido de una escena', () => {
 
   it('una escena del link que no aparece: lo dice y se elige; sin el interruptor, Give access apagado y el aviso', async () => {
     const { inbox, owner, ask } = await decider({ clean: false });
-    const r = await ask(byText('ERSO', '9999'));
+    const r = await ask(byText('FARO', '9999'));
     const host = mount(owner, <AccessRequestDialog request={r} onClose={() => undefined} />, '/', inbox);
     await until(() => host.querySelector('.scene-request-form'), 'la ventana');
     expect(host.textContent).toContain(t('requests.sceneAsked', { scene: '9999' }));

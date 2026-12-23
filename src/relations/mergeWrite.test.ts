@@ -505,9 +505,9 @@ describe('una ficha que entra como plano (D785)', () => {
 
   it('la primera escribe «Planos» (título 1) y su título 2; las siguientes van al final de esa sección, antes del próximo título 1', () => {
     const a = docOf([{ id: 'n1', ...head('Notas') }, { id: 'n2', ...para('Algo de la escena.') }]);
-    const b1 = docOf([{ id: 'x1', ...para('Shot Name: ERSO_101_032_010') }, { id: 'x2', ...para('Descripción del plano.') }]);
+    const b1 = docOf([{ id: 'x1', ...para('Shot Name: FARO_101_032_010') }, { id: 'x2', ...para('Descripción del plano.') }]);
     const k1 = `${B_ID}:1`;
-    expect(typeof fold(a, b1, k1, 'ERSO_101_032_010')).toBe('object');
+    expect(typeof fold(a, b1, k1, 'FARO_101_032_010')).toBe('object');
     expect(topIds(a)).toEqual(['n1', 'n2', shotsId(SCENE), separatorId(k1), 'x1', 'x2']);
     expect(level(a, shotsId(SCENE))).toBe(1);
     expect(level(a, separatorId(k1))).toBe(2);
@@ -515,13 +515,13 @@ describe('una ficha que entra como plano (D785)', () => {
     const e = mount(a);
     e.insertBlocks([{ id: 'z1', type: 'heading', props: { level: 1 }, content: 'Después' } as never], e.document[e.document.length - 1], 'after');
     // Lo mismo que la primera (en Coda, las sub-filas repiten campos): se copia igual, no se compara con A (no es *Merge*).
-    const b2 = docOf([{ id: 'y1', ...para('Shot Name: ERSO_101_032_010') }, { id: 'y2', ...para('Otra descripción.') }]);
+    const b2 = docOf([{ id: 'y1', ...para('Shot Name: FARO_101_032_010') }, { id: 'y2', ...para('Otra descripción.') }]);
     const k2 = `${B_ID}:2`;
-    expect(typeof fold(a, b2, k2, 'ERSO_101_032_010 · 2')).toBe('object');
+    expect(typeof fold(a, b2, k2, 'FARO_101_032_010 · 2')).toBe('object');
     expect(topIds(a)).toEqual(['n1', 'n2', shotsId(SCENE), separatorId(k1), 'x1', 'x2', separatorId(k2), 'y1', 'y2', 'z1']);
-    expect(topTexts(a).filter((x) => x === 'Shot Name: ERSO_101_032_010')).toHaveLength(2);
+    expect(topTexts(a).filter((x) => x === 'Shot Name: FARO_101_032_010')).toHaveLength(2);
     // Repetir no duplica.
-    expect(fold(a, b2, k2, 'ERSO_101_032_010 · 2')).toBe('already');
+    expect(fold(a, b2, k2, 'FARO_101_032_010 · 2')).toBe('already');
   });
 
   it('una ficha vacía igual deja su título; los renglones en blanco de las puntas no viajan; un id que A ya tiene, derivado', () => {

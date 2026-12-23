@@ -228,9 +228,9 @@ proyecto (Ctrl+K)".
 computadora, una ventana centrada arriba (como la de Notion o Linear); en el teléfono, a pantalla completa
 (la barra lateral ya es un cajón: `.shell.nav-open`, y cerrarlo al cambiar de página ya lo hace `Workspace.tsx`).
 
-- Campo arriba con el nombre del proyecto ("Buscar en *MGTZD*"). Vacío: las últimas páginas abiertas.
+- Campo arriba con el nombre del proyecto ("Buscar en *BRISA*"). Vacío: las últimas páginas abiertas.
 - **Resultados por página:** ícono y título (con lo encontrado resaltado), abajo el camino ("Brief ›
-  Uruguay"), y hasta 3 fragmentos (unos 60 caracteres alrededor, con "…"), con "y 5 más en esta página". Un
+  Bolivia"), y hasta 3 fragmentos (unos 60 caracteres alrededor, con "…"), con "y 5 más en esta página". Un
   fragmento de un pie dice "Pie de foto:" antes. Hasta 50 páginas, con "Mostrar más".
 - **Teclado:** ↑ ↓ entre páginas y fragmentos, Enter abre, Ctrl/⌘+Enter en otra pestaña, Esc cierra.
 - **Estados:** "Sin resultados en este proyecto"; si faltan páginas por bajar (`update_seq > cursor`), una
@@ -685,7 +685,7 @@ Buscar en todo el proyecto, con las correcciones 5 a 8, 11, 12 y 15 a 17 y lo qu
   el carrete abiertos).
 - **`src/ui/ProjectSearch.tsx`** (se baja aparte, `lazyDialogs.ts`; textos en `src/i18n/lazy/search.ts`): el
   panel, `role="dialog"` con `aria-modal`, arriba al centro en la computadora y a pantalla completa en el
-  teléfono. Campo "Buscar en *MGTZD*" (combobox con `aria-activedescendant`), 120 ms de espera al escribir.
+  teléfono. Campo "Buscar en *BRISA*" (combobox con `aria-activedescendant`), 120 ms de espera al escribir.
   - Vacío: una línea de ayuda y **todos los proyectos**, el abierto marcado (sin "últimas páginas", corrección
     12). Con algo escrito: **los otros proyectos** cuyo nombre tiene todas las palabras (hasta 5, arriba; el
     abierto no, porque elegirlo solo cerraría el panel) y las páginas; la opción activa es siempre la primera.
@@ -1440,8 +1440,8 @@ muestra arriba de los proyectos y de las páginas el grupo **Scenes and location
   `101_074`, `101-074`, `1074`, `5027b`, `H1067`, `1033B+C`; «Escena 27» o «27» en el episodio de la página abierta y,
   si no hay o no existe ahí, en todos (el de la página primero); una escena que existe solo con letra
   (`101_069A`) la encuentra el número sin letra. El título de una escena no la pone en el grupo: ya sale en *Pages*.
-- **Locaciones** por nombre o alias, o por el principio del nombre o de una de sus palabras, desde 3 letras (`cenad`,
-  `are`; con «la» subía media lista de locaciones).
+- **Locaciones** por nombre o alias, o por el principio del nombre o de una de sus palabras, desde 3 letras (`cempr`,
+  `ala`; con «la» subía media lista de locaciones).
 - **Un número que no existe**, solo si alguna página lo nombra: lleva a *Map › Pending*. Para quien ve una parte del
   proyecto dice «Not in the pages you can see», nunca que no existe (D401).
 - `105 027` (con un espacio) también es `105_027`.
@@ -1451,5 +1451,5 @@ Enter abre la primera (la entidad, si hay); con una entidad no se ofrece «New p
 fragmentos, las anotaciones y reemplazar no cambian (sus pruebas siguen iguales). Un número suelto de 4 cifras se lee
 como la forma compacta (`2025` es la escena `102_025` si existe, D497): las páginas que dicen «2025» siguen abajo.
 Pruebas: `src/relations/sceneSearch.test.ts` (las formas, el orden, un largo, lo que no es un número) y
-`src/relations/mapView.test.tsx` (la app montada: `105_027`, `105-027`, `5027`, `5027b`, «Escena 29», `cenad`, Enter, el
+`src/relations/mapView.test.tsx` (la app montada: `105_027`, `105-027`, `5027`, `5027b`, «Escena 29», `cempr`, Enter, el
 texto que sigue, un pendiente que lleva al mapa). Detalle y decisiones: `Doc_Relaciones.md`, sección 12.

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // Importar de Coda con los renglones como estaban (entrega 4 de Docs/Doc_Fotos_En_Linea.md): las fotos de un renglón
 // de Coda (cada una en su `<span style="display: inline-block">`) quedan en un renglón de la app, como fotos en
-// línea, con la parte del renglón que ocupaban. Las formas de HTML son las de la exportación real de ERSO.
+// línea, con la parte del renglón que ocupaban. Las formas de HTML son las de la exportación real de FARO.
 import { BlockNoteEditor } from '@blocknote/core';
 import { withCollaboration } from '@blocknote/core/yjs';
 import { afterEach, describe, expect, it } from 'vitest';

@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { buildRegistry, episodeOfCode, foldSameLength, normalizeSceneCode, scan, sceneCode, sceneLabel, type Registry, type ScanContext } from './reader';
 
 // El lector de escenas y locaciones (Docs/Doc_Relaciones.md, sección 2). Las tablas de la propuesta D (sección 6) y de
-// la auditoría técnica (secciones 5 y 10: los 25 casos para romperlo), con escenas inventadas que imitan las de ERSO.
+// la auditoría técnica (secciones 5 y 10: los 25 casos para romperlo), con escenas inventadas que imitan las de FARO.
 
-/** Una serie con episodios 101…105, las escenas con letra de ERSO y algunas más. */
+/** Una serie con episodios 101…105, las escenas con letra de FARO y algunas más. */
 const SERIES = [
   '101_013', '101_014', '101_016A', '101_016B', '101_033', '101_033B', '101_033C', '101_067', '101_068', '101_069A',
   '101_074', '102_012', '102_014', '102_063', '102_065', '102_095', '103_045', '103_046', '104_005A', '104_019B',
@@ -13,13 +13,13 @@ const SERIES = [
 const series = buildRegistry({
   scenes: SERIES.map((code) => ({ code })),
   locations: [
-    { name: 'CENADE', aliases: ['CENADE', 'Centro Nacional'] },
-    { name: 'La Arenera', aliases: ['La Arenera', 'Arenera'] },
-    { name: 'Estudio Arenas', aliases: ['Estudio'] },
+    { name: 'CEMPRO', aliases: ['CEMPRO', 'Centro Nacional'] },
+    { name: 'La Alameda', aliases: ['La Alameda', 'Alameda'] },
+    { name: 'Estudio Alamos', aliases: ['Estudio'] },
   ],
 });
 
-/** Lo que reconoce, como texto corto: `101_074`, `101_074(C)`, `pending 105_120`, `loc CENADE`. */
+/** Lo que reconoce, como texto corto: `101_074`, `101_074(C)`, `pending 105_120`, `loc CEMPRO`. */
 function read(R: Registry, text: string, ctx: ScanContext = {}): string {
   return (
     scan(R, text, ctx)
@@ -42,7 +42,7 @@ describe('sceneCode', () => {
   });
 });
 
-describe('la forma de la post (PipeSync, Flow): `1013`, `ERSO_1066_010` (v0.319)', () => {
+describe('la forma de la post (PipeSync, Flow): `1013`, `FARO_1066_010` (v0.319)', () => {
   const film = buildRegistry({ scenes: [{ code: '009' }, { code: '180' }, { code: '074A' }], locations: [] });
   const twins = buildRegistry({ scenes: [{ code: '101_013' }, { code: '201_013' }, { code: '105_027' }], locations: [] });
 
@@ -97,27 +97,27 @@ describe('la forma de la post (PipeSync, Flow): `1013`, `ERSO_1066_010` (v0.319)
   });
 
   it('el nombre de plano de la post, también con más pedazos; nunca el nombre de una foto', () => {
-    expect(read(series, 'ERSO_1067_010')).toBe('101_067');
+    expect(read(series, 'FARO_1067_010')).toBe('101_067');
     // Como el nombre de plano de siempre, es una forma débil: no deja un pendiente.
-    expect(read(series, 'ERSO_1066_010')).toBe('—');
-    expect(read(series, 'ERSO_101_066_010')).toBe('—');
-    expect(read(series, 'ERSO_5027_010')).toBe('105_027');
-    expect(read(series, 'Ver ERSO_5027_0160_WAN mañana')).toBe('105_027');
-    expect(read(series, 'ERSO_1016A_010')).toBe('101_016A');
-    expect(read(series, 'ERSO_105_027_010')).toBe('105_027');
+    expect(read(series, 'FARO_1066_010')).toBe('—');
+    expect(read(series, 'FARO_101_066_010')).toBe('—');
+    expect(read(series, 'FARO_5027_010')).toBe('105_027');
+    expect(read(series, 'Ver FARO_5027_0160_VAL mañana')).toBe('105_027');
+    expect(read(series, 'FARO_1016A_010')).toBe('101_016A');
+    expect(read(series, 'FARO_105_027_010')).toBe('105_027');
     // Sin número de plano es el nombre de una foto de cámara.
     expect(read(series, 'IMG_1066.jpg y DSC_5027')).toBe('—');
     // Ni con número de plano: fotos de cámara y fechas (auditoría de v0.319).
-    for (const t of ['IMG_1067_01.jpg', 'DSC_1067_002.NEF', 'ERSO_2014_02_19', 'PLAN_2012_10_01']) expect([t, read(series, t)]).toEqual([t, '—']);
+    for (const t of ['IMG_1067_01.jpg', 'DSC_1067_002.NEF', 'FARO_2014_02_19', 'PLAN_2012_10_01']) expect([t, read(series, t)]).toEqual([t, '—']);
     // El inserto es parte de su escena, en las dos formas.
-    expect(read(series, 'ERSO_1033A-INS_010')).toBe('101_033(A)');
-    expect(read(series, 'ERSO_101_033A-INS_010')).toBe('101_033(A)');
-    expect(read(series, 'ERSO_1033B-INS_010')).toBe('101_033B');
-    // Un largo no lo lee como serie: el plano de VLLF sigue siendo de su escena de 3 cifras.
-    expect(read(film, 'VLLF_180_010')).toBe('180');
-    expect(read(film, 'ERSO_1066_010')).toBe('—');
+    expect(read(series, 'FARO_1033A-INS_010')).toBe('101_033(A)');
+    expect(read(series, 'FARO_101_033A-INS_010')).toBe('101_033(A)');
+    expect(read(series, 'FARO_1033B-INS_010')).toBe('101_033B');
+    // Un largo no lo lee como serie: el plano de DEMO sigue siendo de su escena de 3 cifras.
+    expect(read(film, 'DEMO_180_010')).toBe('180');
+    expect(read(film, 'FARO_1066_010')).toBe('—');
     // 101 y 201: no se adivina.
-    expect(read(twins, 'ERSO_1013_010')).toBe('—');
+    expect(read(twins, 'FARO_1013_010')).toBe('—');
   });
 });
 
@@ -133,7 +133,7 @@ describe('lector de escenas en una serie (S4, sección 6)', () => {
     ['103_045/46', '103_045 103_046', '103_045 103_046'],
     ['Escena 2012+14', '102_012 102_014', '102_012 102_014'],
     ['Escena 104_019B', '104_019B', '104_019B'],
-    ['Escena 101_069A Puerta Adlon', '101_069A', '101_069A'],
+    ['Escena 101_069A Puerta Alden', '101_069A', '101_069A'],
     ['Escena 104_054A', '104_054A', '104_054A'],
     ['Escena 1016A1', '101_016A', '101_016A'],
     ['Escena 1033B+C', '101_033B 101_033C', '101_033B 101_033C'],
@@ -147,7 +147,7 @@ describe('lector de escenas en una serie (S4, sección 6)', () => {
     ['en 2025 filmamos', '—', '—'],
     ['2025-11-26', '—', '—'],
     ['3500 nits', '—', '—'],
-    ['Libertador 2897', '—', '—'],
+    ['Mirador 2897', '—', '—'],
     ['https://drive.google.com/x/1653Rr', '—', '—'],
     ['105_026ial', '—', '—'],
     ['Escena 105_120', 'pending 105_120', 'pending 105_120'],
@@ -157,7 +157,7 @@ describe('lector de escenas en una serie (S4, sección 6)', () => {
 
   it('las formas de la sección 4 de la propuesta', () => {
     expect(read(series, 'Hoy: 105_027A + 029B')).toBe('105_027(A) 105_029(B)');
-    expect(read(series, 'ERSO_105_027_010')).toBe('105_027');
+    expect(read(series, 'FARO_105_027_010')).toBe('105_027');
     expect(read(series, 'Fotos de 5027b')).toBe('105_027(B)');
     expect(read(series, '5-27A', { heading: true })).toBe('105_027(A)');
     expect(read(series, 'Escena 5-27A')).toBe('105_027(A)');
@@ -249,13 +249,13 @@ describe('los 25 casos para romperlo (C8, sección 10): 0 escenas falsas', () =>
   it.each([
     // años
     ['Rodaje 2026', '—', '—'],
-    ['Inquilinato 1910', '—', '—'],
+    ['Conventillo 1910', '—', '—'],
     ['Temporada 2025/26', '—', '—'],
     ['en 2024-2025 se filmó', '—', '—'],
     ['Escena de 1942', '—', '—'],
     // direcciones
-    ['Cachi 2470', '—', '—'],
-    ['Av. Corrientes 1074', '—', '—'],
+    ['Aromos 2470', '—', '—'],
+    ['Av. Arrayanes 1074', '—', '—'],
     ['Calle 1053 y 3', '—', '—'],
     ['Piso 5-27', '—', '—'],
     ['Ruta 105_027 km 3', 'scene:105_027', 'scene:105_027'],
@@ -346,7 +346,7 @@ describe('proyectos sin episodios (un largo; D383)', () => {
     expect(read(series, 'Esc. 27', { ep: '105' })).toBe('105_027');
   });
   it('un número suelto nunca cuenta (cantidades, horas, años, direcciones)', () => {
-    for (const text of ['120 extras en la plaza', '12 tomas de dron', 'Call 12 hs', 'Av. Corrientes 1074', 'en 2025', 'plano 12', 'toma 74', '74']) {
+    for (const text of ['120 extras en la plaza', '12 tomas de dron', 'Call 12 hs', 'Av. Arrayanes 1074', 'en 2025', 'plano 12', 'toma 74', '74']) {
       expect(read(film, text)).toBe('—');
       if (text !== '74') expect(read(film, text, { heading: true })).toBe('—');
     }
@@ -369,19 +369,19 @@ describe('proyectos sin episodios (un largo; D383)', () => {
 
 describe('locaciones', () => {
   it('por nombre o alias, palabra entera, sin tildes', () => {
-    expect(read(series, 'Mañana en el cenade, después la arenera')).toBe('loc CENADE loc La Arenera');
-    expect(read(series, 'Centro Nacional de algo')).toBe('loc CENADE');
-    expect(read(series, 'CENADEs')).toBe('—');
+    expect(read(series, 'Mañana en el cempro, después la alameda')).toBe('loc CEMPRO loc La Alameda');
+    expect(read(series, 'Centro Nacional de algo')).toBe('loc CEMPRO');
+    expect(read(series, 'CEMPROs')).toBe('—');
   });
   it('los genéricos no se reconocen solos', () => {
     expect(read(series, 'Vamos al estudio')).toBe('—');
-    expect(read(series, 'Estudio Arenas')).toBe('loc Estudio Arenas');
+    expect(read(series, 'Estudio Alamos')).toBe('loc Estudio Alamos');
   });
   it('las posiciones siguen bien con letras que cambian de largo al normalizar', () => {
-    expect(foldSameLength('한국 CENADE').length).toBe('한국 CENADE'.length);
-    const text = '한국 cenade';
+    expect(foldSameLength('한국 CEMPRO').length).toBe('한국 CEMPRO'.length);
+    const text = '한국 cempro';
     const [hit] = scan(series, text);
-    expect(text.slice(hit.s, hit.e)).toBe('cenade');
+    expect(text.slice(hit.s, hit.e)).toBe('cempro');
   });
 });
 
@@ -389,26 +389,26 @@ describe('los nombres escritos donde se espera un lugar (D529–D531, D535)', ()
   const R = buildRegistry({
     scenes: [{ code: '105_027' }],
     locations: [
-      { name: 'La Arenera (estudio)', aliases: ['La Arenera (estudio)', 'La Arenera', 'Pasaje Bar'], dayTitleAliases: ['Arenera'], wholeAliases: ['Estudio'] },
+      { name: 'La Alameda (estudio)', aliases: ['La Alameda (estudio)', 'La Alameda', 'Recodo Bar'], dayTitleAliases: ['Alameda'], wholeAliases: ['Estudio'] },
       { name: 'Europa (plates)', aliases: ['Europa (plates)'], wholeAliases: ['Europa'] },
-      { name: 'Estudio UnFilm', aliases: ['Estudio UnFilm'] },
+      { name: 'Estudio UnMuelle', aliases: ['Estudio UnMuelle'] },
       { name: 'Back Lot', aliases: ['Back Lot'], wholeAliases: ['studio'] },
     ],
   });
   const place = (text: string) => read(R, text, { dayTitle: true });
 
   it('un genérico escrito, como parte entera del lugar', () => {
-    expect(place('Estudio')).toBe('loc La Arenera (estudio)');
-    expect(place('Estudio | Autos')).toBe('loc La Arenera (estudio)');
+    expect(place('Estudio')).toBe('loc La Alameda (estudio)');
+    expect(place('Estudio | Autos')).toBe('loc La Alameda (estudio)');
     expect(place('Europa ?')).toBe('loc Europa (plates)');
-    expect(place('Locacion Real: Estudio')).toBe('loc La Arenera (estudio)');
+    expect(place('Locacion Real: Estudio')).toBe('loc La Alameda (estudio)');
     expect(place('Studio - Stage 2')).toBe('loc Back Lot');
     expect(place('(Europa)')).toBe('loc Europa (plates)');
   });
 
   it('nunca adentro de otra cosa ni en el texto', () => {
-    expect(place('Estudio UnFilm')).toBe('loc Estudio UnFilm');
-    expect(place('Estudio Arenas')).toBe('—');
+    expect(place('Estudio UnMuelle')).toBe('loc Estudio UnMuelle');
+    expect(place('Estudio Alamos')).toBe('—');
     expect(place('el estudio de sonido')).toBe('—');
     expect(place('Europa del Este')).toBe('—');
     expect(read(R, 'Estudio | Autos')).toBe('—');
@@ -416,10 +416,10 @@ describe('los nombres escritos donde se espera un lugar (D529–D531, D535)', ()
   });
 
   it('una palabra, por palabra solo en un lugar; dos o más, también en el texto', () => {
-    expect(place('2026-03-01 | Día 34 | Arenera VA')).toBe('loc La Arenera (estudio)');
-    expect(read(R, 'La arenera va de nuevo')).toBe('loc La Arenera (estudio)');
-    expect(read(R, 'Arenera VA')).toBe('—');
-    expect(read(R, 'Cenamos en Pasaje Bar después de la 105_027')).toBe('loc La Arenera (estudio) 105_027');
+    expect(place('2026-03-01 | Día 34 | Alameda VA')).toBe('loc La Alameda (estudio)');
+    expect(read(R, 'La alameda va de nuevo')).toBe('loc La Alameda (estudio)');
+    expect(read(R, 'Alameda VA')).toBe('—');
+    expect(read(R, 'Cenamos en Recodo Bar después de la 105_027')).toBe('loc La Alameda (estudio) 105_027');
   });
 
   it('los genéricos en inglés tampoco se reconocen solos (D535)', () => {

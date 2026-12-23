@@ -183,7 +183,7 @@ async function small() {
   for (const [id, code] of [[s1, '001'], [s2, '002'], [s3, '003']] as const) await t.setPatch(id, mark(code));
   const card = await t.create(s1, 'Ficha 001_010', P);
   const loose = await t.create(null, 'Suelta', P);
-  const loc = await t.create(null, 'CENADE', P);
+  const loc = await t.create(null, 'CEMPRO', P);
   await t.setPatch(loc, { settings: { entity: { kind: 'location' } } as unknown as PageSettings });
   // S4 lleva adentro una locación: no se comparte (`scene_contains_entities`).
   const s4 = await t.create(folder, '004 | Cuatro', P);
@@ -534,13 +534,13 @@ describe('Share scenes: la ventana con vendors', () => {
   const status = (id: string) => sceneRow(id)?.querySelector('.c-status')?.textContent ?? '';
   const chips = (id: string) => [...(sceneRow(id)?.querySelectorAll('.share-vchip') ?? [])].map((c) => `${c.textContent}${c.classList.contains('plan') ? '·plan' : ''}`);
   const footer = () => document.querySelector('.share-scenes .team-invite-actions')!.textContent ?? '';
-  /** Marca las dos escenas y arma dos vendors por la base: DNEG (S027 y S029, con Vera) y FS (S027, con Nora). */
+  /** Marca las dos escenas y arma dos vendors por la base: DUNA (S027 y S029, con Vera) y FS (S027, con Nora). */
   async function twoVendors(owner: Device, built: Built) {
     for (const id of [built.ids.s027, built.ids.s029]) await setPageType(owner.tree, id, 'scene');
     await owner.engine.syncNow();
     await owner.remote.saveSceneVendors(built.projectId, [
-      { op: 'create', key: 'dn', name: 'DNEG', code: 'DN', color: '#2e5a8e', level: 'comment', add_scenes: [built.ids.s027, built.ids.s029], add_emails: ['vera@vendor.test'] },
-      { op: 'create', key: 'fs', name: 'Framestore', code: 'FS', color: '#774dcb', level: 'view', add_scenes: [built.ids.s027], add_emails: ['nora@fs.test'] },
+      { op: 'create', key: 'dn', name: 'DUNA', code: 'DN', color: '#2e5a8e', level: 'comment', add_scenes: [built.ids.s027, built.ids.s029], add_emails: ['vera@vendor.test'] },
+      { op: 'create', key: 'fs', name: 'Fiordos', code: 'FS', color: '#774dcb', level: 'view', add_scenes: [built.ids.s027], add_emails: ['nora@fs.test'] },
     ]);
   }
 
@@ -560,7 +560,7 @@ describe('Share scenes: la ventana con vendors', () => {
     // Sin nombre no se guarda.
     expect(footer()).toContain('Every vendor needs a name.');
     expect(saveButton().disabled).toBe(true);
-    type(nameInput(), 'DNEG');
+    type(nameInput(), 'DUNA');
     click(checkbox(s027));
     click(checkbox(s029));
     expect(status(s027)).toBe('Assigning');
@@ -568,13 +568,13 @@ describe('Share scenes: la ventana con vendors', () => {
     expect(document.querySelector('.share-vendor-hint')!.textContent).toContain('only planning');
     await act(async () => saveButton().click());
     await until(() => server.vendors.length === 1 && server.vendors[0].scenes.length === 2, 'el vendor guardado');
-    expect(server.vendors[0]).toMatchObject({ name: 'DNEG', code: '', level: 'comment', emails: [] });
+    expect(server.vendors[0]).toMatchObject({ name: 'DUNA', code: '', level: 'comment', emails: [] });
     // Planificación: nadie ve nada. La marca de escena sí se escribió (la base la pide).
     expect(server.grants.filter((g) => g.user_id === 'vera')).toEqual([]);
     for (const id of [s027, s029]) expect((server.pages.get(id)!.settings as { entity?: { kind?: string } }).entity?.kind).toBe('scene');
     expect(server.pages.get(s025)!.settings?.entity).toBeUndefined();
     await until(() => status(s027) === 'Assigned', 'asignada, sin correo');
-    expect(chips(s027)).toEqual(['DNE·plan']);
+    expect(chips(s027)).toEqual(['DUN·plan']);
 
     addMail('Vera@Vendor.test');
     expect(document.querySelector('.share-vendor-mail.new')!.textContent).toContain('vera@vendor.test');
@@ -584,7 +584,7 @@ describe('Share scenes: la ventana con vendors', () => {
     expect(server.grants.filter((g) => g.user_id === 'vera').map((g) => g.page_id).sort()).toEqual([s027, s029].sort());
     await until(() => clip.length === 1, 'el link copiado');
     await until(() => status(s027) === 'Seen', 'la ven');
-    expect(chips(s027)).toEqual(['DNE']);
+    expect(chips(s027)).toEqual(['DUN']);
     expect(document.querySelector('.share-vendor-mail.joined')!.textContent).toContain('in');
     // Se vuelve a *All vendors*: el reparto, sin casillas ni estado.
     click(railItem('All vendors'));
@@ -597,9 +597,9 @@ describe('Share scenes: la ventana con vendors', () => {
     const { s027, s029 } = built.ids;
     await twoVendors(owner, built);
     mount(owner, <ShareScenesDialog projectId={built.projectId} onClose={() => undefined} />);
-    await until(() => rows() === 6 && railItem('DNEG'), 'las escenas y los vendors');
+    await until(() => rows() === 6 && railItem('DUNA'), 'las escenas y los vendors');
     expect(chips(s027)).toEqual(['DN', 'FS']);
-    expect(sceneRow(s027)!.querySelector('.share-vboth')!.getAttribute('data-tip')).toBe('DNEG, Framestore see it: they see each other\'s comments and emails');
+    expect(sceneRow(s027)!.querySelector('.share-vboth')!.getAttribute('data-tip')).toBe('DUNA, Fiordos see it: they see each other\'s comments and emails');
     expect(sceneRow(s029)!.querySelector('.share-vboth')).toBeNull();
     click(byText('2+ vendors1'));
     expect(rows()).toBe(1);
@@ -607,10 +607,10 @@ describe('Share scenes: la ventana con vendors', () => {
     expect(rows()).toBe(4);
     click(byText('All6'));
 
-    click(railItem('DNEG'));
-    expect(document.querySelector('.share-vendor-cross')!.textContent).toContain('1 scene of DNEG is also seen by Framestore');
+    click(railItem('DUNA'));
+    expect(document.querySelector('.share-vendor-cross')!.textContent).toContain('1 scene of DUNA is also seen by Fiordos');
     addMail('nora@fs.test');
-    expect(document.querySelector('.share-vendor-hint.err')!.textContent).toContain('already in Framestore');
+    expect(document.querySelector('.share-vendor-hint.err')!.textContent).toContain('already in Fiordos');
     expect(document.querySelectorAll('.share-vendor-mail').length).toBe(1);
 
     // Shift+clic: de la primera a la tercera que se ven, las tres asignadas.
@@ -620,14 +620,14 @@ describe('Share scenes: la ventana con vendors', () => {
     expect(ids.map((id) => checkbox(id)!.checked)).toEqual([true, true, true, false, true, true]);
     expect(footer()).toContain('+3');
     // Un correo nuevo: invitación de invitado del vendor, sin páginas; el link se copia.
-    addMail('nuevo@dneg.test');
+    addMail('nuevo@duna.test');
     await act(async () => saveButton().click());
-    await until(() => server.invitations.some((i) => i.email === 'nuevo@dneg.test'), 'la invitación');
-    const inv = server.invitations.find((i) => i.email === 'nuevo@dneg.test')!;
-    expect(inv).toMatchObject({ role: 'guest', grants: [], vendor_id: server.vendors.find((v) => v.name === 'DNEG')!.id });
+    await until(() => server.invitations.some((i) => i.email === 'nuevo@duna.test'), 'la invitación');
+    const inv = server.invitations.find((i) => i.email === 'nuevo@duna.test')!;
+    expect(inv).toMatchObject({ role: 'guest', grants: [], vendor_id: server.vendors.find((v) => v.name === 'DUNA')!.id });
     await until(() => document.querySelector('.share-scenes [role="status"]')?.textContent?.includes('1 email has to join'), 'el aviso');
     expect(clip.length).toBe(1);
-    // Vera ve las cinco de DNEG.
+    // Vera ve las cinco de DUNA.
     expect(server.grants.filter((g) => g.user_id === 'vera').length).toBe(5);
   });
 
@@ -635,24 +635,24 @@ describe('Share scenes: la ventana con vendors', () => {
     const { server, owner, built } = await workspace();
     await twoVendors(owner, built);
     mount(owner, <ShareScenesDialog projectId={built.projectId} onClose={() => undefined} />);
-    await until(() => rows() === 6 && railItem('DNEG'), 'los vendors');
-    click(railItem('DNEG'));
+    await until(() => rows() === 6 && railItem('DUNA'), 'los vendors');
+    click(railItem('DUNA'));
     click(byText('View'));
     await act(async () => saveButton().click());
     await until(() => levelOf(server, 'vera', built.ids.s027) === 'view', 'Vera con Ver');
-    await until(() => railItem('DNEG') && !saveButton().disabled === false, 'al día');
-    click(railItem('DNEG'));
+    await until(() => railItem('DUNA') && !saveButton().disabled === false, 'al día');
+    click(railItem('DUNA'));
     click(document.querySelector('.share-vendor-mail button[aria-label="Remove vera@vendor.test"]'));
     expect(document.querySelector('.share-vendor-mail.removed')).toBeTruthy();
     await act(async () => saveButton().click());
     await until(() => levelOf(server, 'vera', built.ids.s027) === null, 'Vera afuera');
-    await until(() => railItem('Framestore'), 'la lista');
-    click(railItem('Framestore'));
+    await until(() => railItem('Fiordos'), 'la lista');
+    click(railItem('Fiordos'));
     click(document.querySelector('.share-vendor-row button[aria-label="Delete vendor"]'));
     click([...document.querySelectorAll<HTMLButtonElement>('.share-vendor-confirm button')].find((b) => b.textContent === 'Delete vendor'));
     expect(footer()).toContain('deleted');
     await act(async () => saveButton().click());
-    await until(() => server.vendors.find((v) => v.name === 'Framestore')!.deleted_at, 'Framestore borrado');
+    await until(() => server.vendors.find((v) => v.name === 'Fiordos')!.deleted_at, 'Fiordos borrado');
     expect(server.invitations.filter((i) => i.email === 'nora@fs.test' && !i.revoked_at)).toEqual([]);
   });
 
@@ -667,17 +667,17 @@ describe('Share scenes: la ventana con vendors', () => {
     const { server, owner, built } = await workspace();
     await twoVendors(owner, built);
     mount(owner, <ShareScenesDialog projectId={built.projectId} onClose={() => undefined} />);
-    await until(() => rows() === 6 && railItem('DNEG'), 'los vendors');
-    click(railItem('DNEG'));
+    await until(() => rows() === 6 && railItem('DUNA'), 'los vendors');
+    click(railItem('DUNA'));
     // Una escena que pasó a la papelera en otro dispositivo mientras la ventana estaba abierta: la base rechaza todo.
     await setPageType(owner.tree, built.ids.s025, 'scene');
     await owner.engine.syncNow();
     server.pages.get(built.ids.s025)!.deleted_at = new Date().toISOString();
     click(checkbox(built.ids.s025));
-    type(nameInput(), 'DNEG Ltd');
+    type(nameInput(), 'DUNA Ltd');
     await act(async () => saveButton().click());
     await until(() => document.querySelector('.share-scenes .error')?.textContent?.includes("can't be shared anymore"), 'el error');
-    expect(server.vendors.find((v) => v.id === server.vendors[0].id)!.name).toBe('DNEG');
+    expect(server.vendors.find((v) => v.id === server.vendors[0].id)!.name).toBe('DUNA');
     expect(server.vendors[0].scenes).not.toContain(built.ids.s025);
   });
 
@@ -685,8 +685,8 @@ describe('Share scenes: la ventana con vendors', () => {
     const { server, owner, built } = await workspace();
     await twoVendors(owner, built);
     mount(owner, <ShareScenesDialog projectId={built.projectId} onClose={() => undefined} />);
-    await until(() => rows() === 6 && railItem('DNEG'), 'los vendors');
-    click(railItem('DNEG'));
+    await until(() => rows() === 6 && railItem('DUNA'), 'los vendors');
+    click(railItem('DUNA'));
     click(checkbox(built.ids.s026));
     const upload = vi.spyOn(owner.engine, 'uploadPagesFirst').mockResolvedValue(false);
     await act(async () => saveButton().click());
@@ -704,7 +704,7 @@ describe('Share scenes: la ventana con vendors', () => {
     mount(owner, <ShareScenesDialog projectId={built.projectId} onClose={() => undefined} />);
     await until(loaded, 'las escenas');
     click(byText('New vendor'));
-    type(nameInput(), 'DNEG');
+    type(nameInput(), 'DUNA');
     click(checkbox(built.ids.s027));
     server.online = false;
     await act(async () => saveButton().click());
@@ -717,7 +717,7 @@ describe('Share scenes: la ventana con vendors', () => {
     const { owner, built } = await workspace();
     await twoVendors(owner, built);
     mount(owner, <ShareScenesDialog projectId={built.projectId} onClose={() => undefined} />);
-    await until(() => rows() === 6 && railItem('DNEG'), 'los vendors');
+    await until(() => rows() === 6 && railItem('DUNA'), 'los vendors');
     const order = () => [...document.querySelectorAll('.share-scenes-table .share-scenes-code')].map((x) => x.textContent);
     const header = (label: string) => [...document.querySelectorAll<HTMLElement>('.share-scenes-table th')].find((th) => th.textContent === label)!;
     expect(header('No.').getAttribute('aria-sort')).toBe('ascending');
@@ -755,7 +755,7 @@ describe('Share scenes: la ventana con vendors', () => {
     server.grant('quinn', { projectId: built.projectId }, 'view');
     server.grants.find((g) => g.user_id === 'quinn' && g.project_id === built.projectId)!.share_scenes = true;
     server.vendors.push({
-      id: crypto.randomUUID(), project_id: built.projectId, name: 'DNEG', code: 'DN', color: '#2e5a8e', level: 'comment',
+      id: crypto.randomUUID(), project_id: built.projectId, name: 'DUNA', code: 'DN', color: '#2e5a8e', level: 'comment',
       created_at: new Date().toISOString(), deleted_at: null, emails: [], scenes: [],
     });
     const quinn = await makeDevice(server, crypto.randomUUID(), '0.021', {}, undefined, { id: 'quinn', email: 'quinn@test' });
@@ -763,11 +763,11 @@ describe('Share scenes: la ventana con vendors', () => {
     await quinn.engine.syncNow();
     await quinn.engine.syncNow();
     mount(quinn, <ShareScenesDialog projectId={built.projectId} onClose={() => undefined} />);
-    await until(() => !!railItem('DNEG'), 'el vendor');
-    click(railItem('DNEG')!);
-    addMail('nora@dneg.test');
+    await until(() => !!railItem('DUNA'), 'el vendor');
+    click(railItem('DUNA')!);
+    addMail('nora@duna.test');
     expect(document.querySelector('.share-vendor-hint.err')?.textContent).toContain('up to your own access');
-    expect(document.querySelector('.share-vendor-mails')!.textContent).not.toContain('nora@dneg.test');
+    expect(document.querySelector('.share-vendor-mails')!.textContent).not.toContain('nora@duna.test');
   });
 
   it('importar desde una planilla: une y crea vendors, reemplaza solo lo confirmado, y nada se guarda hasta Save', async () => {
@@ -776,19 +776,19 @@ describe('Share scenes: la ventana con vendors', () => {
     const s4008 = built.ids.s008;
     await twoVendors(owner, built);
     mount(owner, <ShareScenesDialog projectId={built.projectId} onClose={() => undefined} />);
-    await until(() => rows() === 6 && railItem('DNEG'), 'las escenas y los vendors');
+    await until(() => rows() === 6 && railItem('DUNA'), 'las escenas y los vendors');
     click(byText('Import from spreadsheet…'));
     const dialog = () => document.querySelector('.vimport')!;
     const csv = [
       'Breakdown,,',
       'SHOTNAME,VENDOR,NOTAS',
-      'ERSO_4008_0100,Boat,',
-      'ERSO_5027_0100,DNEG,',
-      'ERSO_5029_0100,Net VFX,',
-      'ERSO_5029_0200,Net-Fx,',
-      'ERSO_4009_0100,Net-Fx,',
-      'ERSO_9001_0100,Boat,de post',
-      'ERSO_5025_0100,,',
+      'FARO_4008_0100,Lago,',
+      'FARO_5027_0100,DUNA,',
+      'FARO_5029_0100,Sur VFX,',
+      'FARO_5029_0200,Sur-Fx,',
+      'FARO_4009_0100,Sur-Fx,',
+      'FARO_9001_0100,Lago,de post',
+      'FARO_5025_0100,,',
     ].join('\n');
     const input = dialog().querySelector<HTMLInputElement>('input[type="file"]')!;
     Object.defineProperty(input, 'files', { configurable: true, value: [new File([csv], 'breakdown.csv', { type: 'text/csv' })] });
@@ -799,33 +799,33 @@ describe('Share scenes: la ventana con vendors', () => {
     click(byText('Next', dialog()));
     const mapping = () =>
       [...dialog().querySelectorAll('.vimport-vm:not(.head)')].map((r) => `${r.querySelector('.vimport-src b')!.textContent}=${r.querySelector('select')!.selectedOptions[0].text}`);
-    expect(mapping()).toEqual(['Boat=Create new vendor', 'Net-Fx=Create new vendor', 'DNEG=Project vendor: DNEG', 'Net VFX=Same as “Net-Fx”']);
+    expect(mapping()).toEqual(['Lago=Create new vendor', 'Sur-Fx=Create new vendor', 'DUNA=Project vendor: DUNA', 'Sur VFX=Same as “Sur-Fx”']);
     expect(dialog().textContent).toContain('suggested: spelled almost the same');
 
     click(byText('Review', dialog()));
     const cards = () => [...dialog().querySelectorAll('.vimport-card')].map((c) => c.textContent);
     expect(cards()).toEqual(['+3assignments in 3 scenes', '2scenes change vendor', '0resolved by the clip letter', '1scene with no page: not imported']);
-    // 5027: Framestore ya no figura; 5029: DNEG ya no figura (la planilla dice Net VFX = Net-Fx). Se confirma solo 5027.
+    // 5027: Fiordos ya no figura; 5029: DUNA ya no figura (la planilla dice Sur VFX = Sur-Fx). Se confirma solo 5027.
     const change = (code: string) => [...dialog().querySelectorAll('.vimport-li')].find((l) => l.querySelector('.num')?.textContent === code)!;
-    expect(change('5027').textContent).toContain('Also stays in Framestore');
+    expect(change('5027').textContent).toContain('Also stays in Fiordos');
     click(change('5027').querySelector('input'));
-    expect(change('5027').textContent).toContain('Removed from Framestore');
+    expect(change('5027').textContent).toContain('Removed from Fiordos');
     expect(dialog().textContent).toContain('9001');
     click(byText('Apply to table', dialog()));
     expect(document.querySelector('.vimport')).toBeNull();
     expect(document.querySelector('.share-vendors-imported')!.textContent).toContain('+3 assignments, 1 replacement, 2 new vendors');
     // Nada guardado todavía.
-    expect(server.vendors.map((v) => v.name).sort()).toEqual(['DNEG', 'Framestore']);
+    expect(server.vendors.map((v) => v.name).sort()).toEqual(['DUNA', 'Fiordos']);
     expect(footer()).toContain('FS−1');
 
     await act(async () => saveButton().click());
     await until(() => server.vendors.length === 4, 'los vendors nuevos guardados');
     const scenesOf = (name: string) => [...server.vendors.find((v) => v.name === name)!.scenes].sort();
-    expect(scenesOf('Boat')).toEqual([s4008]);
-    expect(scenesOf('Net-Fx')).toEqual([built.ids.s009, s029].sort());
-    expect(scenesOf('DNEG')).toEqual([s027, s029].sort());
-    expect(scenesOf('Framestore')).toEqual([]);
-    expect(server.vendors.find((v) => v.name === 'Net-Fx')).toMatchObject({ code: 'NFX', emails: [] });
+    expect(scenesOf('Lago')).toEqual([s4008]);
+    expect(scenesOf('Sur-Fx')).toEqual([built.ids.s009, s029].sort());
+    expect(scenesOf('DUNA')).toEqual([s027, s029].sort());
+    expect(scenesOf('Fiordos')).toEqual([]);
+    expect(server.vendors.find((v) => v.name === 'Sur-Fx')).toMatchObject({ code: 'SFX', emails: [] });
     expect(server.vendors.some((v) => v.scenes.includes(s025))).toBe(false);
     await until(() => !document.querySelector('.share-vendors-imported'), 'el aviso se va al guardar');
   });
@@ -845,7 +845,7 @@ describe('Share scenes: la ventana con vendors', () => {
     await until(loaded, 'las escenas');
     click(byText('Import from spreadsheet…'));
     const dialog = () => document.querySelector('.vimport');
-    const csv = ['SHOTNAME,VENDOR', 'ERSO_5027_0100,Boat', 'ERSO_4008_0100,Boat'].join('\n');
+    const csv = ['SHOTNAME,VENDOR', 'FARO_5027_0100,Lago', 'FARO_4008_0100,Lago'].join('\n');
     const input = dialog()!.querySelector<HTMLInputElement>('input[type="file"]')!;
     Object.defineProperty(input, 'files', { configurable: true, value: [new File([csv], 'b.csv', { type: 'text/csv' })] });
     await act(async () => void input.dispatchEvent(new Event('change', { bubbles: true })));
@@ -999,7 +999,7 @@ describe('Share scenes: lo que ve el vendor', () => {
     expect(vera.tree.roots(built.projectId).map((p) => p.id).sort()).toEqual([built.ids.s027, built.ids.s029].sort());
     const seen = [built.ids.s027, built.ids.s029].flatMap((id) => vera.engine.branchOf(id)).sort();
     expect(seen).toEqual(mine);
-    for (const k of ['desglose', 'ep5', 's025', 's026', 's008', 'cenade', 'scout', 'd59', 'd70', 'rodaje', 'notas', 'locaciones']) {
+    for (const k of ['desglose', 'ep5', 's025', 's026', 's008', 'cempro', 'scout', 'd59', 'd70', 'rodaje', 'notas', 'locaciones']) {
       expect(vera.tree.get(built.ids[k])).toBeUndefined();
     }
 
@@ -1043,7 +1043,7 @@ describe('Share scenes: la marca del árbol', () => {
     expect(mark(built.ids.s027)!.dataset.outside).toBe('direct');
     expect(mark(built.ids.s027)!.dataset.tip).toBe('Seen by 1 person outside the team (a guest, or View or Comment), with the pages inside');
     expect(mark(built.ids.s027_010)!.dataset.outside).toBe('inside');
-    expect(mark(built.ids.s027_010)!.dataset.tip).toContain('through “027 | La ambulancia empieza a zigzaguear”');
+    expect(mark(built.ids.s027_010)!.dataset.tip).toContain('through “027 | La furgoneta empieza a zigzaguear”');
     expect(mark(built.ids.s025)).toBeNull();
     expect(mark(built.ids.ep5)).toBeNull();
     expect(host.querySelector<HTMLElement>('.tree-row[data-page="' + built.ids.s027 + '"] .tree-outside')!.getAttribute('title')).toBeNull();
@@ -1056,11 +1056,11 @@ describe('Share scenes: la marca del árbol', () => {
     vi.stubGlobal('confirm', confirm);
     vi.stubGlobal('alert', alert);
     expect(await confirmOutsideMove(svc, built.ids.notas, built.ids.s027)).toBe(false);
-    expect(await confirmOutsideMove(svc, built.ids.cenade, built.ids.s027_010)).toBe(false);
+    expect(await confirmOutsideMove(svc, built.ids.cempro, built.ids.s027_010)).toBe(false);
     expect(await confirmOutsideMove(svc, built.ids.locaciones, built.ids.s027)).toBe(false);
     expect(alert).toHaveBeenCalledTimes(3);
     expect((alert.mock.calls[0] as unknown[])[0]).toBe(
-      'The scene “027 | La ambulancia empieza a zigzaguear” is shared with people outside the team. To move a page into it, stop sharing it first.',
+      'The scene “027 | La furgoneta empieza a zigzaguear” is shared with people outside the team. To move a page into it, stop sharing it first.',
     );
     // De una escena compartida a otra (S029, que también ve Vera), no.
     expect(await confirmOutsideMove(svc, built.ids.s027_020, built.ids.s029)).toBe(false);
@@ -1089,7 +1089,7 @@ describe('Share scenes: la marca del árbol', () => {
     noticeOutsideCreate(svc, built.ids.s027_010);
     noticeOutsideCreate(svc, built.ids.s025);
     window.removeEventListener('shotdocs:notice', listen);
-    expect(notices).toEqual(['People outside the team see “027 | La ambulancia empieza a zigzaguear”: they will see this new page too.']);
+    expect(notices).toEqual(['People outside the team see “027 | La furgoneta empieza a zigzaguear”: they will see this new page too.']);
 
     // Al sacarla, la marca se va (la ventana vuelve a preguntar enseguida).
     await owner.remote.setPageShares(built.projectId, 'vera@vendor.test', [], [built.ids.s027], 'view');
@@ -1135,7 +1135,7 @@ describe('Share scenes: la marca del árbol', () => {
     expect((alert.mock.calls[1] as unknown[])[0]).toContain('To merge a card from outside it into one inside it');
     expect(confirm).not.toHaveBeenCalled();
     expect(await confirmOutsideMove(svc, built.ids.s027_020, built.ids.s027_010)).toBe(false);
-    expect((confirm.mock.calls[0] as unknown[])[0]).toContain('see “PRUEBA_105_027_010 Ambulancia”');
+    expect((confirm.mock.calls[0] as unknown[])[0]).toContain('see “PRUEBA_105_027_010 Furgoneta”');
     expect(await confirmOutsideMove(svc, built.ids.notas, built.ids.s025)).toBe(true);
     expect(confirm).toHaveBeenCalledTimes(1);
     expect(alert).toHaveBeenCalledTimes(2);
@@ -1148,7 +1148,7 @@ describe('Share scenes: la marca del árbol', () => {
     await until(() => notices.length === 1, 'el aviso al crear');
     await wait(60);
     window.removeEventListener('shotdocs:notice', listen);
-    expect(notices).toEqual(['People outside the team see “PRUEBA_105_027_010 Ambulancia”: they will see this new page too.']);
+    expect(notices).toEqual(['People outside the team see “PRUEBA_105_027_010 Furgoneta”: they will see this new page too.']);
   });
 });
 
@@ -1157,19 +1157,19 @@ describe('Share scenes: la marca del árbol', () => {
 // ---------------------------------------------------------------------------------------------------------------------
 
 describe('Share scenes: el equipo de un vendor y sus artistas', () => {
-  /** La base 32 con DNEG (S027 y S029, Comentar, con Vera) y Vera abriendo la app en su dispositivo. */
+  /** La base 32 con DUNA (S027 y S029, Comentar, con Vera) y Vera abriendo la app en su dispositivo. */
   async function withTeam(level: 'view' | 'comment' = 'comment') {
     const { server, owner, built } = await workspace({ schema: 32 });
     for (const id of [built.ids.s027, built.ids.s029]) await setPageType(owner.tree, id, 'scene');
     await owner.engine.syncNow();
     const r = await owner.remote.saveSceneVendors(built.projectId, [
-      { op: 'create', key: 'dn', name: 'DNEG', code: 'DN', color: '#2e5a8e', level, add_scenes: [built.ids.s027, built.ids.s029], add_emails: ['vera@vendor.test'] },
+      { op: 'create', key: 'dn', name: 'DUNA', code: 'DN', color: '#2e5a8e', level, add_scenes: [built.ids.s027, built.ids.s029], add_emails: ['vera@vendor.test'] },
     ]);
     const vera = await makeDevice(server, crypto.randomUUID(), '0.021', {}, undefined, { id: 'vera', email: 'vera@vendor.test' });
     devices.push(vera);
     await vera.engine.syncNow();
     await vera.engine.syncNow();
-    return { server, owner, built, vera, dneg: r.keys.dn };
+    return { server, owner, built, vera, duna: r.keys.dn };
   }
   const openSwitcher = async () => {
     await until(() => document.querySelector('.project-button'), 'el selector');
@@ -1200,7 +1200,7 @@ describe('Share scenes: el equipo de un vendor y sus artistas', () => {
     for (const r of roots.splice(0)) act(() => r.unmount());
     document.body.innerHTML = '';
 
-    // Sofi, artista de DNEG: ve su escena, pero no es del equipo (no comparte nada).
+    // Sofi, artista de DUNA: ve su escena, pero no es del equipo (no comparte nada).
     await vera.remote.saveVendorTeam(built.projectId, [{ op: 'create', key: 'so', name: 'Sofi', code: '', color: '#2f8f6b', level: 'view', add_scenes: [built.ids.s027], add_emails: ['sofia@art.test'] }]);
     server.addMember('sofia', 'guest', 'sofia@art.test');
     const sofia = await makeDevice(server, crypto.randomUUID(), '0.021', {}, undefined, { id: 'sofia', email: 'sofia@art.test' });
@@ -1229,8 +1229,8 @@ describe('Share scenes: el equipo de un vendor y sus artistas', () => {
     await vera.remote.saveVendorTeam(built.projectId, [{ op: 'create', key: 'so', name: 'Sofi', code: '', color: '#2f8f6b', level: 'view', add_scenes: [built.ids.s027], add_emails: ['sofia@art.test'] }]);
     mount(vera, <VendorTeamDialog projectId={built.projectId} onClose={() => undefined} />);
     await until(() => document.querySelectorAll('.vendor-team-row').length === 1, 'el equipo');
-    expect(document.querySelector('.vendor-team h2')!.textContent).toBe('Share all scenes of “DNEG”');
-    expect(document.querySelector('.vendor-team .team-lead')!.textContent).toContain('DNEG\'s 2 scenes');
+    expect(document.querySelector('.vendor-team h2')!.textContent).toBe('Share all scenes of “DUNA”');
+    expect(document.querySelector('.vendor-team .team-lead')!.textContent).toContain('DUNA\'s 2 scenes');
     // Vera la sumó el proyecto: candado, y dice «you».
     const me = document.querySelector('.vendor-team-row')!;
     expect(me.textContent).toContain('you');
@@ -1248,15 +1248,15 @@ describe('Share scenes: el equipo de un vendor y sus artistas', () => {
     const save = () => document.querySelector<HTMLButtonElement>('.vendor-team .team-invite-actions .primary')!;
     expect(save().textContent).toBe('Invite & save');
     await act(async () => save().click());
-    await until(() => server.vendors.find((v) => v.name === 'DNEG')!.emails.includes('celia@vendor.test'), 'Celia en el equipo');
+    await until(() => server.vendors.find((v) => v.name === 'DUNA')!.emails.includes('celia@vendor.test'), 'Celia en el equipo');
     await until(() => clip.length === 1, 'el link copiado');
     await until(() => document.querySelector('.vendor-team [role="status"]')?.textContent?.startsWith('Saved. 1 email has to join'), 'guardado');
     // Lo sumó el equipo: se puede sacar.
     const celia = [...document.querySelectorAll('.vendor-team-row')].find((r) => r.textContent?.includes('celia@vendor.test'))!;
-    expect(celia.textContent).toContain('added by DNEG');
+    expect(celia.textContent).toContain('added by DUNA');
     click(celia.querySelector('button[aria-label="Remove celia@vendor.test"]'));
     await act(async () => save().click());
-    await until(() => !server.vendors.find((v) => v.name === 'DNEG')!.emails.includes('celia@vendor.test'), 'Celia afuera');
+    await until(() => !server.vendors.find((v) => v.name === 'DUNA')!.emails.includes('celia@vendor.test'), 'Celia afuera');
     // Sin invitar a nadie, el aviso no habla del link.
     await until(() => document.querySelector('.vendor-team [role="status"]')?.textContent === 'Saved.', 'guardado sin link');
   });
@@ -1266,9 +1266,9 @@ describe('Share scenes: el equipo de un vendor y sus artistas', () => {
     const { s027, s029 } = built.ids;
     server.addMember('sofia', 'guest', 'sofia@art.test');
     mount(vera, <ShareScenesDialog projectId={built.projectId} artists onClose={() => undefined} />);
-    await until(() => rows() === 2 && document.querySelector<HTMLButtonElement>('.share-vendors-add')?.disabled === false, 'las dos escenas de DNEG');
-    expect(document.querySelector('.share-scenes h2')!.textContent).toBe('Share scenes of “DNEG” with artists');
-    expect(document.querySelector('.share-scenes .team-lead')!.textContent).toBe('You only see the 2 scenes Serie de prueba shared with DNEG. Each artist sees only theirs.');
+    await until(() => rows() === 2 && document.querySelector<HTMLButtonElement>('.share-vendors-add')?.disabled === false, 'las dos escenas de DUNA');
+    expect(document.querySelector('.share-scenes h2')!.textContent).toBe('Share scenes of “DUNA” with artists');
+    expect(document.querySelector('.share-scenes .team-lead')!.textContent).toBe('You only see the 2 scenes Serie de prueba shared with DUNA. Each artist sees only theirs.');
     expect(document.querySelector('.share-vendors-rail-head')!.textContent).toBe('ARTISTS · 0');
 
     click(byText('New artist'));
@@ -1281,17 +1281,17 @@ describe('Share scenes: el equipo de un vendor y sus artistas', () => {
     await until(() => levelOf(server, 'sofia', s027) === 'comment', 'Sofi ve la 027');
     expect(levelOf(server, 'sofia', s029)).toBeNull();
     await until(() => railItem('Sofi')?.textContent?.includes('1 scene'), 'Sofi guardada');
-    expect(server.vendors.find((v) => v.name === 'Sofi')).toMatchObject({ parent_id: server.vendors.find((v) => v.name === 'DNEG')!.id });
+    expect(server.vendors.find((v) => v.name === 'Sofi')).toMatchObject({ parent_id: server.vendors.find((v) => v.name === 'DUNA')!.id });
   });
 
   it('si a la sesión la pasan a otro vendor con la ventana abierta, no guarda nada y lo dice', async () => {
-    const { server, owner, built, vera, dneg } = await withTeam();
+    const { server, owner, built, vera, duna } = await withTeam();
     mount(vera, <VendorTeamDialog projectId={built.projectId} onClose={() => undefined} />);
     await until(() => document.querySelectorAll('.vendor-team-row').length === 1, 'el equipo');
-    // Mientras tanto, el proyecto pasa a Vera de DNEG a Framestore.
+    // Mientras tanto, el proyecto pasa a Vera de DUNA a Fiordos.
     await owner.remote.saveSceneVendors(built.projectId, [
-      { op: 'update', id: dneg, remove_emails: ['vera@vendor.test'] },
-      { op: 'create', key: 'fs', name: 'Framestore', code: 'FS', color: '#774dcb', level: 'view', add_scenes: [built.ids.s027], add_emails: ['vera@vendor.test'] },
+      { op: 'update', id: duna, remove_emails: ['vera@vendor.test'] },
+      { op: 'create', key: 'fs', name: 'Fiordos', code: 'FS', color: '#774dcb', level: 'view', add_scenes: [built.ids.s027], add_emails: ['vera@vendor.test'] },
     ]);
     addMail('celia@vendor.test', '.vendor-team-add input');
     await act(async () => document.querySelector<HTMLButtonElement>('.vendor-team .team-invite-actions .primary')!.click());
@@ -1307,11 +1307,11 @@ describe('Share scenes: el equipo de un vendor y sus artistas', () => {
     click(byText('New artist'));
     const comment = [...document.querySelectorAll<HTMLButtonElement>('.share-scenes-level button')].find((b) => b.textContent === 'Comment')!;
     expect(comment.disabled).toBe(true);
-    expect(comment.getAttribute('data-tip')).toBe('Up to View: the access Serie de prueba gave DNEG.');
+    expect(comment.getAttribute('data-tip')).toBe('Up to View: the access Serie de prueba gave DUNA.');
   });
 
   it('el proyecto ve los artistas debajo del vendor, avisa lo que se les cae, y los saca', async () => {
-    const { server, owner, built, vera, dneg } = await withTeam();
+    const { server, owner, built, vera, duna } = await withTeam();
     const { s027, s029 } = built.ids;
     server.addMember('sofia', 'guest', 'sofia@art.test');
     server.addMember('juan', 'guest', 'juan@art.test');
@@ -1324,22 +1324,22 @@ describe('Share scenes: el equipo de un vendor y sus artistas', () => {
     expect(levelOf(server, 'sofia', s027)).toBe('comment');
     expect(levelOf(server, 'juan', s029)).toBe('view');
     mount(owner, <ShareScenesDialog projectId={built.projectId} onClose={() => undefined} />);
-    await until(() => railItem('DNEG')?.textContent?.includes('2 artists'), 'DNEG con dos artistas');
-    click(railItem('DNEG'));
-    expect(document.querySelector('.share-artists-head')!.textContent).toContain('DNEG artists · 2');
+    await until(() => railItem('DUNA')?.textContent?.includes('2 artists'), 'DUNA con dos artistas');
+    click(railItem('DUNA'));
+    expect(document.querySelector('.share-artists-head')!.textContent).toContain('DUNA artists · 2');
     expect([...document.querySelectorAll('.share-artist-name')].map((n) => n.textContent)).toEqual(['Sofi', 'Juan']);
     // El correo que sumó el equipo lo dice.
     const celia = [...document.querySelectorAll('.share-vendor-mail')].find((m) => m.textContent?.includes('celia@vendor.test'))!;
-    expect(celia.querySelector('.by')!.textContent).toBe('added by DNEG');
-    // Sacarle a DNEG la 027 se la saca a Sofi: avisa.
+    expect(celia.querySelector('.by')!.textContent).toBe('added by DUNA');
+    // Sacarle a DUNA la 027 se la saca a Sofi: avisa.
     click(checkbox(s027));
-    expect(document.querySelector('.share-vendor-cross')!.textContent).toContain('1 scene you take from DNEG is also taken from its artists');
+    expect(document.querySelector('.share-vendor-cross')!.textContent).toContain('1 scene you take from DUNA is also taken from its artists');
     // Juan, borrado; nada más.
     click(document.querySelector('button[aria-label="Delete Juan"]'));
     await act(async () => saveButton().click());
     await until(() => levelOf(server, 'sofia', s027) === null && levelOf(server, 'juan', s029) === null, 'Sofi y Juan sin acceso');
     expect(levelOf(server, 'vera', s029)).toBe('comment');
     expect(server.vendors.find((v) => v.name === 'Juan')!.deleted_at).toBeTruthy();
-    expect(server.vendors.find((v) => v.id === dneg)!.scenes).toEqual([s029]);
+    expect(server.vendors.find((v) => v.id === duna)!.scenes).toEqual([s029]);
   });
 });

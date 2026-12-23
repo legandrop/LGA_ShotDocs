@@ -44,7 +44,7 @@ function makeDoc(): { doc: Y.Doc; ids: string[] } {
   const doc = new Y.Doc();
   const e = editorOn(doc);
   e.replaceBlocks(e.document, [
-    { type: 'heading', props: { level: 1 }, content: 'Plates ambulancia' },
+    { type: 'heading', props: { level: 1 }, content: 'Plates furgoneta' },
     { type: 'paragraph', content: 'Plates de ruta, la 105_120 con grúa y otra vez 105_120.' },
     { type: 'heading', props: { level: 1 }, content: [{ type: 'text', text: 'Escena ', styles: { bold: true } }, { type: 'text', text: '105_120', styles: { bold: true } }] },
   ] as never);
@@ -76,10 +76,10 @@ describe('Assign en el Y.Doc', () => {
 
   it('una sección sin número: agrega « · 5025» (105_025 como se muestra) con link al final del título; otra escena suma la suya', () => {
     const { doc, ids } = makeDoc();
-    expect(assignHeadingInDoc(doc, ids[0], 'Plates ambulancia', { code: '105_025', pageId: SCENE })).toMatchObject({ status: 'ok', added: 1 });
-    expect(read(doc)[0]).toBe(`Plates ambulancia · [5025](/p/${SCENE})`);
-    expect(assignHeadingInDoc(doc, ids[0], `Plates ambulancia · 5025`, { code: '105_027', pageId: OTHER }).status).toBe('ok');
-    expect(read(doc)[0]).toBe(`Plates ambulancia · [5025](/p/${SCENE}) · [5027](/p/${OTHER})`);
+    expect(assignHeadingInDoc(doc, ids[0], 'Plates furgoneta', { code: '105_025', pageId: SCENE })).toMatchObject({ status: 'ok', added: 1 });
+    expect(read(doc)[0]).toBe(`Plates furgoneta · [5025](/p/${SCENE})`);
+    expect(assignHeadingInDoc(doc, ids[0], `Plates furgoneta · 5025`, { code: '105_027', pageId: OTHER }).status).toBe('ok');
+    expect(read(doc)[0]).toBe(`Plates furgoneta · [5025](/p/${SCENE}) · [5027](/p/${OTHER})`);
     // El lector cuenta el link del título: la sección es de las dos escenas.
     const meta: BlockMeta[] = [];
     const units = unitsFromYDoc(doc, meta);
@@ -103,7 +103,7 @@ describe('Assign en el Y.Doc', () => {
     const { doc, ids } = makeDoc();
     const before = Y.encodeStateVector(doc);
     expect(assignHeadingInDoc(doc, ids[0], 'Plates', { code: '105_025', pageId: SCENE }).status).toBe('changed');
-    expect(assignHeadingInDoc(doc, 'no-existe', 'Plates ambulancia', { code: '105_025', pageId: SCENE }).status).toBe('changed');
+    expect(assignHeadingInDoc(doc, 'no-existe', 'Plates furgoneta', { code: '105_025', pageId: SCENE }).status).toBe('changed');
     expect(assignHeadingInDoc(doc, ids[1], 'Plates de ruta, la 105_120 con grúa y otra vez 105_120.', { code: '105_025', pageId: SCENE }).status).toBe('changed');
     expect(Y.encodeStateVector(doc)).toEqual(before);
   });
@@ -114,15 +114,15 @@ describe('Assign en el Y.Doc', () => {
     Y.applyUpdate(B, Y.encodeStateAsUpdate(A));
     // B escribe en el título (con su editor) sin que A lo vea todavía.
     const eb = editorOn(B);
-    eb.updateBlock(ids[0], { content: 'Plates ambulancia ruta' } as never);
-    expect(assignHeadingInDoc(A, ids[0], 'Plates ambulancia', { code: '105_025', pageId: SCENE }).status).toBe('ok');
+    eb.updateBlock(ids[0], { content: 'Plates furgoneta ruta' } as never);
+    expect(assignHeadingInDoc(A, ids[0], 'Plates furgoneta', { code: '105_025', pageId: SCENE }).status).toBe('ok');
     Y.applyUpdate(B, Y.encodeStateAsUpdate(A));
     Y.applyUpdate(A, Y.encodeStateAsUpdate(B));
     const a = read(A)[0];
     expect(read(B)[0]).toBe(a);
     expect(a).toContain('ruta');
     expect(a).toContain(`[5025](/p/${SCENE})`);
-    expect(a).toContain('Plates ambulancia');
+    expect(a).toContain('Plates furgoneta');
   });
 
   it('un número que no existe: la marca va sobre lo escrito (cada aparición del bloque) y la mención deja de estar pendiente', () => {
@@ -152,9 +152,9 @@ describe('Assign en el Y.Doc', () => {
   it('Undo de crear: saca solo los links a esa página; el texto queda', () => {
     const { doc, ids } = makeDoc();
     assignMentionInDoc(doc, ids[1], '105_120', { pageId: SCENE }, { registry, ep: '105' });
-    assignHeadingInDoc(doc, ids[0], 'Plates ambulancia', { code: '105_027', pageId: OTHER });
+    assignHeadingInDoc(doc, ids[0], 'Plates furgoneta', { code: '105_027', pageId: OTHER });
     expect(unlinkPageInDoc(doc, SCENE)).toBe(2);
-    expect(read(doc)).toEqual([`Plates ambulancia · [5027](/p/${OTHER})`, 'Plates de ruta, la 105_120 con grúa y otra vez 105_120.', 'Escena 105_120']);
+    expect(read(doc)).toEqual([`Plates furgoneta · [5027](/p/${OTHER})`, 'Plates de ruta, la 105_120 con grúa y otra vez 105_120.', 'Escena 105_120']);
   });
 
   it('Undo de crear una escena de serie (v0.319): el link «5120» vuelve a ser el número interno 105_120, pendiente', () => {
@@ -179,7 +179,7 @@ describe('Assign en el Y.Doc', () => {
 
   it('esquema anterior: lo que deja Assign se abre sin borrar nada', () => {
     const { doc, ids } = makeDoc();
-    assignHeadingInDoc(doc, ids[0], 'Plates ambulancia', { code: '105_025', pageId: SCENE });
+    assignHeadingInDoc(doc, ids[0], 'Plates furgoneta', { code: '105_025', pageId: SCENE });
     assignMentionInDoc(doc, ids[1], '105_120', { pageId: SCENE }, { registry, ep: '105' });
     const now = read(doc);
     expect(read(doc, oldSchema)).toEqual(now);

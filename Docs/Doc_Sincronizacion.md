@@ -565,7 +565,7 @@ arma). Siguen apagados en la base hasta la entrega 3.
 ### El árbol en cada vuelta (v0.301)
 
 Hasta v0.300 cada vuelta del ciclo (cada 10 s con la app a la vista) bajaba la lista entera de páginas de todos los
-proyectos: con ERSO y VLLF, 1.729 filas y casi 1 MB. Con varias pestañas y servidores de prueba contra la base, eso se
+proyectos: con FARO y DEMO, 1.729 filas y casi 1 MB. Con varias pestañas y servidores de prueba contra la base, eso se
 llevó en pocos días la cuota de tráfico de salida del plan gratis de Supabase (5 GB por mes).
 
 - **La marca.** `pages.changed_at` (migración `20261116120000_arbol_por_cambios.sql`, `schema_version` 26) es la hora
@@ -810,7 +810,7 @@ selector de proyectos: `Doc_Proyectos_Borrar.md`, "Cómo quedó: una sola papele
   nunca hay) y recién ahí la comparación. Abrir antes de la primera lectura la atrasaba, y entre bajar y leer otro
   dispositivo puede quitar un uso que una lectura más nueva ya no tiene: se lo reactivaría (A1 de `trash.test.ts` lo
   encontró en una primera versión). Para las páginas nuevas de D790 esa ventana existe, pero antes mandaban siempre.
-  Antes, traer los planos de VLLF a sus escenas desde la PC (689 usos registrados ahí) mostraba en la Mac «Uploading 688
+  Antes, traer los planos de DEMO a sus escenas desde la PC (689 usos registrados ahí) mostraba en la Mac «Uploading 688
   changes…» y mandaba 688 `link_page_file` que no cambiaban nada (`remoteUses.test.ts`).
 - **Abrir una página antes de compararla no cuenta sus fotos** (D601, D602). El editor, al abrir una página, anota
   las fotos del documento (`linkOnOpen` en `src/media/usage.ts`). Si el documento es lo que vino del servidor (la
@@ -822,7 +822,7 @@ selector de proyectos: `Doc_Proyectos_Borrar.md`, "Cómo quedó: una sola papele
   encola en el acto, como siempre; una página creada acá, también. Con algo propio sin subir, queda sin confirmar lo
   que no trae lo propio y por mandar lo que sí (D617); si algo falla al leerlo, todo por mandar. Una versión anterior
   ve esas filas como confirmadas: no las manda ni las cuenta, y la nueva las resuelve después (`openBaseline.test.ts`,
-  con la cola publicada de v0.247). Antes, un dispositivo nuevo que abría el Día 59 de ERSO durante la primera bajada
+  con la cola publicada de v0.247). Antes, un dispositivo nuevo que abría el Día 59 de FARO durante la primera bajada
   mostraba «Uploading 52 changes…» y mandaba 52 `link_page_file` que no cambiaban nada.
 - **Una sola fila por página y archivo** (store `links`, con `removed` y una revisión `rev`): gana lo último
   que se vio en el documento. Borrar y deshacer antes de sincronizar no manda nada; si el deshacer llega

@@ -58,8 +58,8 @@ describe('las páginas que hablan de una escena', () => {
       {
         blockId: expect.any(String),
         endBlockId: null,
-        label: '(5027b) Ambulancia vuelca',
-        quote: expect.stringMatching(/^En el forcejeo la ambulancia pierde el control/),
+        label: '(5027b) Furgoneta vuelca',
+        quote: expect.stringMatching(/^En el forcejeo la furgoneta pierde el control/),
         photos: 3,
       },
     ]);
@@ -70,7 +70,7 @@ describe('las páginas que hablan de una escena', () => {
       ['Día 76', '2026-03-14'],
     ]);
     expect(g.shoot[0].places.map((p) => [p.label, p.quote, p.photos])).toEqual([
-      ['Escena 105_027b', 'Tres tomas del vuelco con la ambulancia de doble. Chrome ball y HDRI en la curva.', 5],
+      ['Escena 105_027b', 'Tres tomas del vuelco con la furgoneta de doble. Chrome ball y HDRI en la curva.', 5],
     ]);
     // Día 76: dos secciones de la escena, en el orden de la página.
     expect(g.shoot[2].places.map((p) => p.label)).toEqual(['Escena 5-27', 'Escena 5-27A']);
@@ -141,7 +141,7 @@ describe('las páginas que hablan de una escena', () => {
     // La escena (con sus fichas, que están adentro) y el único día que ve.
     expect(pages).toContain(built.ids.s027);
     expect(pages).toContain(built.ids.d70);
-    for (const k of ['d59', 'd76', 'scout', 'notas', 'cenade']) expect(pages, k).not.toContain(built.ids[k]);
+    for (const k of ['d59', 'd76', 'scout', 'notas', 'cempro']) expect(pages, k).not.toContain(built.ids[k]);
   });
 });
 
@@ -151,11 +151,11 @@ describe('links, repetidas, letras y largos (auditoría)', () => {
     devices.push(d);
     const built = await buildProject(d, fakePhoto, { days: true, indexPage: false });
     const { ids, projectId } = built;
-    // Un decorado que linkea la ficha (como «Barco transatlántico» en ERSO) y una nota que linkea la escena.
+    // Un decorado que linkea la ficha (como «Barco a vapor» en FARO) y una nota que linkea la escena.
     const deco = await d.tree.create(ids.decorados, 'Barco | Cubierta', projectId);
-    await writeBlocks(d, deco, [{ p: 'Cubierta del barco.' }, { table: [['Escenas', [{ link: ids.s027_010, text: 'PRUEBA_105_027_010 Ambulancia' }]], ['Plate', 'Mar']] }]);
+    await writeBlocks(d, deco, [{ p: 'Cubierta de la lancha.' }, { table: [['Escenas', [{ link: ids.s027_010, text: 'PRUEBA_105_027_010 Furgoneta' }]], ['Plate', 'Mar']] }]);
     const linkScene = await d.tree.create(null, 'Link a la escena', projectId);
-    await writeBlocks(d, linkScene, [{ p: 'Nada que ver.' }, { p: ['Ver ', { link: ids.s027, text: 'La ambulancia' }, ' antes del rodaje.'] }]);
+    await writeBlocks(d, linkScene, [{ p: 'Nada que ver.' }, { p: ['Ver ', { link: ids.s027, text: 'La furgoneta' }, ' antes del rodaje.'] }]);
     await d.engine.syncNow();
     const src = await sourceOf(d, projectId);
     const m = projectMap(src);
@@ -163,9 +163,9 @@ describe('links, repetidas, letras y largos (auditoría)', () => {
     const all = list.groups.flatMap((g) => g.pages);
     const decoPage = all.find((p) => p.pageId === deco)!;
     expect(decoPage.group).toBe('other');
-    expect(decoPage.places.map((p) => p.quote)).toEqual(['Escenas: PRUEBA_105_027_010 Ambulancia']);
+    expect(decoPage.places.map((p) => p.quote)).toEqual(['Escenas: PRUEBA_105_027_010 Furgoneta']);
     const ls = all.find((p) => p.pageId === linkScene)!;
-    expect(ls.places.map((p) => p.quote)).toEqual(['Ver La ambulancia antes del rodaje.']);
+    expect(ls.places.map((p) => p.quote)).toEqual(['Ver La furgoneta antes del rodaje.']);
     // B3: el decorado entra solo por el link a la ficha (no nombra ninguna escena ni locación, el mapa no lo anota): su
     // título es el del árbol, no «Untitled».
     expect(m.pages.has(deco)).toBe(false);
@@ -207,7 +207,7 @@ describe('links, repetidas, letras y largos (auditoría)', () => {
     devices.push(d);
     const built = await buildProject(d, fakePhoto, { days: true, indexPage: false });
     const { ids, projectId } = built;
-    const dup = await d.tree.create(ids.ep5, '027 | La ambulancia (copia)', projectId);
+    const dup = await d.tree.create(ids.ep5, '027 | La furgoneta (copia)', projectId);
     const dupCard = await d.tree.create(dup, 'PRUEBA_105_027_040 Copia', projectId);
     await writeBlocks(d, dup, [{ p: 'Texto de la copia sin número.' }]);
     await writeBlocks(d, dupCard, [{ p: 'Ficha de la copia.' }]);
@@ -307,7 +307,7 @@ describe('las escenas de la barra lateral', () => {
   };
 
   it('por episodio y en orden de número, con el título en vivo sin el número', () => {
-    const titles: Record<string, string> = { p105_027: '027 | La ambulancia | 105_027', p104_008: '008 | La camioneta', p105_027A: '027A | Interior' };
+    const titles: Record<string, string> = { p105_027: '027 | La furgoneta | 105_027', p104_008: '008 | La camioneta', p105_027A: '027A | Interior' };
     const groups = sceneEpisodes([entry('105_027'), entry('104_008'), entry('105_027A'), entry('105_002', null)], (id) => titles[id]);
     expect(groups.map((g) => [g.ep, g.scenes.map((s) => [s.code, s.title])])).toEqual([
       ['104', [['104_008', 'La camioneta']]],
@@ -315,7 +315,7 @@ describe('las escenas de la barra lateral', () => {
         '105',
         [
           ['105_002', ''],
-          ['105_027', 'La ambulancia'],
+          ['105_027', 'La furgoneta'],
           ['105_027A', 'Interior'],
         ],
       ],

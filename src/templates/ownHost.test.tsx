@@ -294,8 +294,8 @@ describe('la ventana Templates con las propias (4.1 y 4.2)', () => {
     const { device } = await setup();
     const home = device.tree.workspaceId;
     const ours = await customizeBuiltin(deps(device), 'shot', home, 'en');
-    await device.tree.rename(ours, 'ERSO shot sheet');
-    const other = await device.tree.createProject('MGTZD');
+    await device.tree.rename(ours, 'FARO shot sheet');
+    const other = await device.tree.createProject('BRISA');
     const theirs = await customizeBuiltin(deps(device), 'prepro', other, 'en');
     expect(templateInfo(device.tree.get(theirs)).description).not.toBe('');
     // Otra plantilla del otro proyecto, con una foto.
@@ -310,8 +310,8 @@ describe('la ventana Templates con las propias (4.1 y 4.2)', () => {
     const win = dialog('Templates')!;
     const labels = [...win.querySelectorAll('.menu-label')].map((l) => l.textContent);
     expect(labels).toEqual(['Built-in', 'This project', 'Other projects']);
-    expect(win.querySelector('.templates-project-name')!.textContent).toBe('MGTZD');
-    expect(win.querySelector(`[data-template-page="${ours}"]`)!.textContent).toContain('ERSO shot sheet');
+    expect(win.querySelector('.templates-project-name')!.textContent).toBe('BRISA');
+    expect(win.querySelector(`[data-template-page="${ours}"]`)!.textContent).toContain('FARO shot sheet');
     expect(win.querySelector(`[data-template-page="${otherPage}"]`)!.textContent).toContain('Has a photo');
     // Use en la del otro proyecto: se copia sin la foto, y se avisa.
     click([...win.querySelectorAll(`[data-template-page="${otherPage}"] button`)].find((b) => b.textContent === 'Use'));
@@ -352,7 +352,7 @@ describe('la ventana Templates con las propias (4.1 y 4.2)', () => {
     const { device } = await setup();
     const home = device.tree.workspaceId;
     const ours = await templateWithAnnotatedPhoto(device, home);
-    const other = await device.tree.createProject('MGTZD');
+    const other = await device.tree.createProject('BRISA');
     const theirs = await templateWithAnnotatedPhoto(device, other);
     const photo = '0f8fad5b-d9cb-469f-a165-708677289501';
 
@@ -451,13 +451,13 @@ describe('el globito del reporte del día con plantillas propias (6.3)', () => {
     const plan = await planDayReport(deps(device), { parentId: folder, projectId: home });
     const first = await createDayReport(deps(device), plan, { ...plan.suggestion, location: 'Estancia' }, 'en', { canMark: true });
     const tpl = await customizeBuiltin(deps(device), 'onset', home, 'en');
-    await device.tree.rename(tpl, 'ERSO report');
+    await device.tree.rename(tpl, 'FARO report');
     const host = await open(device, first);
     click(host.querySelector('.day-report-button'));
     const popover = () => document.querySelector<HTMLFormElement>('.day-report-popover');
     await waitFor(() => popover()?.querySelector('select'));
     const select = popover()!.querySelector('select')!;
-    expect([...select.options].map((o) => o.textContent)).toEqual(['On-Set Report', 'ERSO report']);
+    expect([...select.options].map((o) => o.textContent)).toEqual(['On-Set Report', 'FARO report']);
     expect(select.value).toBe('');
     setValue(select, tpl);
     await waitFor(() => !select.disabled);

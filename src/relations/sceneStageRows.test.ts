@@ -28,7 +28,7 @@ function live(over: Partial<SceneLive> = {}): SceneLive {
 const opts = (over: Partial<StageOptions> = {}): StageOptions => ({
   self: false,
   title: (id) => (id === 'scene' ? '032 | Repentinamente se escucha un crujido' : id),
-  locPage: (name) => (name === 'Inquilinato' ? 'loc-inq' : null),
+  locPage: (name) => (name === 'Conventillo' ? 'loc-inq' : null),
   others: [],
   index: [],
   ...over,
@@ -62,10 +62,10 @@ describe('sceneStageRows', () => {
   });
 
   it('desglose con sus planos, locaciones sin repetir (la del desglose y la del día), días con sus secciones y fotos', () => {
-    const d73 = day(73, '2026-03-11', ['Inquilinato']);
+    const d73 = day(73, '2026-03-11', ['Conventillo']);
     const v = live({
-      shots: [{ pageId: 'scene', title: 'ERSO_101_032_010' }, { pageId: 'scene', title: 'ERSO_101_032_010 · 2' }],
-      plannedAt: [{ title: 'Inquilinato', pageId: '' }],
+      shots: [{ pageId: 'scene', title: 'FARO_101_032_010' }, { pageId: 'scene', title: 'FARO_101_032_010 · 2' }],
+      plannedAt: [{ title: 'Conventillo', pageId: '' }],
       days: [
         { day: d73, sections: [{ pageId: 'd73', heading: 'Escena 101_032a', place: { pageId: 'd73', blockId: 'b1' } }], mentions: [], photos: [1, 2, 3] },
         { day: day(80, '2026-03-20'), sections: [], mentions: [{ pageId: 'd80', place: { pageId: 'd80', blockId: 'm1' } }], photos: [] },
@@ -75,7 +75,7 @@ describe('sceneStageRows', () => {
     const bd = rows.find((r) => r.id === 'breakdown')!.lines[0];
     expect(bd).toMatchObject({ kind: 'links', shots: 2, links: [{ target: { kind: 'scene', pageId: 'scene' } }] });
     const loc = rows.find((r) => r.id === 'location')!.lines[0];
-    expect(loc).toEqual({ kind: 'links', links: [{ label: 'Inquilinato', target: { kind: 'loc', pageId: 'loc-inq' } }] });
+    expect(loc).toEqual({ kind: 'links', links: [{ label: 'Conventillo', target: { kind: 'loc', pageId: 'loc-inq' } }] });
     const shoot = rows.find((r) => r.id === 'shoot')!.lines;
     expect(shoot[0]).toMatchObject({ kind: 'path', lead: { label: 'Día 73', date: '2026-03-11', target: { kind: 'day', pageId: 'd73' } }, photos: 3 });
     expect(shoot[0].kind === 'path' && shoot[0].links[0].target).toEqual({ kind: 'place', place: { pageId: 'd73', blockId: 'b1' } });
@@ -95,8 +95,8 @@ describe('sceneStageRows', () => {
   });
 
   it('scouting: los que la nombran; si no hay, los de la locación donde se filmó, con «de …»', () => {
-    const via = sceneStageRows(live({ scoutsVia: [{ pageId: 'sc1', title: '260109 | Scouting técnico', loc: 'Inquilinato' }] } as unknown as Partial<SceneLive>), opts());
-    expect(via.find((r) => r.id === 'scouting')!.lines).toEqual([{ kind: 'links', via: 'Inquilinato', links: [{ label: '260109 | Scouting técnico', target: { kind: 'page', pageId: 'sc1' } }] }]);
+    const via = sceneStageRows(live({ scoutsVia: [{ pageId: 'sc1', title: '260109 | Scouting técnico', loc: 'Conventillo' }] } as unknown as Partial<SceneLive>), opts());
+    expect(via.find((r) => r.id === 'scouting')!.lines).toEqual([{ kind: 'links', via: 'Conventillo', links: [{ label: '260109 | Scouting técnico', target: { kind: 'page', pageId: 'sc1' } }] }]);
     const own = sceneStageRows(live({ scoutPages: [{ pageId: 'sc2', title: 'Tech scout', blockId: 'h2' }] } as unknown as Partial<SceneLive>), opts());
     expect(own.find((r) => r.id === 'scouting')!.lines[0]).toMatchObject({ links: [{ target: { kind: 'place', place: { pageId: 'sc2', blockId: 'h2' } } }] });
   });
@@ -107,19 +107,19 @@ describe('sceneStageRows', () => {
         {
           day: day(73, '2026-03-11'),
           items: [
-            { pageId: 'p1', pageTitle: 'D73 26.03.11 | Inquilinato', place: { pageId: 'p1', blockId: 'x' } },
-            { pageId: 'p1', pageTitle: 'D73 26.03.11 | Inquilinato', place: { pageId: 'p1', blockId: 'y' } },
+            { pageId: 'p1', pageTitle: 'D73 26.03.11 | Conventillo', place: { pageId: 'p1', blockId: 'x' } },
+            { pageId: 'p1', pageTitle: 'D73 26.03.11 | Conventillo', place: { pageId: 'p1', blockId: 'y' } },
           ],
         },
       ],
     } as unknown as Partial<SceneLive>);
     const plan = sceneStageRows(v, opts()).find((r) => r.id === 'plan')!;
     expect(plan.empty).toBeNull();
-    expect(plan.lines[0].kind === 'path' && plan.lines[0].links).toEqual([{ label: 'D73 26.03.11 | Inquilinato', target: { kind: 'place', place: { pageId: 'p1', blockId: 'x' } } }]);
+    expect(plan.lines[0].kind === 'path' && plan.lines[0].links).toEqual([{ label: 'D73 26.03.11 | Conventillo', target: { kind: 'place', place: { pageId: 'p1', blockId: 'x' } } }]);
   });
 
   it('*Otras*: solo con algo; las páginas índice, plegadas aparte', () => {
-    const rows = sceneStageRows(live(), opts({ others: [{ pageId: 'o1', title: 'BA | Calle Marginal' }], index: [{ pageId: 'i1', title: 'Breakdown index' }] }));
+    const rows = sceneStageRows(live(), opts({ others: [{ pageId: 'o1', title: 'BA | Calle Lateral' }], index: [{ pageId: 'i1', title: 'Breakdown index' }] }));
     expect(rows.find((r) => r.id === 'other')!.lines.map((l) => l.kind)).toEqual(['links', 'index']);
   });
 

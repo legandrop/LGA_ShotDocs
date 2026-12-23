@@ -48,9 +48,9 @@ async function twoDevices(options: { migrated?: boolean; mentions?: boolean } = 
   const server = new FakeServer();
   if (options.mentions) {
     server.enableMentions();
-    server.addMember(ANA, 'member', 'ana@wanka.tv');
-    server.addMember(BETO, 'member', 'beto@wanka.tv');
-    server.addMember(CARO, 'member', 'caro@wanka.tv');
+    server.addMember(ANA, 'member', 'ana@estudio.test');
+    server.addMember(BETO, 'member', 'beto@estudio.test');
+    server.addMember(CARO, 'member', 'caro@estudio.test');
   } else {
     server.enableComments();
   }

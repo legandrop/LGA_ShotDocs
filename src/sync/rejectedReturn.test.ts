@@ -36,8 +36,8 @@ async function workspace({ role = 'member' as 'member' | 'guest' } = {}) {
   const server = new FakeServer();
   server.enableMedia();
   server.enableMentions();
-  server.addMember(ANA, role, 'ana@wanka.tv');
-  server.addMember(BETO, 'member', 'beto@wanka.tv');
+  server.addMember(ANA, role, 'ana@estudio.test');
+  server.addMember(BETO, 'member', 'beto@estudio.test');
   const owner = await device(server);
   const brief = await owner.tree.create(null, 'Brief');
   const notes = await owner.tree.create(null, 'Notes');

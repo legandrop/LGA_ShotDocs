@@ -262,7 +262,7 @@ size* al pie de la lista, arriba de *Trash*, que aparece si algún proyecto mues
 barra de abajo del selector, al lado de *Trash*). La lista se abre
 adentro del mismo selector, como la papelera, con la flecha para volver y Escape. Abre el proyecto abierto o, si
 ese no pesa, el más pesado; arriba hay un desplegable para elegir entre los proyectos que muestran un peso, del
-más pesado al más liviano ("MGTZD · 3,4 GB"). Con uno solo, va su nombre sin desplegable.
+más pesado al más liviano ("BRISA · 3,4 GB"). Con uno solo, va su nombre sin desplegable.
 
 La flecha de volver y el desplegable quedan fijos arriba al bajar por la lista (`position: sticky`, solo en esta
 lista: la papelera no cambia).

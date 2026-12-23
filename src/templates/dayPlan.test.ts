@@ -64,10 +64,10 @@ const titles = (d: Device, folder: string) => d.tree.children(folder).map((p) =>
 
 describe('el título de un plan', () => {
   it('una parte entera «Plan» o «Plan · …»; nunca una palabra que solo empieza igual', () => {
-    expect(planTitle('2026-05-12 | Día 40 | 7 Puentes | Plan')).toBe(true);
-    expect(planTitle('2026-05-12 | Día 40 | Plan · Casa Rosada')).toBe(true);
+    expect(planTitle('2026-05-12 | Día 40 | 7 Arcos | Plan')).toBe(true);
+    expect(planTitle('2026-05-12 | Día 40 | Plan · Casa Violeta')).toBe(true);
     expect(planTitle('2026-05-12 | Día 40 | plan')).toBe(true);
-    expect(planTitle('2026-05-12 | Día 40 | Planta Bernal')).toBe(false);
+    expect(planTitle('2026-05-12 | Día 40 | Planta Cardal')).toBe(false);
     expect(planTitle('2026-05-12 | Día 40 | Plano 3')).toBe(false);
     expect(planTitle('2026-05-12 | Día 40')).toBe(false);
     expect(planTitle('')).toBe(false);
@@ -82,13 +82,13 @@ describe('New day plan', () => {
     const plan = await planDayReport(deps(d), { parentId: folder, projectId: d.tree.workspaceId }, { now: at(2) });
     expect(suggestedPlanDate(plan, '2026-10-02')).toBe('2026-10-03');
     expect(suggestedPlanDay(plan, '2026-10-03')).toBe(3);
-    const id = await createDayPlan(deps(d), plan, { date: '2026-10-03', day: 3, location: 'Casa  Rosada' }, 'en');
+    const id = await createDayPlan(deps(d), plan, { date: '2026-10-03', day: 3, location: 'Casa  Violeta' }, 'en');
     const row = d.tree.get(id)!;
     // La locación va también al nombre, con los espacios limpios (simulación de D813): de ahí lee el Overview el lugar.
-    expect(row.title).toBe('2026-10-03 | Day 03 | Casa Rosada | Plan');
+    expect(row.title).toBe('2026-10-03 | Day 03 | Casa Violeta | Plan');
     expect(row.template_id).toBe(BUILTIN_PLAN);
     expect(row.settings?.entity).toEqual({ kind: 'plan' });
-    expect(titles(d, folder)).toEqual(['2026-10-01 | Day 01', '2026-10-02 | Day 02', '2026-10-03 | Day 03 | Casa Rosada | Plan']);
+    expect(titles(d, folder)).toEqual(['2026-10-01 | Day 01', '2026-10-02 | Day 02', '2026-10-03 | Day 03 | Casa Violeta | Plan']);
     expect(pageKind(d.tree, id)).toMatchObject({ kind: 'doc', doc: 'plan' });
   });
 
@@ -228,7 +228,7 @@ describe('New day report y Tomorrow saltean los planes', () => {
   it('un plan con su marca y un título sin « | Plan» (los del reacomodo) tampoco es un reporte', async () => {
     const d = await device();
     const folder = await weekWith(d, [1]);
-    const id = await d.tree.create(folder, '2026-10-02 | Día 02 | 7 Puentes');
+    const id = await d.tree.create(folder, '2026-10-02 | Día 02 | 7 Arcos');
     await d.tree.setSetting(id, 'entity', { kind: 'plan' });
     expect(isDayPlanRow(d.tree.get(id))).toBe(true);
     const plan = await planDayReport(deps(d), { parentId: folder, projectId: d.tree.workspaceId }, { now: at(2) });
@@ -250,7 +250,7 @@ describe('el plan escrito a mano en una carpeta de días (la red)', () => {
     expect(d.tree.get(plan)?.settings?.entity).toEqual({ kind: 'plan' });
     expect((d.tree.get(day)?.settings?.entity as { kind?: string } | undefined)?.kind).toBe('day');
     // La marca gana: si después cambia el título, sigue siendo un plan.
-    await d.tree.setPatch(plan, { title: '2026-10-02 | Day 02 | Casa Rosada' });
+    await d.tree.setPatch(plan, { title: '2026-10-02 | Day 02 | Casa Violeta' });
     expect(pageKind(d.tree, plan)).toMatchObject({ kind: 'doc', doc: 'plan' });
   });
 
@@ -260,7 +260,7 @@ describe('el plan escrito a mano en una carpeta de días (la red)', () => {
     await d.tree.setSetting(shoot, 'holds', 'day');
     const week = await d.tree.create(shoot, 'Semana 01');
     await d.tree.create(week, '2026-10-01 | Día 01');
-    const plan = await d.tree.create(week, '2026-10-02 | Día 02 | Plan · Casa Rosada');
+    const plan = await d.tree.create(week, '2026-10-02 | Día 02 | Plan · Casa Violeta');
     expect(pageKind(d.tree, plan)).toMatchObject({ kind: 'doc', doc: 'plan' });
     await syncEntityMark(d.tree, plan);
     expect(d.tree.get(plan)?.settings?.entity).toEqual({ kind: 'plan' });
@@ -291,7 +291,7 @@ describe('el día con su lugar y en su semana (simulación de D813)', () => {
     expect(newDayTitle(null, '2026-11-03', 1, 'en')).toBe('2026-11-03 | Day 01');
     expect(newDayTitle(null, '2026-11-03', 1, 'es', 'Costanera  Sur')).toBe('2026-11-03 | Día 01 | Costanera Sur');
     // La palabra y los ceros de la carpeta, aunque el idioma sea otro.
-    expect(newDayTitle('2026-05-12 | Día 40 | 7 Puentes', '2026-05-13', 41, 'en', 'Casa Rosada')).toBe('2026-05-13 | Día 41 | Casa Rosada');
+    expect(newDayTitle('2026-05-12 | Día 40 | 7 Arcos', '2026-05-13', 41, 'en', 'Casa Violeta')).toBe('2026-05-13 | Día 41 | Casa Violeta');
     expect(newDayTitle('2026-05-12 | Day 007', '2026-05-13', 8, 'es')).toBe('2026-05-13 | Day 008');
     // Una barra en el lugar partiría el título: pasa a «·».
     expect(newDayTitle(null, '2026-11-03', 2, 'en', 'Galpón | nave 2')).toBe('2026-11-03 | Day 02 | Galpón · nave 2');
@@ -387,16 +387,16 @@ describe('el día con su lugar y en su semana (simulación de D813)', () => {
     const d = await device();
     const folder = await weekWith(d, [1, 2]);
     let plan = await planDayReport(deps(d), { parentId: folder, projectId: d.tree.workspaceId }, { now: at(2) });
-    const planId = await createDayPlan(deps(d), plan, { date: '2026-10-05', day: 3, location: 'Casa Rosada' }, 'en');
+    const planId = await createDayPlan(deps(d), plan, { date: '2026-10-05', day: 3, location: 'Casa Violeta' }, 'en');
     plan = await planDayReport(deps(d), { parentId: folder, projectId: d.tree.workspaceId }, { now: at(2) });
-    expect(planProposal(d.tree, planId, plan)).toEqual({ date: '2026-10-05', day: 3, location: 'Casa Rosada' });
+    expect(planProposal(d.tree, planId, plan)).toEqual({ date: '2026-10-05', day: 3, location: 'Casa Violeta' });
     // Un reporte no es un plan.
     const report = d.tree.children(folder)[0];
     expect(planProposal(d.tree, report.id, plan)).toBeNull();
     // Con el reporte de esa fecha creado, ya no propone el plan; el reporte queda abajo de su plan, con el lugar.
-    const id = await createDayReport(deps(d), plan, { date: '2026-10-05', day: 3, location: 'Casa Rosada' }, 'en', { canMark: true });
-    expect(titles(d, folder).slice(-2)).toEqual(['2026-10-05 | Day 03 | Casa Rosada | Plan', '2026-10-05 | Day 03 | Casa Rosada']);
-    expect(d.tree.get(id)?.title).toBe('2026-10-05 | Day 03 | Casa Rosada');
+    const id = await createDayReport(deps(d), plan, { date: '2026-10-05', day: 3, location: 'Casa Violeta' }, 'en', { canMark: true });
+    expect(titles(d, folder).slice(-2)).toEqual(['2026-10-05 | Day 03 | Casa Violeta | Plan', '2026-10-05 | Day 03 | Casa Violeta']);
+    expect(d.tree.get(id)?.title).toBe('2026-10-05 | Day 03 | Casa Violeta');
     plan = await planDayReport(deps(d), { parentId: folder, projectId: d.tree.workspaceId }, { now: at(2) });
     expect(planProposal(d.tree, planId, plan)).toBeNull();
   });

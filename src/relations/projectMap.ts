@@ -55,7 +55,7 @@ export interface MapDay {
   /** El plan del día (su página *Plan*, o las fichas con esa fecha; D430). */
   planned: string[];
   planSource: PlanSource;
-  /** Secciones de arriba sin número de escena y con fotos («Plates ambulancia»), sin la general. */
+  /** Secciones de arriba sin número de escena y con fotos («Plates furgoneta»), sin la general. */
   unnumbered: MapSectionRef[];
 }
 
@@ -499,7 +499,7 @@ export function mapJson(m: ProjectMapData, meta: MapMeta): unknown {
     format: MAP_FORMAT,
     version: MAP_VERSION,
     project: meta.project,
-    // El link de una página: `pageUrl` con `{id}` reemplazado (no se repite en cada página: el mapa de ERSO pesa menos).
+    // El link de una página: `pageUrl` con `{id}` reemplazado (no se repite en cada página: el mapa de FARO pesa menos).
     pageUrl: `${meta.origin}/p/{id}`,
     builtAt: meta.builtAt,
     complete: m.complete,
@@ -606,7 +606,7 @@ export function mapText(m: ProjectMapData, meta: MapMeta): string {
     else bits.push(d.written ? 'no scene section' : 'nothing written');
     if (d.planned.length) bits.push(`plan (${d.planSource === 'plan' ? 'Plan page' : 'breakdown date'}): ${list(d.planned.map(lab))}`);
     if (d.unnumbered.length) bits.push(`without a scene number: ${d.unnumbered.map((u) => `«${u.title}»`).join(', ')}`);
-    // El título ya empieza con la fecha en la forma de los reportes («2026-02-19 | Día 59 | Cenade»): no se repite.
+    // El título ya empieza con la fecha en la forma de los reportes («2026-02-19 | Día 59 | Cempro»): no se repite.
     const t = title(d.pageId);
     out.push(`- ${d.date && !t.startsWith(d.date) ? `${d.date} ` : ''}${t}: ${bits.join(' · ')}`);
   }
@@ -647,8 +647,8 @@ export function mapText(m: ProjectMapData, meta: MapMeta): string {
 }
 
 /**
- * Lo que dice el título de un día además de la fecha y el número de día («Frente Ruso Villarino» en «2025-11-05 | Día 05 |
- * Frente Ruso Villarino»), para mostrarlo apagado cuando no nombra una locación que existe. Vacío si el rótulo del día
+ * Lo que dice el título de un día además de la fecha y el número de día («Frente Este Robles» en «2025-11-05 | Día 05 |
+ * Frente Este Robles»), para mostrarlo apagado cuando no nombra una locación que existe. Vacío si el rótulo del día
  * ya es el título entero.
  */
 export function titlePlace(d: Pick<MapDay, 'title' | 'label' | 'date'>): string {

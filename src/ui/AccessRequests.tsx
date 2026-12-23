@@ -178,8 +178,8 @@ export function ShareRequests({ pageId, onDecided }: { pageId: string; onDecided
 /**
  * Decidir el pedido de una escena desde su link (Docs/Doc_Compartir_Escenas.md, B-2). La escena del link se busca entre las
  * del proyecto con el lector del Panorama y, si aparece y el proyecto salió por el id o por el nombre entero, la lista queda
- * fija en ella. Si no aparece, o el proyecto salió solo por la primera palabra del nombre (el link decía «mor» y el
- * proyecto se llama «MOR 2»: puede ser otro), se elige a mano, y *Give access* pide confirmar «the link asked for X,
+ * fija en ella. Si no aparece, o el proyecto salió solo por la primera palabra del nombre (el link decía «lux» y el
+ * proyecto se llama «LUX 2»: puede ser otro), se elige a mano, y *Give access* pide confirmar «the link asked for X,
  * you're giving Y» (o se rechaza). Antes de *Give access* dice
  * qué es la página y cuántas lleva adentro (M6), y una escena con otra entidad adentro no se puede dar (como en *Share
  * scenes*). Dar acceso es lo de *Share scenes* para una escena: Ver o Comentar, la marca de escena escrita y subida antes,

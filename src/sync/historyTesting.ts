@@ -189,7 +189,7 @@ export function simulate(n: number, seed = 7): HistoryRow[] {
   const rows: HistoryRow[] = [];
   let clock = Date.parse('2026-01-01T10:00:00Z');
   let ids = 0;
-  const words = ['plano', 'general', 'Ramón', 'suelta', 'los', 'cubiertos', 'mesa', 'luz', 'cámara', 'toma'];
+  const words = ['plano', 'general', 'Tomás', 'suelta', 'los', 'cuadernos', 'mesa', 'luz', 'cámara', 'toma'];
   const word = () => words[Math.floor(rnd() * words.length)];
   // La primera fila: el grupo con un bloque.
   docs[0].transact(() => group(docs[0]).insert(0, [block(`b${++ids}`, 'Escena 1')]));

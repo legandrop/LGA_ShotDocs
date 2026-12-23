@@ -91,7 +91,7 @@ type Locate = (unit: number, text: string, heading: boolean) => number;
 
 /**
  * Lo que dice un bloque que nombra la escena, centrado donde la nombra. En una tabla (una ficha: «Shot Name |
- * ERSO_101_074_010»), solo la fila que la nombra, «rótulo: valor»; la tabla entera es un renglón ilegible.
+ * FARO_101_074_010»), solo la fila que la nombra, «rótulo: valor»; la tabla entera es un renglón ilegible.
  */
 function blockQuote(units: readonly SearchUnit[], meta: readonly BlockMeta[], blockId: string, locate: Locate): string {
   const bm = meta.find((x) => x.blockId === blockId);

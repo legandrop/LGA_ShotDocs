@@ -8,26 +8,26 @@ import { buildRegistry } from './reader';
 const R = buildRegistry({
   scenes: [],
   locations: [
-    { name: 'CENADE', pageId: 'cenade' },
-    { name: 'Edificio Ministerial Hall', pageId: 'edif' },
-    { name: 'El Pasaje Bar', pageId: 'pasaje' },
-    { name: 'La Arenera (estudio)', aliases: ['La Arenera (estudio)', 'La Arenera'], dayTitleAliases: ['Arenera'], pageId: 'arenera' },
-    { name: 'Hotel Alvear', pageId: 'alvear' },
+    { name: 'CEMPRO', pageId: 'cempro' },
+    { name: 'Edificio Municipal Hall', pageId: 'edif' },
+    { name: 'El Recodo Bar', pageId: 'recodo' },
+    { name: 'La Alameda (estudio)', aliases: ['La Alameda (estudio)', 'La Alameda'], dayTitleAliases: ['Alameda'], pageId: 'alameda' },
+    { name: 'Hotel Alvorada', pageId: 'alvorada' },
   ],
 });
 
 describe('la parte del título que se ofrece', () => {
   it('sin la fecha, el rótulo del día ni lo de entre paréntesis', () => {
-    expect(titleFragment({ title: '2026-02-18 | Día 58 | Edif Ministe Hall', label: 'Día 58', date: '2026-02-18' })).toBe('Edif Ministe Hall');
-    expect(titleFragment({ title: '2025-11-25 | Día 18 | Arrabal Altillo (sin reporte)', label: 'Día 18', date: '2025-11-25' })).toBe('Arrabal Altillo');
+    expect(titleFragment({ title: '2026-02-18 | Día 58 | Edif Municip Hall', label: 'Día 58', date: '2026-02-18' })).toBe('Edif Municip Hall');
+    expect(titleFragment({ title: '2025-11-25 | Día 18 | Arsenal Altillo (sin reporte)', label: 'Día 18', date: '2025-11-25' })).toBe('Arsenal Altillo');
     expect(titleFragment({ title: '2026-02-12 | Día 56', label: 'Día 56', date: '2026-02-12' })).toBe('');
     expect(titleFragment({ title: 'Día 56', label: 'Día 56', date: null })).toBe('');
   });
 
   it('no se ofrece lo que el lector no leería como un nombre (D662): con comas o de más de 60 caracteres; limpio si trae comillas', () => {
-    expect(titleFragment({ title: '2026-02-18 | Día 58 | Edif Ministe Hall, Bar Berlin', label: 'Día 58', date: '2026-02-18' })).toBe('');
+    expect(titleFragment({ title: '2026-02-18 | Día 58 | Edif Municip Hall, Bar Dublin', label: 'Día 58', date: '2026-02-18' })).toBe('');
     expect(titleFragment({ title: `2026-02-18 | Día 58 | ${'Edificio '.repeat(8)}`, label: 'Día 58', date: '2026-02-18' })).toBe('');
-    expect(titleFragment({ title: '2026-02-18 | Día 58 | «Edif Ministe Hall»?', label: 'Día 58', date: '2026-02-18' })).toBe('Edif Ministe Hall');
+    expect(titleFragment({ title: '2026-02-18 | Día 58 | «Edif Municip Hall»?', label: 'Día 58', date: '2026-02-18' })).toBe('Edif Municip Hall');
   });
 });
 
@@ -38,7 +38,7 @@ describe('por qué no se ofrece (D711)', () => {
     expect(titleFragmentWhy(day('Hall; Pasillo'))).toBe('several');
     expect(titleFragmentWhy(day('Hall · Pasillo'))).toBe('several');
     expect(titleFragmentWhy(day('Edificio '.repeat(8)))).toBe('unusable');
-    expect(titleFragmentWhy(day('Edif Ministe Hall'))).toBeNull();
+    expect(titleFragmentWhy(day('Edif Municip Hall'))).toBeNull();
     expect(titleFragmentWhy({ title: '2026-02-12 | Día 56', label: 'Día 56', date: '2026-02-12' })).toBeNull();
     expect(titleFragmentWhy({ title: '2026-02-12 | Día 56 | 123', label: 'Día 56', date: '2026-02-12' })).toBeNull();
   });
@@ -46,22 +46,22 @@ describe('por qué no se ofrece (D711)', () => {
 
 describe('el orden (D532: solo ordena)', () => {
   it('cada palabra del título es el comienzo de una del nombre, sin artículos ni «de»', () => {
-    expect(likeness('Edificio Ministerial Hall', 'Edif Ministe Hall')).toBe(1);
-    expect(likeness('El Pasaje Bar', 'Pasaje Bar')).toBe(1);
-    expect(likeness('Hotel Alvear', 'Edif Ministe Hall')).toBe(0);
-    expect(likeness('CENADE', 'Centro CABA')).toBe(0);
+    expect(likeness('Edificio Municipal Hall', 'Edif Municip Hall')).toBe(1);
+    expect(likeness('El Recodo Bar', 'Recodo Bar')).toBe(1);
+    expect(likeness('Hotel Alvorada', 'Edif Municip Hall')).toBe(0);
+    expect(likeness('CEMPRO', 'Centro Viejo')).toBe(0);
   });
 
   it('las parecidas primero; después por nombre; filtra por cualquier forma; solo las que se pueden editar', () => {
     const all = () => true;
-    expect(locationOptions(R, 'Edif Ministe Hall', '', all).map((o) => [o.name, o.similar])).toEqual([
-      ['Edificio Ministerial Hall', true],
-      ['CENADE', false],
-      ['El Pasaje Bar', false],
-      ['Hotel Alvear', false],
-      ['La Arenera (estudio)', false],
+    expect(locationOptions(R, 'Edif Municip Hall', '', all).map((o) => [o.name, o.similar])).toEqual([
+      ['Edificio Municipal Hall', true],
+      ['CEMPRO', false],
+      ['El Recodo Bar', false],
+      ['Hotel Alvorada', false],
+      ['La Alameda (estudio)', false],
     ]);
-    expect(locationOptions(R, 'Edif Ministe Hall', 'arenera', all).map((o) => o.name)).toEqual(['La Arenera (estudio)']);
-    expect(locationOptions(R, 'Edif Ministe Hall', '', (id) => id !== 'edif').map((o) => o.name)).not.toContain('Edificio Ministerial Hall');
+    expect(locationOptions(R, 'Edif Municip Hall', 'alameda', all).map((o) => o.name)).toEqual(['La Alameda (estudio)']);
+    expect(locationOptions(R, 'Edif Municip Hall', '', (id) => id !== 'edif').map((o) => o.name)).not.toContain('Edificio Municipal Hall');
   });
 });

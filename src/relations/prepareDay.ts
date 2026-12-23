@@ -318,7 +318,7 @@ const headingLevel = (b: SpotBlock): number | null =>
  * la última sección de escena que ya tiene el reporte; si no tiene, después de la primera sección de la plantilla (el
  * *Summary* del reporte en set). Siempre justo antes de un título de nivel igual o mayor que el de la escena (`level`):
  * si no, la última escena se quedaría con todo lo de abajo (*Camera*, *Data*, *Questions*…) como su sección, y sus
- * fotos y preguntas (auditoría de v0.305, con escenas en título 1 como ERSO). Si no hay uno, al final. Antes iban siempre
+ * fotos y preguntas (auditoría de v0.305, con escenas en título 1 como FARO). Si no hay uno, al final. Antes iban siempre
  * al final, abajo de *Data*, *Issues* y *Questions*, lejos de donde se escribe en el set (simulación de D813).
  */
 export function sectionsSpot(blocks: readonly SpotBlock[], sceneHeadingIds: ReadonlySet<string> = new Set(), level = 2): number {

@@ -1,5 +1,17 @@
 # Changelog — LGA Shot Docs
 
+v0.342 :
+
+Los datos de ejemplo, las pruebas, los comentarios y los documentos usaban nombres tomados de trabajos de verdad:
+proyectos, lugares, decorados, estudios y correos. Se fueron copiando al reproducir casos concretos y quedaron a la
+vista en un repo público. Ahora todos son inventados y los mismos en todo el repo: los proyectos `FARO`, `DEMO` y
+`BRISA`, los estudios Duna, Fiordos, Lago, Sur-Fx y Valle, y locaciones que no existen. Las mediciones y las decisiones
+quedan como estaban, con el nombre inventado del proyecto donde se tomaron (`Docs/index.md`). Es solo texto: ninguna
+condición de la app dependía de esos nombres. Cada reemplazo respeta la forma del original (siglas, acentos,
+abreviaturas y nombres parecidos entre sí), así las pruebas siguen probando lo mismo. En la app cambian los ejemplos de
+la ayuda y de *Import from spreadsheet*. Las migraciones aplicadas y las entradas anteriores de este archivo no se tocan.
+[ v0.342: Nombres inventados - los ejemplos, las pruebas y los documentos dejan de usar nombres de trabajos reales ]
+
 v0.341 :
 
 Las locaciones y los decorados enlazan a fichas de plano que se integraron en la página de su escena y quedaron en la

@@ -114,7 +114,7 @@ async function write(d: Device, pageId: string, blocks: Block[]): Promise<void> 
   d.docs.close(pageId);
 }
 
-const LOCATIONS = ['Puerto Norte', 'Galpón Sur', 'Estación Vieja', 'Hotel Central', 'Usina Costera', 'Plaza Mayor', 'Hospital San Telmo', 'Club Náutico', 'Fábrica Textil', 'Teatro Colón Chico'];
+const LOCATIONS = ['Puerto Norte', 'Galpón Sur', 'Estación Vieja', 'Hotel Central', 'Usina Costera', 'Plaza Mayor', 'Hospital San Ramiro', 'Club Náutico', 'Fábrica Textil', 'Teatro Prado Chico'];
 const pad = (n: number) => String(n).padStart(3, '0');
 
 async function main() {
@@ -180,7 +180,7 @@ async function main() {
       const s2 = scenes[(day * 2 + 1) % scenes.length];
       await write(A, id, [
         { heading: 1, text: 'Info general' },
-        { text: `Llamado 7:00 en ${loc}. Av. Corrientes 2095, 3500 nits.` },
+        { text: `Llamado 7:00 en ${loc}. Av. Arrayanes 2095, 3500 nits.` },
         { heading: 1, text: `Escena ${s1.code}` },
         { link: { pageId: s1.id, text: `→ Escena ${s1.code}` } },
         { text: 'Plates de fondo, dos pasadas.' },

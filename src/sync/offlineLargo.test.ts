@@ -467,7 +467,7 @@ async function twoWeeks(s: Scene, { raiseMin, min = Number(NEW) }: { raiseMin: b
   day(4);
   await edit(b, s.escena14, [{ add: 'B-E14 agregar lluvia' }, { remove: 'E14-3' }]);
   const locaciones = await b.tree.create(null, 'Locaciones');
-  await edit(b, locaciones, [{ add: 'B-L1 galpón Barracas' }]);
+  await edit(b, locaciones, [{ add: 'B-L1 galpón Barrancas' }]);
   const fotoB = await addPhoto(b, locaciones, 'IMG_4100.JPG');
   await syncAll(b);
 
@@ -522,7 +522,7 @@ function expectEverything(s: Scene, w: Awaited<ReturnType<typeof twoWeeks>>, pag
   expectLines(pages[s.escena14], ['E14-2', 'B-E14 agregar lluvia', 'A-E14 reflejos resueltos'], ['E14-1', 'E14-3']);
   expectLines(pages[s.notas], ['N-1 lentes', 'B-N lentes alquilados']);
   expectLines(pages[w.dia2], ['A-D2 llamado 6 am', 'A-D2 se filmó todo', `[foto ${w.fotoDia2}]`], ['A-D2 lluvia']);
-  expectLines(pages[w.locaciones], ['B-L1 galpón Barracas', `[foto ${w.fotoB}]`]);
+  expectLines(pages[w.locaciones], ['B-L1 galpón Barrancas', `[foto ${w.fotoB}]`]);
   const { server } = s;
   // El árbol: la página nueva de A, el movimiento y el renombre.
   expect(server.pages.get(w.dia2)?.parent_id).toBe(s.rodaje);

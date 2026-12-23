@@ -148,7 +148,7 @@ describe('plantillas propias: la prueba de aceptación (entrega 3)', () => {
     const tpl = await saveAsTemplate(
       deps(a),
       first,
-      { name: 'ERSO On-Set', description: 'Our report', dayReport: true, clear: true },
+      { name: 'FARO On-Set', description: 'Our report', dayReport: true, clear: true },
       { canMarkFolder: () => true },
     );
     // La página original no cambió.
@@ -160,7 +160,7 @@ describe('plantillas propias: la prueba de aceptación (entrega 3)', () => {
     expect(templates).toBeTruthy();
     expect(isTemplatesFolder(templates)).toBe(true);
     expect(a.tree.get(tpl)?.parent_id).toBe(templates.id);
-    expect(a.tree.get(tpl)?.title).toBe('ERSO On-Set');
+    expect(a.tree.get(tpl)?.title).toBe('FARO On-Set');
     expect(a.tree.get(tpl)?.template_id).toBe(BUILTIN_ONSET);
     expect(templateInfo(a.tree.get(tpl))).toEqual({ description: 'Our report', dayReport: true });
     expect(isTemplatePage(a.tree, tpl)).toBe(true);
@@ -248,7 +248,7 @@ describe('usar una plantilla propia (4.2)', () => {
     await sync(a);
     const home = a.tree.workspaceId;
     const tpl = await templateWithPhotos(a, home);
-    const other = await a.tree.createProject('MGTZD');
+    const other = await a.tree.createProject('BRISA');
     await sync(a);
 
     const same = await readOwnTemplate(deps(a), tpl, home);

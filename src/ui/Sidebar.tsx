@@ -739,7 +739,7 @@ export function Sidebar({ onBrowse }: { onBrowse?: (id: string) => void } = {}) 
               {jornadas && <span className="code jornada">{dated.jornada ?? ''}</span>}
               <span className="code date">{dated.date}</span>
               {stage === 'plan' && dated.planNote ? (
-                // Lo que distingue al plan de los otros del mismo día («Casa Rosada»); el lugar ya lo dice su reporte.
+                // Lo que distingue al plan de los otros del mismo día («Casa Violeta»); el lugar ya lo dice su reporte.
                 <span className="title plan-note">{dated.planNote}</span>
               ) : (
                 <>

@@ -120,7 +120,7 @@ export function projectTextKey(name: string): string {
   return [...spaced].map((c) => KEY_MAP.get(c) ?? c).join('').toLowerCase();
 }
 
-/** La primera palabra de un nombre ya comparable (`private.project_text_code`): «erso | serie» → «erso». */
+/** La primera palabra de un nombre ya comparable (`private.project_text_code`): «faro | serie» → «faro». */
 export function projectTextCode(key: string): string {
   return key.split(/[ \t\n\v\f\r|·_/-]+/).filter(Boolean)[0] ?? '';
 }

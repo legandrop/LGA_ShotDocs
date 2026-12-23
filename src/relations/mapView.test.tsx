@@ -179,7 +179,7 @@ describe('el mapa en la app', () => {
     expect(head.querySelector('.nav-title-label')!.textContent).toBe('Overview');
     // Un tooltip de la app, nunca `title=`; el pendiente sin número (Plates) se cuenta.
     expect(head.querySelector<HTMLElement>('.nav-title-label')!.dataset.tip).toBeTruthy();
-    // El mismo número que la pestaña Pending: acá, la sección «Plates ambulancia» sin número (O4).
+    // El mismo número que la pestaña Pending: acá, la sección «Plates furgoneta» sin número (O4).
     await until(() => head.querySelector('.map-nav-count'), 'el número de Overview');
     expect(head.querySelector('.map-nav-count')!.textContent).toBe('1 pending');
     // El número es su propio link a *Pending*, no al resto del título.
@@ -191,20 +191,20 @@ describe('el mapa en la app', () => {
     expect(location.pathname).toBe('/map');
     expect(host.querySelector('.crumb.current')!.textContent).toBe('Overview');
     expect(host.querySelector('.mp-lede')!.textContent).toContain('6 scenes · 2 locations · 6 shoot days');
-    const [cenade, arenera] = rows(host, '.mp-lrow');
-    expect(cenade.querySelector('.mp-nm')!.textContent).toBe('CENADE');
-    expect(cenade.querySelector('.mp-ct')!.textContent).toBe('6 scenes · 3 days');
-    expect(arenera.querySelector('.mp-nm')!.textContent).toBe('La Arenera (estudio)');
+    const [cempro, alameda] = rows(host, '.mp-lrow');
+    expect(cempro.querySelector('.mp-nm')!.textContent).toBe('CEMPRO');
+    expect(cempro.querySelector('.mp-ct')!.textContent).toBe('6 scenes · 3 days');
+    expect(alameda.querySelector('.mp-nm')!.textContent).toBe('La Alameda (estudio)');
     expect(host.querySelector('.mp-tab[href="/map/pending"] b')!.textContent).toBe('1');
-    // Un punto por día, en el tiempo (el de CENADE antes que el de La Arenera), con el título del día en su tooltip. Cada
+    // Un punto por día, en el tiempo (el de CEMPRO antes que el de La Alameda), con el título del día en su tooltip. Cada
     // punto es su propio link dentro de un grupo (los días cercanos van juntos, uno al lado del otro: O3; ver groupDots).
-    const groups = [...cenade.querySelectorAll<HTMLElement>('.mp-dots')];
+    const groups = [...cempro.querySelectorAll<HTMLElement>('.mp-dots')];
     const dots = groups.flatMap((g) => [...g.querySelectorAll<HTMLAnchorElement>('a.mp-dot')]);
-    expect(dots.map((x) => x.dataset.tip)).toEqual(['2026-02-18 | Día 58 | CENADE', '2026-02-19 | Día 59 | CENADE', '2026-02-20 | Día 60 | CENADE']);
+    expect(dots.map((x) => x.dataset.tip)).toEqual(['2026-02-18 | Día 58 | CEMPRO', '2026-02-19 | Día 59 | CEMPRO', '2026-02-20 | Día 60 | CEMPRO']);
     expect(dots.map((x) => x.getAttribute('href'))).toEqual([pagePath(built.ids.d58), pagePath(built.ids.d59), pagePath(built.ids.d60)]);
     expect(dots.every((x) => !x.style.left)).toBe(true);
     const left = (el: HTMLElement) => parseFloat(el.style.left);
-    expect(left(groups[0])).toBeLessThan(left(arenera.querySelector<HTMLElement>('.mp-dots')!));
+    expect(left(groups[0])).toBeLessThan(left(alameda.querySelector<HTMLElement>('.mp-dots')!));
     click(dots[1]);
     await wait();
     expect(location.pathname).toBe(pagePath(built.ids.d59));
@@ -212,12 +212,12 @@ describe('el mapa en la app', () => {
     await until(() => rows(host, '.mp-lrow').length === 2, 'de vuelta en el mapa');
     expect(host.querySelectorAll('.mp [title]').length).toBe(0);
     // El filtro.
-    type(host.querySelector<HTMLInputElement>('.mp-filter input')!, 'aren');
-    expect(rows(host, '.mp-lrow').map((r) => r.querySelector('.mp-nm')!.textContent)).toEqual(['La Arenera (estudio)']);
+    type(host.querySelector<HTMLInputElement>('.mp-filter input')!, 'alam');
+    expect(rows(host, '.mp-lrow').map((r) => r.querySelector('.mp-nm')!.textContent)).toEqual(['La Alameda (estudio)']);
     // El nombre lleva a la página de la locación; un punto, al día.
     click(rows(host, '.mp-lrow')[0].querySelector('.mp-link'));
     await wait();
-    expect(location.pathname).toBe(pagePath(built.ids.arenera));
+    expect(location.pathname).toBe(pagePath(built.ids.alameda));
   });
 
   it('Scouting: los scoutings y pruebas por fecha con sus locaciones, en la vista (en la barra no hay parte)', async () => {
@@ -226,7 +226,7 @@ describe('el mapa en la app', () => {
       async (d, b) => {
         const folder = await d.tree.create(null, '2 | Scouting', b.projectId);
         await d.tree.setPatch(folder, { settings: { holds: 'scouting' } });
-        await d.tree.create(folder, '26.01.05 | Scouting | La Arenera (estudio)', b.projectId);
+        await d.tree.create(folder, '26.01.05 | Scouting | La Alameda (estudio)', b.projectId);
         const test = await d.tree.create(null, 'Comparación de técnicas', b.projectId);
         await d.tree.setPatch(test, { settings: { entity: { kind: 'test' } } });
       },
@@ -234,10 +234,10 @@ describe('el mapa en la app', () => {
     await until(() => complete(host) && rows(host, '.mp-drow').length === 2, 'la pestaña Scouting');
     expect(host.querySelector('.mp-tab.on')!.textContent).toContain('Scouting');
     expect(rows(host, '.mp-drow').map((r) => [...r.querySelectorAll('[role="cell"]')].map((c) => c.textContent))).toEqual([
-      ['2026-01-05', '26.01.05 | Scouting | La Arenera (estudio)', 'La Arenera (estudio)', ''],
+      ['2026-01-05', '26.01.05 | Scouting | La Alameda (estudio)', 'La Alameda (estudio)', ''],
       ['—', 'Comparación de técnicas', 'No location named', 'Test'],
     ]);
-    // «Tech scout 06/01», adentro de CENADE y sin año en el título, sigue en la cabecera de la locación pero no acá. En la
+    // «Tech scout 06/01», adentro de CEMPRO y sin año en el título, sigue en la cabecera de la locación pero no acá. En la
     // barra no hay parte *Scouting*: los scoutings viven en *Pages* (D813).
     expect([...host.querySelectorAll('.ov-part-name')].map((a) => a.textContent)).not.toContain('Scouting');
   });
@@ -249,10 +249,10 @@ describe('el mapa en la app', () => {
         await writeBlocks(d, b.ids.s029, [
           { p: 'La escena entera.' },
           { h: 1, text: 'Planos' },
-          { h: 2, text: 'ERSO_105_029_010' },
-          { table: [['Shot Name', 'ERSO_105_029_010'], ['Descripción', 'Vuelco de la ambulancia'], ['Complejidad', 'Alta'], ['Fecha Rodaje', '06/03/2026']] },
-          { h: 2, text: 'ERSO_105_029_020' },
-          { table: [['Shot Name', 'ERSO_105_029_020'], ['Descripción', 'Detalle de la rueda'], ['Complejidad', 'Baja'], ['Fecha Rodaje', '20/02/2026']] },
+          { h: 2, text: 'FARO_105_029_010' },
+          { table: [['Shot Name', 'FARO_105_029_010'], ['Descripción', 'Vuelco de la furgoneta'], ['Complejidad', 'Alta'], ['Fecha Rodaje', '06/03/2026']] },
+          { h: 2, text: 'FARO_105_029_020' },
+          { table: [['Shot Name', 'FARO_105_029_020'], ['Descripción', 'Detalle de la rueda'], ['Complejidad', 'Baja'], ['Fecha Rodaje', '20/02/2026']] },
         ]);
       },
     );
@@ -264,25 +264,25 @@ describe('el mapa en la app', () => {
     const part = host.querySelector<HTMLAnchorElement>('.ov-part-name[href="/map/shots"]');
     expect(part?.textContent).toBe('Shots');
     const shotsOf = () => [...host.querySelectorAll('.mp-shots tbody tr')].map((r) => r.children[1].textContent);
-    expect(shotsOf()).toContain('ERSO_105_029_010');
+    expect(shotsOf()).toContain('FARO_105_029_010');
     // Ordenar por *Complejidad*: «Alta» antes que «Baja»; otro clic, al revés; lo vacío siempre al final.
     const header = [...host.querySelectorAll<HTMLButtonElement>('.mp-shots th button')].find((b) => b.textContent === 'Complejidad')!;
     click(header);
-    const mine = () => shotsOf().filter((s) => s!.startsWith('ERSO_105_029'));
-    expect(mine()).toEqual(['ERSO_105_029_010', 'ERSO_105_029_020']);
+    const mine = () => shotsOf().filter((s) => s!.startsWith('FARO_105_029'));
+    expect(mine()).toEqual(['FARO_105_029_010', 'FARO_105_029_020']);
     click(header);
-    expect(mine()).toEqual(['ERSO_105_029_020', 'ERSO_105_029_010']);
+    expect(mine()).toEqual(['FARO_105_029_020', 'FARO_105_029_010']);
     // Las fechas se ordenan como fechas: el 20/02 antes que el 06/03 (no por el día).
     click(header);
     const date = [...host.querySelectorAll<HTMLButtonElement>('.mp-shots th button')].find((b) => b.textContent === 'Fecha Rodaje')!;
     click(date);
-    expect(mine()).toEqual(['ERSO_105_029_020', 'ERSO_105_029_010']);
+    expect(mine()).toEqual(['FARO_105_029_020', 'FARO_105_029_010']);
     // El filtro: el número de escena como en *Scenes* («Escena 29» en el episodio, `5029`), y si no, el texto.
     type(host.querySelector<HTMLInputElement>('.mp-filter input')!, '5029');
     expect(shotsOf().length).toBeGreaterThan(0);
     expect([...host.querySelectorAll('.mp-shots tbody tr')].every((r) => r.children[0].textContent === '5029')).toBe(true);
     type(host.querySelector<HTMLInputElement>('.mp-filter input')!, 'rueda');
-    expect(shotsOf()).toEqual(['ERSO_105_029_020']);
+    expect(shotsOf()).toEqual(['FARO_105_029_020']);
     // Un clic en el plano lleva a su sección en la escena.
     click(host.querySelector('.mp-shots tbody a.mp-link'));
     await wait();
@@ -295,19 +295,19 @@ describe('el mapa en la app', () => {
       async (d, b) => {
         const folder = await d.tree.create(null, '4 | Planeamiento', b.projectId);
         await d.tree.setPatch(folder, { settings: { holds: 'plan' } });
-        await d.tree.create(folder, 'D59 26.02.20 | CENADE', b.projectId);
-        const future = await d.tree.create(folder, 'D90_26.04.01 | La Arenera', b.projectId);
+        await d.tree.create(folder, 'D59 26.02.20 | CEMPRO', b.projectId);
+        const future = await d.tree.create(folder, 'D90_26.04.01 | La Alameda', b.projectId);
         await writeBlocks(d, future, [{ p: 'Plates del 104_009.' }]);
       },
     );
     await until(() => complete(host) && [...host.querySelectorAll('.mp-pcard')].some((c) => c.textContent?.includes('D59 26.02.20')), 'el plan en Pending');
     const card = [...host.querySelectorAll<HTMLElement>('.mp-pcard')].find((c) => c.textContent?.includes('D59 26.02.20'))!;
     expect(card.textContent).toContain('its date and its day number point to different shoot days');
-    expect([...card.querySelectorAll('.mp-plink')].map((b) => b.textContent)).toEqual(expect.arrayContaining(['2026-02-19 | Día 59 | CENADE', '2026-02-20 | Día 60 | CENADE']));
+    expect([...card.querySelectorAll('.mp-plink')].map((b) => b.textContent)).toEqual(expect.arrayContaining(['2026-02-19 | Día 59 | CEMPRO', '2026-02-20 | Día 60 | CEMPRO']));
     act(() => navigate('/map/days'));
     await until(() => host.querySelector('.mp-drow.planned'), 'la fecha planeada');
     const planned = host.querySelector<HTMLElement>('.mp-drow.planned')!;
-    expect([...planned.querySelectorAll('[role="cell"]')].map((c) => c.textContent)).toEqual(['2026-04-01', 'D90_26.04.01 | La Arenera', 'Planned, no report yet', '1 planned']);
+    expect([...planned.querySelectorAll('[role="cell"]')].map((c) => c.textContent)).toEqual(['2026-04-01', 'D90_26.04.01 | La Alameda', 'Planned, no report yet', '1 planned']);
   });
 
   it('la consulta abierta del / no cuenta en Overview ni en Pending; al cerrarse, sí (D568)', async () => {
@@ -401,14 +401,14 @@ describe('el mapa en la app', () => {
       async (dev, b) => {
         await writeBlocks(dev, b.ids.notas, [{ p: 'Falta la Escena 105_120 en el desglose.' }]);
         // Un día cuyo título nombra un lugar que no es una locación del proyecto.
-        await dev.tree.create(b.ids.rodaje, '2026-02-21 | Día 61 | Frente Ruso', b.projectId);
+        await dev.tree.create(b.ids.rodaje, '2026-02-21 | Día 61 | Frente Este', b.projectId);
       },
     );
     await until(() => complete(host) && rows(host, '.mp-srow').length === 6, 'las escenas');
     expect([...host.querySelectorAll('.mp-ghead')].map((x) => x.textContent)).toEqual(['Episode 104 · 2 scenes', 'Episode 105 · 4 scenes']);
     const s027 = rows(host, '.mp-srow').find((r) => r.textContent!.startsWith('5027'))!;
-    expect(s027.querySelector('.mp-st')!.textContent).toBe('La ambulancia empieza a zigzaguear');
-    expect(s027.querySelector('.mp-ls')!.textContent).toContain('CENADE · report');
+    expect(s027.querySelector('.mp-st')!.textContent).toBe('La furgoneta empieza a zigzaguear');
+    expect(s027.querySelector('.mp-ls')!.textContent).toContain('CEMPRO · report');
     expect(s027.querySelector('.mp-dd')!.textContent).toBe('Día 59, Día 70, Día 76');
     // Nunca «not shot»: sin sección dice eso, o que está en un plan.
     const s026 = rows(host, '.mp-srow').find((r) => r.textContent!.startsWith('5026'))!;
@@ -433,7 +433,7 @@ describe('el mapa en la app', () => {
     expect(d60.querySelector('.mp-dd')!.textContent).toBe('1 with a section · 2 planned');
     // Sin una locación en el título: lo que dice el título, apagado (O7).
     const d61 = rows(host, '.mp-drow').find((r) => r.textContent!.includes('Día 61'))!;
-    expect(d61.querySelector('.mp-ls .mp-none')!.textContent).toBe('Frente Ruso');
+    expect(d61.querySelector('.mp-ls .mp-none')!.textContent).toBe('Frente Este');
     type(host.querySelector<HTMLInputElement>('.mp-filter input')!, '5027');
     expect(rows(host, '.mp-drow').map((r) => r.querySelector('.mp-dt a')!.textContent)).toEqual(['Día 59', 'Día 70', 'Día 76']);
 
@@ -448,7 +448,7 @@ describe('el mapa en la app', () => {
     expect(cards[0].querySelector('.mp-pact')!.textContent).toBe('Create scene 5120Assign');
     expect(cards[0].querySelector('.mp-pact .rel-cant')!.getAttribute('data-tip')).toContain('whole project');
     expect([...cards[1].querySelectorAll('.mp-pact button')].map((b) => b.textContent)).toEqual(['Assign', 'Open section']);
-    expect(cards[1].textContent).toContain('«Plates ambulancia» has no scene number');
+    expect(cards[1].textContent).toContain('«Plates furgoneta» has no scene number');
     // El pedido de ir a la sección exacta (lo toma el editor del día apenas está listo).
     const session = searchSession(services(d));
     const asked: unknown[] = [];
@@ -475,7 +475,7 @@ describe('el mapa en la app', () => {
     click(copyText);
     await until(() => clip.length === 1, 'el texto copiado');
     expect(clip[0]).toContain('# Serie de prueba — map');
-    expect(clip[0]).toContain('- CENADE: 6 scenes · 3 days');
+    expect(clip[0]).toContain('- CEMPRO: 6 scenes · 3 days');
     click(copyJson);
     await until(() => clip.length === 2, 'el JSON copiado');
     const j = JSON.parse(clip[1]);
@@ -518,7 +518,7 @@ describe('el mapa en la app', () => {
     await until(() => complete(host) && rows(host, '.mp-srow').length === 1, 'la escena del invitado');
     expect(host.querySelector('.mp-lede')!.textContent).toContain('from the pages you can see');
     expect(rows(host, '.mp-srow')[0].querySelector('.mp-dd')!.textContent).toBe('No report section you can see');
-    for (const k of ['d59', 'cenade', 'scout', 'notas']) expect(host.textContent).not.toContain(owner.tree.get(built.ids[k])!.title);
+    for (const k of ['d59', 'cempro', 'scout', 'notas']) expect(host.textContent).not.toContain(owner.tree.get(built.ids[k])!.title);
     // En la barra, solo las partes con algo: quien ve una parte no sabe qué falta (D401), así que no hay ceros (D825).
     const parts = [...host.querySelectorAll('.ov-part-name')].map((a) => a.textContent);
     expect(parts).toContain('Scenes');
@@ -604,16 +604,16 @@ describe('la lupa ⌘K: escenas y locaciones primero', () => {
       await search(host, q);
       await until(() => first()?.classList.contains('search-entity'), `la escena con «${q}»`);
       expect(first()!.querySelector('.search-entity-chip')!.textContent, q).toBe('5027');
-      expect(first()!.textContent).toContain('La ambulancia empieza a zigzaguear');
+      expect(first()!.textContent).toContain('La furgoneta empieza a zigzaguear');
       expect(first()!.getAttribute('aria-selected')).toBe('true');
     }
     // «Escena 27» dentro del episodio de la página abierta (un día no tiene episodio: busca en todos y hay uno).
     await search(host, 'Escena 29');
     await until(() => first()?.textContent?.includes('5029'), 'Escena 29');
     // La locación por una parte del nombre.
-    await search(host, 'cenad');
+    await search(host, 'cempr');
     await until(() => first()?.querySelector('.search-entity-chip.loc'), 'la locación');
-    expect(first()!.textContent).toContain('CENADE');
+    expect(first()!.textContent).toContain('CEMPRO');
     // El texto sigue: «Plates» encuentra la página del día, sin entidades.
     await search(host, 'Plates de ruta');
     await until(() => document.querySelector('.search-page'), 'la búsqueda de texto');

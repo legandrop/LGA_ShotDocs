@@ -98,7 +98,7 @@ Vale para el teclado, el arrastre y los cambios de orden de la API del editor; n
 **El costo:** lo que otro escribe a la vez en el bloque que se recrea se pierde; si esa persona sigue con la página
 abierta en esa sesión, ve el aviso de B.16 con el texto. **Después de cerrar y reabrir, si ya había subido todo,
 todavía no sale ese aviso.** Ampliarlo con la huella de un contenedor borrado cuyo id sigue vivo costó 105 ms por
-revisión en la página más grande de ERSO por bytes (20 revisiones, copia local sin GC de 2,07 MB); supera el límite de
+revisión en la página más grande de FARO por bytes (20 revisiones, copia local sin GC de 2,07 MB); supera el límite de
 50 ms de la propuesta auditada y queda pendiente (D727). El texto sigue guardado sin GC, aunque falte el aviso.
 Mover a otro grupo sigue las reglas de sangrar: si entra en los hijos de un bloque que otro borró a la vez, se borra
 con ese padre (D725). Un bloque borrado del lado recreado puede volver porque la copia todavía lo tenía.
@@ -206,7 +206,7 @@ a los dos archivos la misma secuencia de documentos y exige los mismos cambios d
 
 ### Marcas que no se escribían (v0.318)
 
-**Qué pasaba.** Al limpiar los planes de VLLF (2026-11-05), editar otros bloques de la página dejó una tarjeta de Drive
+**Qué pasaba.** Al limpiar los planes de DEMO (2026-11-05), editar otros bloques de la página dejó una tarjeta de Drive
 (un párrafo que es un link entero) con la marca del renglón (`lgaStableGaps`) y sus últimas letras fuera del link y en
 negrita, sin cambiar el texto; otros dos renglones quedaron parecido. El editor que hizo el cambio lo seguía mostrando
 bien mientras estaba abierto, pero el documento quedó mal (al volver a abrir la página, cualquier editor la dibuja desde
@@ -234,7 +234,7 @@ escribía. Pasaba de dos formas:
 No cambia cómo se guarda nada ni lo que escriben los párrafos que ya estaban bien (los números de las tablas de este
 documento son los mismos), así que una versión vieja abre y edita igual que antes; solo deja de saltarse escrituras
 que hacían falta. Un documento que ya quedó con las marcas corridas no se corrige solo: se corrige al tocar esas
-marcas en el editor (ahora sí llega) o, como en VLLF, con `Y.XmlText.format`.
+marcas en el editor (ahora sí llega) o, como en DEMO, con `Y.XmlText.format`.
 
 **Las pruebas** (`stableGapsMarks.test.ts`; sin el arreglo fallan 16 de 40): la tarjeta con y sin `driveCard`,
 guardada como la escribe el editor, con la marca del renglón y con el texto en varios `Y.XmlText` (uno vacío), en una
@@ -389,7 +389,7 @@ borrar uno perdía lo que se escribía en él.
 | `src/ui/stableGaps.test.ts` | Los huecos estables con un solo editor: borrar una foto deja los textos (los mismos objetos de Yjs) y se leen como uno; ida y vuelta Yjs → editor → Yjs sin cambios; la regla del borde; una foto en el medio de un texto; formatos que cruzan el borde; la marca; la reparación que copia; la versión anterior abriendo un renglón al que le borraron las fotos; 400 pasos al azar (con fotos: ningún texto se borra y abrir no escribe; sin fotos: sin marca); y las dos copias de la librería (`src` y `dist/*.cjs`) escribiendo los mismos cambios de Yjs, byte a byte. |
 | `src/ui/collabPhotosVersions.test.ts` | Saltos de línea con el esquema anterior y este: las mismas agendas dan lo mismo con cualquier combinación de los dos. Ojo: usa la librería de HOY con el esquema anterior (la librería publicada la prueba el archivo de abajo). |
 | `src/ui/collabPhotosVersions.published.test.ts` | Versiones mezcladas con la librería **publicada** de verdad (v0.052 a v0.075: la arma `src/test/publishedYProsemirror.ts` sin red ni git, desde `node_modules` y `src/test/fixtures/y-prosemirror-v0.052.patch`, y la pone el alias del proyecto `published` de `vite.config.ts`, también adentro de BlockNote): el renglón al que le borraron las fotos antes y después de la marca, uno con fotos, la cola de un viejo sin red, y sin fotos las dos librerías escribiendo lo mismo byte a byte (con un control que sí difiere). |
-| `src/ui/stableGapsMarks.test.ts` | Las marcas de un renglón no cambian al editar otros bloques (la tarjeta de Drive de VLLF: con y sin `driveCard`, con y sin la marca del renglón, con el texto en varios `Y.XmlText`), y una corrección de marcas en el editor llega a Yjs (también negrita por cursiva en un renglón común); 60 páginas al azar. Ver "Marcas que no se escribían". |
+| `src/ui/stableGapsMarks.test.ts` | Las marcas de un renglón no cambian al editar otros bloques (la tarjeta de Drive de DEMO: con y sin `driveCard`, con y sin la marca del renglón, con el texto en varios `Y.XmlText`), y una corrección de marcas en el editor llega a Yjs (también negrita por cursiva en un renglón común); 60 páginas al azar. Ver "Marcas que no se escribían". |
 | `src/ui/stableGapsMarker.test.ts` | La marca del renglón: cuándo se pone, que no se dibuja ni se va, que abrir no escribe, deshacer la primera foto, y un renglón sin la marca que la recibe al editarlo. |
 | `src/ui/inlinePhoto.test.ts` | El nodo, cómo queda guardado cada caso (con y sin saltos de línea), que abrir una página no escribe nada, la versión anterior (no la abre; si la abriera, borraría las fotos) y deshacer. |
 | `src/ui/photoHarness.ts` | Las ayudas de las pruebas de fotos (no es una prueba): las agendas (con `trace` para mirar una paso a paso), los casos con sus números, la forma de los huecos (`brokenGaps`), las marcas que perdieron letras (`lettersGone`), el esquema de la versión anterior y el de la foto sin la marca de los huecos. |

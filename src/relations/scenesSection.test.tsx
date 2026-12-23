@@ -151,7 +151,7 @@ describe('Overview y Scenes en la barra lateral', () => {
     expect(sceneRows(host).map((r) => [r.querySelector('.code')!.textContent, r.querySelector('.title')!.textContent])).toEqual([
       ['5025', 'El fugitivo espera escondido'],
       ['5026', 'El fugitivo cruza la ruta'],
-      ['5027', 'La ambulancia empieza a zigzaguear'],
+      ['5027', 'La furgoneta empieza a zigzaguear'],
       ['5029', 'El fugitivo abre los ojos'],
     ]);
     // El título cambia en vivo.
@@ -166,14 +166,14 @@ describe('Overview y Scenes en la barra lateral', () => {
     expect(location.pathname + location.search).toBe('/map/scenes?scene=105_027');
     expect(sceneRows(host)[2].classList.contains('active')).toBe(true);
     const view = host.querySelector<HTMLElement>('.mp-scene')!;
-    expect(view.querySelector('.mp-sh')!.textContent).toBe('5027La ambulancia empieza a zigzaguear');
+    expect(view.querySelector('.mp-sh')!.textContent).toBe('5027La furgoneta empieza a zigzaguear');
     expect(view.querySelector('.mp-smeta')!.textContent).toBe('Episode 105 · INT-EXT/NOCHE · 3 shots · shot on 3 days');
     // Un renglón por tipo, «Etapa | Tipo» y sus links; vacío, lo dice (ya leyó todo).
     expect([...view.querySelectorAll('.ss-row')].map((r) => r.textContent)).toEqual([
-      'Preproduction | Breakdown027 | La ambulancia empieza a zigzaguear · 3 shots',
-      'Preproduction | LocationLa Arenera (estudio), CENADE',
-      'Preproduction | SetAmbulancia | Ruta INT',
-      'Preproduction | Open questions? ¿Todo el interior de la ambulancia se filma en estudio o solo el vuelco? · in 2 cards · +1',
+      'Preproduction | Breakdown027 | La furgoneta empieza a zigzaguear · 3 shots',
+      'Preproduction | LocationLa Alameda (estudio), CEMPRO',
+      'Preproduction | SetFurgoneta | Ruta INT',
+      'Preproduction | Open questions? ¿Todo el interior de la furgoneta se filma en estudio o solo el vuelco? · in 2 cards · +1',
       'Scouting | ReportsTech scout 06/01',
       'Planning | Day planNo day plan names it',
       'Shoot | ReportsDía 59 · 19 Feb › Escena 105_027b · 5 photosDía 70 · 6 Mar › Escena 105_027A + 029B · 4 photosDía 76 · 14 Mar › Escena 5-27, Escena 5-27A · 4 photos',
@@ -404,10 +404,10 @@ describe('Overview y Scenes en la barra lateral', () => {
     click(btn);
     expect(btn.getAttribute('aria-expanded')).toBe('true');
     expect([...row.querySelectorAll('.mp-sexp .ss-row')].map((r) => r.textContent)).toEqual([
-      'Preproduction | Breakdown027 | La ambulancia empieza a zigzaguear · 3 shots',
-      'Preproduction | LocationLa Arenera (estudio), CENADE',
-      'Preproduction | SetAmbulancia | Ruta INT',
-      'Preproduction | Open questions? ¿Todo el interior de la ambulancia se filma en estudio o solo el vuelco? · in 2 cards · +1',
+      'Preproduction | Breakdown027 | La furgoneta empieza a zigzaguear · 3 shots',
+      'Preproduction | LocationLa Alameda (estudio), CEMPRO',
+      'Preproduction | SetFurgoneta | Ruta INT',
+      'Preproduction | Open questions? ¿Todo el interior de la furgoneta se filma en estudio o solo el vuelco? · in 2 cards · +1',
       'Scouting | ReportsTech scout 06/01',
       'Planning | Day planNo day plan names it',
       'Shoot | ReportsDía 59 · 19 Feb › Escena 105_027b · 5 photosDía 70 · 6 Mar › Escena 105_027A + 029B · 4 photosDía 76 · 14 Mar › Escena 5-27, Escena 5-27A · 4 photos',
@@ -431,7 +431,7 @@ describe('Overview y Scenes en la barra lateral', () => {
     // El número de la dirección se lee con el lector de la lupa (O3): otra forma lleva a la misma escena.
     for (const q of ['105-027', '5027', '105_027b', 'PRUEBA_5027_010', 'PRUEBA_105_027_010']) {
       act(() => navigate(`/map/scenes?scene=${q}`));
-      await shown(() => expect(host.querySelector('.mp-scene .mp-sh')?.textContent, q).toBe('5027La ambulancia empieza a zigzaguear'));
+      await shown(() => expect(host.querySelector('.mp-scene .mp-sh')?.textContent, q).toBe('5027La furgoneta empieza a zigzaguear'));
     }
     // Desde la vista de una escena, la pestaña Scenes vuelve a la lista y Locations de la barra a su pestaña (O1).
     click(host.querySelector('.mp-tab[href="/map/scenes"]'));
@@ -472,9 +472,9 @@ describe('Overview y Scenes en la barra lateral', () => {
     click(sceneRows(host)[0]);
     await shown(() => expect(complete(host) && host.querySelector('.mp-scene .ss')).toBeTruthy());
     const view = host.querySelector<HTMLElement>('.mp-scene')!;
-    // Las páginas que no ve no aparecen (la ficha dice «CENADE» en su texto: se busca por el título de cada página).
+    // Las páginas que no ve no aparecen (la ficha dice «CEMPRO» en su texto: se busca por el título de cada página).
     const titles = [...view.querySelectorAll('.ss a')].map((a) => a.textContent);
-    for (const k of ['d59', 'd76', 'scout', 'notas', 'cenade']) expect(titles).not.toContain(o.tree.get(built.ids[k])!.title);
+    for (const k of ['d59', 'd76', 'scout', 'notas', 'cempro']) expect(titles).not.toContain(o.tree.get(built.ids[k])!.title);
     expect(view.textContent).toContain('Día 70');
     // Lo que no ve se dice «que veas», nunca «no hay» (D401).
     expect(view.querySelector('.ss-row[data-row="scouting"]')!.textContent).toBe('Scouting | ReportsNo scouting you can see names it');
@@ -554,7 +554,7 @@ describe('Overview y Scenes en la barra lateral', () => {
 describe('los renglones mientras el índice lee', () => {
   it('dicen «Reading…» y nunca que no hay nada; ya leído, que no hay', async () => {
     const v = { pageId: 'a', complete: false, shots: [], cards: [], sets: [], plannedAt: [], questions: [], scoutPages: [], scoutsVia: [], testPages: [], plans: [], days: [] } as unknown as SceneLive;
-    const o = { self: false, title: () => '027 | La ambulancia', locPage: () => null, others: [], index: [] };
+    const o = { self: false, title: () => '027 | La furgoneta', locPage: () => null, others: [], index: [] };
     const host = document.createElement('div');
     document.body.append(host);
     const root = createRoot(host);
@@ -584,40 +584,40 @@ describe('el Overview de solo lectura (D815)', () => {
     expect(host.querySelectorAll('.ov-nav .tree-row, .ov-nav .ov-add, .ov-nav .ov-more')).toHaveLength(0);
 
     click(part(host, 'Locations')!.querySelector('.toggle'));
-    const cenade = () => [...host.querySelectorAll<HTMLAnchorElement>('.ov-locs .scene-nav-row')].find((a) => a.textContent === 'CENADE')!;
-    await shown(() => expect(cenade()).toBeTruthy());
-    expect(cenade().getAttribute('href')).toBe(`${mapPath('locations')}?page=${built.ids.cenade}`);
-    click(cenade());
+    const cempro = () => [...host.querySelectorAll<HTMLAnchorElement>('.ov-locs .scene-nav-row')].find((a) => a.textContent === 'CEMPRO')!;
+    await shown(() => expect(cempro()).toBeTruthy());
+    expect(cempro().getAttribute('href')).toBe(`${mapPath('locations')}?page=${built.ids.cempro}`);
+    click(cempro());
     await shown(() => expect(host.querySelector('.mp-scene .lh')).toBeTruthy());
-    expect(location.pathname + location.search).toBe(`${mapPath('locations')}?page=${built.ids.cenade}`);
-    expect(cenade().classList.contains('active')).toBe(true);
+    expect(location.pathname + location.search).toBe(`${mapPath('locations')}?page=${built.ids.cempro}`);
+    expect(cempro().classList.contains('active')).toBe(true);
     const view = host.querySelector<HTMLElement>('.mp-scene')!;
-    expect(view.querySelector('.mp-sh')!.textContent).toBe('LocationCENADE');
+    expect(view.querySelector('.mp-sh')!.textContent).toBe('LocationCEMPRO');
     // Siempre abierta, sin «Collapse», y sin nada para escribir: el resumen se arma solo.
     expect(view.querySelector('.lh-tools .lh-tbtn')).toBeNull();
     expect(view.querySelector('[contenteditable="true"]')).toBeNull();
     expect(view.textContent).toContain('Tech scout 06/01');
     // El nombre abre la página, que se ve en Pages, en su carpeta.
     click(view.querySelector('.mp-sh .mp-link'));
-    await shown(() => expect(location.pathname).toBe(pagePath(built.ids.cenade)));
-    await shown(() => expect(host.querySelector('.pages-section .tree-row.active')?.getAttribute('data-page')).toBe(built.ids.cenade));
+    await shown(() => expect(location.pathname).toBe(pagePath(built.ids.cempro)));
+    await shown(() => expect(host.querySelector('.pages-section .tree-row.active')?.getAttribute('data-page')).toBe(built.ids.cempro));
 
     // Un decorado, lo mismo.
     // Abrir la vista de la parte la despliega.
     act(() => navigate(mapPath('sets')));
-    const set = () => [...host.querySelectorAll<HTMLAnchorElement>('.ov-sets .scene-nav-row')].find((a) => a.textContent === 'Ambulancia | Ruta INT')!;
+    const set = () => [...host.querySelectorAll<HTMLAnchorElement>('.ov-sets .scene-nav-row')].find((a) => a.textContent === 'Furgoneta | Ruta INT')!;
     await shown(() => expect(set()).toBeTruthy());
     click(set());
     await shown(() => expect(host.querySelector('.mp-scene .lh')).toBeTruthy());
     expect(location.search).toBe(`?page=${built.ids.set_int}`);
-    expect(host.querySelector('.mp-scene .mp-sh')!.textContent).toBe('SetAmbulancia | Ruta INT');
+    expect(host.querySelector('.mp-scene .mp-sh')!.textContent).toBe('SetFurgoneta | Ruta INT');
     expect(host.querySelector('.mp-scene .lh-tools .lh-tbtn')).toBeNull();
   });
 
   it('un día abierto desde Shoot days se ve en Pages; el plan y el reporte del mismo día llevan su etiqueta', async () => {
     const { d, built } = await owner();
     // El plan del día 59, arriba de su reporte (D813).
-    const plan = await d.tree.create(built.ids.rodaje, '2026-02-19 | Día 59 | CENADE | Plan', built.projectId, { before: built.ids.d59 });
+    const plan = await d.tree.create(built.ids.rodaje, '2026-02-19 | Día 59 | CEMPRO | Plan', built.projectId, { before: built.ids.d59 });
     const { host } = mount(d, pagePath(built.ids.notas));
     await shown(() => expect(part(host, 'Shoot days')).toBeTruthy());
     click(part(host, 'Shoot days')!.querySelector('.toggle'));
@@ -637,12 +637,12 @@ describe('el Overview de solo lectura (D815)', () => {
     const order = pagesRows(host).map((r) => r.getAttribute('data-page'));
     expect(order.indexOf(plan)).toBe(order.indexOf(built.ids.d59) - 1);
     // Dos planes del mismo día se distinguen por su nota, que va en lugar del lugar (el reporte ya lo dice).
-    const other = await act(() => d.tree.create(built.ids.rodaje, '2026-02-19 | Día 59 | CENADE | Plan · Casa Rosada', built.projectId, { before: built.ids.d59 }));
+    const other = await act(() => d.tree.create(built.ids.rodaje, '2026-02-19 | Día 59 | CEMPRO | Plan · Casa Violeta', built.projectId, { before: built.ids.d59 }));
     const row = (id: string) => host.querySelector(`.pages-section .tree-row[data-page="${id}"] .label.dated`);
-    await shown(() => expect(row(other)?.querySelector('.plan-note')?.textContent).toBe('Casa Rosada'));
+    await shown(() => expect(row(other)?.querySelector('.plan-note')?.textContent).toBe('Casa Violeta'));
     expect(row(other)!.querySelector('.place')).toBeNull();
-    expect(row(plan)!.querySelector('.place')?.textContent).toBe('CENADE');
-    expect(row(built.ids.d59)!.querySelector('.place')?.textContent).toBe('CENADE');
+    expect(row(plan)!.querySelector('.place')?.textContent).toBe('CEMPRO');
+    expect(row(built.ids.d59)!.querySelector('.place')?.textContent).toBe('CEMPRO');
   });
 
   it('en Rodaje, un plan que todavía no tiene su reporte ya lleva PLN', async () => {

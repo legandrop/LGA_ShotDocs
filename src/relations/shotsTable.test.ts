@@ -38,10 +38,10 @@ describe('la tabla de planos', () => {
     await writeBlocks(d, built.ids.s029, [
       { p: 'La escena entera.' },
       { h: 1, text: 'Planos' },
-      { h: 2, text: 'ERSO_105_029_010' },
-      { table: [['Shot Name', 'ERSO_105_029_010'], ['Descripción', 'Vuelco de la ambulancia'], ['Complejidad', 'Alta'], ['Fecha Rodaje', '20/02/2026']] },
-      { h: 2, text: 'ERSO_105_029_020' },
-      { table: [['Shot Name', 'ERSO_105_029_020'], ['Descripción', 'Plano detalle\nde la rueda'], ['Complejidad', '—']] },
+      { h: 2, text: 'FARO_105_029_010' },
+      { table: [['Shot Name', 'FARO_105_029_010'], ['Descripción', 'Vuelco de la furgoneta'], ['Complejidad', 'Alta'], ['Fecha Rodaje', '20/02/2026']] },
+      { h: 2, text: 'FARO_105_029_020' },
+      { table: [['Shot Name', 'FARO_105_029_020'], ['Descripción', 'Plano detalle\nde la rueda'], ['Complejidad', '—']] },
       { h: 1, text: 'Notas' },
       { table: [['Complejidad', 'esto no es de ningún plano']] },
     ]);
@@ -49,7 +49,7 @@ describe('la tabla de planos', () => {
     const table = buildShotsTable(src);
 
     const inPage = table.rows.filter((r) => r.scene === '105_029' && r.place.pageId === built.ids.s029);
-    expect(inPage.map((r) => r.shot)).toEqual(['ERSO_105_029_010', 'ERSO_105_029_020']);
+    expect(inPage.map((r) => r.shot)).toEqual(['FARO_105_029_010', 'FARO_105_029_020']);
     expect(inPage[0].values.get('complejidad')).toBe('Alta');
     // Un valor de varios renglones va en uno; «—» es vacío; lo de afuera de «Planos» no es de ningún plano.
     expect(inPage[1].values.get('descripcion')).toBe('Plano detalle / de la rueda');
@@ -67,7 +67,7 @@ describe('la tabla de planos', () => {
     expect(table.rows.map((r) => r.scene)).toEqual([...table.rows.map((r) => r.scene)].sort(byScene));
     const keys = table.columns.map((c) => c.key);
     expect(keys.indexOf('descripcion')).toBeLessThan(keys.indexOf('complejidad'));
-    // El *Shot Name* que ya está en el nombre de la fila (también en el de una ficha, «PRUEBA_104_008_010 Ambulancia»)
+    // El *Shot Name* que ya está en el nombre de la fila (también en el de una ficha, «PRUEBA_104_008_010 Furgoneta»)
     // no es una columna.
     expect(keys).not.toContain('shot name');
     expect(table.scenes + table.withoutShots).toBe(src.snap.registry.scenes.size);
@@ -91,16 +91,16 @@ describe('la tabla de planos', () => {
       { h: 2, text: title },
       { table: [['Shot Name', title], ['Descripción', `Descripción de ${title}`], ...extra] },
     ];
-    await writeBlocks(d, built.ids.s029, shots('ERSO_105_029_010', [['Plano', 'Plano detalle']]));
+    await writeBlocks(d, built.ids.s029, shots('FARO_105_029_010', [['Plano', 'Plano detalle']]));
     // La misma escena en otra página (dos dispositivos la crearon a la vez): sus planos también, hasta que se unan.
     const twin = await d.tree.create(d.tree.get(built.ids.s029)!.parent_id, '029 | La misma escena', built.projectId);
-    await writeBlocks(d, twin, shots('ERSO_105_029_020'));
+    await writeBlocks(d, twin, shots('FARO_105_029_020'));
     // Adentro de la escena: una prueba (un documento) y la subpágina de una ficha (una nieta) no son planos.
     const test = await d.tree.create(built.ids.s029, 'Prueba de lente', built.projectId);
     await d.tree.setPatch(test, { settings: { entity: { kind: 'test' } } });
     await writeBlocks(d, test, [{ table: [['Descripción', 'una prueba'], ['Complejidad', 'Alta']] }]);
-    const card = await d.tree.create(built.ids.s029, 'ERSO_105_029_030', built.projectId);
-    await writeBlocks(d, card, [{ table: [['Shot Name', 'ERSO_105_029_030'], ['Descripción', 'la ficha']] }]);
+    const card = await d.tree.create(built.ids.s029, 'FARO_105_029_030', built.projectId);
+    await writeBlocks(d, card, [{ table: [['Shot Name', 'FARO_105_029_030'], ['Descripción', 'la ficha']] }]);
     const grandchild = await d.tree.create(card, 'Referencias', built.projectId);
     await writeBlocks(d, grandchild, [{ table: [['Descripción', 'una referencia']] }]);
 
@@ -108,8 +108,8 @@ describe('la tabla de planos', () => {
     expect(src.snap.registration.duplicates.map((x) => x.code)).toContain('105_029');
     const mine = buildShotsTable(src).rows.filter((r) => r.scene === '105_029');
     // (Más la ficha que el proyecto sintético ya tiene en la 105_029.)
-    expect(mine.map((r) => r.shot).sort()).toEqual(['ERSO_105_029_010', 'ERSO_105_029_020', 'ERSO_105_029_030', 'PRUEBA_105_029_010 Ambulancia']);
+    expect(mine.map((r) => r.shot).sort()).toEqual(['FARO_105_029_010', 'FARO_105_029_020', 'FARO_105_029_030', 'PRUEBA_105_029_010 Furgoneta']);
     // «Plano | Plano detalle» dice algo distinto del nombre: queda como columna, no se pierde.
-    expect(mine.find((r) => r.shot === 'ERSO_105_029_010')!.values.get('plano')).toBe('Plano detalle');
+    expect(mine.find((r) => r.shot === 'FARO_105_029_010')!.values.get('plano')).toBe('Plano detalle');
   });
 });

@@ -43,20 +43,20 @@ async function setup(): Promise<{ d: Device; built: Built; src: () => Promise<Li
 
 describe('el título de un plan, como los escribe Lega', () => {
   it('fechas, jornada y unidad', () => {
-    expect(readPlanTitle('D03_26.03.25_Palomar Dagmar | Mie')).toEqual({ dates: [[{ y: 2026, m: 3, d: 25 }]], jornada: 3, unit: null });
-    expect(readPlanTitle('D03 25.11.03 | Ferro Escalada | Lunes')).toEqual({ dates: [[{ y: 2025, m: 11, d: 3 }]], jornada: 3, unit: null });
-    expect(readPlanTitle('D21_U1_26.04.16_Arrabal')).toMatchObject({ jornada: 21, unit: '1' });
-    // Día y mes, y también mes y día si existe (ERSO mezcla los dos): desempata la jornada.
-    expect(readPlanTitle('D05 05.11 | Laureles').dates).toEqual([[{ y: null, m: 11, d: 5 }, { y: null, m: 5, d: 11 }]]);
+    expect(readPlanTitle('D03_26.03.25_Colomar Delfina | Mie')).toEqual({ dates: [[{ y: 2026, m: 3, d: 25 }]], jornada: 3, unit: null });
+    expect(readPlanTitle('D03 25.11.03 | Patio Aldana | Lunes')).toEqual({ dates: [[{ y: 2025, m: 11, d: 3 }]], jornada: 3, unit: null });
+    expect(readPlanTitle('D21_U1_26.04.16_Arsenal')).toMatchObject({ jornada: 21, unit: '1' });
+    // Día y mes, y también mes y día si existe (FARO mezcla los dos): desempata la jornada.
+    expect(readPlanTitle('D05 05.11 | Ceibos').dates).toEqual([[{ y: null, m: 11, d: 5 }, { y: null, m: 5, d: 11 }]]);
     expect(readPlanTitle('D19 11.26 | Estudio').dates).toEqual([[{ y: null, m: 11, d: 26 }]]);
-    expect(readPlanTitle('2026-03-25 | Plan | Palomar').dates).toEqual([[{ y: 2026, m: 3, d: 25 }]]);
+    expect(readPlanTitle('2026-03-25 | Plan | Colomar').dates).toEqual([[{ y: 2026, m: 3, d: 25 }]]);
     expect(readPlanTitle('D46_260520 | Colegio').dates).toEqual([[{ y: 2026, m: 5, d: 20 }]]);
     // Varias fechas: un plan de la locación.
-    expect(readPlanTitle('Plaza de Mayo | 21 Mar | 2,3,4,11 Abr').dates.length).toBe(5);
+    expect(readPlanTitle('Plaza de Abril | 21 Mar | 2,3,4,11 Abr').dates.length).toBe(5);
     // Una fecha que no existe no cuenta; un número de escena tampoco.
     expect(readPlanTitle('D03 26.02.31').dates).toEqual([]);
     expect(readPlanTitle('Plan | 105_027 y 104_008').dates).toEqual([]);
-    expect(readPlanTitle('Plan | Av Castanares')).toEqual({ dates: [], jornada: null, unit: null });
+    expect(readPlanTitle('Plan | Av Carpincho')).toEqual({ dates: [], jornada: null, unit: null });
   });
 
   it('horas, palabras y decimales no son fechas', () => {
@@ -69,11 +69,11 @@ describe('el título de un plan, como los escribe Lega', () => {
     expect(readPlanTitle('Plan | Cámara v1.2').dates).toEqual([]);
     expect(readPlanTitle('Plan | Cámara 1.2').dates).toEqual([]);
     expect(readPlanTitle('D60 | Llamado 9.30').dates).toEqual([]);
-    expect(readPlanTitle('D05 05.11 | Laureles').dates.length).toBe(1);
-    expect(readPlanTitle('UBA FILO Ministerio | 27 Abr').dates).toEqual([[{ y: null, m: 4, d: 27 }]]);
+    expect(readPlanTitle('D05 05.11 | Ceibos').dates.length).toBe(1);
+    expect(readPlanTitle('Aula Magna Ministerio | 27 Abr').dates).toEqual([[{ y: null, m: 4, d: 27 }]]);
     // Un año de dos cifras fuera de lo razonable no es una fecha.
     expect(readPlanTitle('D03 03.11.25').dates).toEqual([]);
-    expect(readPlanTitle('D20 | Unidad 2 | Aeroparque')).toMatchObject({ jornada: 20, unit: '2' });
+    expect(readPlanTitle('D20 | Unidad 2 | Aeropuerto')).toMatchObject({ jornada: 20, unit: '2' });
   });
 });
 
@@ -81,11 +81,11 @@ describe('plan → día, casos de borde', () => {
   it('la jornada sin día no contradice a la fecha; la jornada con día y la fecha sin día, sí; DD.MM y MM.DD los desempata la jornada', async () => {
     const { d, built, src, folder } = await setup();
     // D00: la fecha es la del Día 60 y no hay «Día 00».
-    const d00 = await d.tree.create(folder, 'D00_26.02.20_CENADE', built.projectId);
+    const d00 = await d.tree.create(folder, 'D00_26.02.20_CEMPRO', built.projectId);
     // La jornada es la del Día 60 y la fecha completa no tiene día: contradicción.
-    const off = await d.tree.create(folder, 'D60_26.02.27_CENADE', built.projectId);
+    const off = await d.tree.create(folder, 'D60_26.02.27_CEMPRO', built.projectId);
     // Sin año, 20.02 o 02.20 (este no existe): Día 60.
-    const ddmm = await d.tree.create(folder, 'D60 20.02 | CENADE', built.projectId);
+    const ddmm = await d.tree.create(folder, 'D60 20.02 | CEMPRO', built.projectId);
     const s = await src();
     const L = planLinks(s);
     expect(L.get(d00)).toMatchObject({ dayId: built.ids.d60, why: 'match' });
@@ -105,10 +105,10 @@ describe('plan → día, casos de borde', () => {
 
   it('un plan vacío con fecha y sin jornada, con sus fotos abajo, sigue siendo el plan de su día; el puntero gana al grupo', async () => {
     const { d, built, src, folder } = await setup();
-    const p = await d.tree.create(folder, '26.02.20 | CENADE', built.projectId);
+    const p = await d.tree.create(folder, '26.02.20 | CEMPRO', built.projectId);
     const photos = await d.tree.create(p, 'Fotos', built.projectId);
     const week = await d.tree.create(folder, 'Semana 08 | 2026-02-20', built.projectId);
-    const inner = await d.tree.create(week, 'D59 | CENADE', built.projectId);
+    const inner = await d.tree.create(week, 'D59 | CEMPRO', built.projectId);
     await d.tree.setSetting(week, 'entity', { kind: 'plan', day: built.ids.d60 });
     const L = planLinks(await src());
     expect(L.get(p)).toMatchObject({ dayId: built.ids.d60, why: 'match' });
@@ -125,9 +125,9 @@ describe('plan → día, casos de borde', () => {
 
   it('una subpágina de un plan sin día claro no repite el aviso; la de uno conectado es de su día aunque tenga una hora', async () => {
     const { d, built, src, folder } = await setup();
-    const conflict = await d.tree.create(folder, 'D59 26.02.20 | CENADE', built.projectId);
+    const conflict = await d.tree.create(folder, 'D59 26.02.20 | CEMPRO', built.projectId);
     const photos = await d.tree.create(conflict, 'Fotos', built.projectId);
-    const ok = await d.tree.create(folder, 'D60_26.02.20 | CENADE', built.projectId);
+    const ok = await d.tree.create(folder, 'D60_26.02.20 | CEMPRO', built.projectId);
     const call = await d.tree.create(ok, 'Llamado 9.30', built.projectId);
     const s = await src();
     const L = planLinks(s);
@@ -138,7 +138,7 @@ describe('plan → día, casos de borde', () => {
 
   it('un plan de la unidad 2 no se pega a un día de la principal', async () => {
     const { d, built, src, folder } = await setup();
-    const u2 = await d.tree.create(folder, 'D60_U2_26.02.20 | CENADE', built.projectId);
+    const u2 = await d.tree.create(folder, 'D60_U2_26.02.20 | CEMPRO', built.projectId);
     const s = await src();
     expect(planLinks(s).get(u2)).toMatchObject({ dayId: null, why: 'noDay', date: '2026-02-20' });
   });
@@ -158,7 +158,7 @@ describe('plan → día', () => {
     const v = sceneLive(s, '104_008');
     expect(v.plannedDays.map((p) => p.day.label)).toContain('Día 60');
     expect(v.also.map((a) => a.title)).not.toContain('Plan | Día 60');
-    await d.tree.rename(built.ids.plan60, 'D60_26.02.20 | CENADE');
+    await d.tree.rename(built.ids.plan60, 'D60_26.02.20 | CEMPRO');
     s = await src();
     expect(planLinks(s).get(built.ids.plan60)).toMatchObject({ dayId: built.ids.d60, why: 'match' });
   });
@@ -166,7 +166,7 @@ describe('plan → día', () => {
   it('el puntero de la página gana; un plan sin fecha ni jornada y sin puntero no es de ningún día ni un aviso', async () => {
     const { d, built, src, folder } = await setup();
     await d.tree.move(built.ids.plan60, folder);
-    await d.tree.rename(built.ids.plan60, 'Plan | Av Castanares');
+    await d.tree.rename(built.ids.plan60, 'Plan | Av Carpincho');
     let s = await src();
     expect(planLinks(s).get(built.ids.plan60)).toMatchObject({ dayId: null, why: 'none' });
     expect(projectMap(s).plans).toEqual([]);
@@ -179,10 +179,10 @@ describe('plan → día', () => {
 
   it('fecha y jornada que se contradicen: Pending con los dos días; una fecha sin día: planeada; varias fechas: de la locación', async () => {
     const { d, built, src, folder } = await setup();
-    const conflict = await d.tree.create(folder, 'D59 26.02.20 | CENADE', built.projectId);
-    const future = await d.tree.create(folder, 'D90_26.04.01 | La Arenera', built.projectId);
+    const conflict = await d.tree.create(folder, 'D59 26.02.20 | CEMPRO', built.projectId);
+    const future = await d.tree.create(folder, 'D90_26.04.01 | La Alameda', built.projectId);
     await writeBlocks(d, future, [{ p: 'Plates del 104_009.' }]);
-    const several = await d.tree.create(folder, 'CENADE | 21 Mar | 2,3 Abr', built.projectId);
+    const several = await d.tree.create(folder, 'CEMPRO | 21 Mar | 2,3 Abr', built.projectId);
     const s = await src();
     const links = planLinks(s);
     expect(links.get(conflict)).toMatchObject({ dayId: null, why: 'conflict' });

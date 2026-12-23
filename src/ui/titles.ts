@@ -13,7 +13,7 @@ export interface SplitTitle {
 }
 
 /**
- * "064 | Cubiertos pegados | Bar Caballero" → código "064" y nombre "Cubiertos pegados"; lo que sigue no
+ * "064 | Platos apilados | Bar Mirador" → código "064" y nombre "Platos apilados"; lo que sigue no
  * se muestra en la barra lateral. Sin "|", o con alguna de las dos primeras partes vacía, no se divide.
  */
 export function splitTitle(title: string): SplitTitle | null {

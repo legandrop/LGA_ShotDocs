@@ -2960,7 +2960,7 @@ casilla en la app:
   muestra como "creación rechazada" aunque exista. Al restaurar, *Retry* la resuelve sin duplicar (la creación
   es `on conflict do nothing`).
 - **Qué ve la persona (app nueva):** cuando un proyecto conocido deja de venir, la app pregunta una vez
-  `trashed_projects()`. Si está ahí, avisa: "*ana@… mandó “MGTZD” a Proyectos borrados. Lo que tenías sin subir
+  `trashed_projects()`. Si está ahí, avisa: "*ana@… mandó “BRISA” a Proyectos borrados. Lo que tenías sin subir
   de ese proyecto quedó en este dispositivo.*" (con *Download my unsynced changes* si hay algo) y, si lo tenía
   abierto, pasa al siguiente proyecto. Si no está (le dejaron de compartir), el aviso de siempre. A quien la base
   no le dice quién lo borró (no lo maneja ni es dueño o admin), el aviso va sin el correo
@@ -3055,14 +3055,14 @@ Lega, y abajo quedan las del workspace.
 ```
 ┌ Find a project…                              ┐
 │ YOUR PROJECTS                                │
-│ [MG] MGTZD                         Open      │
+│ [BR] BRISA                         Open      │
 │      214 pages · 31.4 GB · edited today      │
 │ [BN] Bosque Negro              [✎] [▣] [🗑]   │  ← al pasar el mouse, con el foco o con las flechas
 │      12 pages · 820 MB · edited Sep 12       │
-│ [ER] ERSO (import test)                      │
+│ [FA] FARO (import test)                      │
 │      40 pages · 1.2 GB · edited yesterday    │
 │ ──────────────────────────────────────────── │
-│ ↗ Share “MGTZD”…                             │
+│ ↗ Share “BRISA”…                             │
 │ + New project                                │
 │ ⤓ Import from Coda…                          │
 │ ▣ Archived projects (3)                      │
@@ -3115,7 +3115,7 @@ página nueva.
 │ deletes them forever. Their files stay in    │
 │ Google Drive unless they were sent to its    │
 │ trash.                                       │
-│ [ER] ERSO (import test)          [Restore]   │
+│ [FA] FARO (import test)          [Restore]   │
 │      Deleted by lega@… · 2 days ago          │
 │      40 pages · 1.2 GB in Drive · 28 days left│
 │ [XX] Test 3                      [Restore]   │
@@ -3148,16 +3148,16 @@ del navegador:
 
 ```
 ┌──────────────────────────────────────────────────────────┐
-│  Delete “ERSO (import test)”?                            │
+│  Delete “FARO (import test)”?                            │
 │                                                          │
-│  [ER]  40 pages · 2,318 files · 1.2 GB in Google Drive   │
+│  [FA]  40 pages · 2,318 files · 1.2 GB in Google Drive   │
 │        Shared with 4 people.                             │
 │                                                          │
 │  It goes to Deleted projects: nobody sees it anymore,    │
 │  and it can be restored exactly as it was for 30 days.   │
 │                                                          │
 │  ☐ Also send its files to the Google Drive trash (1.2 GB)│
-│     The folder LGA_ShotDocs/ERSO goes to the Drive trash │
+│     The folder LGA_ShotDocs/FARO goes to the Drive trash │
 │     with everything in it. Google deletes it for good    │
 │     after 30 days; restoring the project before that     │
 │     brings it back.                          (entrega 2) │
@@ -3539,7 +3539,7 @@ Veredicto: "se puede publicar corrigiendo". Lo corregido, cada punto con su prue
 
 Implementada en la rama `lega/proyectos-borrar-drive` (sin publicar). Se construyó antes de la prueba técnica, que
 queda como un script para correr contra el portero publicado (abajo): Lega necesita la casilla ya, para borrar la
-importación de prueba de ERSO (5,6 GB en su Drive) sin dejarla huérfana.
+importación de prueba de FARO (5,6 GB en su Drive) sin dejarla huérfana.
 
 **Base** (`supabase/migrations/20261005120000_proyectos_drive.sql`, la de la sección 3.6, y su prueba
 `supabase/tests/proyectos_drive_permisos.sql`, la de la 3.7 con la preparación de la 1.4): corridas en `begin; …
@@ -3600,10 +3600,10 @@ Suite completa, `tsc` y `build` bien. Capturas en Chromium sin ventana contra el
 en la consola.
 
 **La prueba técnica (sección 3.9), lista para correr después de publicar:** un script de Node sin dependencias
-(`prueba-drive.mjs`, en el depósito privado de pruebas) que entra con el código de 8 dígitos, se niega con ERSO o con
+(`prueba-drive.mjs`, en el depósito privado de pruebas) que entra con el código de 8 dígitos, se niega con FARO o con
 más de 20 archivos y pide escribir el nombre del proyecto. Con un proyecto de prueba de tres fotos (y una cuarta
 mandada antes a la papelera de Drive) comprueba solo los puntos 1, 2, 3, 4, 6, 7 y 9 (el 9 también de solo lectura
-sobre ERSO, `--check-parents`), pregunta el 8 y deja el 5 como opcional (`--other-account`: cambia la cuenta
+sobre FARO, `--check-parents`), pregunta el 8 y deja el 5 como opcional (`--other-account`: cambia la cuenta
 conectada). Termina con el proyecto restaurado y su carpeta de vuelta. Se probó de punta a punta contra el portero de
 verdad con Drive y base de mentira.
 
@@ -3640,16 +3640,16 @@ hoja de abajo de siempre en el teléfono:
 │ Deleted projects, pages and files, newest first…   │
 │ [BN] PROJECT                          [Restore]    │
 │      Bosque Negro · Deleted by lega@… · today      │
-│ [▣]  FILE · MGTZD                 [Send to Drive…] │
+│ [▣]  FILE · BRISA                 [Send to Drive…] │
 │      IMG_0042.JPG · 2 KB · Oct 3 · 30 days left    │
-│ [📄] PAGE · MGTZD                     [Restore]    │
+│ [📄] PAGE · BRISA                     [Restore]    │
 │      Escena vieja · 10/2/2026, 14:03               │
 └────────────────────────────────────────────────────┘
 ```
 
 - **La lista:** proyectos, páginas y archivos juntos, del más nuevo al más viejo (por la hora de borrado: la del
   dispositivo y la de la base se comparan como fechas, no como texto). Cada renglón dice qué es y de qué proyecto
-  (*Page · MGTZD*); un proyecto borrado dice *Project*.
+  (*Page · BRISA*); un proyecto borrado dice *Project*.
 - **El filtro** *All / Projects / Pages / Files* (sin *Projects* con una base anterior a la versión 9; sin *Files* si
   la persona no ve ninguna papelera de archivos; con solo páginas, sin filtro). Cada filtro lleva su explicación de
   antes; *Files*, además, el total, el borrado automático, el aviso de lo sin sincronizar y *Empty*.
@@ -3767,7 +3767,7 @@ hoja de abajo de siempre en el teléfono:
 5. ***Empty* vacía solo la papelera de archivos del proyecto abierto (decisión de Lega, después de la auditoría).**
    La auditoría encontró que con *All projects* vaciaba las de todos los proyectos y la pregunta no lo decía. Ahora
    *Empty* se ofrece solo con *Files* y *This project* (con *All projects* no está), y la pregunta nombra el proyecto:
-   *Empty the file trash of “MGTZD”: send all 4 files to the Google Drive trash?*. Es el mismo alcance que antes.
+   *Empty the file trash of “BRISA”: send all 4 files to the Google Drive trash?*. Es el mismo alcance que antes.
 
 **Pruebas:** `src/ui/trashUnified.test.tsx` (16: el orden con horas escritas distinto, los filtros, la barra lateral
 sin papelera, el selector con los tres tipos y su proyecto, *All projects*, cada filtro con su explicación, restaurar
@@ -3871,7 +3871,7 @@ ahí (se baja con *Download my unsynced changes*). **No hace falta subir `min_ap
 ## Pendiente
 
 - **Entrega 2** (publicada en v0.080, migración 10 aplicada): falta la prueba técnica con Drive de verdad (sección 3.9;
-  prender `TEST_MODES=1`, correrla con un proyecto de prueba y sacar la variable); recién después borrar ERSO con la
+  prender `TEST_MODES=1`, correrla con un proyecto de prueba y sacar la variable); recién después borrar FARO con la
   casilla.
 - **Entrega 3** (*Delete forever*): publicada en v0.167, migración 23 aplicada. Auditada con observaciones; la 1
   corregida: la pregunta avisa de los archivos usados en otros proyectos.

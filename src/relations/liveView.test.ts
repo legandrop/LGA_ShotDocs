@@ -51,11 +51,11 @@ describe('la cabecera de una escena', () => {
     expect(v.episode).toBe('105');
     // Días en orden de fecha, cada uno con su locación del título y sus secciones.
     expect(v.days.map((x) => [x.day.label, x.day.date, x.day.loc, x.sections.map((s) => s.heading)])).toEqual([
-      ['Día 59', '2026-02-19', 'CENADE', ['Escena 105_027b']],
-      ['Día 70', '2026-03-06', 'La Arenera (estudio)', ['Escena 105_027A + 029B']],
-      ['Día 76', '2026-03-14', 'La Arenera (estudio)', ['Escena 5-27', 'Escena 5-27A']],
+      ['Día 59', '2026-02-19', 'CEMPRO', ['Escena 105_027b']],
+      ['Día 70', '2026-03-06', 'La Alameda (estudio)', ['Escena 105_027A + 029B']],
+      ['Día 76', '2026-03-14', 'La Alameda (estudio)', ['Escena 5-27', 'Escena 5-27A']],
     ]);
-    // La sección del día 59 va hasta el título siguiente («Plates ambulancia»), con sus 5 fotos y su texto.
+    // La sección del día 59 va hasta el título siguiente («Plates furgoneta»), con sus 5 fotos y su texto.
     const s59 = v.days[0].sections[0];
     expect(s59.place.endBlockId).toBeTruthy();
     expect(s59.photos.map((p) => p.id)).toEqual(['D59 vuelco 1', 'D59 vuelco 2', 'D59 vuelco 3', 'D59 vuelco 4', 'D59 vuelco 5'].map((l) => built.photos[l]));
@@ -64,11 +64,11 @@ describe('la cabecera de una escena', () => {
     // La sección compartida dice con quién la comparte.
     expect(v.days[1].sections[0].shared).toEqual(['105_029']);
     // Desglose: dos fichas; la locación que nombra su desglose.
-    expect(v.cards.map((c) => c.title)).toEqual(['PRUEBA_105_027_010 Ambulancia', 'PRUEBA_105_027_020 Ambulancia interior']);
-    expect(v.plannedAt.map((l) => l.title)).toEqual(['La Arenera (estudio)']);
+    expect(v.cards.map((c) => c.title)).toEqual(['PRUEBA_105_027_010 Furgoneta', 'PRUEBA_105_027_020 Furgoneta interior']);
+    expect(v.plannedAt.map((l) => l.title)).toEqual(['La Alameda (estudio)']);
     // El scouting que la nombra (forma compacta con letra en el título de la sección), con sus 3 fotos.
     expect(v.scoutPages.map((s) => s.title)).toEqual(['Tech scout 06/01']);
-    expect(v.scouting.map((e) => [e.heading, e.photos.length])).toEqual([['(5027b) Ambulancia vuelca', 3]]);
+    expect(v.scouting.map((e) => [e.heading, e.photos.length])).toEqual([['(5027b) Furgoneta vuelca', 3]]);
     expect(v.scoutsVia).toEqual([]);
     // Otras formas en que se escribe (nunca la canónica).
     expect(v.aliases).toEqual(expect.arrayContaining(['105_027b', '5027b', '5-27']));
@@ -99,23 +99,23 @@ describe('la cabecera de una escena', () => {
     // Sin scouting que la nombre: los de las locaciones donde se filmó.
     const v029 = sceneLive(src, '105_029');
     expect(v029.scoutPages).toEqual([]);
-    expect(v029.scoutsVia.map((s) => [s.title, s.loc])).toEqual([['Tech scout 06/01', 'CENADE']]);
+    expect(v029.scoutsVia.map((s) => [s.title, s.loc])).toEqual([['Tech scout 06/01', 'CEMPRO']]);
   });
 });
 
 describe('ronda de corrección (auditoría de E3)', () => {
   it('B1: una sola ficha «No VFX» no marca la escena; todas sí; y una parte se cuenta', async () => {
     const { d, built } = await setup();
-    // 105_025: la 010 con DMP y CG (como 105_062 en ERSO) y una 020 «No VFX».
-    await writeBlocks(d, built.ids.s025_010, [{ p: 'Locación real: CENADE' }, { row: ['VFX Cat', 'DMP 2.5D, CG'] }]);
-    const c020 = await d.tree.create(built.ids.s025, 'PRUEBA_105_025_020 Ambulancia', built.projectId);
+    // 105_025: la 010 con DMP y CG (como 105_062 en FARO) y una 020 «No VFX».
+    await writeBlocks(d, built.ids.s025_010, [{ p: 'Locación real: CEMPRO' }, { row: ['VFX Cat', 'DMP 2.5D, CG'] }]);
+    const c020 = await d.tree.create(built.ids.s025, 'PRUEBA_105_025_020 Furgoneta', built.projectId);
     await writeBlocks(d, c020, [{ row: ['VFX Cat', 'No VFX'] }]);
     let { src } = await indexed(d, built.projectId);
     let v = sceneLive(src, '105_025');
     expect(v.noVfx).toBe(false);
     expect(v.noVfxCards).toEqual({ no: 1, of: 2 });
     // Las dos «No VFX»: la escena entera.
-    await writeBlocks(d, built.ids.s025_010, [{ p: 'Locación real: CENADE' }, { row: ['VFX Cat', 'No VFX'] }]);
+    await writeBlocks(d, built.ids.s025_010, [{ p: 'Locación real: CEMPRO' }, { row: ['VFX Cat', 'No VFX'] }]);
     ({ src } = await indexed(d, built.projectId));
     v = sceneLive(src, '105_025');
     expect(v.noVfx).toBe(true);
@@ -127,13 +127,13 @@ describe('ronda de corrección (auditoría de E3)', () => {
 
   it('O2: un día con dos locaciones en el título cuenta para las dos', async () => {
     const { d, built } = await setup();
-    const d82 = await d.tree.create(built.ids.rodaje, '2026-03-20 | Día 82 | CENADE + La Arenera', built.projectId);
+    const d82 = await d.tree.create(built.ids.rodaje, '2026-03-20 | Día 82 | CEMPRO + La Alameda', built.projectId);
     await writeBlocks(d, d82, [{ h: 1, text: 'Escena 105_029' }, { p: 'Retomas.' }]);
     const { src } = await indexed(d, built.projectId);
-    expect(locationLive(src, 'CENADE').days.map((x) => x.day.label)).toContain('Día 82');
-    expect(locationLive(src, 'La Arenera (estudio)').days.map((x) => x.day.label)).toContain('Día 82');
+    expect(locationLive(src, 'CEMPRO').days.map((x) => x.day.label)).toContain('Día 82');
+    expect(locationLive(src, 'La Alameda (estudio)').days.map((x) => x.day.label)).toContain('Día 82');
     const day = sceneLive(src, '105_029').days.find((x) => x.day.label === 'Día 82')!;
-    expect(day.day.locs).toEqual(['CENADE', 'La Arenera (estudio)']);
+    expect(day.day.locs).toEqual(['CEMPRO', 'La Alameda (estudio)']);
   });
 
   it('O3: el plan de un día en que la escena ya tiene sección no repite ese día como «planned»', async () => {
@@ -157,21 +157,21 @@ describe('lo planeado no es lo filmado', () => {
     expect(v008.days).toEqual([]);
     expect(v008.plannedDays.map((x) => x.day.label)).toEqual(['Día 60']);
     // La locación tampoco la cuenta como filmada.
-    const cenade = locationLive(src, 'CENADE');
-    expect(cenade.days.find((x) => x.day.label === 'Día 60')!.scenes.map((s) => s.code)).toEqual(['105_029']);
-    expect(cenade.planned.find((s) => s.code === '104_008')!.days).toEqual([]);
-    expect(cenade.noReport).toContain('104_008');
+    const cempro = locationLive(src, 'CEMPRO');
+    expect(cempro.days.find((x) => x.day.label === 'Día 60')!.scenes.map((s) => s.code)).toEqual(['105_029']);
+    expect(cempro.planned.find((s) => s.code === '104_008')!.days).toEqual([]);
+    expect(cempro.noReport).toContain('104_008');
   });
 });
 
 describe('la cabecera de una locación', () => {
-  it('CENADE: escenas planeadas por su desglose, días por el título, secciones sin número, scouting y sin sección', async () => {
+  it('CEMPRO: escenas planeadas por su desglose, días por el título, secciones sin número, scouting y sin sección', async () => {
     const { built, src } = await setup();
-    const v = locationLive(src, 'CENADE');
-    expect(v.pageId).toBe(built.ids.cenade);
+    const v = locationLive(src, 'CEMPRO');
+    expect(v.pageId).toBe(built.ids.cempro);
     expect(v.planned.map((s) => s.code)).toEqual(['104_008', '104_009', '105_025', '105_026']);
     expect(v.days.map((x) => [x.day.label, x.scenes.map((s) => s.code), x.unresolved.map((u) => u.heading)])).toEqual([
-      ['Día 59', ['105_027'], ['Plates ambulancia']],
+      ['Día 59', ['105_027'], ['Plates furgoneta']],
       ['Día 60', ['105_029'], []],
     ]);
     // Ninguna de las planeadas tiene sección: lo dice sin afirmar que no se filmó.
@@ -181,7 +181,7 @@ describe('la cabecera de una locación', () => {
     expect(v.photos.length).toBe(5 + 7 + 2);
     expect(v.indexPages.map((p) => p.title)).toEqual(['Planning general']);
     // Los días que la nombran en el título no se repiten en «Also named in».
-    expect(v.also.map((p) => p.title)).not.toContain('2026-02-19 | Día 59 | CENADE');
+    expect(v.also.map((p) => p.title)).not.toContain('2026-02-19 | Día 59 | CEMPRO');
   });
 });
 
@@ -191,18 +191,18 @@ describe('los campos de las fichas (E3b)', () => {
     const v = sceneLive(src, '105_027');
     // La misma pregunta (título «Consultas») en las dos fichas, y otra en un renglón «Open question:» de la 020.
     expect(v.questions.map((q) => [q.text.split('\n')[0], q.cards.map((c) => c.shot)])).toEqual([
-      ['¿Todo el interior de la ambulancia se filma en estudio o solo el vuelco?', ['PRUEBA_105_027_010', 'PRUEBA_105_027_020']],
+      ['¿Todo el interior de la furgoneta se filma en estudio o solo el vuelco?', ['PRUEBA_105_027_010', 'PRUEBA_105_027_020']],
       ['¿la sangre del chofer es práctica o se agrega?', ['PRUEBA_105_027_020']],
     ]);
     // Va a la ficha, a la sección «Consultas» entera.
     expect(v.questions[0].place.pageId).toBe(built.ids.s027_010);
     expect(v.questions[0].place).toHaveProperty('endBlockId');
-    expect(v.sets).toEqual([{ title: 'Ambulancia | Ruta INT', pageId: built.ids.set_int }]);
+    expect(v.sets).toEqual([{ title: 'Furgoneta | Ruta INT', pageId: built.ids.set_int }]);
     expect(v.intExt).toEqual(['INT-EXT/NOCHE']);
     // El extracto de la ficha: su descripción (no la tabla) y su pregunta.
     const card = v.breakdown.find((e) => e.pageId === built.ids.s027_010)!;
     expect(card.text).toBe('El fugitivo va acostado atrás; adelante, el chofer y el oficial forcejean.');
-    expect(card.question).toBe('¿Todo el interior de la ambulancia se filma en estudio o solo el vuelco?');
+    expect(card.question).toBe('¿Todo el interior de la furgoneta se filma en estudio o solo el vuelco?');
     // Una escena sin campos no inventa nada.
     const v026 = sceneLive(src, '105_026');
     expect([v026.questions, v026.sets, v026.intExt]).toEqual([[], [], []]);
@@ -211,16 +211,16 @@ describe('los campos de las fichas (E3b)', () => {
 
   it('locación: los decorados cuya locación real es ella (no en «Also named in») y dónde queda (las coordenadas del scouting)', async () => {
     const { built, src } = await setup();
-    const v = locationLive(src, 'CENADE');
+    const v = locationLive(src, 'CEMPRO');
     expect(v.sets).toEqual([
-      { title: 'Ambulancia | Ruta EXT', pageId: built.ids.set_ext },
+      { title: 'Furgoneta | Ruta EXT', pageId: built.ids.set_ext },
       { title: 'Camioneta | Banquina', pageId: built.ids.set_auto },
     ]);
     expect(v.also.map((a) => a.pageId)).not.toContain(built.ids.set_ext);
     expect(v.where).toEqual({ text: `34° 40' 12.5" S 58° 27' 03.1" W`, place: { pageId: built.ids.scout, blockId: expect.any(String) }, pageTitle: 'Tech scout 06/01' });
-    const arenera = locationLive(src, 'La Arenera (estudio)');
-    expect(arenera.sets.map((s) => s.title)).toEqual(['Ambulancia | Ruta INT']);
-    expect(arenera.where).toBeNull();
+    const alameda = locationLive(src, 'La Alameda (estudio)');
+    expect(alameda.sets.map((s) => s.title)).toEqual(['Furgoneta | Ruta INT']);
+    expect(alameda.where).toBeNull();
   });
 
   it('en vivo: borrar la pregunta de una ficha la saca; escribir una en la escena la suma', async () => {
@@ -231,15 +231,15 @@ describe('los campos de las fichas (E3b)', () => {
     const v = sceneLive(src, '105_027');
     expect(v.questions.map((q) => [q.text, q.cards.map((c) => c.shot)])).toEqual([
       ['¿Se suma lluvia en post?', []],
-      ['¿Todo el interior de la ambulancia se filma en estudio o solo el vuelco?\nReferencias del estilo del vuelco.', ['PRUEBA_105_027_010']],
+      ['¿Todo el interior de la furgoneta se filma en estudio o solo el vuelco?\nReferencias del estilo del vuelco.', ['PRUEBA_105_027_010']],
     ]);
   });
 
   it('B1: un alias que comparten varias locaciones («Europa») no le da decorados a ninguna; uno propio, solo a la suya', async () => {
     const { d, built } = await setup();
-    await d.tree.create(built.ids.locaciones, 'Lübben (Europa)', built.projectId);
-    await d.tree.create(built.ids.locaciones, 'Brandemburgo (Europa)', built.projectId);
-    await d.tree.create(built.ids.locaciones, 'Arrabal (Plates)', built.projectId);
+    await d.tree.create(built.ids.locaciones, 'Lümmen (Europa)', built.projectId);
+    await d.tree.create(built.ids.locaciones, 'Blankenburgo (Europa)', built.projectId);
+    await d.tree.create(built.ids.locaciones, 'Arsenal (Plates)', built.projectId);
     await d.tree.create(built.ids.locaciones, 'Ruta vieja (Plates)', built.projectId);
     const set = async (title: string, loc: string) => {
       const id = await d.tree.create(built.ids.decorados, title, built.projectId);
@@ -247,30 +247,30 @@ describe('los campos de las fichas (E3b)', () => {
       return id;
     };
     // Un nombre sin paréntesis que comparten dos locaciones tampoco es de ninguna (la regla del registro, D416/D417).
-    await d.tree.create(built.ids.locaciones, 'Berlín (Europa)', built.projectId);
-    await d.tree.create(built.ids.locaciones, 'Berlín (estudio)', built.projectId);
-    await set('Andén | Noche', 'Berlín');
-    await set('París | Calles', 'Europa');
+    await d.tree.create(built.ids.locaciones, 'Dublín (Europa)', built.projectId);
+    await d.tree.create(built.ids.locaciones, 'Dublín (estudio)', built.projectId);
+    await set('Andén | Noche', 'Dublín');
+    await set('Lisboa | Calles', 'Europa');
     await set('Callejón | Noche', 'Plates');
-    const estacion = await set('Lübben | Estación', 'Lübben');
+    const estacion = await set('Lümmen | Estación', 'Lümmen');
     const { src } = await indexed(d, built.projectId);
-    for (const loc of ['Berlín (Europa)', 'Berlín (estudio)']) expect(locationLive(src, loc).sets, loc).toEqual([]);
-    for (const loc of ['Lübben (Europa)', 'Brandemburgo (Europa)', 'Arrabal (Plates)', 'Ruta vieja (Plates)']) {
-      expect(locationLive(src, loc).sets.map((x) => x.title), loc).not.toContain('París | Calles');
+    for (const loc of ['Dublín (Europa)', 'Dublín (estudio)']) expect(locationLive(src, loc).sets, loc).toEqual([]);
+    for (const loc of ['Lümmen (Europa)', 'Blankenburgo (Europa)', 'Arsenal (Plates)', 'Ruta vieja (Plates)']) {
+      expect(locationLive(src, loc).sets.map((x) => x.title), loc).not.toContain('Lisboa | Calles');
       expect(locationLive(src, loc).sets.map((x) => x.title), loc).not.toContain('Callejón | Noche');
     }
-    expect(locationLive(src, 'Lübben (Europa)').sets).toEqual([{ title: 'Lübben | Estación', pageId: estacion }]);
-    expect(locationLive(src, 'Brandemburgo (Europa)').sets).toEqual([]);
+    expect(locationLive(src, 'Lümmen (Europa)').sets).toEqual([{ title: 'Lümmen | Estación', pageId: estacion }]);
+    expect(locationLive(src, 'Blankenburgo (Europa)').sets).toEqual([]);
   });
 
   it('O2: Where con un campo de coordenadas solo si dice una coordenada', async () => {
     const { d, built } = await setup();
-    await writeBlocks(d, built.ids.arenera, [{ p: 'Ubicación: Ruta 205 km 40, Ezeiza' }, { p: 'Formato 1.7778, 2.3900' }]);
+    await writeBlocks(d, built.ids.alameda, [{ p: 'Ubicación: Ruta 205 km 40, Eliseo' }, { p: 'Formato 1.7778, 2.3900' }]);
     let { src } = await indexed(d, built.projectId);
-    expect(locationLive(src, 'La Arenera (estudio)').where).toBeNull();
-    await writeBlocks(d, built.ids.arenera, [{ p: 'Coordenadas: 34.6701, 58.4508' }]);
+    expect(locationLive(src, 'La Alameda (estudio)').where).toBeNull();
+    await writeBlocks(d, built.ids.alameda, [{ p: 'Coordenadas: 34.6701, 58.4508' }]);
     ({ src } = await indexed(d, built.projectId));
-    expect(locationLive(src, 'La Arenera (estudio)').where?.text).toBe('34.6701, 58.4508');
+    expect(locationLive(src, 'La Alameda (estudio)').where?.text).toBe('34.6701, 58.4508');
   });
 
   it('O5: las fichas con una fecha (`cardFields`) no cuentan las copias de fichas adentro de un plan del día', async () => {
@@ -291,7 +291,7 @@ describe('los campos de las fichas (E3b)', () => {
     const dated = findFields(src.snap, 'shootDate').filter((x) => fieldDate(x.field.text) === '2026-03-06');
     expect(dated.map((x) => x.pageId)).toEqual([built.ids.s027_010, built.ids.s027_020]);
     expect(pageFields(src.snap, built.ids.notas)).toBeUndefined();
-    expect(pageFields(src.snap, built.ids.s026_010)!.fields.map((f) => [f.label, f.text])).toEqual([['Locación real', 'CENADE']]);
+    expect(pageFields(src.snap, built.ids.s026_010)!.fields.map((f) => [f.label, f.text])).toEqual([['Locación real', 'CEMPRO']]);
   });
 });
 
@@ -344,13 +344,13 @@ describe('permisos', () => {
     expect(v.scoutPages).toEqual([]);
     expect(v.also).toEqual([]);
     const text = JSON.stringify(v);
-    for (const key of ['d59', 'd70', 'scout', 'cenade', 'arenera', 'notas', 'planning']) {
+    for (const key of ['d59', 'd70', 'scout', 'cempro', 'alameda', 'notas', 'planning']) {
       expect(text).not.toContain(built.ids[key]);
       expect(text).not.toContain(owner.tree.get(built.ids[key])!.title);
     }
     for (const label of ['D59 vuelco 1', 'Vuelco 1', 'D70 1']) expect(text).not.toContain(built.photos[label]);
     // El decorado: el invitado no ve su página; queda el texto del link de la ficha (que sí ve), sin la página.
-    expect(v.sets).toEqual([{ title: 'Ambulancia | Ruta INT', pageId: null }]);
+    expect(v.sets).toEqual([{ title: 'Furgoneta | Ruta INT', pageId: null }]);
     expect(text).not.toContain(built.ids.set_int);
     expect(v.questions.length).toBe(2);
   });
@@ -362,17 +362,17 @@ describe('scouting y pruebas por contenido (Plan_Estructura_Etapas.md, parte 2)'
     const folder = await d.tree.create(null, '2 | Scouting', built.projectId);
     await d.tree.setPatch(folder, { settings: { holds: 'scouting' } });
     await d.tree.move(built.ids.scout, folder);
-    await d.tree.rename(built.ids.scout, 'Tech scout 06/01 | CENADE');
+    await d.tree.rename(built.ids.scout, 'Tech scout 06/01 | CEMPRO');
     const { src } = await indexed(d, built.projectId);
     expect(src.snap.registration.roles.get(built.ids.scout)?.doc).toBe('scouting');
-    const loc = locationLive(src, 'CENADE');
-    expect(loc.scouts.map((s) => [s.title, s.photos])).toEqual([['Tech scout 06/01 | CENADE', 5]]);
+    const loc = locationLive(src, 'CEMPRO');
+    expect(loc.scouts.map((s) => [s.title, s.photos])).toEqual([['Tech scout 06/01 | CEMPRO', 5]]);
     // No se repite en «Also named in» ni se toma por un decorado.
-    expect(loc.also.map((p) => p.title)).not.toContain('Tech scout 06/01 | CENADE');
-    expect(loc.sets.map((s) => s.title)).not.toContain('Tech scout 06/01 | CENADE');
+    expect(loc.also.map((p) => p.title)).not.toContain('Tech scout 06/01 | CEMPRO');
+    expect(loc.sets.map((s) => s.title)).not.toContain('Tech scout 06/01 | CEMPRO');
     // La escena que nombra lo sigue viendo; la que no, por la locación donde se filmó.
-    expect(sceneLive(src, '105_027').scoutPages.map((s) => s.title)).toEqual(['Tech scout 06/01 | CENADE']);
-    expect(sceneLive(src, '105_029').scoutsVia.map((s) => [s.title, s.loc])).toEqual([['Tech scout 06/01 | CENADE', 'CENADE']]);
+    expect(sceneLive(src, '105_027').scoutPages.map((s) => s.title)).toEqual(['Tech scout 06/01 | CEMPRO']);
+    expect(sceneLive(src, '105_029').scoutsVia.map((s) => [s.title, s.loc])).toEqual([['Tech scout 06/01 | CEMPRO', 'CEMPRO']]);
   });
 
   it('un recorrido por varias locaciones: las de sus títulos de sección; una página suelta sin marca no cuenta', async () => {
@@ -380,23 +380,23 @@ describe('scouting y pruebas por contenido (Plan_Estructura_Etapas.md, parte 2)'
     const folder = await d.tree.create(null, 'Pruebas', built.projectId);
     await d.tree.setPatch(folder, { settings: { holds: 'test' } });
     const tour = await d.tree.create(folder, '26.01.20 | Prueba de grúa', built.projectId);
-    await writeBlocks(d, tour, [{ h: 1, text: 'CENADE' }, { p: 'Grúa por el portón norte.' }, { h: 1, text: 'La Arenera (estudio)' }, { p: 'Fondo azul.' }]);
+    await writeBlocks(d, tour, [{ h: 1, text: 'CEMPRO' }, { p: 'Grúa por el portón norte.' }, { h: 1, text: 'La Alameda (estudio)' }, { p: 'Fondo azul.' }]);
     const loose = await d.tree.create(null, 'Notas sueltas', built.projectId);
-    await writeBlocks(d, loose, [{ h: 1, text: 'CENADE' }, { p: 'Algo.' }]);
+    await writeBlocks(d, loose, [{ h: 1, text: 'CEMPRO' }, { p: 'Algo.' }]);
     const { src } = await indexed(d, built.projectId);
-    expect(locationLive(src, 'CENADE').scouts.map((s) => s.title)).toContain('26.01.20 | Prueba de grúa');
-    expect(locationLive(src, 'La Arenera (estudio)').scouts.map((s) => s.title)).toEqual(['26.01.20 | Prueba de grúa']);
-    expect(locationLive(src, 'CENADE').scouts.map((s) => s.title)).not.toContain('Notas sueltas');
+    expect(locationLive(src, 'CEMPRO').scouts.map((s) => s.title)).toContain('26.01.20 | Prueba de grúa');
+    expect(locationLive(src, 'La Alameda (estudio)').scouts.map((s) => s.title)).toEqual(['26.01.20 | Prueba de grúa']);
+    expect(locationLive(src, 'CEMPRO').scouts.map((s) => s.title)).not.toContain('Notas sueltas');
   });
 
   it('marcado en la página (sin carpeta): el campo Locación con link', async () => {
     const { d, built } = await setup();
     const page = await d.tree.create(null, '26.02.03 | Scouting', built.projectId);
     await d.tree.setPatch(page, { settings: { entity: { kind: 'scouting' } } });
-    await writeBlocks(d, page, [{ p: 'Locación: CENADE' }, { p: 'Recorrido.' }]);
+    await writeBlocks(d, page, [{ p: 'Locación: CEMPRO' }, { p: 'Recorrido.' }]);
     const { src } = await indexed(d, built.projectId);
     expect(src.snap.registration.roles.get(page)?.doc).toBe('scouting');
-    expect(locationLive(src, 'CENADE').scouts.map((s) => s.title)).toContain('26.02.03 | Scouting');
+    expect(locationLive(src, 'CEMPRO').scouts.map((s) => s.title)).toContain('26.02.03 | Scouting');
   });
 
   it('Overview › Scouting: por fecha, con sus locaciones; sin los grupos ni las subpáginas; lo de antes también', async () => {
@@ -404,9 +404,9 @@ describe('scouting y pruebas por contenido (Plan_Estructura_Etapas.md, parte 2)'
     const folder = await d.tree.create(null, '2 | Scouting', built.projectId);
     await d.tree.setPatch(folder, { settings: { holds: 'scouting' } });
     const enero = await d.tree.create(folder, 'Enero', built.projectId);
-    const a = await d.tree.create(enero, '26.01.29 | Scouting | La Arenera (estudio)', built.projectId);
+    const a = await d.tree.create(enero, '26.01.29 | Scouting | La Alameda (estudio)', built.projectId);
     await d.tree.create(a, 'Fotos', built.projectId);
-    await d.tree.create(folder, '260105 | Scouting | CENADE', built.projectId);
+    await d.tree.create(folder, '260105 | Scouting | CEMPRO', built.projectId);
     const pruebas = await d.tree.create(null, 'Pruebas', built.projectId);
     await d.tree.setPatch(pruebas, { settings: { holds: 'test' } });
     await d.tree.create(pruebas, 'Comparación de técnicas', built.projectId);
@@ -414,9 +414,9 @@ describe('scouting y pruebas por contenido (Plan_Estructura_Etapas.md, parte 2)'
     await d.tree.rename(built.ids.scout, '2026-01-06 | Tech scout');
     const { src } = await indexed(d, built.projectId);
     expect(scoutList(src).map((s) => [s.date, s.title, s.doc, s.locs])).toEqual([
-      ['2026-01-05', '260105 | Scouting | CENADE', 'scouting', ['CENADE']],
-      ['2026-01-06', '2026-01-06 | Tech scout', 'scouting', ['CENADE']],
-      ['2026-01-29', '26.01.29 | Scouting | La Arenera (estudio)', 'scouting', ['La Arenera (estudio)']],
+      ['2026-01-05', '260105 | Scouting | CEMPRO', 'scouting', ['CEMPRO']],
+      ['2026-01-06', '2026-01-06 | Tech scout', 'scouting', ['CEMPRO']],
+      ['2026-01-29', '26.01.29 | Scouting | La Alameda (estudio)', 'scouting', ['La Alameda (estudio)']],
       [null, 'Comparación de técnicas', 'test', []],
     ]);
   });

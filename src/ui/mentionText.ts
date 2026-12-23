@@ -18,7 +18,7 @@ const CODA = /@\[([^\]\n]{1,100})\]\((?:superhuman|coda):\/\/users\/[^)\s]{0,80}
 
 /**
  * La mención que se está escribiendo con el cursor en `caret`: el `@` va al comienzo o después de un espacio (en
- * `ana@wanka.tv` no abre nada) y lo de después, hasta el cursor, no tiene espacios ni otra `@`. `null` si no hay.
+ * `ana@estudio.test` no abre nada) y lo de después, hasta el cursor, no tiene espacios ni otra `@`. `null` si no hay.
  */
 export function mentionQuery(text: string, caret: number): { start: number; query: string } | null {
   const before = text.slice(0, caret);

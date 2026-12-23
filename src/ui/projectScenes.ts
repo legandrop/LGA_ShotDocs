@@ -56,7 +56,7 @@ export function projectSceneItems(tree: PageTree, engine: Pick<SyncEngine, 'bran
 
 /**
  * La escena del proyecto que nombra lo escrito en un link (`scene=` en cualquier forma: `101_066`, `1066`,
- * `ERSO_1066_010`), con el mismo lector que el Panorama (`resolveSceneParam`), o `null`.
+ * `FARO_1066_010`), con el mismo lector que el Panorama (`resolveSceneParam`), o `null`.
  */
 export function resolveProjectScene(tree: PageTree, projectId: string, text: string): string | null {
   const reg = registerProject(tree, projectId);

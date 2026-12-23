@@ -68,7 +68,7 @@ function services(d: Device, client: unknown = { auth: {} }): Services {
   return {
     workspace: { config, client },
     client,
-    user: { id: d.remote.userId, email: 'lega@wanka.tv' },
+    user: { id: d.remote.userId, email: 'lega@estudio.test' },
     db: d.db,
     tree: d.tree,
     docs: d.docs,
@@ -125,9 +125,9 @@ async function setup(opts: { key?: boolean; editable?: boolean; editableRef?: { 
     await device.engine.syncNow().catch(() => undefined);
   }
   if (opts.key !== false) {
-    if (opts.nvidiaModel) await saveSettings('lega@wanka.tv', { provider: 'nvidia', model: opts.nvidiaModel, models: [] }, KEY);
-    else if (opts.baseUrl) await saveSettings('lega@wanka.tv', { provider: 'compatible', baseUrl: opts.baseUrl, model: 'llama3', models: [] }, '');
-    else await saveSettings('lega@wanka.tv', { provider: 'anthropic', model: 'claude-haiku-4-5', models: [] }, KEY);
+    if (opts.nvidiaModel) await saveSettings('lega@estudio.test', { provider: 'nvidia', model: opts.nvidiaModel, models: [] }, KEY);
+    else if (opts.baseUrl) await saveSettings('lega@estudio.test', { provider: 'compatible', baseUrl: opts.baseUrl, model: 'llama3', models: [] }, '');
+    else await saveSettings('lega@estudio.test', { provider: 'anthropic', model: 'claude-haiku-4-5', models: [] }, KEY);
   }
   const ed = mountEditor(new Y.Doc());
   ed.replaceBlocks(
@@ -419,7 +419,7 @@ describe('el panel', () => {
     expect(calls).toHaveLength(1);
     const sent = calls[0].body;
     expect(sent).toContain('<user_content>\\nel kamara ⟦photo:1⟧⟦link:1⟧ver⟦/link⟧\\n</user_content>');
-    for (const secret of ['Presupuesto interno', 'Reporte secreto', 'Wanka', 'lega@wanka.tv', 'sdmedia', 'foto-secreta', 'interno.example', KEY]) expect(sent, secret).not.toContain(secret);
+    for (const secret of ['Presupuesto interno', 'Reporte secreto', 'Wanka', 'lega@estudio.test', 'sdmedia', 'foto-secreta', 'interno.example', KEY]) expect(sent, secret).not.toContain(secret);
     // La clave va solo en su header, al proveedor.
     expect(calls[0].url).toBe('https://api.anthropic.com/v1/messages');
     expect(calls[0].headers['x-api-key']).toBe(KEY);

@@ -72,8 +72,8 @@ function fichaCampos(shot: string, set: string): Block[] {
       table: [
         ['Shot Name', shot],
         ['INT/EXT DIA/NOCHE', 'INT-EXT/NOCHE'],
-        ['Locacion Guion', [{ link: set, text: 'Ambulancia | Ruta INT' }]],
-        ['Locacion Real', 'La Arenera'],
+        ['Locacion Guion', [{ link: set, text: 'Furgoneta | Ruta INT' }]],
+        ['Locacion Real', 'La Alameda'],
         ['VFX Cat', 'DMP 2.5D'],
         ['Fecha Rodaje', '06/03/2026'],
       ],
@@ -81,7 +81,7 @@ function fichaCampos(shot: string, set: string): Block[] {
     { h: 3, text: 'Descripción' },
     { p: 'El fugitivo va acostado atrás; adelante, el chofer y el oficial forcejean.' },
     { h: 3, text: 'Consultas' },
-    { p: '¿Todo el interior de la ambulancia se filma en estudio o solo el vuelco?' },
+    { p: '¿Todo el interior de la furgoneta se filma en estudio o solo el vuelco?' },
     { p: 'Referencias del estilo del vuelco.' },
   ];
 }
@@ -139,22 +139,22 @@ export async function buildProject(
   const ep5 = await page('ep5', '105 | Episodio 5', bd);
   // Los decorados (la tabla «Decorados» de Coda): páginas sueltas con su locación real en un campo.
   const decorados = await page('decorados', '1.3 | Decorados', null);
-  const setInt = await page('set_int', 'Ambulancia | Ruta INT', decorados);
-  await writeBlocks(d, setInt, [{ table: [['Locacion Real', 'La Arenera'], ['Plate', 'Driving'], ['Bloque', '2']] }]);
-  const setExt = await page('set_ext', 'Ambulancia | Ruta EXT', decorados);
-  await writeBlocks(d, setExt, [{ table: [['Locacion Real', 'CENADE'], ['Plate', 'Ruta']] }]);
+  const setInt = await page('set_int', 'Furgoneta | Ruta INT', decorados);
+  await writeBlocks(d, setInt, [{ table: [['Locacion Real', 'La Alameda'], ['Plate', 'Driving'], ['Bloque', '2']] }]);
+  const setExt = await page('set_ext', 'Furgoneta | Ruta EXT', decorados);
+  await writeBlocks(d, setExt, [{ table: [['Locacion Real', 'CEMPRO'], ['Plate', 'Ruta']] }]);
   const setAuto = await page('set_auto', 'Camioneta | Banquina', decorados);
-  await writeBlocks(d, setAuto, [{ table: [['Locacion Real', 'CENADE'], ['Notas', '']] }]);
+  await writeBlocks(d, setAuto, [{ table: [['Locacion Real', 'CEMPRO'], ['Notas', '']] }]);
   for (const [key, n, ep, title, loc, extra] of [
-    ['s008', '008', ep4, 'La camioneta frena en la banquina', 'CENADE', ''],
-    ['s009', '009', ep4, 'El conductor revisa el mapa', 'CENADE', ''],
-    ['s025', '025', ep5, 'El fugitivo espera escondido', 'CENADE', ''],
-    ['s026', '026', ep5, 'El fugitivo cruza la ruta', 'CENADE', 'novfx'],
-    ['s027', '027', ep5, 'La ambulancia empieza a zigzaguear', 'La Arenera', 'q'],
-    ['s029', '029', ep5, 'El fugitivo abre los ojos', 'La Arenera', ''],
+    ['s008', '008', ep4, 'La camioneta frena en la banquina', 'CEMPRO', ''],
+    ['s009', '009', ep4, 'El conductor revisa el mapa', 'CEMPRO', ''],
+    ['s025', '025', ep5, 'El fugitivo espera escondido', 'CEMPRO', ''],
+    ['s026', '026', ep5, 'El fugitivo cruza la ruta', 'CEMPRO', 'novfx'],
+    ['s027', '027', ep5, 'La furgoneta empieza a zigzaguear', 'La Alameda', 'q'],
+    ['s029', '029', ep5, 'El fugitivo abre los ojos', 'La Alameda', ''],
   ] as const) {
     const scene = await page(key, `${n} | ${title}`, ep);
-    const card = await page(`${key}_010`, `PRUEBA_${ep === ep4 ? '104' : '105'}_${n}_010 Ambulancia`, scene);
+    const card = await page(`${key}_010`, `PRUEBA_${ep === ep4 ? '104' : '105'}_${n}_010 Furgoneta`, scene);
     const blocks: Block[] = [
       { p: `Locación real: ${loc}` },
       { p: 'Plano general de la ruta, cámara en grúa.' },
@@ -167,18 +167,18 @@ export async function buildProject(
     }
     await writeBlocks(d, card, blocks);
     if (key === 's027') {
-      const card2 = await page('s027_020', 'PRUEBA_105_027_020 Ambulancia interior', scene);
+      const card2 = await page('s027_020', 'PRUEBA_105_027_020 Furgoneta interior', scene);
       await writeBlocks(d, card2, [
         ...fichaCampos('PRUEBA_105_027_020', setInt),
         { h: 3, text: 'Sup Notes' },
-        { p: 'Interior de la ambulancia con pantallas.' },
+        { p: 'Interior de la furgoneta con pantallas.' },
         { p: 'Open question: ¿la sangre del chofer es práctica o se agrega?' },
       ]);
       if (options.days) {
-        const card3 = await page('s027_030', 'PRUEBA_105_027_030 Ambulancia vuelco', scene);
+        const card3 = await page('s027_030', 'PRUEBA_105_027_030 Furgoneta vuelco', scene);
         await writeBlocks(d, card3, [
-          { table: [['Shot Name', 'PRUEBA_105_027_030'], ['Fecha Rodaje', '19/02/2026'], ['Locacion Real', 'CENADE']] },
-          { p: 'El vuelco en la curva, con la ambulancia de doble.' },
+          { table: [['Shot Name', 'PRUEBA_105_027_030'], ['Fecha Rodaje', '19/02/2026'], ['Locacion Real', 'CEMPRO']] },
+          { p: 'El vuelco en la curva, con la furgoneta de doble.' },
         ]);
       }
     }
@@ -186,39 +186,39 @@ export async function buildProject(
 
   // Locaciones con sus scoutings adentro.
   const locs = await page('locaciones', '1.2 | Locaciones y scoutings', null, { holds: 'location' });
-  const cenade = await page('cenade', 'CENADE', locs);
-  await writeBlocks(d, cenade, [{ p: 'Acceso por la autopista. Contacto en la guardia.' }]);
-  const scout = await page('scout', 'Tech scout 06/01', cenade);
+  const cempro = await page('cempro', 'CEMPRO', locs);
+  await writeBlocks(d, cempro, [{ p: 'Acceso por la autopista. Contacto en la guardia.' }]);
+  const scout = await page('scout', 'Tech scout 06/01', cempro);
   await writeBlocks(d, scout, [
     { p: `Predio 34° 40' 12.5" S 58° 27' 03.1" W` },
     { h: 1, text: 'Accesos' },
     { p: 'Portón norte, camiones hasta la playa de maniobras.' },
     ...(await pics(scout, 'Accesos', 2)),
-    { h: 1, text: '(5027b) Ambulancia vuelca' },
-    { p: 'En el forcejeo la ambulancia pierde el control y se sale de la ruta en la curva; hay espacio para la grúa del lado de afuera.' },
+    { h: 1, text: '(5027b) Furgoneta vuelca' },
+    { p: 'En el forcejeo la furgoneta pierde el control y se sale de la ruta en la curva; hay espacio para la grúa del lado de afuera.' },
     ...(await pics(scout, 'Vuelco', 3)),
   ]);
-  const arenera = await page('arenera', 'La Arenera (estudio)', locs);
-  await writeBlocks(d, arenera, [{ p: 'Estudio con fondo azul y la ambulancia de utilería.' }]);
+  const alameda = await page('alameda', 'La Alameda (estudio)', locs);
+  await writeBlocks(d, alameda, [{ p: 'Estudio con fondo azul y la furgoneta de utilería.' }]);
 
   // Días de rodaje (la carpeta de reportes): la locación sale del título del día.
   const rodaje = await page('rodaje', '2 | Rodaje', null, { dayReports: {} });
   if (options.days) {
-    const d58 = await page('d58', '2026-02-18 | Día 58 | CENADE', rodaje);
+    const d58 = await page('d58', '2026-02-18 | Día 58 | CEMPRO', rodaje);
     await writeBlocks(d, d58, [{ h: 1, text: 'Info general' }, { p: 'Llamado 8:00. Prueba de cámara en la curva.' }]);
   }
-  const d59 = await page('d59', '2026-02-19 | Día 59 | CENADE', rodaje);
+  const d59 = await page('d59', '2026-02-19 | Día 59 | CEMPRO', rodaje);
   await writeBlocks(d, d59, [
     { h: 1, text: 'Info general' },
     { p: 'Llamado 7:00. Sol pleno toda la jornada.' },
     { h: 1, text: 'Escena 105_027b' },
-    { p: 'Tres tomas del vuelco con la ambulancia de doble. Chrome ball y HDRI en la curva.' },
+    { p: 'Tres tomas del vuelco con la furgoneta de doble. Chrome ball y HDRI en la curva.' },
     ...(await pics(d59, 'D59 vuelco', 5)),
-    { h: 1, text: 'Plates ambulancia' },
+    { h: 1, text: 'Plates furgoneta' },
     { p: 'Plates de ruta para las escenas de traslado.' },
     ...(await pics(d59, 'D59 plates', 2)),
   ]);
-  const d60 = await page('d60', '2026-02-20 | Día 60 | CENADE', rodaje);
+  const d60 = await page('d60', '2026-02-20 | Día 60 | CEMPRO', rodaje);
   await writeBlocks(d, d60, [
     { h: 1, text: 'Escena 105_029a' },
     { p: 'Primer plano del fugitivo, luz de atardecer.' },
@@ -229,18 +229,18 @@ export async function buildProject(
     const plan60 = await page('plan60', 'Plan | Día 60', d60);
     await writeBlocks(d, plan60, [{ p: 'Orden: 104_008, 104_009, 105_029 y si sobra tiempo la 105_027.' }]);
   }
-  const d70 = await page('d70', '2026-03-06 | Día 70 | La Arenera', rodaje);
+  const d70 = await page('d70', '2026-03-06 | Día 70 | La Alameda', rodaje);
   await writeBlocks(d, d70, [
     { h: 1, text: 'Escena 105_027A + 029B' },
-    { p: 'Interior de la ambulancia en estudio, pantallas encendidas.' },
+    { p: 'Interior de la furgoneta en estudio, pantallas encendidas.' },
     ...(await pics(d70, 'D70', 4)),
   ]);
   if (options.days) {
-    // Un día sin número de día en el título (en ERSO, los «Sin reporte»): el botón del día vecino no puede usar el título.
-    const sin = await page('d_sin', '2026-03-10 | Sin reporte | La Arenera (estudio), Colegio Pradere', rodaje);
+    // Un día sin número de día en el título (en FARO, los «Sin reporte»): el botón del día vecino no puede usar el título.
+    const sin = await page('d_sin', '2026-03-10 | Sin reporte | La Alameda (estudio), Colegio Robledo', rodaje);
     await writeBlocks(d, sin, [{ p: 'No hubo reporte este día.' }]);
   }
-  const d76 = await page('d76', '2026-03-14 | Día 76 | La Arenera', rodaje);
+  const d76 = await page('d76', '2026-03-14 | Día 76 | La Alameda', rodaje);
   await writeBlocks(d, d76, [
     { h: 1, text: 'Escena 5-27' },
     { p: 'Insertos del volante.' },
@@ -251,8 +251,8 @@ export async function buildProject(
   ]);
 
   if (options.coverage) {
-    // Los casos raros de los reportes de ERSO, con escenas y textos inventados (el repo es público).
-    const d80 = await page('d80', '2026-03-20 | Día 80 | CENADE', rodaje);
+    // Los casos raros de los reportes de FARO, con escenas y textos inventados (el repo es público).
+    const d80 = await page('d80', '2026-03-20 | Día 80 | CEMPRO', rodaje);
     await writeBlocks(d, d80, [
       ...(await pics(d80, 'Cov general previa', 2)),
       { h: 1, text: 'Info general' },
@@ -275,7 +275,7 @@ export async function buildProject(
       ...(await pics(d80, 'Cov 5025+26', 2)),
       // Un subtítulo que nombra otra escena adentro de una sección.
       { h: 1, text: 'Escena 105_027' },
-      { p: 'Ambulancia frenando.' },
+      { p: 'Furgoneta frenando.' },
       ...(await pics(d80, 'Cov 027', 1)),
       { h: 3, text: '5026 plano 1' },
       { p: 'Inserto de la ruta.' },
@@ -285,18 +285,18 @@ export async function buildProject(
       { p: 'Repetición con otra lente.' },
       ...(await pics(d80, 'Cov 026', 1)),
       // Secciones de arriba sin escena y con fotos; una con «Escena» sin número.
-      { h: 1, text: 'Plates ambulancia' },
+      { h: 1, text: 'Plates furgoneta' },
       ...(await pics(d80, 'Cov plates', 2)),
       { h: 1, text: 'Escena Driving POV' },
       ...(await pics(d80, 'Cov driving', 1)),
       // Un título sin escena, con fotos propias, que contiene escenas en títulos de segundo nivel.
-      { h: 1, text: 'Plate viejitos + gestapo' },
+      { h: 1, text: 'Plate vecinos + guardia' },
       { p: 'Plates para el fondo.' },
-      ...(await pics(d80, 'Cov viejitos', 1)),
+      ...(await pics(d80, 'Cov vecinos', 1)),
       { h: 2, text: '0409' },
-      ...(await pics(d80, 'Cov viejitos 0409', 1)),
+      ...(await pics(d80, 'Cov vecinos 0409', 1)),
       { h: 2, text: '5025' },
-      ...(await pics(d80, 'Cov viejitos 5025', 1)),
+      ...(await pics(d80, 'Cov vecinos 5025', 1)),
     ]);
   }
 
@@ -312,10 +312,10 @@ export async function buildProject(
       codes.push(`101_${n}`);
     }
     const plan = await page('planning', 'Planning general', null);
-    await writeBlocks(d, plan, [{ p: `Orden previsto: ${codes.join(', ')}, 105_027, 105_029 y CENADE.` }]);
+    await writeBlocks(d, plan, [{ p: `Orden previsto: ${codes.join(', ')}, 105_027, 105_029 y CEMPRO.` }]);
   }
   const archivo = await page('archivo', '90 | Archivo', null, { graph: false });
-  await writeBlocks(d, archivo, [{ p: 'Versión vieja: Escena 105_027 en CENADE.' }]);
+  await writeBlocks(d, archivo, [{ p: 'Versión vieja: Escena 105_027 en CEMPRO.' }]);
   await d.engine.syncNow();
   return { projectId, ids, photos };
 }

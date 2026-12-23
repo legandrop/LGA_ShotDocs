@@ -21,8 +21,8 @@ export const importVendors = {
   'scenes.import.choose': { en: "Choose file…", es: "Elegir archivo…" },
   'scenes.import.chooseOther': { en: "Choose another…", es: "Elegir otro…" },
   'scenes.import.drop': {
-    en: "Choose a breakdown with one row per shot: the shot name (like ERSO_1016_0300) and its vendor. Or drop it here.",
-    es: "Elegí un breakdown con un renglón por plano: el shot name (como ERSO_1016_0300) y su vendor. O soltalo acá.",
+    en: "Choose a breakdown with one row per shot: the shot name (like FARO_1016_0300) and its vendor. Or drop it here.",
+    es: "Elegí un breakdown con un renglón por plano: el shot name (como FARO_1016_0300) y su vendor. O soltalo acá.",
   },
   'scenes.import.formats': {
     en: "Excel (.xlsx) or CSV. From Numbers or Google Sheets, export to one of those first.",
@@ -57,8 +57,8 @@ export const importVendors = {
   'scenes.import.none': { en: "(none)", es: "(ninguna)" },
   'scenes.import.pick': { en: "Choose a column", es: "Elegí una columna" },
   'scenes.import.shotBad': {
-    en: "This column has almost no shot names (like ERSO_1016_0300).",
-    es: "Esta columna casi no tiene shot names (como ERSO_1016_0300).",
+    en: "This column has almost no shot names (like FARO_1016_0300).",
+    es: "Esta columna casi no tiene shot names (como FARO_1016_0300).",
   },
   'scenes.import.vendorNames': {
     en: { one: "{count} name", other: "{count} different names" },
@@ -89,8 +89,8 @@ export const importVendors = {
     es: { one: "{count} plano leído", other: "{count} planos leídos" },
   },
   'scenes.import.vendorsLead': {
-    en: "Each name in the spreadsheet joins a vendor of the project, is created, or is skipped. Cells with two vendors (“Wanka, Net-Fx”) are already split at the comma.",
-    es: "Cada nombre de la planilla se une a un vendor del proyecto, se crea, o se omite. Las celdas con dos vendors («Wanka, Net-Fx») ya están partidas por la coma.",
+    en: "Each name in the spreadsheet joins a vendor of the project, is created, or is skipped. Cells with two vendors (“Valle, Sur-Fx”) are already split at the comma.",
+    es: "Cada nombre de la planilla se une a un vendor del proyecto, se crea, o se omite. Las celdas con dos vendors («Valle, Sur-Fx») ya están partidas por la coma.",
   },
   'scenes.import.colName': { en: "Name in the spreadsheet", es: "Nombre en la planilla" },
   'scenes.import.colIn': { en: "In {project}", es: "En {project}" },
@@ -175,8 +175,8 @@ export const importVendors = {
     es: "Planos con la columna de vendor vacía, o con vendors que dejaste afuera: {shots}. Escenas sin ningún plano con vendor: {scenes}. Quedan como están.",
   },
   'scenes.import.badShots': {
-    en: { one: "{count} row has a shot name that isn't a shot (like ERSO_1016_0300): skipped.", other: "{count} rows have a shot name that isn't a shot (like ERSO_1016_0300): skipped." },
-    es: { one: "{count} fila tiene un shot name que no es un plano (como ERSO_1016_0300): se saltea.", other: "{count} filas tienen un shot name que no es un plano (como ERSO_1016_0300): se saltean." },
+    en: { one: "{count} row has a shot name that isn't a shot (like FARO_1016_0300): skipped.", other: "{count} rows have a shot name that isn't a shot (like FARO_1016_0300): skipped." },
+    es: { one: "{count} fila tiene un shot name que no es un plano (como FARO_1016_0300): se saltea.", other: "{count} filas tienen un shot name que no es un plano (como FARO_1016_0300): se saltean." },
   },
   'scenes.import.replacements': {
     en: { one: "{count} of {total} replacement", other: "{count} of {total} replacements" },

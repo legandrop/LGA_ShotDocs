@@ -40,7 +40,7 @@ describe('shareScenesTable', () => {
   });
 
   it('una columna vacía va siempre al final, ordene como ordene; los empates, por número', () => {
-    const rows = [row('101_003', { locations: ['Bar'] }), row('101_001'), row('101_002', { locations: ['Arrabal'] }), row('101_004', { locations: ['Bar'] })];
+    const rows = [row('101_003', { locations: ['Bar'] }), row('101_001'), row('101_002', { locations: ['Arsenal'] }), row('101_004', { locations: ['Bar'] })];
     expect(codes(sortRows(rows, { key: 'location', dir: 1 }, facts()))).toEqual(['101_002', '101_003', '101_004', '101_001']);
     expect(codes(sortRows(rows, { key: 'location', dir: -1 }, facts()))).toEqual(['101_003', '101_004', '101_002', '101_001']);
   });
@@ -52,13 +52,13 @@ describe('shareScenesTable', () => {
 
   it('filtra por locación, decorado, vista y texto (también la locación y el decorado)', () => {
     const rows = [
-      row('101_001', { locations: ['Arrabal'], sets: ['Altillo'] }),
-      row('101_002', { locations: ['Casa Müller'], sets: ['Cocina'], blocked: true }),
-      row('101_003', { locations: ['Arrabal'], sets: ['Calle'] }),
+      row('101_001', { locations: ['Arsenal'], sets: ['Altillo'] }),
+      row('101_002', { locations: ['Casa Bühler'], sets: ['Cocina'], blocked: true }),
+      row('101_003', { locations: ['Arsenal'], sets: ['Calle'] }),
     ];
     const fx = facts({ p101_001: 'DN', p101_003: 'DN FS' }, { p101_003: 2 }, ['p101_003']);
     const f = { text: '', view: 'all' as const, location: '', set: '' };
-    expect(codes(filterRows(rows, { ...f, location: 'Arrabal' }, fx))).toEqual(['101_001', '101_003']);
+    expect(codes(filterRows(rows, { ...f, location: 'Arsenal' }, fx))).toEqual(['101_001', '101_003']);
     expect(codes(filterRows(rows, { ...f, set: 'Cocina' }, fx))).toEqual(['101_002']);
     expect(codes(filterRows(rows, { ...f, view: 'mine' }, fx))).toEqual(['101_003']);
     expect(codes(filterRows(rows, { ...f, view: 'none' }, fx))).toEqual(['101_002']);
@@ -67,6 +67,6 @@ describe('shareScenesTable', () => {
     expect(codes(filterRows(rows, { ...f, text: 'altillo' }, fx))).toEqual(['101_001']);
     expect(codes(filterRows(rows, { ...f, text: '101_002' }, fx))).toEqual(['101_002']);
     expect(codes(filterRows(rows, { ...f, text: 'fs' }, fx))).toEqual(['101_003']);
-    expect(optionsOf(rows, 'locations')).toEqual(['Arrabal', 'Casa Müller']);
+    expect(optionsOf(rows, 'locations')).toEqual(['Arsenal', 'Casa Bühler']);
   });
 });

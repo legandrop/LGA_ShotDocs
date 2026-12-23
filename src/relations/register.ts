@@ -70,7 +70,7 @@ export interface RegisterTree {
 
 /**
  * El nombre y los alias de una locación por su título: el título entero y, si lo parten ` / ` o ` | `, cada parte
- * («Aysa / Planta Bernal» → Aysa, Planta Bernal). Lo de adentro de un paréntesis nunca es alias (D416): en ERSO,
+ * («Acua / Planta Cardal» → Acua, Planta Cardal). Lo de adentro de un paréntesis nunca es alias (D416): en FARO,
  * `Europa (plates)` volvía locación a la palabra «plates» de cualquier reporte y cinco «… (Europa)» compartían «Europa».
  * El nombre sin el paréntesis lo suma `registerProject`, que ve todas las locaciones (`bareLocationName`, `aliases.ts`).
  */

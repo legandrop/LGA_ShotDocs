@@ -50,9 +50,9 @@ async function world(): Promise<World> {
   await writeBlocks(a, scene, [{ p: 'Notas de la escena.' }]);
   const cards: string[] = [];
   for (const [i, body] of ['La plataforma cae.', 'Detalle del piso.', 'Contraplano.'].entries()) {
-    const c = await a.tree.create(scene, 'ERSO_101_032_010 Inquilinato');
+    const c = await a.tree.create(scene, 'FARO_101_032_010 Conventillo');
     await writeBlocks(a, c, [
-      { table: [['Shot Name', 'ERSO_101_032_010']] },
+      { table: [['Shot Name', 'FARO_101_032_010']] },
       { p: body },
       ...(i === 0 ? [{ h: 1 as const, text: 'Referencias' }, { p: 'Ver el storyboard.' }, { h: 2 as const, text: 'Consultas' }, { p: 'Sin consultas.' }] : []),
       ...(i === 2 ? [{ h: 3 as const, text: 'Sup Notes' }, { p: 'Ojo con el polvo.' }] : []),
@@ -74,12 +74,12 @@ const text = async (d: Device, pageId: string) => {
   return out;
 };
 
-/** Lo que `foldCards` necesita de la vista viva: las fichas y sus nombres de plano (todas «ERSO_101_032_010»). */
+/** Lo que `foldCards` necesita de la vista viva: las fichas y sus nombres de plano (todas «FARO_101_032_010»). */
 const live = (w: World): SceneLive =>
   ({
     pageId: w.scene,
-    cards: w.cards.map((pageId) => ({ pageId, title: 'ERSO_101_032_010 Inquilinato' })),
-    shots: w.cards.map((pageId) => ({ pageId, title: 'ERSO_101_032_010' })),
+    cards: w.cards.map((pageId) => ({ pageId, title: 'FARO_101_032_010 Conventillo' })),
+    shots: w.cards.map((pageId) => ({ pageId, title: 'FARO_101_032_010' })),
   }) as unknown as SceneLive;
 
 /** Cada título de la página con su nivel. */
@@ -109,8 +109,8 @@ async function foldAll(d: Device, w: World) {
 describe('Traer los planos a la página de la escena', () => {
   it('los nombres repetidos se numeran', () => {
     const w = { scene: 's', cards: ['c1', 'c2', 'c3'] } as World;
-    // El título entero de la ficha («Inquilinato» no está en su cuerpo y no se pierde).
-    expect(foldCards(live(w)).map((c) => c.title)).toEqual(['ERSO_101_032_010 Inquilinato', 'ERSO_101_032_010 Inquilinato · 2', 'ERSO_101_032_010 Inquilinato · 3']);
+    // El título entero de la ficha («Conventillo» no está en su cuerpo y no se pierde).
+    expect(foldCards(live(w)).map((c) => c.title)).toEqual(['FARO_101_032_010 Conventillo', 'FARO_101_032_010 Conventillo · 2', 'FARO_101_032_010 Conventillo · 3']);
     // Solo las que se pueden traer (la cabecera pasa las subpáginas directas que no son un documento de una etapa).
     expect(foldCards(live(w), (id) => id !== 'c2').map((c) => c.pageId)).toEqual(['c1', 'c3']);
   });
@@ -124,7 +124,7 @@ describe('Traer los planos a la página de la escena', () => {
       const t = await text(d, w.scene);
       expect(t[0]).toBe('Notas de la escena.');
       expect(t.filter((x) => x === 'Shots')).toHaveLength(1);
-      const order = ['Shots', 'ERSO_101_032_010 Inquilinato', 'La plataforma cae.', 'Referencias', 'Ver el storyboard.', 'Consultas', 'Sin consultas.', 'ERSO_101_032_010 Inquilinato · 2', 'Detalle del piso.', 'ERSO_101_032_010 Inquilinato · 3', 'Contraplano.', 'Sup Notes', 'Ojo con el polvo.'];
+      const order = ['Shots', 'FARO_101_032_010 Conventillo', 'La plataforma cae.', 'Referencias', 'Ver el storyboard.', 'Consultas', 'Sin consultas.', 'FARO_101_032_010 Conventillo · 2', 'Detalle del piso.', 'FARO_101_032_010 Conventillo · 3', 'Contraplano.', 'Sup Notes', 'Ojo con el polvo.'];
       const at = order.map((x) => t.indexOf(x));
       expect(at.every((i) => i >= 0)).toBe(true);
       expect([...at].sort((x, y) => x - y)).toEqual(at);
@@ -132,7 +132,7 @@ describe('Traer los planos a la página de la escena', () => {
       const levels = await headingLevels(d, w.scene);
       expect(levels.get('Referencias')).toBe(3);
       expect(levels.get('Consultas')).toBe(3);
-      expect([...levels].filter(([, l]) => l === 2).map(([t]) => t)).toEqual(['ERSO_101_032_010 Inquilinato', 'ERSO_101_032_010 Inquilinato · 2', 'ERSO_101_032_010 Inquilinato · 3']);
+      expect([...levels].filter(([, l]) => l === 2).map(([t]) => t)).toEqual(['FARO_101_032_010 Conventillo', 'FARO_101_032_010 Conventillo · 2', 'FARO_101_032_010 Conventillo · 3']);
       expect([...levels].filter(([, l]) => l === 1).map(([t]) => t)).toEqual(['Shots']);
       for (const c of w.cards) {
         expect(d.tree.isTrashed(c)).toBe(true);
@@ -188,7 +188,7 @@ describe('Traer los planos a la página de la escena', () => {
     const w = await world();
     await foldAll(w.a, w);
     const before = await text(w.a, w.scene);
-    const again = await runFold(deps(w.a), { scene: w.scene, card: w.cards[0], projectId: w.a.tree.workspaceId, title: 'ERSO_101_032_010 Inquilinato', shots: 'Shots' });
+    const again = await runFold(deps(w.a), { scene: w.scene, card: w.cards[0], projectId: w.a.tree.workspaceId, title: 'FARO_101_032_010 Conventillo', shots: 'Shots' });
     expect(again.status).not.toBe('done');
     expect(await text(w.a, w.scene)).toEqual(before);
   });

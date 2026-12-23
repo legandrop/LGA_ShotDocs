@@ -54,22 +54,22 @@ describe('la cabecera del día', () => {
     const s = await src();
     expect(s.snap.complete).toBe(true);
     const v = dayLive(s, built.ids.d59);
-    expect([v.day.label, v.day.date, v.day.locs]).toEqual(['Día 59', '2026-02-19', ['CENADE']]);
+    expect([v.day.label, v.day.date, v.day.locs]).toEqual(['Día 59', '2026-02-19', ['CEMPRO']]);
     expect([v.prev?.label, v.next?.label]).toEqual(['Día 58', 'Día 60']);
     // El plan del Día 59 sale del desglose (fichas con Fecha Rodaje 19/02): 105_025 y la ficha 030 de 105_027.
     expect(v.plan).toMatchObject({ source: 'breakdown', codes: ['105_025', '105_027'], label: 'Fecha Rodaje' });
-    // «Info general» no tiene fotos ni número: no es una fila. «Plates ambulancia» sí (fotos sin número).
-    expect(rowsOf(v)).toEqual(['105_027B:shot:5', '«Plates ambulancia»:2', '105_025:planned']);
+    // «Info general» no tiene fotos ni número: no es una fila. «Plates furgoneta» sí (fotos sin número).
+    expect(rowsOf(v)).toEqual(['105_027B:shot:5', '«Plates furgoneta»:2', '105_025:planned']);
     const r0 = v.rows[0];
-    expect(r0.kind === 'scene' && r0.sceneTitle).toBe('La ambulancia empieza a zigzaguear');
+    expect(r0.kind === 'scene' && r0.sceneTitle).toBe('La furgoneta empieza a zigzaguear');
     // Las preguntas abiertas de sus escenas (las dos fichas de 105_027 comparten la primera).
     expect(v.questions.map((q) => [q.codes, q.text])).toEqual([
-      [['105_027'], '¿Todo el interior de la ambulancia se filma en estudio o solo el vuelco?'],
+      [['105_027'], '¿Todo el interior de la furgoneta se filma en estudio o solo el vuelco?'],
       [['105_027'], '¿la sangre del chofer es práctica o se agrega?'],
     ]);
     expect(v.scenes).toBe(2);
     // Las fotos: las de cada sección, con su origen (sin «Escena»).
-    expect(v.photos.map((p) => p.source)).toEqual(['105_027b', '105_027b', '105_027b', '105_027b', '105_027b', 'Plates ambulancia', 'Plates ambulancia']);
+    expect(v.photos.map((p) => p.source)).toEqual(['105_027b', '105_027b', '105_027b', '105_027b', '105_027b', 'Plates furgoneta', 'Plates furgoneta']);
     // Mañana: el Día 60 por el desglose (20/02), con 105_029 que ya tiene «Escena 105_029a».
     expect(v.tomorrow?.day.label).toBe('Día 60');
     expect(v.tomorrow?.plan.source).toBe('breakdown');
@@ -156,7 +156,7 @@ describe('la cabecera del día', () => {
     expect(sceneTitleOf('H1067 | Hotel')).toBe('Hotel');
     expect(sceneTitleOf('1013')).toBe('1013');
     // Un largo, igual que antes.
-    expect(sceneTitleOf('009 | Aeroparque')).toBe('Aeroparque');
+    expect(sceneTitleOf('009 | Aeropuerto')).toBe('Aeropuerto');
   });
 
   it('B4: el aviso de repetidos solo con dos títulos de Prepare de la misma escena, no ante una sección escrita a mano', async () => {
@@ -197,21 +197,21 @@ describe('mañana y el mismo día (D788)', () => {
 
   it('mañana es la primera fecha mayor (no otro reporte de la misma); en esa fecha, el que comparte locación', () => {
     const days = [
-      day('d05a', '2025-11-05', ['Frente Ruso Villarino']),
-      day('d05b', '2025-11-05', ['Los Laureles']),
-      day('d06a', '2025-11-06', ['Villarino']),
-      day('d06b', '2025-11-06', ['Los Laureles']),
+      day('d05a', '2025-11-05', ['Frente Este Robles']),
+      day('d05b', '2025-11-05', ['Los Ceibos']),
+      day('d06a', '2025-11-06', ['Robles']),
+      day('d06b', '2025-11-06', ['Los Ceibos']),
       day('d07', '2025-11-07'),
       day('sin', null),
     ];
     // El otro reporte del 05 no es mañana: es «Same day».
     expect(tomorrowOf(days, days[0])?.pageId).toBe('d06a');
     expect(sameDayOf(days, days[0]).map((d) => d.pageId)).toEqual(['d05b']);
-    // Desde Los Laureles, el del 06 en Los Laureles aunque esté segundo.
+    // Desde Los Ceibos, el del 06 en Los Ceibos aunque esté segundo.
     expect(tomorrowOf(days, days[1])?.pageId).toBe('d06b');
     expect(sameDayOf(days, days[1]).map((d) => d.pageId)).toEqual(['d05a']);
     // Sin locación en común: el primero de esa fecha.
-    expect(tomorrowOf(days, day('x', '2025-11-05', ['CENADE']))?.pageId).toBe('d06a');
+    expect(tomorrowOf(days, day('x', '2025-11-05', ['CEMPRO']))?.pageId).toBe('d06a');
     // El último con fecha no tiene mañana (un día sin fecha no cuenta); un día sin fecha, el siguiente de la lista.
     expect(tomorrowOf(days, days[4])).toBeNull();
     expect(sameDayOf(days, days[4])).toEqual([]);
@@ -221,7 +221,7 @@ describe('mañana y el mismo día (D788)', () => {
 
   it('en el proyecto: un gemelo del Día 59 es «Same day» y las flechas lo recorren; mañana sigue siendo el Día 60', async () => {
     const { d, built, src } = await setup({ days: true });
-    const twin = await d.tree.create(built.ids.rodaje, '2026-02-19 | Día 59 | La Arenera', built.projectId);
+    const twin = await d.tree.create(built.ids.rodaje, '2026-02-19 | Día 59 | La Alameda', built.projectId);
     await writeBlocks(d, twin, [{ h: 1, text: 'Info general' }, { p: 'Segunda unidad.' }]);
     const s = await src();
     const v = dayLive(s, built.ids.d59);

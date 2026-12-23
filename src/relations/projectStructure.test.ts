@@ -27,8 +27,8 @@ describe('createStageFolders', () => {
     expect(titles(ids.prepro)).toEqual(['1.1 | Escenas', '1.2 | Locaciones']);
     const kinds = kindReader(d.tree);
     const scene = await d.tree.create(ids.scenes, '001 | Llegada', projectId);
-    const location = await d.tree.create(ids.locations, 'Puente La Boca', projectId);
-    const scouting = await d.tree.create(ids.scouting, '2026-11-02 | Scouting | Puente La Boca', projectId);
+    const location = await d.tree.create(ids.locations, 'Puente La Vega', projectId);
+    const scouting = await d.tree.create(ids.scouting, '2026-11-02 | Scouting | Puente La Vega', projectId);
     expect(kinds.kindOf(scene)).toMatchObject({ kind: 'scene', code: '001' });
     expect(kinds.kindOf(location)).toMatchObject({ kind: 'location' });
     expect(kinds.kindOf(scouting)).toMatchObject({ kind: 'doc', doc: 'scouting' });

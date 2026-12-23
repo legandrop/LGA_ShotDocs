@@ -53,7 +53,7 @@ export function setTodayForTests(date: string | null): void {
 /** «Fri 20 Feb» / «vie 20 feb»: la fecha de la tarjeta, sin el año. */
 const cardDate = (date: string) => longDate(date).split(' ').slice(0, 3).join(' ');
 
-/** «Día 06 · jue 6 nov · Los Laureles»: un día en un renglón (la fecha solo si se pide y el rótulo no es la fecha). */
+/** «Día 06 · jue 6 nov · Los Ceibos»: un día en un renglón (la fecha solo si se pide y el rótulo no es la fecha). */
 function dayLine(d: DayRef, withDate: boolean): string {
   const label = dayShortLabel(d);
   return [label, withDate && d.date && label === d.label ? cardDate(d.date) : '', d.locs.join(' + ')].filter(Boolean).join(' · ');
@@ -275,7 +275,7 @@ function DayLink({ d, src, withDate }: { d: DayRef; src: LiveSource; withDate: b
   );
 }
 
-/** «Same day: Día 05 · Los Laureles»: los otros reportes con la misma fecha que hoy (D788), que no son mañana. */
+/** «Same day: Día 05 · Los Ceibos»: los otros reportes con la misma fecha que hoy (D788), que no son mañana. */
 function SameDay({ v, src, tr }: { v: DayLive; src: LiveSource; tr: Translate }) {
   if (!v.sameDay.length) return null;
   return (
@@ -292,7 +292,7 @@ function SameDay({ v, src, tr }: { v: DayLive; src: LiveSource; tr: Translate })
 }
 
 /**
- * Mañana ya pasó (D788): la tarjeta es un renglón, «Same day: … · Next: Día 06 · jue 6 nov · Los Laureles», sin escenas
+ * Mañana ya pasó (D788): la tarjeta es un renglón, «Same day: … · Next: Día 06 · jue 6 nov · Los Ceibos», sin escenas
  * ni botón. Sin mañana (un día pasado sin día siguiente), solo los del mismo día, si hay.
  */
 function PastCard({ v, src, tr, next }: { v: DayLive; src: LiveSource; tr: Translate; next: DayRef | null }) {
@@ -781,7 +781,7 @@ function AddPlannedSections({ v, src, tr }: { v: DayLive; src: LiveSource; tr: T
   const perms = usePermissions();
   const [busy, setBusy] = useState(false);
   const codes = v.rows.flatMap((r) => (r.kind === 'planned' ? [r.code] : []));
-  // Solo hoy o un día por venir: en un día pasado, lo planeado que no tiene sección no se filmó (VLLF, ERSO), y agregarle
+  // Solo hoy o un día por venir: en un día pasado, lo planeado que no tiene sección no se filmó (DEMO, FARO), y agregarle
   // secciones vacías no ayuda.
   const past = !!v.day.date && v.day.date < localDate();
   if (!codes.length || past || !v.complete || !perms.canEditPage(v.day.pageId)) return null;

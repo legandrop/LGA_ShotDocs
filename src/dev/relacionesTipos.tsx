@@ -80,24 +80,24 @@ async function main() {
   // Lo que hace services.ts: la marca de tipo al crear, renombrar o mover.
   A.tree.onPlaced = (id, how) => placedEntity(A.tree, id, how);
   await A.engine.syncNow();
-  const project = await A.tree.createProject('ERSO (prueba)');
+  const project = await A.tree.createProject('FARO (prueba)');
   const t = A.tree;
   const pre = await t.create(null, '1 | Preproducción', project);
   const desglose = await t.create(pre, '1.1 | Desglose', project);
   await t.setSetting(desglose, 'holds', 'scene');
   const ep = await t.create(desglose, '105 | Episodio 5', project);
   const esc = await t.create(ep, '027 | El vehículo comienza a zigzaguear | 105_027', project);
-  await t.create(esc, 'ERSO_105_027_010 Ambulancia | Ruta INT', project);
-  await t.create(ep, '029 | El RUSO abre los ojos, desorientado | 105_029', project);
+  await t.create(esc, 'FARO_105_027_010 Furgoneta | Ruta INT', project);
+  await t.create(ep, '029 | El CHOFER abre los ojos, desorientado | 105_029', project);
   const locs = await t.create(pre, '1.2 | Locaciones y scoutings', project);
   await t.setSetting(locs, 'holds', 'location');
-  const cenade = await t.create(locs, 'CENADE', project);
-  await t.create(cenade, '260106 | Scouting técnico VFX | Cenade - Ezeiza', project);
+  const cempro = await t.create(locs, 'CEMPRO', project);
+  await t.create(cempro, '260106 | Scouting técnico VFX | Cempro - Eliseo', project);
   const rodaje = await t.create(null, '2 | Rodaje', project);
   await t.setSetting(rodaje, 'dayReports', {});
   const bloque = await t.create(rodaje, 'Bloque 2', project);
-  await t.create(bloque, '2026-02-19 | Día 59 | Cenade', project);
-  await t.create(bloque, '2026-02-20 | Día 60 | Cenade', project);
+  await t.create(bloque, '2026-02-19 | Día 59 | Cempro', project);
+  await t.create(bloque, '2026-02-20 | Día 60 | Cempro', project);
   const tablas = await t.create(null, '3 | Tablas y referencia', project);
   await t.create(tablas, 'Planos de VFX', project);
   await A.engine.syncNow();
@@ -111,6 +111,6 @@ async function main() {
     </>,
   );
   navigate(pagePath(esc), true);
-  (window as unknown as { __dev: unknown }).__dev = { listo: true, tree: t, ids: { pre, desglose, ep, esc, locs, cenade, rodaje, bloque, tablas }, setNavOpen, navigate: (id: string) => navigate(pagePath(id)) };
+  (window as unknown as { __dev: unknown }).__dev = { listo: true, tree: t, ids: { pre, desglose, ep, esc, locs, cempro, rodaje, bloque, tablas }, setNavOpen, navigate: (id: string) => navigate(pagePath(id)) };
 }
 void main();

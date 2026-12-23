@@ -3397,7 +3397,7 @@ code {
   white-space: normal;
 }
 
-/* Qué es y de qué proyecto: "Page · MGTZD". */
+/* Qué es y de qué proyecto: "Page · BRISA". */
 .trash-panel .trash-kind {
   font-family: var(--mono);
   font-size: 10px;
@@ -4822,7 +4822,7 @@ svg.sd-markup text {
 
 /* El renglón con fotos ocupa todo el ancho del bloque. `.bn-block-content` es flex y el renglón, sin esto, mide lo que
    su contenido: en un renglón de solo fotos que no lo llenan, la suma de los anchos naturales de las miniaturas (480 px
-   o menos), y el ancho de cada foto (una parte del renglón) salía de esa medida (medido con fotos de ERSO: una a 1/1
+   o menos), y el ancho de cada foto (una parte del renglón) salía de esa medida (medido con fotos de FARO: una a 1/1
    medía 479 px en vez de 720). */
 .bn-block-content > .bn-inline-content:has(.sd-photo) {
   flex: 1 1 auto;

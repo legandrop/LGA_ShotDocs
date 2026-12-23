@@ -7,8 +7,8 @@ import { sceneTitleJoin, sceneTitleName } from './sceneTitle';
 
 describe('sceneTitleName / sceneTitleJoin', () => {
   it('separa el nombre del número y lo vuelve a juntar igual', () => {
-    expect(sceneTitleName('029 | Plaza de Mayo', '029')).toBe('Plaza de Mayo');
-    expect(sceneTitleJoin('029', 'Plaza de Mayo')).toBe('029 | Plaza de Mayo');
+    expect(sceneTitleName('029 | Plaza de Abril', '029')).toBe('Plaza de Abril');
+    expect(sceneTitleJoin('029', 'Plaza de Abril')).toBe('029 | Plaza de Abril');
     expect(sceneTitleName('029', '029')).toBe('');
     expect(sceneTitleJoin('029', '')).toBe('029');
     // Lo escrito se conserva tal cual (dos espacios, un nombre con «|» adentro).

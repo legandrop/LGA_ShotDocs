@@ -168,7 +168,7 @@ const LIVE_PHOTOS = '0.243';
 /**
  * El panorama del proyecto (antes *Map*), Copy overview / JSON y la lupa por escenas y locaciones (relaciones en vivo,
  * E9): llegó en v0.242, sube con el bloque *Overview* de la barra (D772) y con la forma de la post y el nombre de plano
- * en la lupa (`1074`, `ERSO_1074_010`, v0.319).
+ * en la lupa (`1074`, `FARO_1074_010`, v0.319).
  */
 const LIVE_MAP = '0.319';
 /**

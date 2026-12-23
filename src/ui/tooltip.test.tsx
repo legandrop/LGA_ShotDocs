@@ -27,7 +27,7 @@ beforeEach(() => {
         <button id="boton" data-tip="Add a page inside">
           +
         </button>
-        <div id="fila1" className="tree-row" tabIndex={0} data-tip="064 | Cubiertos pegados" data-tip-plain />
+        <div id="fila1" className="tree-row" tabIndex={0} data-tip="064 | Platos apilados" data-tip-plain />
         <div id="fila2" className="tree-row" tabIndex={-1} data-tip="065 | Iglesia" data-tip-plain />
         <TooltipLayer />
       </>,
@@ -71,13 +71,13 @@ describe('el tooltip con el teclado', () => {
     expect(tip()).toBeNull();
     // Quedándose quieto, aparece.
     pass(400);
-    expect(tip()).toBe('064 | Cubiertos pegados');
+    expect(tip()).toBe('064 | Platos apilados');
   });
 
   it('con uno a la vista, seguir con las flechas lo esconde y el de la otra fila vuelve a esperar', () => {
     focus('fila1');
     pass(700);
-    expect(tip()).toBe('064 | Cubiertos pegados');
+    expect(tip()).toBe('064 | Platos apilados');
     press('fila1', 'ArrowDown');
     expect(tip()).toBeNull();
     focus('fila2');

@@ -32,7 +32,7 @@ import './scenesNav.css';
 // días, y lo plegado se recuerda por proyecto en este dispositivo. Con un link público no está.
 
 const FOLD_KEY = 'shotdocs-overview-nav';
-/** Cuántas filas de una lista se dibujan antes de «Show N more» (ERSO tiene episodios de 40 a 60). */
+/** Cuántas filas de una lista se dibujan antes de «Show N more» (FARO tiene episodios de 40 a 60). */
 export const OVERVIEW_PAGE = 60;
 
 type Part = 'locations' | 'sets' | 'scenes' | 'days';
@@ -130,7 +130,7 @@ function OverviewFor({ session }: { session: NonNullable<ReturnType<typeof exist
   }, [snap, revision, tree, treeRevision]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const tab: MapTab | null = route.name === 'map' ? route.tab : null;
-  // La escena de la dirección en cualquier forma (`1013`, `101_013`, `ERSO_1066_010`): la fila se marca por el código interno.
+  // La escena de la dirección en cualquier forma (`1013`, `101_013`, `FARO_1066_010`): la fila se marca por el código interno.
   const activeScene = tab === 'scenes' && sceneQuery ? (snap ? (resolveSceneParam({ snap, title: (id) => tree.get(id)?.title }, sceneQuery) ?? sceneQuery) : sceneQuery) : null;
   // El resumen abierto de una locación o un decorado (`/map/locations?page=…`).
   const activeEntity = (tab === 'locations' || tab === 'sets') && pageQuery ? pageQuery : null;

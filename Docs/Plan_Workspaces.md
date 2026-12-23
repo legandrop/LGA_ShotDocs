@@ -17,7 +17,7 @@ queda por diseñar se dice en cada sección.
 - **La app es una sola** (la dirección pública de Lega) y se conecta a cualquier workspace: nadie
   necesita publicar su propia copia. Quien quiera, puede. Los datos van directo del navegador al
   workspace; quien publica la app sirve el código, así que hay que confiar en esa publicación.
-- El workspace de hoy (el Supabase de Lega, con el proyecto MGTZD) pasa a ser **Wanka**, sin migrar nada.
+- El workspace de hoy (el Supabase de Lega, con el proyecto BRISA) pasa a ser **Wanka**, sin migrar nada.
 - **El dueño no ve en la app los proyectos privados de otros** (decisión de Lega: el proyecto personal de
   un empleado es suyo). Técnicamente siguen en su Supabase, su Drive y sus copias, y hay que decirlo en la
   guía.
@@ -308,7 +308,7 @@ Reglas para todos los pasos:
   **apagado** hasta que Lega lo confirme.
 - **El dueño no pierde nada:** después de cada cambio de permisos, una prueba en SQL (en rollback, con la
   sesión del dueño de `workspace_settings.owner_id`) confirma que sigue viendo y editando todas sus páginas
-  (el proyecto MGTZD es trabajo real). Lo mismo para las otras cuentas que ya existen con proyectos propios.
+  (el proyecto BRISA es trabajo real). Lo mismo para las otras cuentas que ya existen con proyectos propios.
 
 **Paso 5 — Preparación sin cambios visibles.**
 

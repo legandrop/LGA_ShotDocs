@@ -175,7 +175,7 @@ describe('diccionario', () => {
     expect(translate('en', 'sync.changes', { count: 1 })).toBe('1 change');
     expect(translate('en', 'sync.changes', { count: 3 })).toBe('3 changes');
     expect(translate('es', 'sync.changes', { count: 0 })).toBe('0 cambios');
-    expect(translate('es', 'home.empty', { name: 'MGTZD' })).toBe('MGTZD está vacío');
+    expect(translate('es', 'home.empty', { name: 'BRISA' })).toBe('BRISA está vacío');
     expect(translate('es', 'home.empty')).toBe('{name} está vacío');
   });
 

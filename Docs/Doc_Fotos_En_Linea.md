@@ -737,7 +737,7 @@ cambios y avisan que hay que actualizar.
 ### Función escondida, sin entrada en la interfaz (D-26)
 
 La entrega 3 se hizo con una acción en el menú de la página (*Convert photos to inline*); Lega la sacó (D-26): la app
-no tiene usuarios, las fotos-bloque que existen son de proyectos de prueba que se van a borrar y ERSO se reimporta
+no tiene usuarios, las fotos-bloque que existen son de proyectos de prueba que se van a borrar y FARO se reimporta
 con las fotos en línea. Queda el código, `convertPhotos(editor, check)` en `convertPhotos.ts`, con sus pruebas y
 sin nada que lo llame, por si alguna vez entra algo con fotos sueltas. Para volver a ofrecerlo: un registro como el
 de colapsar (`collapseControl.ts`) que el editor abierto llena y el menú consulta, con `check.hasComments` de los
@@ -788,7 +788,7 @@ escribe en un bloque hijo de una foto. Y de la foto-bloque no pasan al renglón 
   Ctrl+Shift+Z lo rehace, también con las extensiones de la página; las versiones anteriores no abren el resultado;
   dos editores: el otro escribe mientras se convierte (no se pierde nada) y los dos convierten a la vez (todo dos
   veces, nada perdido).
-- Chromium, página tipo ERSO (6 escenas, 61 fotos-bloque: filas de 3, 4 y 2 como las deja *Arrange in rows*, solas
+- Chromium, página tipo FARO (6 escenas, 61 fotos-bloque: filas de 3, 4 y 2 como las deja *Arrange in rows*, solas
   de 360 px, una con leyenda y un comentario en la tercera foto de una fila): 12 de 12. Convierte 60 en ~0,1 s; la
   de leyenda queda; **las 25 filas quedan iguales** (las mismas fotos, en el mismo orden) y cada foto de una fila
   mide lo mismo (diferencia máxima 0,55 px de ancho y 0,31 px de alto); las solas de 360 px pasan a 1/2 (360 px); el
@@ -824,11 +824,11 @@ escribe en un bloque hijo de una foto. Y de la foto-bloque no pasan al renglón 
 
 ### Lo medido
 
-- Pruebas: `codaInlinePhotos.test.ts` (10, con las formas de HTML de ERSO: dos de 312 px juntas, el carácter de
+- Pruebas: `codaInlinePhotos.test.ts` (10, con las formas de HTML de FARO: dos de 312 px juntas, el carácter de
   objeto, ítem con texto y foto, texto y fotos en un renglón, títulos, celdas, adjunto y video, Script, y la página
   escrita como en la app: con la marca del renglón, sin nada que una versión anterior abra), `codaImport.test.ts`
   (las fotos en línea con su `w`) y `coda-tables.test.mjs` (las fotos de la ficha juntas).
-- Copia parcial de ERSO (3 páginas de reporte y 2 fichas, 41 archivos, 93 MB; la exportación real solo se leyó)
+- Copia parcial de FARO (3 páginas de reporte y 2 fichas, 41 archivos, 93 MB; la exportación real solo se leyó)
   importada en Chromium contra el servidor de mentira, comparada con el HTML de Coda en una columna de 624 px:
   17 de 17. Las mismas filas que en Coda en las tres páginas (la más cargada: 23 renglones con 24 fotos, uno con dos), cada
   foto ocupa la misma parte de la página (diferencia máxima 1 %; 3 % en un ítem de lista, que en Coda tiene más
@@ -836,10 +836,10 @@ escribe en un bloque hijo de una foto. Y de la foto-bloque no pasan al renglón 
 
 ### Límites
 
-- **El recorte de Coda** (`data-docx-crop`, 101 de 6129 fotos de ERSO) no se trae: la foto entra entera, más alta.
+- **El recorte de Coda** (`data-docx-crop`, 101 de 6129 fotos de FARO) no se trae: la foto entra entera, más alta.
 - Una página cuya tabla pasó a tarjetas o fichas (v0.063) no se compara foto a foto con Coda: sus miniaturas de
   celda pasan a ser las fotos de la tarjeta.
-- La importación de prueba de ERSO ("ERSO (prueba)") se hizo antes: tiene fotos-bloque. La definitiva, con esta
+- La importación de prueba de FARO ("FARO (prueba)") se hizo antes: tiene fotos-bloque. La definitiva, con esta
   versión, entra con los renglones; la de prueba se borra (D-26).
 
 ## Cómo quedó (entrega 5: fotos en las celdas de una tabla)
@@ -891,7 +891,7 @@ Pedido anterior de Lega: miniaturas en las celdas. Sin tipos ni propiedades nuev
   deforma.
 - **Importar de Coda** (`codaHtml.ts`, `cellPhotos`): las fotos y videos de una celda quedan en la celda, en su lugar,
   como miniaturas; un adjunto de una celda sigue yendo debajo de la tabla. No se comprobó con una exportación real:
-  la copia parcial de ERSO no tiene fotos en tablas de páginas (las tablas de Coda pasan a fichas, `codaTables.mjs`).
+  la copia parcial de FARO no tiene fotos en tablas de páginas (las tablas de Coda pasan a fichas, `codaTables.mjs`).
 - **Ayuda:** entrada *Photos in a table / Fotos en una tabla*. Sin atajos nuevos.
 
 ### Versiones viejas

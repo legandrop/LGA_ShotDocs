@@ -169,7 +169,7 @@ describe('Scouting y pruebas en Type (Plan_Estructura_Etapas.md)', () => {
     const { device, server } = await setup();
     const folder = await device.tree.create(null, '2 | Scouting');
     const enero = await device.tree.create(folder, 'Enero');
-    const scout = await device.tree.create(enero, '26.01.29 | Scouting | Palomar');
+    const scout = await device.tree.create(enero, '26.01.29 | Scouting | Colomar');
     const host = menu(device, server, folder, { n: 0 });
     act(() => button(host, 'Type')!.click());
     act(() => button(host, 'Scouting reports')!.click());
@@ -199,7 +199,7 @@ describe('Scouting y pruebas en Type (Plan_Estructura_Etapas.md)', () => {
 
   it('un plan con puntero a su día no lo pierde al volver a elegir Day plan', async () => {
     const { device, server } = await setup();
-    const page = await device.tree.create(null, 'Plan | Av Castanares');
+    const page = await device.tree.create(null, 'Plan | Av Carpincho');
     await device.tree.setSetting(page, 'entity', { kind: 'plan', day: 'dia-1' });
     const host = menu(device, server, page, { n: 0 });
     act(() => button(host, 'Type')!.click());

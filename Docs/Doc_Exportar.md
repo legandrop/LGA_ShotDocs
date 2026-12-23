@@ -95,7 +95,7 @@ Dos casos que guían todo el diseño:
 
 1. **Entregar.** Termina el rodaje y hay que mandarle al cliente el reporte: 40 páginas de escenas con fotos de set,
    notas y planillas. El cliente quiere un archivo que se abra en cualquier lado y se pueda imprimir: un PDF.
-2. **Archivar.** Un proyecto terminado (ERSO: unas 2459 fotos y archivos, 5,7 GB en el Drive) se quiere guardar fuera
+2. **Archivar.** Un proyecto terminado (FARO: unas 2459 fotos y archivos, 5,7 GB en el Drive) se quiere guardar fuera
    de la app, completo, con los originales, y poder volver a abrirlo en Shot Docs dentro de dos años.
 
 ## Reglas que no se rompen
@@ -199,10 +199,10 @@ Las dos se pueden pedir sobre **esta página**, **esta página y las de adentro*
 
 ### 2.3 El zip (EX4, EX9, EX10, EX11)
 
-Un ejemplo (el proyecto `Reporte ERSO`, exportado el 2026-10-02). **Corregido por la auditoría (O1):** el zip ya no lleva la carpeta `Reporte_ERSO/` de arriba (el Explorador la crea al descomprimir), una rama deja su página raíz arriba de todo, y los nombres se acortan para que ninguna ruta pase 180 caracteres (ver "Correcciones de la auditoría de la entrega 2", al final):
+Un ejemplo (el proyecto `Reporte FARO`, exportado el 2026-10-02). **Corregido por la auditoría (O1):** el zip ya no lleva la carpeta `Reporte_FARO/` de arriba (el Explorador la crea al descomprimir), una rama deja su página raíz arriba de todo, y los nombres se acortan para que ninguna ruta pase 180 caracteres (ver "Correcciones de la auditoría de la entrega 2", al final):
 
 ```
-Reporte_ERSO/
+Reporte_FARO/
   index.html                    el árbol con links a cada página, el nombre y la fecha
   style.css                     los estilos de la página (los de la vista de impresión, en claro)
   01_Preproduccion/
@@ -281,7 +281,7 @@ Reporte_ERSO/
   por cosa que falta: un archivo que el Drive no dio, uno sin red, una página que no estaba completa en el dispositivo.
 - **Escribirlo:** Chrome y Edge de computadora, `showSaveFilePicker` (zip, sin tope) o `showDirectoryPicker` (el árbol
   en una carpeta, sin zip). Firefox, Safari y los teléfonos, en memoria hasta 1 GB (500 MB en un teléfono), con
-  *Save Reporte_ERSO.zip* al terminar (D24). Pasado el tope, EX12.
+  *Save Reporte_FARO.zip* al terminar (D24). Pasado el tope, EX12.
 - **"Como estaba en este dispositivo":** `index.html`, cada `.html` (al pie), la primera hoja del PDF y el manifest dicen
   la fecha de la última sincronización del dispositivo. Sin red, el árbol local puede incluir una página cuyo permiso se
   sacó después (lo corrige la sincronización al volver la red): es lo mismo que la persona ve en su barra lateral, y la
@@ -319,7 +319,7 @@ Reporte_ERSO/
   carpeta descomprimida en Chrome y Edge. El zip se lee por partes (`Blob.slice` sobre el índice del final): no se
   carga entero en memoria.
 - **Antes de empezar, el espacio:** `media.add` guarda cada archivo en el dispositivo (IndexedDB) antes de subirlo, así
-  que importar ERSO pide 5,7 GB más en el disco del navegador hasta que suba. La ventana muestra el peso de los
+  que importar FARO pide 5,7 GB más en el disco del navegador hasta que suba. La ventana muestra el peso de los
   originales del zip al lado de `navigator.storage.estimate()` (como la importación de Coda) y, si no entra, lo dice
   sin empezar. En el iPhone, pasado 1 GB, recomienda importar desde una computadora.
 - **Qué hace:** lo mismo que la importación de Coda, con el formato propio. Crea un proyecto nuevo con el nombre de la
@@ -491,21 +491,21 @@ fotos originales manda además un tope de peso ("Cómo quedó la entrega 1b"). E
 originales achicados, porque lo que pesa en la vista es lo decodificado y no el archivo. En el iPhone (WebKit) nada de
 esto está medido: se mide a mano en la entrega 1 antes de fijar los números.
 
-**El zip:** lo que pesa son los originales. Con todas las casillas, ERSO son 5,7 GB y 2459 archivos. **Pedidos al
+**El zip:** lo que pesa son los originales. Con todas las casillas, FARO son 5,7 GB y 2459 archivos. **Pedidos al
 portero:** un `/pass` y un `/m/` por archivo (*Download all* pide el archivo entero y usa `Range` solo si se corta; la
 cuenta de "uno cada 16 MiB" es la de "Available offline"): unos **4900 pedidos al Worker, el 4,9 % de los 100 000 por
 día** de la cuenta. **El cupo que manda es el del Durable Object:** el portero de `main` crea un `Portero` por pedido
 y guarda el secreto del pase y el token de Google en el Durable Object (`portero/src/core.ts`, `secret()` y `token()`),
 así que cada `/m/` le hace unos 2 llamados y cada `/pass` otros 2 (`file:<id>` y el secreto): **unos 9800 llamados,
-cerca del 10 % de su cupo diario de 100 000**. Cinco exportaciones enteras de ERSO en un día gastarían la mitad, y el
+cerca del 10 % de su cupo diario de 100 000**. Cinco exportaciones enteras de FARO en un día gastarían la mitad, y el
 cupo es compartido con todo lo demás del portero (ver, subir, las carpetas). La ventana muestra antes de empezar los
-dos números estimados ("≈ 4,900 file server requests · 10% of today's limit") y la entrega 2 los mide con ERSO en el
+dos números estimados ("≈ 4,900 file server requests · 10% of today's limit") y la entrega 2 los mide con FARO en el
 panel de Cloudflare. El "cero llamados con la instancia caliente" de `Doc_Carpetas.md` (sección 4) no está
 implementado: si se implementa, el número baja y se ajusta el texto. Las miniaturas que falten para las vistas JPEG
 salen de Storage, no del portero: 3000 de 40 KB son unos 120 MB de los 5 GB por mes de salida de Supabase.
 
 El tiempo lo pone la bajada desde el Drive por el portero: a 20 MB/s, unos 5 minutos; a 5 MB/s, unos 20 (a medir con
-ERSO en la entrega 2). El CRC32 en el Worker del navegador no es el cuello (slice-by-8).
+FARO en la entrega 2). El CRC32 en el Worker del navegador no es el cuello (slice-by-8).
 
 | Navegador | Zip | PDF |
 |---|---|---|
@@ -570,7 +570,7 @@ de empezar y ofrece el zip liviano (EX12). Un zip grande se arma desde una compu
 |---|---|---|---|
 | **0** | El editor de exportación con el esquema real: poner bloques, esperar imágenes, copiar y paginar, página por página | Bajo | Con un proyecto de prueba de 300 páginas (texto, Script, fotos en línea y en celdas, tablas, saltos, preguntas): menos de 60 s en la computadora; el Y.Doc de cada página byte por byte igual antes y después; las hojas de cada página iguales a las marcas de la pantalla |
 | **1** | PDF de una rama o de un proyecto: índice con hojas, cada página con su formato, links internos, fotos, comentarios opcionales, topes | Medio | En Chromium: hojas = índice + suma de las marcas; cada página empieza en la hoja que dice el índice (si en algún navegador no, ahí el índice sale sin números); los tamaños del PDF (pdf.js) son los de cada página; los links del índice son internos; toda foto entra achicada a su ancho impreso (medir memoria de la vista y peso del PDF); sin páginas de la papelera; un invitado con dos ramas exporta solo la suya y el índice no nombra el proyecto. **Con `window.print()` y *Save as PDF* reales en Chrome y Edge** (hojas mezcladas y links internos), que arman la lista de navegadores probados. A mano: Safari de la Mac, Firefox y el iPhone (memoria y topes de píxeles) |
-| **2** | Zip: HTML, Markdown, JSON, originales, comentarios, `MISSING_FILES.txt`; los destinos de *Download all*; sin red; cancelar | Medio | El zip lo abre Python (`testzip`); cada `.html` abre con `file://` sin red y **muestra cada foto en Chromium y Firefox, también las HEIC y con *Original photos* destildada** (la vista JPEG), con link al original cuando está; el texto del `.md` es el de la página; **el texto secreto escrito y borrado y la foto sacada no están en ningún byte del zip ni del PDF**; **ningún byte del zip contiene el correo de nadie del equipo**; las claves de colapsado para todos están en el JSON; en una rama, ni el nombre ni el id del proyecto ni ids de afuera; un archivo de dos páginas va una vez; nombres sin espacios y carpetas de página de 60 letras como mucho; sin red, la lista de lo que falta y la fecha de la última sincronización. ERSO entero en Chrome, medido (tiempo, pedidos al Worker y llamados al Durable Object en el panel) |
+| **2** | Zip: HTML, Markdown, JSON, originales, comentarios, `MISSING_FILES.txt`; los destinos de *Download all*; sin red; cancelar | Medio | El zip lo abre Python (`testzip`); cada `.html` abre con `file://` sin red y **muestra cada foto en Chromium y Firefox, también las HEIC y con *Original photos* destildada** (la vista JPEG), con link al original cuando está; el texto del `.md` es el de la página; **el texto secreto escrito y borrado y la foto sacada no están en ningún byte del zip ni del PDF**; **ningún byte del zip contiene el correo de nadie del equipo**; las claves de colapsado para todos están en el JSON; en una rama, ni el nombre ni el id del proyecto ni ids de afuera; un archivo de dos páginas va una vez; nombres sin espacios y carpetas de página de 60 letras como mucho; sin red, la lista de lo que falta y la fecha de la última sincronización. FARO entero en Chrome, medido (tiempo, pedidos al Worker y llamados al Durable Object en el panel) |
 | **3** | *Import Shot Docs archive*: proyecto nuevo, archivos al Drive, comentarios, seguir donde quedó; migración de `imported_from` | Medio | Ida y vuelta: los bloques de cada página iguales (salvo ids de archivos y links, cambiados), el colapsado para todos igual, los hilos con su autor, fecha y resuelto, los archivos con el mismo peso y MD5, el árbol en el mismo orden; importar dos veces el mismo zip en el mismo Supabase no choca (ids de comentarios derivados del proyecto nuevo); un comentario ajeno vuelve con `imported_author_email` nulo y uno propio a nombre de quien importa solo si la huella coincide; un hilo con el primero borrado entra con la primera respuesta viva; un zip cortado o con un JSON roto avisa sin crear nada a medias; un bloque de un tipo desconocido o con una propiedad desconocida queda en la lista; un manifest editado con el mismo id no ofrece seguir; sin espacio en el dispositivo, avisa sin empezar; cortar a mitad y seguir no duplica páginas |
 | **4** | Después: el contenido de las carpetas de Drive (P.9) en el zip, volver al mismo workspace sin subir de nuevo los archivos que ya están, el PDF para un link público | — | Se diseña aparte |
 
@@ -592,7 +592,7 @@ Cada entrega con su auditoría independiente antes de pasar a `main`, su entrada
   3). Los archivos entran por `media.add`, el mismo camino que soltar una foto.
 - **El link al portero dentro de un PDF entregado** pide sesión: el cliente sin cuenta no lo abre. Por eso el zip lleva
   los originales; el PDF lo dice en su ayuda.
-- **Gastar el día del portero:** un proyecto como ERSO es el 4,9 % de los pedidos del día al Worker y cerca del 10 % de
+- **Gastar el día del portero:** un proyecto como FARO es el 4,9 % de los pedidos del día al Worker y cerca del 10 % de
   los llamados al Durable Object, que es el que manda; cinco exportaciones enteras en un día, la mitad de ese cupo,
   compartido con todo el equipo. La ventana muestra los dos números antes de empezar.
 - **El índice descuadrado:** si alguien cambia márgenes o escala en el diálogo, los números de hoja del índice dejan de
@@ -601,7 +601,7 @@ Cada entrega con su auditoría independiente antes de pasar a `main`, su entrada
   sospecha un correo puede probarlo contra la huella de ese zip. Es lo único que revela, y solo de quien exportó.
 - **Rutas largas en Windows:** con carpetas de 60 letras, unos 8 niveles de títulos largos siguen pasando los 260
   caracteres del Explorador (el zip es válido; lo que falla es descomprimir con el Explorador). Se mide con el árbol más
-  hondo de ERSO en la entrega 2; si hace falta, se baja el tope en los niveles hondos.
+  hondo de FARO en la entrega 2; si hace falta, se baja el tope en los niveles hondos.
 - **El JSON de los bloques depende de la versión de BlockNote:** el manifest lleva `format` y la versión de la app; un
   cambio de BlockNote que cambie los bloques pide un conversor del `format` viejo, con su prueba.
 
@@ -611,7 +611,7 @@ Cada entrega con su auditoría independiente antes de pasar a `main`, su entrada
 
 - **Qué pasaba:** "PDF y/o zip" puede ser una sola cosa con todo o dos cosas distintas. Ejemplo: al cliente de la
   película le mandás el reporte de rodaje; no quiere un zip con 400 fotos de 40 MB y carpetas `_shotdocs`, quiere un PDF.
-  Y para guardar ERSO un PDF no alcanza: no tiene los originales ni vuelve a Shot Docs.
+  Y para guardar FARO un PDF no alcanza: no tiene los originales ni vuelve a Shot Docs.
 - **Las opciones:** A) dos salidas con propósito: PDF para entregar (sin comentarios), zip para archivar (con todo y
   reimportable). B) Una sola: un zip que adentro trae también el PDF. C) Solo el zip, y el PDF se saca página por
   página como hoy.
@@ -821,7 +821,7 @@ quedó aplicado en el texto de arriba; esta tabla dice dónde.
 | **B1** · Los correos del equipo en `comments.json` quedaban, al reimportar en otro workspace, en `imported_author_email`, que `list_comments` da a cualquier invitado | Ningún correo en ningún archivo exportado. Cada comentario de quien exporta lleva `mine: true`, y el manifest una sal al azar y la huella `SHA-256("shotdocs-author:" + sal + ":" + correo)` de quien exporta; al importar, si coincide con quien importa, esos quedan a su nombre; si no, todos entran con el nombre y el correo nulo. Del resto del equipo no viaja ni la huella (secciones 2.3, 3 y 4; EX8) |
 | **B2** · El `.html` del zip no mostraba los HEIC (Chrome y Firefox no los abren) ni nada con *Original photos* destildada | `Files/_view/` siempre, con una JPEG por foto y por video (la nítida de 2048 o la miniatura; un HEIC se convierte en el dispositivo); el `.html` y el `.md` muestran la vista con link al original cuando está; el peso de las vistas se suma en la ventana (sección 2.3; EX4) |
 | 1 · El colapsado para todos no está en los bloques (mapa `collapsedHeadings`) | Se exportan las claves `true` de ids que existen y se escriben al importar (secciones 2.3, 2.4 y 3) |
-| 2 · El cupo que manda es el del Durable Object (~9800 llamados para ERSO, ~10 % del día); un `/m/` por archivo, no uno cada 16 MiB | Sección 5 con las dos cuentas; la ventana muestra los dos números; la entrega 2 los mide en el panel; riesgos y EX9 |
+| 2 · El cupo que manda es el del Durable Object (~9800 llamados para FARO, ~10 % del día); un `/m/` por archivo, no uno cada 16 MiB | Sección 5 con las dos cuentas; la ventana muestra los dos números; la entrega 2 los mide en el panel; riesgos y EX9 |
 | 3 · Los ids de los comentarios al reimportar chocan en el mismo Supabase | uuid de `SHA-256("shotdocs-comment:" + proyectoNuevo + ":" + idViejo)`, como `codaCommentId` (sección 3) |
 | 4 · Hilo con el primer comentario borrado y respuestas vivas | La primera respuesta viva abre el hilo, anotado; en el PDF y el HTML, "(deleted comment)" arriba (secciones 2.2 y 3) |
 | 5 · El diario de "seguir donde quedó" se podía cruzar con un zip editado | Clave `shotdocsImport:<id>:<SHA-256 del manifest>` (sección 3) |
@@ -1046,9 +1046,9 @@ el zip: 0,4 a 0,9 s para 4 páginas. Nada guardado cambió. Suite: 2839 pruebas 
 `src/export/exportZip.test.tsx` (jsdom, servidor y portero en memoria, Python `testzip`). La ventana pasa de 35 a 77 KB
 (su pedazo se baja aparte, al abrirla).
 
-**Lo que no se midió (para Lega, a mano):** ERSO entero en Chrome con el portero de verdad (tiempo, pedidos al Worker y
+**Lo que no se midió (para Lega, a mano):** FARO entero en Chrome con el portero de verdad (tiempo, pedidos al Worker y
 llamados al Durable Object en el panel de Cloudflare: la sección 5 sigue siendo una cuenta, no una medición), Safari de
-la Mac (el zip en memoria y *Save*), el árbol más hondo de ERSO contra los 260 caracteres del Explorador de Windows, y
+la Mac (el zip en memoria y *Save*), el árbol más hondo de FARO contra los 260 caracteres del Explorador de Windows, y
 un zip de más de 1 GB en Firefox (el tope).
 
 ### Correcciones de la auditoría de la entrega 2 (O1 y O6)
@@ -1205,7 +1205,7 @@ de imprimir con originales reales; no se abrió una impresora ni se usó un serv
 
 **Qué ve el usuario.** En el selector de proyectos, **dueño y admins** (los que crean proyectos) tienen *Import Shot
 Docs archive…* en el menú *New ▾* (junto al buscador), con *New project*. La ventana pide el zip con un selector de archivo común (anda también en el
-iPhone y el iPad) o, en una computadora, *Choose unzipped folder*. Antes de empezar dice qué trae ("“Reporte ERSO”: 240
+iPhone y el iPad) o, en una computadora, *Choose unzipped folder*. Antes de empezar dice qué trae ("“Reporte FARO”: 240
 pages and 2459 files (5.7 GB). It also has 31 comments."), cuántas fotos vuelven solo con su vista y cuántos archivos
 no están en el zip, el espacio libre del dispositivo (si no entra, lo dice y *Import* queda apagado), "Connect Google
 Drive first" si trae archivos y el Drive no está conectado, y en un teléfono o una tableta, pasado 1 GB, que es más
@@ -1288,7 +1288,7 @@ pedazo aparte, de 47 KB):
   el colapsado y las anotaciones; los 4 archivos con los mismos bytes y subidos; los 2 comentarios a nombre de quien
   importa, sin correo; ningún error en la consola.
 
-**Lo que no se midió (para Lega, a mano):** ERSO entero (2459 archivos, 5,7 GB) importado en Chrome con el portero de
+**Lo que no se midió (para Lega, a mano):** FARO entero (2459 archivos, 5,7 GB) importado en Chrome con el portero de
 verdad: el tiempo, el espacio que pide el navegador mientras sube y la subida al Drive; Safari y el iPhone (elegir un
 zip grande desde Archivos); la migración aplicada y su prueba SQL.
 

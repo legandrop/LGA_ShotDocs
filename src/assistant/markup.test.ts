@@ -36,14 +36,14 @@ describe('lo que se manda', () => {
   it('párrafos, títulos, listas y casillas, con su prefijo y su formato; el espacio queda afuera de las marcas', () => {
     const ed = page([
       { id: 'h', type: 'heading', props: { level: 2 }, content: 'Escena 64' },
-      { id: 'p', type: 'paragraph', content: [{ type: 'text', text: 'Ramón ', styles: { bold: true } }, { type: 'text', text: 'suelta ', styles: { italic: true, underline: true } }, { type: 'text', text: 'todo', styles: { strike: true } }, { type: 'text', text: ' x', styles: { code: true } }] },
+      { id: 'p', type: 'paragraph', content: [{ type: 'text', text: 'Tomás ', styles: { bold: true } }, { type: 'text', text: 'suelta ', styles: { italic: true, underline: true } }, { type: 'text', text: 'todo', styles: { strike: true } }, { type: 'text', text: ' x', styles: { code: true } }] },
       { id: 'b', type: 'bulletListItem', content: 'Clean plate' },
       { id: 'c', type: 'checkListItem', props: { checked: true }, content: 'Hecho' },
       { id: 'q', type: 'quote', content: 'Cita' },
     ]);
     select(ed, 'h', 0, 'q', 4);
     const s = selected(ed);
-    expect(s.markdown).toBe(['## Escena 64', '**Ramón** *++suelta++* ~~todo~~ `x`', '- Clean plate', '[x] Hecho', '> Cita'].join('\n\n'));
+    expect(s.markdown).toBe(['## Escena 64', '**Tomás** *++suelta++* ~~todo~~ `x`', '- Clean plate', '[x] Hecho', '> Cita'].join('\n\n'));
     expect(s.pieces.map((p) => p.kind)).toEqual(['text', 'text', 'text', 'text', 'text']);
   });
 

@@ -64,10 +64,10 @@ describe('Login desde la dirección de un archivo', () => {
   });
 
   it('desde el link de una escena (B-2): el correo vuelve al link entero, con lo de después del `?`', async () => {
-    const { signInWithOtp } = await render('/map/scenes?project=ERSO&scene=1066&w=wanka_1');
+    const { signInWithOtp } = await render('/map/scenes?project=FARO&scene=1066&w=wanka_1');
     expect(signInWithOtp).toHaveBeenCalledWith({
       email: 'cliente@ejemplo.invalid',
-      options: { emailRedirectTo: `${location.origin}/map/scenes?project=ERSO&scene=1066&w=wanka_1` },
+      options: { emailRedirectTo: `${location.origin}/map/scenes?project=FARO&scene=1066&w=wanka_1` },
     });
   });
 

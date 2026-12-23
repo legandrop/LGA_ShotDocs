@@ -162,8 +162,8 @@ describe('la cabecera del día en la app', () => {
     expect(lh.querySelector('.lh-id')!.textContent).toContain('Thu 19 Feb 2026');
     expect(lh.textContent).toContain('Scenes of the day');
     expect([...lh.querySelectorAll('.lh-mrow')].map((r) => r.textContent)).toEqual([
-      '5027 BLa ambulancia empieza a zigzaguear · 5 photosshot',
-      '«Plates ambulancia» · no scene number · 2 photosAssign',
+      '5027 BLa furgoneta empieza a zigzaguear · 5 photosshot',
+      '«Plates furgoneta» · no scene number · 2 photosAssign',
       '5025El fugitivo espera escondidoplanned · no section',
     ]);
     expect(lh.textContent).toContain('2 scenes from the breakdown (Fecha Rodaje 19/02)');
@@ -229,7 +229,7 @@ describe('la cabecera del día en la app', () => {
     expect(line.textContent).not.toMatch(/(^|\D)0 /);
     release();
     await until(() => header(host)?.querySelector('.lh-line')?.textContent?.includes('7 photos'), 'el renglón completo');
-    expect(header(host)!.querySelector('.lh-line')!.textContent).toContain('CENADE · 2 scenes · 7 photos · 2 open questions');
+    expect(header(host)!.querySelector('.lh-line')!.textContent).toContain('CEMPRO · 2 scenes · 7 photos · 2 open questions');
     // Abrirlo se recuerda para todos los días.
     click(header(host)!.querySelector('.lh-line'));
     await wait();
@@ -281,7 +281,7 @@ describe('Tomorrow según cómo está mañana (D788)', () => {
       expect(c).toBeTruthy();
       return c!;
     });
-    expect(card.textContent).toBe('Tomorrow · Día 60 · Fri 20 Feb' + 'CENADE' + 'prepared · 3 of 3 scenes' + 'Open Día 60');
+    expect(card.textContent).toBe('Tomorrow · Día 60 · Fri 20 Feb' + 'CEMPRO' + 'prepared · 3 of 3 scenes' + 'Open Día 60');
     expect(card.querySelector('.lh-prepare')).toBeNull();
     expect(card.querySelector('.tchip')).toBeNull();
   });
@@ -315,7 +315,7 @@ describe('Tomorrow según cómo está mañana (D788)', () => {
       expect(c).toBeTruthy();
       return c!;
     });
-    expect(card.textContent).toBe('Next: Día 60 · Fri 20 Feb · CENADE');
+    expect(card.textContent).toBe('Next: Día 60 · Fri 20 Feb · CEMPRO');
     expect(card.querySelector('.lh-prepare')).toBeNull();
     click(card.querySelector('.lh-sec'));
     await shown(() => expect(location.pathname).toBe(pagePath(built.ids.d60)));
@@ -324,7 +324,7 @@ describe('Tomorrow según cómo está mañana (D788)', () => {
   it('por la fecha: hoy después del Día 60 sin filmar, también plegada; y el último día pasado no ofrece crear nada', async () => {
     setTodayForTests('2026-10-26');
     const { host } = await app('d59', d60Unshot);
-    await shown(() => expect(header(host)?.querySelector('.lh-tomorrow.past')?.textContent).toBe('Next: Día 60 · Fri 20 Feb · CENADE'));
+    await shown(() => expect(header(host)?.querySelector('.lh-tomorrow.past')?.textContent).toBe('Next: Día 60 · Fri 20 Feb · CEMPRO'));
     const last = (await app('d76')).host;
     await shown(() => expect(last.querySelector('section.lh')?.textContent).toContain('Live'));
     await act(() => settled(300));
@@ -335,7 +335,7 @@ describe('Tomorrow según cómo está mañana (D788)', () => {
     const { host, built } = await app('d59', async (d, b) => {
       await d60Unshot(d, b);
       // El gemelo del Día 59: misma fecha, otra locación.
-      b.ids.d59b = await d.tree.create(b.ids.rodaje, '2026-02-19 | Día 59 | La Arenera', b.projectId);
+      b.ids.d59b = await d.tree.create(b.ids.rodaje, '2026-02-19 | Día 59 | La Alameda', b.projectId);
       await writeBlocks(d, b.ids.d59b, [{ h: 1, text: 'Info general' }, { p: 'Segunda unidad.' }]);
       await d.engine.syncNow();
     });
@@ -344,7 +344,7 @@ describe('Tomorrow según cómo está mañana (D788)', () => {
       expect(c?.querySelector('.lh-tsame')).toBeTruthy();
       return c!;
     });
-    expect(card.querySelector('.lh-tsame')!.textContent).toBe('Same day: Día 59 · La Arenera (estudio)');
+    expect(card.querySelector('.lh-tsame')!.textContent).toBe('Same day: Día 59 · La Alameda (estudio)');
     expect(card.querySelector('.th')!.textContent).toContain('Tomorrow · Día 60');
     // Las flechas siguen la lista entera: la de adelante va al gemelo.
     expect(header(host)!.querySelector('.lh-tools')!.textContent).toContain('Día 59');
@@ -424,7 +424,7 @@ describe('Tomorrow sin día siguiente: crear y preparar el reporte de mañana (D
     const d = await makeDevice(new FakeServer());
     devices.push(d);
     const built = await buildProject(d, fakePhoto, { indexPage: false, days: true });
-    await writeBlocks(d, built.ids.s029, [{ table: [['Fecha Rodaje', '16/03/2026'], ['Locacion Real', 'CENADE']] }]);
+    await writeBlocks(d, built.ids.s029, [{ table: [['Fecha Rodaje', '16/03/2026'], ['Locacion Real', 'CEMPRO']] }]);
     await d.engine.syncNow();
     const host = mount(d, built.ids.d76);
     const card = await shown(() => {
@@ -432,9 +432,9 @@ describe('Tomorrow sin día siguiente: crear y preparar el reporte de mañana (D
       expect(c).toBeTruthy();
       return c!;
     });
-    expect(card.querySelector('.row2')!.textContent).toContain('Creates «2026-03-16 | Día 77 | CENADE» in «2 | Rodaje»');
+    expect(card.querySelector('.row2')!.textContent).toContain('Creates «2026-03-16 | Día 77 | CEMPRO» in «2 | Rodaje»');
     click(card.querySelector('.lh-prepare'));
-    await shown(() => expect(d.tree.children(built.ids.rodaje).some((p) => p.title === '2026-03-16 | Día 77 | CENADE')).toBe(true));
+    await shown(() => expect(d.tree.children(built.ids.rodaje).some((p) => p.title === '2026-03-16 | Día 77 | CEMPRO')).toBe(true));
   });
 
   it('quien ve una parte del proyecto (un invitado a la carpeta de días) no tiene la tarjeta: mañana puede estar donde no ve', async () => {
@@ -487,7 +487,7 @@ describe('Create y Assign en la cabecera del día (E7)', () => {
   it('Assign en una sección sin número: agrega « · 5025» con link al título y la sección pasa a esa escena con sus fotos', async () => {
     const { d, built, host } = await app('d59');
     await until(() => header(host)?.textContent?.includes('Live'), 'la cabecera completa');
-    const row = () => [...header(host)!.querySelectorAll<HTMLElement>('.lh-mrow')].find((r) => r.textContent?.includes('Plates ambulancia'));
+    const row = () => [...header(host)!.querySelectorAll<HTMLElement>('.lh-mrow')].find((r) => r.textContent?.includes('Plates furgoneta'));
     click(row()!.querySelector('.rel-assign'));
     const input = header(host)!.querySelector<HTMLInputElement>('.lh-picker input')!;
     type(input, '025');
@@ -495,7 +495,7 @@ describe('Create y Assign en la cabecera del día (E7)', () => {
     expect(options[0].textContent).toBe('5025El fugitivo espera escondido');
     click(options[0]);
     await until(async () => (await headingRuns(d, built.ids.d59)).some((h) => h.includes('5025')), 'el título con la escena');
-    expect(await headingRuns(d, built.ids.d59)).toContain(`Plates ambulancia · [5025](/p/${built.ids.s025})`);
+    expect(await headingRuns(d, built.ids.d59)).toContain(`Plates furgoneta · [5025](/p/${built.ids.s025})`);
     await until(() => [...header(host)!.querySelectorAll('.lh-mrow')].some((r) => r.textContent?.startsWith('5025') && r.textContent.includes('2 photos')), 'la fila de 105_025');
     expect([...header(host)!.querySelectorAll('.lh-mrow')].some((r) => r.textContent?.includes('no scene number'))).toBe(false);
     // Tooltips de la app, nunca `title=`.
@@ -505,12 +505,12 @@ describe('Create y Assign en la cabecera del día (E7)', () => {
   it('Assign tiene Undo en su aviso: saca solo « · 5025»; si alguien cambió el título después, no toca nada (D566)', async () => {
     const { d, built, host } = await app('d59');
     await until(() => header(host)?.textContent?.includes('Live'), 'la cabecera completa');
-    const row = () => [...header(host)!.querySelectorAll<HTMLElement>('.lh-mrow')].find((r) => r.textContent?.includes('Plates ambulancia'));
+    const row = () => [...header(host)!.querySelectorAll<HTMLElement>('.lh-mrow')].find((r) => r.textContent?.includes('Plates furgoneta'));
     const assign = async () => {
       click(row()!.querySelector('.rel-assign'));
       type(header(host)!.querySelector<HTMLInputElement>('.lh-picker input')!, '025');
       click(header(host)!.querySelector('.lh-picker-list button'));
-      await shown(async () => expect(await headingRuns(d, built.ids.d59)).toContain(`Plates ambulancia · [5025](/p/${built.ids.s025})`));
+      await shown(async () => expect(await headingRuns(d, built.ids.d59)).toContain(`Plates furgoneta · [5025](/p/${built.ids.s025})`));
       return shown(() => {
         const undo = [...host.querySelectorAll<HTMLElement>('button')].find((b) => b.textContent === 'Undo');
         expect(undo).toBeTruthy();
@@ -518,9 +518,9 @@ describe('Create y Assign en la cabecera del día (E7)', () => {
       });
     };
     const undo = await assign();
-    expect(host.textContent).toContain('Assigned 5025 to «Plates ambulancia»');
+    expect(host.textContent).toContain('Assigned 5025 to «Plates furgoneta»');
     click(undo);
-    await shown(async () => expect(await headingRuns(d, built.ids.d59)).toContain('Plates ambulancia'));
+    await shown(async () => expect(await headingRuns(d, built.ids.d59)).toContain('Plates furgoneta'));
     await shown(() => expect(host.textContent).toContain('Assign undone'));
     await shown(() => expect(row()?.textContent).toContain('no scene number'));
 
@@ -530,16 +530,16 @@ describe('Create y Assign en la cabecera del día (E7)', () => {
     let text: Y.XmlText | null = null;
     const walk = (node: Y.XmlElement | Y.XmlFragment) => {
       for (const c of node.toArray()) {
-        if (c instanceof Y.XmlText && c.toString().startsWith('Plates ambulancia')) text = c;
+        if (c instanceof Y.XmlText && c.toString().startsWith('Plates furgoneta')) text = c;
         else if (c instanceof Y.XmlElement) walk(c);
       }
     };
     walk(doc.getXmlFragment('document-store'));
-    (text as Y.XmlText | null)!.insert('Plates ambulancia · '.length, 'ruta ', {});
+    (text as Y.XmlText | null)!.insert('Plates furgoneta · '.length, 'ruta ', {});
     d.docs.close(built.ids.d59);
     click(undo2);
     await shown(() => expect(host.textContent).toContain('It changed since: nothing was undone'));
-    expect((await headingRuns(d, built.ids.d59)).some((h) => h.startsWith('Plates ambulancia · ruta ') && h.includes(`/p/${built.ids.s025}`))).toBe(true);
+    expect((await headingRuns(d, built.ids.d59)).some((h) => h.startsWith('Plates furgoneta · ruta ') && h.includes(`/p/${built.ids.s025}`))).toBe(true);
   });
 
   it('un número que no existe: Create con el motivo (permisos desconocidos) y Assign pone el link sobre lo escrito', async () => {

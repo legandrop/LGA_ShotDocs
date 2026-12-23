@@ -40,10 +40,10 @@ async function workspace(options: { mentions?: boolean } = {}) {
   const server = new FakeServer();
   if (options.mentions === false) server.enableImportedComments();
   else server.enableMentions();
-  server.addMember(ANA, 'member', 'ana@wanka.tv');
-  server.addMember(BETO, 'member', 'beto@wanka.tv');
+  server.addMember(ANA, 'member', 'ana@estudio.test');
+  server.addMember(BETO, 'member', 'beto@estudio.test');
   server.addMember(CLIENTA, 'guest', 'clienta@cliente.com');
-  server.addMember(NADIE, 'member', 'nadie@wanka.tv');
+  server.addMember(NADIE, 'member', 'nadie@estudio.test');
   const owner = await device(server);
   const brief = await owner.tree.create(null, 'Brief');
   const notes = await owner.tree.create(null, 'Notes');
@@ -93,7 +93,7 @@ describe('la cola', () => {
     const b = await inboxOf(server, BETO);
     const snap = b.mentions.getSnapshot();
     expect(snap).toMatchObject({ ready: true, unread: 1 });
-    expect(snap.items[0]).toMatchObject({ commentId: id, pageId: brief, snippet: '@beto fijate la toma 12', pageTitle: 'Brief', label: 'beto', mentionedByEmail: 'ana@wanka.tv', read: false });
+    expect(snap.items[0]).toMatchObject({ commentId: id, pageId: brief, snippet: '@beto fijate la toma 12', pageTitle: 'Brief', label: 'beto', mentionedByEmail: 'ana@estudio.test', read: false });
     expect(b.mentions.unreadOn(brief)).toBe(true);
   });
 
@@ -446,7 +446,7 @@ describe('la cola', () => {
 
   it('la confirmación de unas menciones no borra la copia en meta de otras más nuevas del mismo comentario (O3)', async () => {
     const { server, ana, brief } = await workspace();
-    server.addMember(CLIENTA2, 'member', 'carla@wanka.tv');
+    server.addMember(CLIENTA2, 'member', 'carla@estudio.test');
     server.grant(CLIENTA2, { pageId: brief }, 'comment');
     const stop = ana.comments.watch(brief);
     // La respuesta de las primeras menciones se pierde: quedan en la cola, ya intentadas.
@@ -682,7 +682,7 @@ describe('la lista del @', () => {
     await ana.mentions.refreshIfStale(brief);
     const list = ana.mentions.candidatesFor(brief, fallback);
     // Ana (miembro) ve a la dueña y a Beto; la clienta no comentó y Nadie no ve la página.
-    expect(list.map((c) => c.email).sort()).toEqual(['beto@wanka.tv', 'owner@test']);
+    expect(list.map((c) => c.email).sort()).toEqual(['beto@estudio.test', 'owner@test']);
     expect(list.find((c) => c.userId === BETO)?.label).toBe('beto');
 
     server.online = false;

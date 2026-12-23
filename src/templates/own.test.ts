@@ -27,7 +27,7 @@ import { clearFilledIn, stripAppMedia, suggestedTemplateName } from './ownCopy';
 // transformaciones del contenido: sacar fotos y archivos de otro proyecto (PL10) y *Clear filled-in values* (5.1).
 
 /** Un árbol en memoria con varias páginas y proyectos (sin base: solo para leerlo). */
-function treeOf(rows: Partial<PageRow>[], projects: ProjectRow[] = [{ id: 'p', name: 'ERSO', created_at: '1' }]): PageTree {
+function treeOf(rows: Partial<PageRow>[], projects: ProjectRow[] = [{ id: 'p', name: 'FARO', created_at: '1' }]): PageTree {
   const writes: unknown[] = [];
   const db = {
     getAll: async () => [],
@@ -74,8 +74,8 @@ function recordingTree(rows: Partial<PageRow>[]) {
 }
 
 const PROJECTS: ProjectRow[] = [
-  { id: 'p', name: 'ERSO', created_at: '1' },
-  { id: 'q', name: 'MGTZD', created_at: '2' },
+  { id: 'p', name: 'FARO', created_at: '1' },
+  { id: 'q', name: 'BRISA', created_at: '2' },
 ];
 
 describe('cuál página es una plantilla (sección 3)', () => {
@@ -90,7 +90,7 @@ describe('cuál página es una plantilla (sección 3)', () => {
       { id: 'plain', title: 'Plain page' },
       { id: 'trashed', parent_id: 'folder', title: 'Trashed', settings: { template: {} }, deleted_at: '2026-10-01' },
       { id: 'weird', title: 'Weird', settings: { template: 'yes' as never } },
-      { id: 'other', workspace_id: 'q', title: 'MGTZD Templates', settings: { templatesFolder: true } },
+      { id: 'other', workspace_id: 'q', title: 'BRISA Templates', settings: { templatesFolder: true } },
       { id: 'otherTpl', workspace_id: 'q', parent_id: 'other', title: 'Shot sheet', settings: { template: { description: 'Per shot' } } },
       { id: 'otherReport', workspace_id: 'q', parent_id: 'other', title: 'Report', settings: { template: { dayReport: true } } },
     ],
@@ -128,7 +128,7 @@ describe('cuál página es una plantilla (sección 3)', () => {
     expect(templatesFolderOf(tree, 'p')?.id).toBe('folder');
     const lists = listTemplates(tree, 'p', 'marked');
     expect(lists.thisProject.map((t) => t.row.id)).toEqual(['lost', 'outside']);
-    expect(lists.others.map((o) => [o.project.name, o.templates.map((t) => t.row.id)])).toEqual([['MGTZD', ['otherTpl', 'otherReport']]]);
+    expect(lists.others.map((o) => [o.project.name, o.templates.map((t) => t.row.id)])).toEqual([['BRISA', ['otherTpl', 'otherReport']]]);
     expect(listTemplates(tree, 'q').others[0].templates.map((t) => t.row.id)).toEqual(['marked', 'lost', 'outside']);
     // Las de reporte del día: primero las del proyecto.
     expect(dayReportTemplates(tree, 'p').map((t) => t.row.id)).toEqual(['marked', 'otherReport']);

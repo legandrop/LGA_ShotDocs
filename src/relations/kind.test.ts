@@ -6,22 +6,22 @@ import { fakeTree } from './kindTesting';
 // Qué es cada página (src/relations/kind.ts): la marca de la página, la carpeta, los grupos (episodios, bloques), «parte
 // de», los días por la carpeta de reportes, lo que ve un invitado sin la carpeta y lo que ve un link público.
 
-/** El proyecto estándar (Doc_Estructura_Proyecto.md) como ERSO: desglose por episodio, locaciones, rodaje por bloques. */
-function erso(marks = true) {
+/** El proyecto estándar (Doc_Estructura_Proyecto.md) como FARO: desglose por episodio, locaciones, rodaje por bloques. */
+function faro(marks = true) {
   return fakeTree([
     { id: 'pre', title: '1 | Preproducción' },
     { id: 'desglose', parent: 'pre', title: '1.1 | Desglose', settings: marks ? { holds: 'scene' } : {} },
     { id: 'ep105', parent: 'desglose', title: '105 | Episodio 5' },
     { id: 'esc027', parent: 'ep105', title: '027 | El vehículo comienza a zigzaguear | 105-027' },
-    { id: 'ficha', parent: 'esc027', title: 'ERSO_105_027_010 Ambulancia | Ruta INT' },
-    { id: 'esc069a', parent: 'ep105', title: '069A | Puerta Adlon' },
+    { id: 'ficha', parent: 'esc027', title: 'FARO_105_027_010 Furgoneta | Ruta INT' },
+    { id: 'esc069a', parent: 'ep105', title: '069A | Puerta Alden' },
     { id: 'notas', parent: 'desglose', title: 'Notas generales' },
     { id: 'locs', parent: 'pre', title: '1.2 | Locaciones y scoutings', settings: marks ? { holds: 'location' } : {} },
-    { id: 'cenade', parent: 'locs', title: 'CENADE' },
-    { id: 'scout', parent: 'cenade', title: '260106 | Scouting técnico VFX | Cenade - Ezeiza' },
+    { id: 'cempro', parent: 'locs', title: 'CEMPRO' },
+    { id: 'scout', parent: 'cempro', title: '260106 | Scouting técnico VFX | Cempro - Eliseo' },
     { id: 'rodaje', title: '2 | Rodaje', settings: marks ? { dayReports: {} } : {} },
     { id: 'bloque2', parent: 'rodaje', title: 'Bloque 2' },
-    { id: 'dia59', parent: 'bloque2', title: '2026-02-19 | Día 59 | Cenade' },
+    { id: 'dia59', parent: 'bloque2', title: '2026-02-19 | Día 59 | Cempro' },
     { id: 'plan', parent: 'dia59', title: 'Plan' },
     { id: 'suelta', parent: 'bloque2', title: 'Llamados' },
   ]);
@@ -48,7 +48,7 @@ describe('títulos: número de escena y episodio', () => {
     for (const t of ['3D | Tracking', '4K | Plates', '2D', '74 | Cocina', '1 | Notas', '12A | pasadas']) expect([t, sceneCode(t)]).toEqual([t, null]);
     expect(sceneCode('0 | nada')).toBeNull();
     expect(sceneCode('12 tomas de dron')).toBeNull();
-    expect(sceneCode('ERSO_105_027_010 Ambulancia')).toBeNull();
+    expect(sceneCode('FARO_105_027_010 Furgoneta')).toBeNull();
     expect(sceneCode('2026-02-19 | Día 59')).toBeNull();
     expect(sceneCode('101_07 | a medio escribir')).toBeNull();
     expect(sceneCode('105_026ial')).toBeNull();
@@ -61,7 +61,7 @@ describe('títulos: número de escena y episodio', () => {
     expect(sceneCode('074 | Llegan al pozo | igual que 101_080', '105')).toBe('105_074');
     expect(sceneCode('Persecución, sigue en 105_076')).toBeNull();
     expect(sceneCode('074 | Llegan al pozo | igual que 101_080')).toBe('074');
-    // La forma ERSO: la última parte es entera el número.
+    // La forma FARO: la última parte es entera el número.
     expect(sceneCode('027 | El vehículo comienza a zigzaguear | 105-027')).toBe('105_027');
     expect(sceneCode('027 | El vehículo | Escena 105_027')).toBe('105_027');
     // Con episodio, el corto de la primera parte va antes que la última parte.
@@ -81,10 +81,10 @@ describe('títulos: número de escena y episodio', () => {
 
 describe('qué es cada página', () => {
   it('por la carpeta: escenas adentro de los episodios, locaciones, días adentro de los bloques', () => {
-    const tree = erso();
+    const tree = faro();
     expect(pageKind(tree, 'esc027')).toEqual({ kind: 'scene', code: '105_027', source: 'folder', folder: 'desglose' });
     expect(pageKind(tree, 'esc069a')).toMatchObject({ kind: 'scene', code: '105_069A' });
-    expect(pageKind(tree, 'cenade')).toEqual({ kind: 'location', code: null, source: 'folder', folder: 'locs' });
+    expect(pageKind(tree, 'cempro')).toEqual({ kind: 'location', code: null, source: 'folder', folder: 'locs' });
     expect(pageKind(tree, 'dia59')).toEqual({ kind: 'day', code: null, source: 'folder', folder: 'rodaje' });
     // Los grupos no son entidades.
     expect(pageKind(tree, 'ep105')).toEqual({ kind: 'none' });
@@ -96,36 +96,36 @@ describe('qué es cada página', () => {
   });
 
   it('lo de adentro es «parte de»: las fichas con número no se vuelven escenas', () => {
-    const tree = erso();
+    const tree = faro();
     expect(pageKind(tree, 'ficha')).toEqual({ kind: 'part', of: 'esc027', ofKind: 'scene', code: '105_027' });
-    expect(pageKind(tree, 'scout')).toEqual({ kind: 'part', of: 'cenade', ofKind: 'location', code: null });
+    expect(pageKind(tree, 'scout')).toEqual({ kind: 'part', of: 'cempro', ofKind: 'location', code: null });
     expect(pageKind(tree, 'plan')).toEqual({ kind: 'part', of: 'dia59', ofKind: 'day', code: null });
   });
 
   it('sin carpetas marcadas, nada es nada', () => {
-    const tree = erso(false);
+    const tree = faro(false);
     for (const id of tree.rows.keys()) expect(pageKind(tree, id), id).toEqual({ kind: 'none' });
   });
 
   it('la marca de la página gana sobre la carpeta, y `false` dice «no es nada de esto»', () => {
-    const tree = erso();
+    const tree = faro();
     tree.rows.get('notas')!.settings = { entity: false };
-    tree.rows.get('cenade')!.settings = { entity: { kind: 'scene', code: '101_001' } };
+    tree.rows.get('cempro')!.settings = { entity: { kind: 'scene', code: '101_001' } };
     tree.rows.get('ficha')!.settings = { entity: { kind: 'location' } };
     expect(pageKind(tree, 'notas')).toEqual({ kind: 'none' });
-    expect(pageKind(tree, 'cenade')).toEqual({ kind: 'scene', code: '101_001', source: 'page', folder: null });
+    expect(pageKind(tree, 'cempro')).toEqual({ kind: 'scene', code: '101_001', source: 'page', folder: null });
     expect(pageKind(tree, 'ficha')).toEqual({ kind: 'location', code: null, source: 'page', folder: null });
   });
 
   it('una marca de una versión más nueva (un tipo que esta no conoce) no se toma por la de la carpeta', () => {
-    const tree = erso();
+    const tree = faro();
     tree.rows.get('esc027')!.settings = { entity: { kind: 'shot' } as never };
     expect(pageKind(tree, 'esc027')).toEqual({ kind: 'none' });
     expect(pageKind(tree, 'ficha')).toEqual({ kind: 'none' });
   });
 
   it('un invitado que ve la escena sin su carpeta: la marca alcanza (tipo y código)', () => {
-    const tree = fakeTree([{ id: 'esc', parent: 'ep105', title: '027 | El vehículo', settings: { entity: { kind: 'scene', code: '105_027' } } }, { id: 'ficha', parent: 'esc', title: 'ERSO_105_027_010' }]);
+    const tree = fakeTree([{ id: 'esc', parent: 'ep105', title: '027 | El vehículo', settings: { entity: { kind: 'scene', code: '105_027' } } }, { id: 'ficha', parent: 'esc', title: 'FARO_105_027_010' }]);
     expect(pageKind(tree, 'esc')).toEqual({ kind: 'scene', code: '105_027', source: 'page', folder: null });
     expect(pageKind(tree, 'ficha')).toEqual({ kind: 'part', of: 'esc', ofKind: 'scene', code: '105_027' });
     // Sin la marca, un invitado así no sabe nada.
@@ -134,7 +134,7 @@ describe('qué es cada página', () => {
   });
 
   it('un visitante de un link público recibe solo `header` y `format`: nada', () => {
-    const tree = erso();
+    const tree = faro();
     for (const row of tree.rows.values()) {
       const s = row.settings ?? {};
       row.settings = { ...(s.header ? { header: s.header } : {}), ...(s.format ? { format: s.format } : {}) };
@@ -156,14 +156,14 @@ describe('qué es cada página', () => {
 
   it('una subcarpeta con su propio tipo manda adentro suyo', () => {
     const tree = fakeTree([
-      { id: 'cenade', title: 'CENADE', settings: { entity: { kind: 'location' } } },
-      { id: 'escenas', parent: 'cenade', title: 'Escenas de acá', settings: { holds: 'scene' } },
+      { id: 'cempro', title: 'CEMPRO', settings: { entity: { kind: 'location' } } },
+      { id: 'escenas', parent: 'cempro', title: 'Escenas de acá', settings: { holds: 'scene' } },
       { id: 'e1', parent: 'escenas', title: '101_074 | Llegan' },
       { id: 'desglose', title: 'Desglose', settings: { holds: 'scene' } },
       { id: 'ep', parent: 'desglose', title: 'Unidad B', settings: { holds: 'scene' } },
       { id: 'e2', parent: 'ep', title: '102_003' },
     ]);
-    expect(pageKind(tree, 'escenas')).toEqual({ kind: 'part', of: 'cenade', ofKind: 'location', code: null });
+    expect(pageKind(tree, 'escenas')).toEqual({ kind: 'part', of: 'cempro', ofKind: 'location', code: null });
     expect(pageKind(tree, 'e1')).toMatchObject({ kind: 'scene', code: '101_074', folder: 'escenas' });
     expect(pageKind(tree, 'ep')).toEqual({ kind: 'none' });
     expect(pageKind(tree, 'e2')).toMatchObject({ kind: 'scene', code: '102_003', folder: 'ep' });
@@ -193,7 +193,7 @@ describe('días adentro de un grupo (auditoría de E2, O2)', () => {
       { id: 'calls', parent: 'rodaje', title: 'Call sheets' },
       { id: 'call', parent: 'calls', title: '2026-02-19 | Call sheet' },
       { id: 'bloque', parent: 'rodaje', title: 'Bloque 2' },
-      { id: 'dia', parent: 'bloque', title: '2026-02-19 | Día 59 | Cenade' },
+      { id: 'dia', parent: 'bloque', title: '2026-02-19 | Día 59 | Cempro' },
       { id: 'solo-numero', parent: 'bloque', title: 'Día 60' },
       { id: 'bloque3', parent: 'rodaje', title: 'Bloque 3' },
       { id: 'reporte', parent: 'bloque3', title: '2026-02-21 | Notas', template_id: BUILTIN_ONSET },
@@ -232,7 +232,7 @@ describe('las carpetas de días son las de reportes del día (D369)', () => {
 
 describe('el lector con memoria', () => {
   it('da lo mismo que página por página', () => {
-    const tree = erso();
+    const tree = faro();
     const reader = kindReader(tree);
     for (const id of tree.rows.keys()) expect(reader.kindOf(id), id).toEqual(pageKind(tree, id));
     expect(reader.titleCode('esc027')).toBe('105_027');
@@ -300,16 +300,16 @@ describe('la forma de la post en los títulos (`1013 | desc`, v0.319)', () => {
       { id: 'ep1', parent: 'bd', title: '101 | Episodio 1' },
       { id: 'vieja', parent: 'ep1', title: '013 | Llegan al bar | 101_013' },
       { id: 'nueva', parent: 'ep1', title: '1014 | Salen del bar' },
-      { id: 'ficha', parent: 'nueva', title: 'ERSO_1014_010 | Bar' },
+      { id: 'ficha', parent: 'nueva', title: 'FARO_1014_010 | Bar' },
       { id: 'largo', title: 'Breakdown', settings: { holds: 'scene' } },
-      { id: 'vllf', parent: 'largo', title: '009 | Aeroparque' },
+      { id: 'demo', parent: 'largo', title: '009 | Aeropuerto' },
       { id: 'cuatro', parent: 'largo', title: '1013 | No es escena' },
     ]);
     const k = kindReader(tree);
     expect(k.kindOf('vieja')).toMatchObject({ kind: 'scene', code: '101_013' });
     expect(k.kindOf('nueva')).toMatchObject({ kind: 'scene', code: '101_014' });
     expect(k.kindOf('ficha')).toEqual({ kind: 'part', of: 'nueva', ofKind: 'scene', code: '101_014' });
-    expect(k.kindOf('vllf')).toMatchObject({ kind: 'scene', code: '009' });
+    expect(k.kindOf('demo')).toMatchObject({ kind: 'scene', code: '009' });
     expect(k.kindOf('cuatro')).toMatchObject({ kind: 'scene', code: null });
   });
 
@@ -344,11 +344,11 @@ describe('documentos de una etapa (Plan_Estructura_Etapas.md)', () => {
     fakeTree([
       { id: 'pre', title: '1 | Preproducción' },
       { id: 'locs', parent: 'pre', title: 'Locaciones', settings: { holds: 'location' } },
-      { id: 'cenade', parent: 'locs', title: 'CENADE' },
-      { id: 'viejo', parent: 'cenade', title: '260106 | Scouting | CENADE' },
+      { id: 'cempro', parent: 'locs', title: 'CEMPRO' },
+      { id: 'viejo', parent: 'cempro', title: '260106 | Scouting | CEMPRO' },
       { id: 'scouting', title: '2 | Scouting', settings: { holds: 'scouting' } },
       { id: 'enero', parent: 'scouting', title: 'Enero' },
-      { id: 's1', parent: 'enero', title: '26.01.29 | Scouting | Palomar' },
+      { id: 's1', parent: 'enero', title: '26.01.29 | Scouting | Colomar' },
       { id: 'fotos', parent: 's1', title: 'Fotos' },
       { id: 'suelto', title: '26.02.03 | Scouting', settings: { entity: { kind: 'test' } } },
       { id: 'sub', parent: 'suelto', title: 'Anexo' },
@@ -363,16 +363,16 @@ describe('documentos de una etapa (Plan_Estructura_Etapas.md)', () => {
     expect(r.kindOf('suelto')).toEqual({ kind: 'doc', doc: 'test', source: 'page', folder: null, within: null });
     expect(r.kindOf('sub')).toMatchObject({ kind: 'doc', doc: 'test', folder: 'suelto' });
     // Lo de antes sigue igual: adentro de su locación, parte de ella.
-    expect(r.kindOf('viejo')).toMatchObject({ kind: 'part', of: 'cenade', ofKind: 'location' });
+    expect(r.kindOf('viejo')).toMatchObject({ kind: 'part', of: 'cempro', ofKind: 'location' });
   });
 
   it('un documento adentro de una entidad sigue siendo de ella (el scouting marcado que quedó en su locación)', () => {
     const t = fakeTree([
       { id: 'locs', title: 'Locaciones', settings: { holds: 'location' } },
-      { id: 'cenade', parent: 'locs', title: 'CENADE' },
-      { id: 'tech', parent: 'cenade', title: 'Tech scout', settings: { entity: { kind: 'scouting' } } },
+      { id: 'cempro', parent: 'locs', title: 'CEMPRO' },
+      { id: 'tech', parent: 'cempro', title: 'Tech scout', settings: { entity: { kind: 'scouting' } } },
     ]);
-    expect(kindReader(t).kindOf('tech')).toEqual({ kind: 'doc', doc: 'scouting', source: 'page', folder: null, within: { of: 'cenade', ofKind: 'location', code: null } });
+    expect(kindReader(t).kindOf('tech')).toEqual({ kind: 'doc', doc: 'scouting', source: 'page', folder: null, within: { of: 'cempro', ofKind: 'location', code: null } });
   });
 
   it('una carpeta de documentos adentro de la de locaciones no es una locación', () => {
@@ -402,11 +402,11 @@ describe('documentos de una etapa (Plan_Estructura_Etapas.md)', () => {
   it('una entidad que guarda documentos: sus páginas son documentos de ella', () => {
     const t = fakeTree([
       { id: 'locs', title: 'Locaciones', settings: { holds: 'location' } },
-      { id: 'cenade', parent: 'locs', title: 'CENADE', settings: { entity: { kind: 'location' }, holds: 'test' } },
-      { id: 'grua', parent: 'cenade', title: 'Prueba de grúa' },
+      { id: 'cempro', parent: 'locs', title: 'CEMPRO', settings: { entity: { kind: 'location' }, holds: 'test' } },
+      { id: 'grua', parent: 'cempro', title: 'Prueba de grúa' },
     ]);
-    expect(kindReader(t).kindOf('cenade')).toMatchObject({ kind: 'location' });
-    expect(kindReader(t).kindOf('grua')).toEqual({ kind: 'doc', doc: 'test', source: 'folder', folder: 'cenade', within: { of: 'cenade', ofKind: 'location', code: null } });
+    expect(kindReader(t).kindOf('cempro')).toMatchObject({ kind: 'location' });
+    expect(kindReader(t).kindOf('grua')).toEqual({ kind: 'doc', doc: 'test', source: 'folder', folder: 'cempro', within: { of: 'cempro', ofKind: 'location', code: null } });
   });
 });
 

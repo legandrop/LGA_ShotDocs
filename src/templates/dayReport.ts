@@ -111,8 +111,8 @@ export function isReportPage(row: PageRow, tree?: Pick<PageTree, 'get'>): boolea
 
 /**
  * El título de un plan de jornada al lado de su reporte (D813): una parte entera es «Plan» o empieza con «Plan ·»
- * (`2026-05-12 | Día 40 | 7 Puentes | Plan`, `… | Plan · Casa Rosada`). Una parte que solo empieza con la palabra
- * («Planta Bernal», «Plano 3») no lo es.
+ * (`2026-05-12 | Día 40 | 7 Arcos | Plan`, `… | Plan · Casa Violeta`). Una parte que solo empieza con la palabra
+ * («Planta Cardal», «Plano 3») no lo es.
  */
 export function planTitle(title: string | null | undefined): boolean {
   return (title ?? '').split('|').some((part) => /^plan(?:\s*·.*)?$/i.test(part.trim()));
@@ -195,7 +195,7 @@ export function weekOf(tree: PageTree, folderId: string | null): { week: string;
  * semana adentro de la carpeta de días (`4 | Rodaje › Semana 1`, todavía vacía) es la carpeta de lo que se cree desde
  * ella o desde algo de adentro (el plan solo de una semana sin reportes): el día va en su semana, no en `Rodaje` (lo
  * encontró la simulación de D813). Con el primer reporte, la semana queda marcada como carpeta de reportes, como las de
- * VLLF y ERSO.
+ * DEMO y FARO.
  */
 export function dayReportFolderOf(tree: PageTree, pageId: string): string | null {
   if (isDayReportFolder(tree, pageId)) return pageId;

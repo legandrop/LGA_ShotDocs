@@ -48,18 +48,18 @@ type Spec = { id: string; parent?: string; title?: string; settings?: PageSettin
 const SPECS: Spec[] = [
   { id: 'bd', title: 'Breakdown', settings: { holds: 'scene' } },
   { id: 'ep', parent: 'bd', title: '105' },
-  { id: 's027', parent: 'ep', title: '105_027 | Ambulancia' },
+  { id: 's027', parent: 'ep', title: '105_027 | Furgoneta' },
   { id: 'ficha', parent: 's027', title: 'PRUEBA_105_027_010' },
   { id: 'ficha2', parent: 's027', title: 'PRUEBA_105_027_020' },
   { id: 'locs', title: 'Locations', settings: { holds: 'location' } },
-  { id: 'arenera', parent: 'locs', title: 'La Arenera (estudio)' },
-  { id: 'scout', parent: 'arenera', title: 'Scouting 06/01' },
+  { id: 'alameda', parent: 'locs', title: 'La Alameda (estudio)' },
+  { id: 'scout', parent: 'alameda', title: 'Scouting 06/01' },
   { id: 'europa', parent: 'locs', title: 'Europa (plates)' },
-  { id: 'brand', parent: 'locs', title: 'Brandemburgo (Europa)' },
+  { id: 'brand', parent: 'locs', title: 'Blankenburgo (Europa)' },
   { id: 'days', title: 'Shoot days', settings: { holds: 'day' } },
-  { id: 'd34', parent: 'days', title: '2026-03-01 | Día 34 | Arenera VA' },
+  { id: 'd34', parent: 'days', title: '2026-03-01 | Día 34 | Alameda VA' },
   { id: 'd35', parent: 'days', title: '2026-03-02 | Día 35 | Europa' },
-  { id: 'decor', title: 'Barco de pasajeros' },
+  { id: 'decor', title: 'Barco de paseo' },
   { id: 'notas', title: 'Notas' },
   { id: 'archivo', title: '90 | Archivo', settings: { graph: false } },
   { id: 'vieja', parent: 'archivo', title: 'Galpón viejo', settings: { entity: { kind: 'location' } } },
@@ -67,9 +67,9 @@ const SPECS: Spec[] = [
 
 const CONTENT: Record<string, IndexedContent> = {};
 function base(): Record<string, IndexedContent> {
-  if (!CONTENT.arenera) {
+  if (!CONTENT.alameda) {
     Object.assign(CONTENT, {
-      arenera: content([p('Otros nombres: Arenera, Estudio, Estudio Autos'), p('Galpón grande.')]),
+      alameda: content([p('Otros nombres: Alameda, Estudio, Estudio Autos'), p('Galpón grande.')]),
       scout: content([p('Otros nombres: Galpón Sur')]),
       europa: content([p('Otros nombres: Europa')]),
       brand: content([p('Plates de la ciudad.')]),
@@ -78,7 +78,7 @@ function base(): Record<string, IndexedContent> {
       d34: content([p('Llamado 7:00')]),
       d35: content([p('Llamado 8:00')]),
       decor: content([table([['Locacion Real', 'Estudio']])]),
-      notas: content([p('El estudio de sonido queda lejos; Arenera VA y Galpón viejo.')]),
+      notas: content([p('El estudio de sonido queda lejos; Alameda VA y Galpón viejo.')]),
       vieja: content([p('Otros nombres: Notas')]),
     });
   }
@@ -124,7 +124,7 @@ describe('de dónde salen (D528)', () => {
     const { relations, snap } = setup();
     await relations.update('p');
     const R = snap().registry;
-    expect(R.locations.get('La Arenera (estudio)')!.forms).toEqual(['La Arenera (estudio)', 'La Arenera', 'Estudio Autos', 'Arenera', 'Estudio']);
+    expect(R.locations.get('La Alameda (estudio)')!.forms).toEqual(['La Alameda (estudio)', 'La Alameda', 'Estudio Autos', 'Alameda', 'Estudio']);
     expect([...R.locations.values()].some((l) => l.forms.includes('Galpón Sur') || l.forms.includes('Notas'))).toBe(false);
     expect(R.locations.has('Galpón viejo')).toBe(false);
     relations.dispose();
@@ -139,12 +139,12 @@ describe('de dónde salen (D528)', () => {
   });
 
   it('un invitado que no ve la página de la locación no recibe sus nombres', async () => {
-    const hidden = SPECS.filter((s) => s.id !== 'arenera' && s.id !== 'scout');
+    const hidden = SPECS.filter((s) => s.id !== 'alameda' && s.id !== 'scout');
     const { relations, snap, live } = setup(hidden);
     await relations.update('p');
-    expect(snap().registry.locations.has('La Arenera (estudio)')).toBe(false);
+    expect(snap().registry.locations.has('La Alameda (estudio)')).toBe(false);
     expect(dayRef(live(), 'd34').locs).toEqual([]);
-    expect(entityRelations(snap(), 'loc', 'La Arenera (estudio)').pages).toEqual([]);
+    expect(entityRelations(snap(), 'loc', 'La Alameda (estudio)').pages).toEqual([]);
     relations.dispose();
   });
 });
@@ -155,11 +155,11 @@ describe('qué cambian', () => {
     await relations.update('p');
     const ficha = snap().pages.get('ficha')!;
     const locs = ficha.mentions.filter((m) => m.kind === 'loc');
-    expect(locs.map((m) => [m.ref, m.via, m.block])).toEqual([['La Arenera (estudio)', 'text', 0]]);
-    expect(sceneLive(live(), '105_027').plannedAt.map((x) => x.title)).toEqual(['La Arenera (estudio)']);
+    expect(locs.map((m) => [m.ref, m.via, m.block])).toEqual([['La Alameda (estudio)', 'text', 0]]);
+    expect(sceneLive(live(), '105_027').plannedAt.map((x) => x.title)).toEqual(['La Alameda (estudio)']);
     // «Galpón Sur» escrito en una fila «Alias» de una ficha no es de nadie.
     expect(snap().pages.get('ficha2')!.mentions.filter((m) => m.kind === 'loc')).toEqual([]);
-    // Las notas sueltas: ni «estudio» ni «Arenera VA» en el texto.
+    // Las notas sueltas: ni «estudio» ni «Alameda VA» en el texto.
     expect(snap().pages.get('notas')!.mentions.filter((m) => m.kind === 'loc')).toEqual([]);
     relations.dispose();
   });
@@ -168,15 +168,15 @@ describe('qué cambian', () => {
     const pages = { ...base(), brand: content([p('Otros nombres: Europa')]) };
     const { relations, live } = setup(SPECS, pages);
     await relations.update('p');
-    expect(dayRef(live(), 'd34').locs).toEqual(['La Arenera (estudio)']);
-    const arenera = locationLive(live(), 'La Arenera (estudio)');
-    expect(arenera.days.map((d) => d.day.pageId)).toEqual(['d34']);
-    expect(arenera.sets.map((s) => s.title)).toEqual(['Barco de pasajeros']);
-    expect(arenera.aliasNotes).toEqual([]);
+    expect(dayRef(live(), 'd34').locs).toEqual(['La Alameda (estudio)']);
+    const alameda = locationLive(live(), 'La Alameda (estudio)');
+    expect(alameda.days.map((d) => d.day.pageId)).toEqual(['d34']);
+    expect(alameda.sets.map((s) => s.title)).toEqual(['Barco de paseo']);
+    expect(alameda.aliasNotes).toEqual([]);
     // «Europa» escrito en dos: el Día 35 no es de ninguna y las dos lo dicen.
     expect(dayRef(live(), 'd35').locs).toEqual([]);
-    expect(locationLive(live(), 'Europa (plates)').aliasNotes).toEqual([{ alias: 'Europa', kind: 'shared', others: [{ name: 'Brandemburgo (Europa)', pageId: 'brand' }] }]);
-    expect(locationLive(live(), 'Brandemburgo (Europa)').aliasNotes.map((n) => n.others[0].name)).toEqual(['Europa (plates)']);
+    expect(locationLive(live(), 'Europa (plates)').aliasNotes).toEqual([{ alias: 'Europa', kind: 'shared', others: [{ name: 'Blankenburgo (Europa)', pageId: 'brand' }] }]);
+    expect(locationLive(live(), 'Blankenburgo (Europa)').aliasNotes.map((n) => n.others[0].name)).toEqual(['Europa (plates)']);
     relations.dispose();
   });
 });
@@ -208,15 +208,15 @@ describe('cuándo se aplican (D537)', () => {
 
   it('una locación que se lee por primera vez (recién bajada) aporta lo suyo enseguida', async () => {
     const pages = base();
-    const later = pages.arenera;
-    delete pages.arenera;
+    const later = pages.alameda;
+    delete pages.alameda;
     const { relations, snap, source } = setup(SPECS, pages);
     await relations.update('p');
-    expect(snap().registry.locations.get('La Arenera (estudio)')!.forms).not.toContain('Arenera');
+    expect(snap().registry.locations.get('La Alameda (estudio)')!.forms).not.toContain('Alameda');
     expect(snap().complete).toBe(false);
-    source.pages.arenera = later;
+    source.pages.alameda = later;
     await relations.update('p');
-    expect(snap().registry.locations.get('La Arenera (estudio)')!.forms).toContain('Arenera');
+    expect(snap().registry.locations.get('La Alameda (estudio)')!.forms).toContain('Alameda');
     relations.dispose();
   });
 });

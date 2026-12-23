@@ -6,8 +6,8 @@ import { FIELD_LABELS, fieldValues, normLabel, readPageFields, type FieldValue }
 import { findContainer, withEditor, type PrepareDeps } from './prepareDay';
 
 // Escribir otros nombres en la página de una locación (Docs/Doc_Relaciones.md, «Otros nombres de una locación»; D526,
-// D543). Para cargar los de un proyecto existente (ERSO) y para *Link to a location…* (D539). Nunca borra ni reescribe:
-// - Si la página ya tiene el campo como renglón («Otros nombres: Arenera») o como fila de tabla («Also known as | …»),
+// D543). Para cargar los de un proyecto existente (FARO) y para *Link to a location…* (D539). Nunca borra ni reescribe:
+// - Si la página ya tiene el campo como renglón («Otros nombres: Alameda») o como fila de tabla («Also known as | …»),
 //   agrega al final de ese texto lo que falta («, Estudio»): una inserción de Yjs, sin formato (no estira un link ni una
 //   negrita del final).
 // - Si no lo tiene (o lo tiene como título con una lista abajo), inserta un párrafo «Otros nombres: a, b» como primer

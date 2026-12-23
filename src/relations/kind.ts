@@ -17,7 +17,7 @@ import { episodeOfDigit, postSceneCode } from './reader';
 //    es escena; en una de días, lo que no tiene fecha ni número de día en el título (`Bloque 2`) es un grupo, y lo de
 //    adentro es día solo si es un reporte o tiene fecha y número de día (`2026-02-19 | Día 59`). Una subcarpeta marcada
 //    con su propio tipo manda adentro suyo.
-// 3. Si no, «parte de» la entidad más cercana hacia arriba. Las fichas `ERSO_105_027_010` tienen un número en el título
+// 3. Si no, «parte de» la entidad más cercana hacia arriba. Las fichas `FARO_105_027_010` tienen un número en el título
 //    pero están adentro de su escena: son parte de ella, nunca otra escena.
 // Nada de lo de la carpeta *Templates* (ni una plantilla marcada en otro lado) es una entidad.
 //
@@ -361,7 +361,7 @@ export function kindReader(tree: KindTree) {
           seen.add(p.id);
           const above = own(p);
           if (above) {
-            // Una entidad que guarda documentos («CENADE › Lo que se crea adentro: Test reports»): sus páginas son pruebas
+            // Una entidad que guarda documentos («CEMPRO › Lo que se crea adentro: Test reports»): sus páginas son pruebas
             // de ella.
             const holdsHere = none ? null : holdsDoc(p);
             const within = { of: p.id, ofKind: above.kind, code: above.code };

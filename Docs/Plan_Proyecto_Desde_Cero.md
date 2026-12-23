@@ -1,7 +1,7 @@
 # Plan: un proyecto desde cero, y la ayuda con recorridos (D816–D821)
 
 **Estado (v0.308):** hecho todo lo de las secciones 2 a 6 en el código, con los nueve capítulos de *A project from
-scratch* recorridos con clics. La mudanza de los decorados de VLLF y ERSO (sección 3) quedó aplicada y verificada el
+scratch* recorridos con clics. La mudanza de los decorados de DEMO y FARO (sección 3) quedó aplicada y verificada el
 2026-10-29 (202 operaciones, ninguna otra página tocada), con su copia y su deshacer. Lo que Lega pidió después de
 probarla (Esc vuelve a la tabla, los colores, el *Panorama* siempre y la miniatura en el carrete) está en D822–D825,
 v0.309 y v0.310. Quedan para Lega: una carpeta de Scouting con botón propio y tabla (hoy se crea con el «+» de la
@@ -11,7 +11,7 @@ Pedido de Lega (2026-10-28, a la noche, antes de dormir). Las etiquetas de la se
 alineadas con el nombre de la semana, en ámbar y verde. Lega no entiende la diferencia entre las locaciones y los
 decorados de *Pages* y los del *Overview*. Pide:
 
-- que `Desglose` se llame `Escenas` (lo renombró él mismo en VLLF) y que el *Overview* empiece por las escenas;
+- que `Desglose` se llame `Escenas` (lo renombró él mismo en DEMO) y que el *Overview* empiece por las escenas;
 - que *Preproducción* sea Escenas y Locaciones, sin una carpeta de Decorados («en general es al revés: dentro de
   las locaciones se escribe qué escenas y qué decorados van ahí»), con los decorados armándose solos;
 - en la página de Escenas, un botón para crear una escena y una mini tabla: foto, número, locación y decorado;
@@ -24,7 +24,7 @@ decorados de *Pages* y los del *Overview*. Pide:
   escenas», y cómo de eso salen las relaciones y el *Overview*. Tiene que probarse con clics, y lo que el recorrido
   muestre que no cierra se arregla.
 
-Reglas que no se rompen: **no se pierde nada** de lo que hay en VLLF y ERSO (se mueve, se renombra o se marca, nunca
+Reglas que no se rompen: **no se pierde nada** de lo que hay en DEMO y FARO (se mueve, se renombra o se marca, nunca
 se borra), y **el tráfico de salida de Supabase se cuida**. El recorrido corre en memoria, sin tocar la base. El
 árbol por cambios de v0.301 no se toca, y cada auditoría lo revisa.
 
@@ -70,7 +70,7 @@ interfaz:
   escenas.
 - **Escena nueva:** *New scene* propone el número siguiente libre. El título se ve partido: el número en gris (se
   puede cambiar) y el nombre, con el foco en el nombre. Se guarda como siempre (`029 | Nombre`).
-- **Decorados:** sin carpeta propia en un proyecto nuevo. En VLLF y ERSO, cada página de `1.3 | Decorados` se marca
+- **Decorados:** sin carpeta propia en un proyecto nuevo. En DEMO y FARO, cada página de `1.3 | Decorados` se marca
   como decorado (la marca va **antes** de mover: si no, adentro de una locación se leería como un scouting) y pasa
   **adentro de su locación** si tiene una sola conocida, con su contenido entero. Los demás (sin locación conocida, o
   filmados en más de una) quedan en `1.3 | Decorados`, que se queda solo con esos: se ve cuáles faltan ubicar. Un
