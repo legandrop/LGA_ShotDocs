@@ -11,7 +11,7 @@ import { tipRows } from './tipRows';
 
 // El menú lateral de cada bloque (pedido de Lega sobre v0.053/v0.054): solo tres puntos, sin el "+" de BlockNote
 // ni su menú del tirador. Arrastrar los puntos mueve el bloque (lo de BlockNote, `blockDragStart`; un título
-// colapsado, con su sección entera); un clic
+// colapsado, con su sección entera); un click
 // elige el bloque entero (blockHandle.ts), y con eso aparece la barra de formato entera: tipo de bloque ("Turn
 // into"), negrita, colores, comentar… Borrar es Retroceso o Supr con el bloque elegido (ya no hay "Borrar" en un
 // menú). En un título los puntos van a la izquierda del triángulo de colapsar: [puntos] [triángulo] [texto]
@@ -60,7 +60,7 @@ const placeHandle = {
 
 const FLOATING: FloatingOptions = { useFloatingOptions: { middleware: [placeHandle as never] } };
 
-/** Los tres puntos: arrastrar mueve el bloque; un clic lo elige (y aparece la barra de formato). */
+/** Los tres puntos: arrastrar mueve el bloque; un click lo elige (y aparece la barra de formato). */
 function DotsHandle({ block }: { block: { id: string } }) {
   const editor = useBlockNoteEditor();
   const sideMenu = useExtension(SideMenuExtension);

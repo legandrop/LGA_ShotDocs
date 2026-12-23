@@ -38,7 +38,7 @@ import { dropTarget, movedSelection, planKeyboardMove, planSectionDrag } from '.
 // (imageRowsEditor.ts): un plugin de ProseMirror que calcula qué se esconde (collapse.ts) y lo dibuja con
 // decoraciones. Nunca cambia el documento por colapsar o abrir; sí cuida lo que se edita al lado de lo
 // escondido:
-// - Lo escondido se borra solo a propósito (verificación de cbed5dc): (A) el título elegido entero (clic en los
+// - Lo escondido se borra solo a propósito (verificación de cbed5dc): (A) el título elegido entero (click en los
 //   puntos, o la sección, varios bloques, todo) y borrar, cortar, pegar o escribir encima: se va su sección entera, de
 //   una vez (corrección 1); (B) una selección de texto que cruza la sección entera (empieza arriba del título y
 //   termina después de lo escondido). Cualquier otra edición que borraría algo escondido no se hace: la sección
@@ -246,7 +246,7 @@ function hiddenInSelection(analysis: Analysis, sel: Selection): { head: string |
  */
 function openRecord(doc: PMNode, records: Map<string, HeadingRecord>, analysis: Analysis, id: string, shared: Shared, explicit = false): void {
   const record = records.get(id) ?? (shared.has(id) ? { c: true, g: null } : undefined);
-  // Abrir con un clic queda como tuyo, aunque después cambie lo de todos (decisión 17). Lo que se abre solo (una
+  // Abrir con un click queda como tuyo, aunque después cambie lo de todos (decisión 17). Lo que se abre solo (una
   // edición, "Ir al bloque", la búsqueda) borra lo tuyo, salvo que esté colapsado para todos.
   if (explicit || shared.has(id)) records.set(id, { c: false, g: null });
   else records.delete(id);
@@ -706,7 +706,7 @@ interface SearchSession {
   seen: ReadonlyMap<string, HeadingRecord>;
   /** Los títulos que abrió la última vez (el aviso cuenta los que siguen abiertos por ella). */
   openedIds: ReadonlySet<string>;
-  /** Lo colapsado para todos justo después del último paso: si cambia, el título pasó a ser de la persona (Shift+clic). */
+  /** Lo colapsado para todos justo después del último paso: si cambia, el título pasó a ser de la persona (Shift+click). */
   seenShared: Shared;
 }
 
@@ -721,7 +721,7 @@ function persistable(view: EditorView, records: ReadonlyMap<string, HeadingRecor
   if (!session || session.held.size === 0) return records;
   const out = new Map(records);
   for (const [id, h] of session.held) {
-    // Un Shift+clic (colapsar o abrir para todos) deja sin registro tuyo, igual que lo que abrió la búsqueda: no es
+    // Un Shift+click (colapsar o abrir para todos) deja sin registro tuyo, igual que lo que abrió la búsqueda: no es
     // "nadie lo tocó".
     if (out.get(id) !== h.set || (shared && session.seenShared.has(id) !== shared.has(id))) continue;
     if (h.prev) out.set(id, h.prev);
@@ -833,7 +833,7 @@ export function syncSearchOpen(
   session.seenShared = shared;
   session.openedIds = openedNow;
   if (changed) dispatchRecords(view, base);
-  // Lo que pasó a ser de la persona (la selección quedó adentro, un Shift+clic) sin cambiar ningún registro tampoco
+  // Lo que pasó a ser de la persona (la selección quedó adentro, un Shift+click) sin cambiar ningún registro tampoco
   // dispara el guardado del plugin: se guarda acá, o el dispositivo conservaría lo colapsado de antes.
   else if (heldBefore.some((id) => !session!.held.has(id))) optionsOf.get(view)?.save?.(persistable(view, current, shared));
   if (end) sessions.delete(view);
@@ -905,7 +905,7 @@ export function headingCollapse(state: EditorState, id: string): HeadingCollapse
 }
 
 /**
- * Shift+clic (o el atajo con Shift), quien puede editar: si lo que ves es solo tuyo, pasa a ser de todos; si no,
+ * Shift+click (o el atajo con Shift), quien puede editar: si lo que ves es solo tuyo, pasa a ser de todos; si no,
  * colapsa o abre para todos. Lo tuyo en ese título se borra (ves lo de todos). Sin permiso, no hace nada (`false`).
  */
 export function toggleShared(view: EditorView, id: string): boolean {

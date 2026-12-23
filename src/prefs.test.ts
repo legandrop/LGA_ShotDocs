@@ -10,7 +10,7 @@ const USER = 'u1';
 const OLD_KEYS = { theme: 'system', font: 'default', textSize: 'normal', pageWidth: 'normal' };
 
 describe('expansión de subpáginas en la cuenta', () => {
-  it('arranca al hacer clic y descarta valores desconocidos de la preferencia', async () => {
+  it('arranca al hacer click y descarta valores desconocidos de la preferencia', async () => {
     const { cleanPrefs, DEFAULT_PREFS } = await import('./prefs');
     expect(DEFAULT_PREFS.expandSubpages).toBe('onClick');
     expect(cleanPrefs({ expandSubpages: 'recursive' }).expandSubpages).toBe('onClick');

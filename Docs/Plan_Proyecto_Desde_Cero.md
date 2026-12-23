@@ -1,7 +1,7 @@
 # Plan: un proyecto desde cero, y la ayuda con recorridos (D816–D821)
 
 **Estado (v0.308):** hecho todo lo de las secciones 2 a 6 en el código, con los nueve capítulos de *A project from
-scratch* recorridos con clics. La mudanza de los decorados de DEMO y FARO (sección 3) quedó aplicada y verificada el
+scratch* recorridos con clicks. La mudanza de los decorados de DEMO y FARO (sección 3) quedó aplicada y verificada el
 2026-10-29 (202 operaciones, ninguna otra página tocada), con su copia y su deshacer. Lo que Lega pidió después de
 probarla (Esc vuelve a la tabla, los colores, el *Panorama* siempre y la miniatura en el carrete) está en D822–D825,
 v0.309 y v0.310. Quedan para Lega: una carpeta de Scouting con botón propio y tabla (hoy se crea con el «+» de la
@@ -21,7 +21,7 @@ decorados de *Pages* y los del *Overview*. Pide:
   recorridos con capítulos. Menos texto, la ventana redimensionable y la barra de desplazamiento fina como la de la
   barra lateral;
 - un recorrido que arme un proyecto desde cero: escenas, locaciones creadas desde la escena, el salto a «ya hay 20
-  escenas», y cómo de eso salen las relaciones y el *Overview*. Tiene que probarse con clics, y lo que el recorrido
+  escenas», y cómo de eso salen las relaciones y el *Overview*. Tiene que probarse con clicks, y lo que el recorrido
   muestre que no cierra se arregla.
 
 Reglas que no se rompen: **no se pierde nada** de lo que hay en DEMO y FARO (se mueve, se renombra o se marca, nunca
@@ -64,7 +64,7 @@ interfaz:
 ## 3. Escenas, locaciones y decorados en Pages (D818)
 
 - **Página de Escenas** (una carpeta con tipo escenas): arriba, el botón *New scene* y una tabla armada sola. Cada
-  fila tiene la primera foto de la escena, el número, el nombre, la locación y el decorado. Un clic abre la escena.
+  fila tiene la primera foto de la escena, el número, el nombre, la locación y el decorado. Un click abre la escena.
   No se guarda nada en la página: se arma con el índice, como el *Overview*.
 - **Página de Locaciones** (tipo locaciones): el botón *New location* y la misma tabla, con foto, nombre, decorados y
   escenas.
@@ -86,7 +86,7 @@ Toda tabla que arma la app (la de Escenas y la de Locaciones de su carpeta, las 
 
 - **Columnas que se agrandan**, en porcentaje del ancho de la tabla (sigue al ancho de la página): se arrastra el
   borde derecho del encabezado (lo que gana una columna lo pierden las de su derecha) o ←/→ con el foco en ese borde.
-  Doble clic ajusta la columna a lo más largo que tiene escrito (hasta la mitad de la tabla), sacando el lugar de las
+  Doble click ajusta la columna a lo más largo que tiene escrito (hasta la mitad de la tabla), sacando el lugar de las
   de su derecha en proporción a lo que le sobra a cada una; en una columna sin texto (la foto) vuelve la tabla a los
   anchos de fábrica. Se recuerda por tabla en el dispositivo.
 - **El encabezado queda pegado** debajo de la barra de arriba mientras se ve alguna fila, y se va con la última, como
@@ -108,7 +108,7 @@ Como en las demás apps LGA:
    subrayar).
 2. **Tours:** la lista de recorridos, cada uno con sus capítulos. Cada capítulo muestra si ya se vio, *Continue* lleva
    a donde quedaste y *Start over* empieza de cero. Es lo primero, porque la ayuda es sobre todo con recorridos.
-3. **Topics:** lo que hoy son las entradas, plegadas (se ve el título; un clic despliega el texto), con la búsqueda.
+3. **Topics:** lo que hoy son las entradas, plegadas (se ve el título; un click despliega el texto), con la búsqueda.
 4. **Shortcuts:** la tabla de atajos.
 
 La ventana se agranda desde la esquina y recuerda su tamaño en el dispositivo. La barra de desplazamiento es la fina
@@ -140,5 +140,5 @@ de la barra lateral. En el teléfono va a pantalla completa, como hoy.
      7. El plan del día (PLN) y sus consultas a los departamentos.
      8. El reporte del día (REP): una sección por escena; la escena muestra *Shoot | Reports*.
      9. El *Overview*: cómo postproducción encuentra todo lo de una escena.
-- **Prueba:** cada capítulo se recorre con clics de verdad (no solo con la vía de las pruebas), también salteando
+- **Prueba:** cada capítulo se recorre con clicks de verdad (no solo con la vía de las pruebas), también salteando
   capítulos. Lo que no cierra en el recorrido se arregla en la app, no en el texto.

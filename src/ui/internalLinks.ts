@@ -14,10 +14,10 @@ export interface PageLinkContext {
 export const pageLinkNavigation = { assign: (href: string): void => location.assign(href) };
 
 // Links a otras páginas de la app (`/p/<id>`, o la dirección entera de la app): por ejemplo los que deja la
-// importación de Coda entre sus páginas, o una dirección de página pegada en el texto. Un clic abre la
-// página en la misma pestaña, sin recargar la app; ⌘/Ctrl+clic sigue abriéndola en otra pestaña, como
-// cualquier link. Mientras se edita, Shift+clic extiende la selección (el editor no lo trata como clic en el
-// link); en una página de solo lectura, Shift+clic y el botón del medio los resuelve el navegador.
+// importación de Coda entre sus páginas, o una dirección de página pegada en el texto. Un click abre la
+// página en la misma pestaña, sin recargar la app; ⌘/Ctrl+click sigue abriéndola en otra pestaña, como
+// cualquier link. Mientras se edita, Shift+click extiende la selección (el editor no lo trata como click en el
+// link); en una página de solo lectura, Shift+click y el botón del medio los resuelve el navegador.
 
 /** La página a la que va un link de la app, o null si es un link a otro lado. */
 export function internalPageId(href: string | null | undefined, origin = location.origin): string | null {
@@ -35,7 +35,7 @@ export function internalPageId(href: string | null | undefined, origin = locatio
 }
 
 /**
- * Un clic simple en un link a una página de la app: la abre acá (sin recargar) en vez de seguir el link.
+ * Un click simple en un link a una página de la app: la abre acá (sin recargar) en vez de seguir el link.
  * Devuelve si lo tomó. Con la página de solo lectura se usa en el `click` (en captura): el editor no maneja
  * los links y el navegador abriría otra pestaña.
  */
@@ -74,7 +74,7 @@ export function followInternalLink(e: Pick<MouseEvent, 'button' | 'metaKey' | 'c
 }
 
 /**
- * El clic en un link del editor mientras se edita (la opción `links.onClick` de BlockNote, que se dispara al
+ * El click en un link del editor mientras se edita (la opción `links.onClick` de BlockNote, que se dispara al
  * soltar el botón, antes del `click`): una página de la app, acá; cualquier otro, en otra pestaña, como hace
  * el editor sin este manejo.
  */
@@ -86,7 +86,7 @@ export function editorLinkClick(e: MouseEvent, context?: PageLinkContext): boole
   if (!link) return false;
   if (context && (!context.current() || !context.root()?.contains(link))) { e.preventDefault(); return true; }
   if (followInternalLink(e, context)) return true;
-  // Ctrl/⌘+clic en un link de la app, en la app instalada: en un tab nuevo de fondo (tabs.ts, D811).
+  // Ctrl/⌘+click en un link de la app, en la app instalada: en un tab nuevo de fondo (tabs.ts, D811).
   const path = tabsOn() && modPressed(e) ? appPath(link.getAttribute(LOGICAL_PAGE_HREF) ?? link.getAttribute('href')) : null;
   if (path && openInNewTab(path)) return true;
   window.open(link.href, link.target || '_blank', 'noopener,noreferrer');

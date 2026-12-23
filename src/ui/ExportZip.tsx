@@ -168,7 +168,7 @@ export function ExportZipPanel(props: ExportZipProps) {
   };
 
   const run = async (mode: Mode) => {
-    // Con una importación o un reemplazo en curso no se pide ni el destino: se dice la causa en el mismo clic. Es una
+    // Con una importación o un reemplazo en curso no se pide ni el destino: se dice la causa en el mismo click. Es una
     // consulta en el acto, así que el selector de más abajo sigue abriéndose con el gesto de la persona.
     const blocked = exportBlockedNow(live.current.services);
     if (blocked) {

@@ -392,7 +392,7 @@ describe('el proyecto de cada importación y sus generaciones', () => {
 });
 
 describe('los dos diálogos, montados', () => {
-  it.each(['coda', 'archive'] as const)('%s: Import, Resume e Import into a new project crean y siguen proyectos de verdad; el reintento y el doble clic no crean otro proyecto, tampoco si el diálogo se desmonta en el medio', async kind => {
+  it.each(['coda', 'archive'] as const)('%s: Import, Resume e Import into a new project crean y siguen proyectos de verdad; el reintento y el doble click no crean otro proyecto, tampoco si el diálogo se desmonta en el medio', async kind => {
     const server = new FakeServer();
     const d = await device(server);
     services = d;

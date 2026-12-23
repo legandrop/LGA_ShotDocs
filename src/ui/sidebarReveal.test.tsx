@@ -16,7 +16,7 @@ import { Shell } from './Workspace';
 vi.mock('./treeNav', async (original) => ({ ...(await original<typeof import('./treeNav')>()), AUTO_COLLAPSE: false }));
 
 // La fila de la página abierta queda a la vista en el árbol cuando la página se abre por otro camino que el árbol
-// (un link del editor, la búsqueda, el breadcrumb, atrás y adelante, la dirección). Un clic o el teclado en
+// (un link del editor, la búsqueda, el breadcrumb, atrás y adelante, la dirección). Un click o el teclado en
 // el árbol no lo desplazan. JSDOM no mide: cada fila mide 32 px cada 33, a partir de 100 px desde arriba de la
 // barra lateral, que muestra 300 px y se desplaza con `scrollTop`.
 
@@ -272,7 +272,7 @@ describe('la persona que desplaza el árbol a mano', () => {
 
 describe('lo que abre el árbol mismo no lo desplaza', () => {
   // P06 se ve a medias: de 298 a 330 px, con 300 a la vista.
-  it('un clic en una fila que se ve a medias', async () => {
+  it('un click en una fila que se ve a medias', async () => {
     const { pages } = await app();
     expect(inView('P06')).toBe(false);
     act(() => row('P06').click());
@@ -292,7 +292,7 @@ describe('lo que abre el árbol mismo no lo desplaza', () => {
     expect(writes).toEqual([]);
   });
 
-  it('después de un clic del árbol, un link vuelve a desplazar', async () => {
+  it('después de un click del árbol, un link vuelve a desplazar', async () => {
     const { pages, far } = await app();
     act(() => row('P06').click());
     await wait();

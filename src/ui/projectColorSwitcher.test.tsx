@@ -12,7 +12,7 @@ import { rowLabel } from '../test/projectRows';
 import { ProjectSwitcher } from './ProjectSwitcher';
 import { IS_MAC } from './shortcuts';
 
-// El color de los proyectos y Ctrl/⌘+clic en el selector (Docs/Doc_Navegacion.md, «Color del proyecto»), contra el
+// El color de los proyectos y Ctrl/⌘+click en el selector (Docs/Doc_Navegacion.md, «Color del proyecto»), contra el
 // servidor en memoria: el botón de la paleta solo a quien renombra y con la base en la versión 27, la vista previa en
 // vivo en los puntos del proyecto, OK que guarda y Cancel que deja todo como estaba, y abrir otro proyecto en un tab
 // nuevo de fondo sin cerrar el selector.
@@ -154,8 +154,8 @@ describe('selector: el color del proyecto', () => {
   });
 });
 
-describe('selector: Ctrl/⌘+clic en otro proyecto', () => {
-  it('lo abre en un tab nuevo de fondo y el selector sigue abierto; el clic común lo abre acá', async () => {
+describe('selector: Ctrl/⌘+click en otro proyecto', () => {
+  it('lo abre en un tab nuevo de fondo y el selector sigue abierto; el click común lo abre acá', async () => {
     const { server, owner, o } = await workspace(27);
     await openSwitcher(owner, server.ownerId);
     const row = document.querySelector<HTMLButtonElement>(`#project-option-${o}`)!;

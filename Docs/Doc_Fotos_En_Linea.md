@@ -19,13 +19,13 @@ ya existen hasta que se conviertan (ver "Lo que ya existe").
    renglón, no en el de abajo.
 4. **Backspace** con el cursor delante de una foto que está sola en su renglón la sube al renglón de arriba
    (como unir dos renglones de texto). Enter entre dos fotos las separa.
-5. **Elegir varias fotos seguidas** como se eligen letras: Shift+flechas, Shift+clic, arrastrar. Y con varias
+5. **Elegir varias fotos seguidas** como se eligen letras: Shift+flechas, Shift+click, arrastrar. Y con varias
    elegidas, **acomodarlas** de una (el organizador automático: filas parejas que llenan el ancho).
 6. Lo que se importa de Coda queda como estaba en Coda: las fotos de un mismo renglón, en el mismo renglón, con
    su texto al lado si lo tenían.
 
 Hoy nada de esto se puede (comprobado en la app, v0.072): la foto es un bloque, no hay posición de cursor a su
-lado, Shift+clic y Shift+flechas dejan elegida una sola foto, y "Acomodar en filas" aparece con una foto
+lado, Shift+click y Shift+flechas dejan elegida una sola foto, y "Acomodar en filas" aparece con una foto
 elegida y reparte toda la tanda de fotos seguidas, no las elegidas. Los tamaños 1/2, 1/3 y 1/4 sí ponen dos
 fotos lado a lado, pero es otra cosa: no se puede escribir al lado ni mover una foto de renglón con el teclado.
 
@@ -100,8 +100,8 @@ paso 2 deja de ser previo: se publica la v0.078 (paso 1 y 3 juntos) y **después
 - **Cursor y teclado.** Lo que da ProseMirror con un nodo atómico: ← y → pasan a cada lado de la foto; ↑ y ↓
   por renglones visuales; Backspace y Supr borran la foto que tienen al lado, o unen el renglón con el de
   arriba si el cursor está al principio; Enter parte el renglón. Escribir al lado escribe al lado.
-- **Elegir.** Clic en la foto: la elige (borde y tiradores, como hoy; segundo clic: abre el carrete, P.2).
-  Shift+clic, Shift+flechas o arrastrar: selección de texto común, que incluye las fotos que abarca (se ven
+- **Elegir.** Click en la foto: la elige (borde y tiradores, como hoy; segundo click: abre el carrete, P.2).
+  Shift+click, Shift+flechas o arrastrar: selección de texto común, que incluye las fotos que abarca (se ven
   marcadas). Copiar, cortar, pegar y arrastrar la selección llevan fotos y texto juntos.
 - **Tamaño.** Los tiradores cambian `w` (imantado a 1, 1/2, 1/3, 1/4). En la barra: los tamaños rápidos, que
   valen para **todas las fotos de la selección**.
@@ -207,7 +207,7 @@ pestaña vieja sin red que se reconecta). Cuatro cosas del diseño de arriba est
      `Doc_Colaboracion.md`. La regla de arriba pasa a ser: **editar a la vez un renglón con fotos no pierde más
      que lo que ya se pierde hoy al cambiar el tipo de un bloque mientras otro escribe en él, y está medido.**
    - Cambiar el ancho, agregar fotos al final o entre fotos y Enter no pierden nada.
-2. **El clic, la barra y parte del teclado no vienen gratis.** El contenido en línea que arma BlockNote con
+2. **El click, la barra y parte del teclado no vienen gratis.** El contenido en línea que arma BlockNote con
    contenido `none` no se puede elegir (`selectable: false`) y la barra de formato no aparece con una selección
    de solo fotos. Hace falta un **nodo propio de Tiptap** (`createInlineContentSpecFromTipTapNode`, elegible,
    con `update` para que cambiar el ancho no redibuje la imagen), manejo propio de **Enter, una letra y la barra
@@ -235,8 +235,8 @@ Además:
    párrafo de tres filas de fotos pasaría entero a la hoja siguiente. En la copia de impresión, el párrafo se
    parte en un bloque por renglón visual y se tratan como las filas de hoy.
 6. **Todo lo que busca la foto por su bloque** hay que llevarlo a "bloque más posición": `sharpImages.ts`
-   (resuelve el archivo por el ancestro `[data-content-type="image"][data-url]`), `PageEditor.tsx` (clic y
-   carrete: dos fotos de un párrafo comparten id, y el primer clic en la segunda abriría el carrete en la
+   (resuelve el archivo por el ancestro `[data-content-type="image"][data-url]`), `PageEditor.tsx` (click y
+   carrete: dos fotos de un párrafo comparten id, y el primer click en la segunda abriría el carrete en la
    primera), `attachments.ts`, `printView.ts`, `carreteModel.ts`.
 7. **La subida.** Hoy se inserta un bloque vacío y después se le pone la dirección por id; un nodo en línea no
    tiene id. La foto se inserta cuando `media.add` terminó (ya está guardada en el dispositivo): sin marcador y
@@ -260,13 +260,13 @@ navegador (el lector de hoy descarta un `<img>` adentro de un `<p>`); Backspace 
 los comentarios del bloque que desaparece; convertir por tanda borra ids de bloque y dispara la protección de
 lo escondido de colapsar.
 
-**Sin poder probar en la auditoría (necesita un navegador real):** el cursor junto a la foto, Shift+clic,
+**Sin poder probar en la auditoría (necesita un navegador real):** el cursor junto a la foto, Shift+click,
 arrastrar, la composición con tildes, el iPhone, Backspace junto a una foto, el modelo de ancho y el corte al
 imprimir.
 
 **Entregas, corregidas (reemplazan la lista de arriba):**
 
-0. **Prototipo en navegador** (Chrome, Safari, iPhone): cursor, Shift+clic, composición y el modelo de ancho.
+0. **Prototipo en navegador** (Chrome, Safari, iPhone): cursor, Shift+click, composición y el modelo de ancho.
 1. **El nodo propio**, el parche de huecos, el teclado propio, el resguardo en la importación, los selectores
    por bloque más posición, el carrete; pruebas al azar con dos editores con 0 pérdidas en los huecos. Publicar
    y subir `min_app_version`.
@@ -288,7 +288,7 @@ de fotos en línea"). Conclusiones:
   pegar y cambiar el ancho.
 - **Con la foto elegida hace falta manejo propio** de: una letra, la barra espaciadora, Enter y la tecla que
   abre una composición (el cursor pasa a la derecha de la foto y la tecla sigue su camino); Shift+flechas
-  (pasar a una selección de texto); y Shift+clic.
+  (pasar a una selección de texto); y Shift+click.
 - **Una selección de solo fotos no se ve** sin una decoración que las marque.
 - **El modelo de ancho que sirve:** `w · (100% − (n−1)·espacio − 1px)`, con una decoración que le dice a cada
   foto cuántas hay en su fila (`n`). Medido: 0 filas rotas en 831 anchos × 5 densidades, y alturas parejas
@@ -443,7 +443,7 @@ colapsar, comentarios e imprimir) en Chromium sin ventana, con scripts fuera de 
   elegida, la marca de la selección y "apiladas" en el teléfono.
 - `src/ui/carreteModel.ts`, `carreteClick.ts` y `PageEditor.tsx`: cada foto tiene una clave (el id del bloque
   `image`, o `<bloque>#<n>` para la n-ésima foto en línea): el carrete junta las dos clases en el orden del
-  documento (listas, hijos y celdas), y el clic, el segundo clic, el dedo y `ensureLinks` usan la clave.
+  documento (listas, hijos y celdas), y el click, el segundo click, el dedo y `ensureLinks` usan la clave.
 - `sharpImages.ts`, `attachments.ts`, `printPage.ts`, `printView.ts`: encuentran la foto en línea por
   `.sd-photo[data-url] > img` (nunca el `<img>` separador de ProseMirror).
 
@@ -456,13 +456,13 @@ colapsar, comentarios e imprimir) en Chromium sin ventana, con scripts fuera de 
 | Texto al lado de una foto | El texto queda abajo, 2 px por debajo del borde de la foto (su margen) |
 | Lista con fotos | La viñeta y el número quedan en el renglón del texto |
 | Teléfono, "apiladas" | Cada foto con ancho propio ocupa el renglón (334 px de 335); "en fila", las filas como en la computadora |
-| Clic en una foto | La elige (contorno de 2 px), sin abrir el carrete; el segundo clic lo abre **en esa foto** (las 15 fotos de la página de prueba, en orden); doble clic y la barra espaciadora, también |
+| Click en una foto | La elige (contorno de 2 px), sin abrir el carrete; el segundo click lo abre **en esa foto** (las 15 fotos de la página de prueba, en orden); doble click y la barra espaciadora, también |
 | Carrete | Junta bloques y fotos en línea en el orden de la página: bloque, fotos del texto, hijo, viñeta, número, tarea, bloque, celdas, cita, fotos del Drive (`sdmedia://`, con la miniatura del dispositivo) |
 | Una letra, Shift+letra, Enter, con la foto elegida | El cursor pasa a la derecha de la foto y la tecla sigue: `[F1]a`; Enter parte el renglón ahí (sin bloque hijo); con la foto sola, Enter abre un renglón debajo |
 | AltGr (`@` con Ctrl+Alt+Q en Windows), con la foto elegida | Escribe `@` después de la foto |
 | Composición (tilde muerta e IME) con la foto elegida, entre dos fotos, al principio y al final | Lo compuesto queda después de la foto; pantalla y documento iguales; Ctrl+Z vuelve todo |
 | Shift+flechas | Selección de texto; la marca muestra las fotos que abarca (F3, F3 y F4, las tres) |
-| Shift+clic (desde un cursor, desde una foto elegida, para atrás, a otro párrafo) | Selección de texto que abarca las fotos; no abre el carrete |
+| Shift+click (desde un cursor, desde una foto elegida, para atrás, a otro párrafo) | Selección de texto que abarca las fotos; no abre el carrete |
 | Arrastrar para elegir texto que pasa por fotos | Las abarca y las marca |
 | Arrastrar una foto dentro del renglón, al final del texto y a otro renglón | Se mueve; un Ctrl+Z la devuelve |
 | Deshacer y rehacer (escribir, borrar una foto, Enter, Backspace, cambiar el ancho) | Cada paso con un Ctrl+Z; Ctrl+Y y Ctrl+Shift+Z rehacen; las imágenes siguen cargadas |
@@ -472,9 +472,9 @@ colapsar, comentarios e imprimir) en Chromium sin ventana, con scripts fuera de 
 | Colapsar | El párrafo con fotos se esconde con su título |
 | Comentar (Ctrl+Alt+M con la foto elegida) | Comenta el bloque; la foto sigue elegida y el documento no cambia |
 | Imprimir (A4) | Espera las fotos en línea (13 de 13 cargadas), usa los originales del dispositivo (1200 × 800, no la miniatura) y la marca de la selección no va |
-| Solo lectura | Un clic abre el carrete en esa foto; las teclas no cambian nada |
+| Solo lectura | Un click abre el carrete en esa foto; las teclas no cambian nada |
 
-**Corregido en esta pasada (con su prueba):** en solo lectura, Shift+clic en una foto en línea no abría el carrete
+**Corregido en esta pasada (con su prueba):** en solo lectura, Shift+click en una foto en línea no abría el carrete
 (`shiftSelects` en `carreteClick.ts`: Shift solo elige texto si se puede editar); Ctrl+Alt+M (comentar) o
 Ctrl+Alt+1 (título) con la foto elegida movían el cursor fuera de ella como si fueran AltGr (`typesCharacter`
 distingue la letra de la tecla misma).
@@ -533,7 +533,7 @@ borraban a la vez: descartada. Detalle en `Doc_Colaboracion.md`, "Versiones viej
 - Arrastrar para elegir y soltar sobre una foto: la elección termina en el borde de la foto más cercano al puntero
   (mitad izquierda, antes; derecha, después), al leer la selección y al soltar. Mientras se arrastra, la marca puede
   quedarse atrás un instante: corregirla en el medio del arrastre le corría el ancla al navegador (medido).
-- La barra de texto con una foto elegida: ya no se abre (tapaba la foto vecina y se quedaba con su clic); va la barra
+- La barra de texto con una foto elegida: ya no se abre (tapaba la foto vecina y se quedaba con su click); va la barra
   propia.
 
 ### Crear (`inlinePhotoCreate.ts`)
@@ -610,10 +610,10 @@ Lega probó la entrega 2 y la rechazó como estaba: la foto en línea tenía men
 - **Dónde va:** arriba de la foto más alta de su renglón, alineada a la izquierda de las fotos, a 10 px: la misma
   ubicación que la barra de la foto-bloque (arriba del bloque, a 10 px). Abajo, si arriba no entra. No se muestra
   mientras se aprieta el mouse. Como la de la foto-bloque, puede quedar sobre el renglón de arriba (la auditoría lo
-  marcó, O5): un clic pensado para ese renglón puede caer en un botón. No se movió a otro lado porque Lega pidió la
+  marcó, O5): un click pensado para ese renglón puede caer en un botón. No se movió a otro lado porque Lega pidió la
   misma ubicación que la de la foto-bloque; ningún botón borra sin poder deshacerse.
 - La barra de texto de BlockNote no se abre con fotos elegidas (su contenedor vacío aparecía un instante al soltar el
-  clic y se quedaba con el clic en la foto vecina: medido). Con texto y fotos elegidos, la de texto suma los tamaños y
+  click y se quedaba con el click en la foto vecina: medido). Con texto y fotos elegidos, la de texto suma los tamaños y
   *Arrange in rows*.
 - **Una fila llena después de un texto** del mismo renglón empieza en un renglón nuevo (una marca que no es parte del
   documento, `sd-photo-row-start`, puesta después del cursor para que lo que se escribe al final del texto quede en
@@ -628,9 +628,9 @@ Inventario de lo que hace hoy la foto-bloque (el código de `src/ui/`: `MediaBar
 
 | La foto-bloque hoy | En línea | Dónde, o por qué no |
 |---|---|---|
-| Primer clic elige (borde), segundo clic o doble clic abre el carrete | hecho | 1b (`carreteClick.ts`) |
+| Primer click elige (borde), segundo click o doble click abre el carrete | hecho | 1b (`carreteClick.ts`) |
 | Barra espaciadora con la foto elegida abre el carrete | hecho | 1b; con varias elegidas, en la primera |
-| En solo lectura, un clic abre el carrete | hecho | 1b |
+| En solo lectura, un click abre el carrete | hecho | 1b |
 | En el teléfono, un toque abre; tocar la elegida muestra la barra | hecho | 1b y auditoría 2b |
 | Tiradores a los costados (elegida o al pasar el mouse), imantan a 1/1, 1/2, 1/3, 1/4, 3 px de umbral | hecho | `inlinePhoto.ts` |
 | Barra: ver | hecho | `MediaBar.tsx` |
@@ -699,7 +699,7 @@ Inventario de lo que hace hoy la foto-bloque (el código de `src/ui/`: `MediaBar
 | Dos verticales elegidas con otra después | 229 × 344 px en un renglón de 720 (antes 533 de alto) |
 | Un video elegido | *Download video*, *Replace video*, *Delete video* |
 | Teléfono (375 px) | La barra en dos renglones, adentro de la pantalla |
-| Clic en una foto | La elige; la barra propia arriba (no tapa la foto ni la vecina más alta); la de texto no aparece |
+| Click en una foto | La elige; la barra propia arriba (no tapa la foto ni la vecina más alta); la de texto no aparece |
 | Emoji (`insertText`) con una foto elegida | `[F5]😀[F6]` |
 | Arrastrar para elegir y soltar en la mitad derecha / izquierda de una foto | Termina después / antes de ella |
 | Escribir delante de una fila llena que pasa a empezar renglón | `abc[F3][F4][F5]`; tres Backspace borran las letras |
@@ -855,7 +855,7 @@ Pedido anterior de Lega: miniaturas en las celdas. Sin tipos ni propiedades nuev
 - **Cómo se veía** una foto que ya estaba en una celda (pegada así o puesta por la API): con su ancho natural, con tope
   en la celda. Una tabla de 6 filas con 8 fotos medía **2799 px de alto**; una vertical, 628 px; la columna se estiraba
   a lo que diera la página.
-- **Lo que ya andaba:** el primer clic la elige y el segundo abre el carrete en ella, el carrete las recorre en orden
+- **Lo que ya andaba:** el primer click la elige y el segundo abre el carrete en ella, el carrete las recorre en orden
   (celda por celda, fila por fila: `inlinePhotosOf` y `photoKeyAtPos` ya contemplaban la tabla), un toque en el teléfono
   la abre, `mediaIdsInDoc` cuenta su archivo (mira el atributo `url` de cualquier elemento), sale en la impresión y en
   el PDF (grande, como en pantalla), y una tabla no se parte en el medio de una foto (la tabla no es "partible").
@@ -925,7 +925,7 @@ regenera el fixture y la firma y vacía `NUEVO_SIN_PUBLICAR`; se commitean los t
 | Soltar dos sobre el texto de una celda | arriba de la tabla | en la celda, al final del texto |
 | "/Image" en una celda | debajo de la tabla | en la celda |
 | Alto de la tabla de prueba (6 filas, 8 fotos) | 2799 px | 656 px; cada miniatura de 96 px de alto (144, 64, 96 px de ancho según la proporción) |
-| Clic, segundo clic, carrete en orden (10 fotos), toque en el teléfono | andaba | igual |
+| Click, segundo click, carrete en orden (10 fotos), toque en el teléfono | andaba | igual |
 | Tirador arrastrado 70 px | — | `w` 0,67 de la celda (213 px); Ctrl+Z vuelve a miniatura |
 | *Full cell width* / *Thumbnail* | — | todo el ancho de la celda / vuelve a `w = 0` |
 | Soltar en el relleno de abajo de una celda de una fila alta, y en la celda vacía (script de la auditoría) | — | antes de la auditoría, 2 de 4 debajo de la tabla; ahora 4 de 4 en la celda, al final de su texto |
@@ -935,7 +935,7 @@ regenera el fixture y la firma y vacía `NUEVO_SIN_PUBLICAR`; se commitean los t
 | Teléfono (375 px) | fotos de hasta 99 px de ancho, una debajo de otra | miniaturas con tope en su celda; la página no se desborda; un toque abre el carrete |
 
 Pruebas en el repo: `src/ui/cellPhotos.test.ts` (dónde entra, varias y un solo deshacer, soltar, adjuntos, selección de
-celdas, la forma guardada, el carrete y las claves del clic, `mediaIdsInDoc`, las filas, la versión publicada y la
+celdas, la forma guardada, el carrete y las claves del click, `mediaIdsInDoc`, las filas, la versión publicada y la
 anterior a `photo`, soltar en el relleno de una celda con lo que da `posAtCoords` en Chromium, ↑ desde una celda con
 fotos), casos nuevos en `mediaBar.test.tsx` (la barra en una celda y con una selección mixta), `pagination.test.ts` (el ancho de
 impresión), `inlinePhotoCreate.test.ts` y `codaInlinePhotos.test.ts` (las celdas de Coda).
@@ -967,7 +967,7 @@ opciones armadas con el editor real (el ejemplo con A, B a 64 y 160 px, C y su v
 - **D96 · Dónde se elige: por tabla.** Un alto para todas las miniaturas de esa tabla, desde la barra de la tabla (los
   puntos del bloque: la barra de formato con la tabla entera elegida) y desde la barra de una foto en una celda
   (*Thumbnail size: Small / Medium / Large*). Por qué: una tabla de referencias se lee pareja, fila por fila; un alto por
-  foto daría filas desparejas y un clic por foto. Una foto agrandada a mano (con ancho propio, `w > 0`: el tirador o
+  foto daría filas desparejas y un click por foto. Una foto agrandada a mano (con ancho propio, `w > 0`: el tirador o
   *Full cell width*) conserva su tamaño: es una parte de la celda, no una miniatura.
 - **D97 · Qué altos: 64, 96 y 160 px** (*Small*, *Medium*, *Large*), sin tirador libre. Tres alcanzan para una tabla
   (64: una lista larga de planos; 96: lo de hoy; 160: referencias para mirar), son fáciles de nombrar en la barra y se
@@ -1012,7 +1012,7 @@ opciones armadas con el editor real (el ejemplo con A, B a 64 y 160 px, C y su v
   esa tabla, esa tabla vuelve a 96 también en la nueva (la otra tabla conserva el suyo). Esta versión abre una página de
   la publicada (tablas sin la propiedad) sin escribir nada, con 96.
 - **`min_app_version`:** no hace falta subirlo. Lo único que pierde una versión vieja que edita la tabla es el alto (un
-  ajuste visual que se vuelve a elegir con un clic); ninguna foto ni texto.
+  ajuste visual que se vuelve a elegir con un click); ninguna foto ni texto.
 
 | Caso (Chromium sin ventana, la página real sobre el servidor en memoria, sin login) | Resultado |
 |---|---|

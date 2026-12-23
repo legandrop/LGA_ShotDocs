@@ -402,7 +402,7 @@ export function Carrete({ items, start, loader, online, onClose, markup = null, 
         e.stopPropagation();
       }
     };
-    // Si el foco sale del carrete (un clic en algo de afuera), vuelve.
+    // Si el foco sale del carrete (un click en algo de afuera), vuelve.
     const onFocus = (e: FocusEvent) => {
       const dialog = dialogRef.current;
       if (dialog && e.target instanceof Node && !dialog.contains(e.target)) dialog.focus({ preventScroll: true });
@@ -658,7 +658,7 @@ export function Carrete({ items, start, loader, online, onClose, markup = null, 
       if (e.type !== 'pointercancel' && dismissResult(dy, v.y, size.height)) requestClose();
       else setDismissY(0);
     } else if (d.gesture === 'pending' && e.type === 'pointerup') {
-      // Un toque. Dos seguidos (o doble clic) sobre una foto: amplía ahí, o vuelve a la foto entera.
+      // Un toque. Dos seguidos (o doble click) sobre una foto: amplía ahí, o vuelve a la foto entera.
       const tap = { at: e.timeStamp, x: e.clientX, y: e.clientY };
       if (canZoom && f && isDoubleTap(lastTap.current, tap)) {
         lastTap.current = null;

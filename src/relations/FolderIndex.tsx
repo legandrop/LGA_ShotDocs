@@ -50,7 +50,7 @@ function LazyThumb({ id, onOpen, label }: { id: string | null; onOpen?: () => vo
     return () => io.disconnect();
   }, [id, near]);
   const img = id && near ? <Thumb id={id} /> : <span className="lh-ph" aria-hidden="true" />;
-  // Con fotos, un clic abre el carrete de la fila (D824), no la página.
+  // Con fotos, un click abre el carrete de la fila (D824), no la página.
   if (id && onOpen)
     return (
       <button

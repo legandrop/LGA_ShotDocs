@@ -338,7 +338,7 @@ const SCRATCH: ChapterDef[] = [
           en: 'The Scenes page has its own button, and below it a table that fills itself.',
           es: 'La página de Escenas tiene su botón, y debajo una tabla que se llena sola.',
         },
-        turn: { en: 'click **New scene**', es: 'un clic en **Nueva escena**' },
+        turn: { en: 'click **New scene**', es: 'un click en **Nueva escena**' },
         until: { what: 'pages', kind: 'scene' },
       },
       {
@@ -350,7 +350,7 @@ const SCRATCH: ChapterDef[] = [
         title: { en: 'The number', es: 'El número' },
         text: {
           en: 'The app proposes the next free number, in gray. A click on it lets you change it.',
-          es: 'La app propone el número siguiente libre, en gris. Un clic encima lo deja cambiar.',
+          es: 'La app propone el número siguiente libre, en gris. Un click encima lo deja cambiar.',
         },
       },
       {
@@ -447,7 +447,7 @@ const SCRATCH: ChapterDef[] = [
           en: 'The header of the scene noticed a location that has no page yet.',
           es: 'La cabecera de la escena vio una locación que todavía no tiene página.',
         },
-        turn: { en: 'click **Create page**', es: 'un clic en **Crear la página**' },
+        turn: { en: 'click **Create page**', es: 'un click en **Crear la página**' },
         until: { what: 'pages', kind: 'location' },
       },
       {
@@ -531,7 +531,7 @@ const SCRATCH: ChapterDef[] = [
           en: 'The set page is created inside the scene location.',
           es: 'La página del decorado se crea adentro de la locación de la escena.',
         },
-        turn: { en: 'click **Create page**', es: 'un clic en **Crear la página**' },
+        turn: { en: 'click **Create page**', es: 'un click en **Crear la página**' },
         until: { what: 'pages', kind: 'set' },
       },
       {
@@ -651,7 +651,7 @@ const SCRATCH: ChapterDef[] = [
         title: { en: 'The photo of a row', es: 'La foto de una fila' },
         text: {
           en: "Click the photo of **Old Station**: you see all its photos, with a strip below. Move to another one (→ or the strip) and **Use as thumbnail** (the star) makes it the one the table shows, for everyone. Then close it with {esc}.",
-          es: 'Un clic en la foto de **Estación Vieja**: ves todas sus fotos, con una tira abajo. Pasá a otra (→ o la tira) y **Usar de miniatura** (la estrella) la vuelve la que muestra la tabla, para todos. Después lo cerrás con {esc}.',
+          es: 'Un click en la foto de **Estación Vieja**: ves todas sus fotos, con una tira abajo. Pasá a otra (→ o la tira) y **Usar de miniatura** (la estrella) la vuelve la que muestra la tabla, para todos. Después lo cerrás con {esc}.',
         },
         turn: { en: 'pick a thumbnail for **Old Station**', es: 'elegí una miniatura para **Estación Vieja**' },
         keys: { esc: 'carreteClose' },
@@ -665,7 +665,7 @@ const SCRATCH: ChapterDef[] = [
         sides: ['above', 'left', 'below'],
         title: { en: 'One location', es: 'Una locación' },
         text: { en: 'Open one to see its header.', es: 'Abrí una para ver su cabecera.' },
-        turn: { en: 'click **Old Station** in the table', es: 'un clic en **Estación Vieja** en la tabla' },
+        turn: { en: 'click **Old Station** in the table', es: 'un click en **Estación Vieja** en la tabla' },
         // Desde la tabla: el paso que sigue vuelve a ella con Esc (abierta desde la barra, Esc no tendría a dónde volver).
         until: { what: 'openKind', kind: 'location', fromTable: true },
       },
@@ -1043,7 +1043,7 @@ const SCRATCH: ChapterDef[] = [
         title: { en: 'From breakdown to set', es: 'Del desglose al set' },
         text: {
           en: 'Its header goes by stage: what preproduction wrote, the scouting of its location, its plan and, under **Shoot**, what the report says. A click opens each part where it was written.',
-          es: 'Su cabecera va por etapas: lo que escribió preproducción, el scouting de su locación, su plan y, en **Rodaje**, lo que dice el reporte. Un clic abre cada parte donde se escribió.',
+          es: 'Su cabecera va por etapas: lo que escribió preproducción, el scouting de su locación, su plan y, en **Rodaje**, lo que dice el reporte. Un click abre cada parte donde se escribió.',
         },
       },
       {

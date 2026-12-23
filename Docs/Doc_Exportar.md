@@ -10,13 +10,13 @@ La cabecera conserva el título completo y corta entre caracteres si no tiene es
 
 ## Guardado local antes del PDF (LF21, entrega parcial)
 
-El ZIP también prepara el guardado local antes de escribir: espera el título y la transferencia durable de su sobrante, dentro de la misma barrera de ocho segundos. Relee el título, las páginas elegidas, sus hojas y los permisos locales; si cambió su identidad o estructura, pide preparar el archivo de nuevo. El selector se abre en el clic, pero el escritor y la carpeta nueva esperan esta validación. El nombre elegido en el selector se respeta; el contenido y las rutas internas usan el título recién guardado. Un rechazo conserva el borrador y permite reintentar. Cancelar invalida este archivo y conserva las escrituras aceptadas. Un resultado de otra página o workspace no ofrece una descarga tardía. En carpeta pueden quedar archivos parciales ya escritos, como antes; no hay rollback de lo confirmado por el destino. El formato del archivo y la reimportación conservan su contrato.
+El ZIP también prepara el guardado local antes de escribir: espera el título y la transferencia durable de su sobrante, dentro de la misma barrera de ocho segundos. Relee el título, las páginas elegidas, sus hojas y los permisos locales; si cambió su identidad o estructura, pide preparar el archivo de nuevo. El selector se abre en el click, pero el escritor y la carpeta nueva esperan esta validación. El nombre elegido en el selector se respeta; el contenido y las rutas internas usan el título recién guardado. Un rechazo conserva el borrador y permite reintentar. Cancelar invalida este archivo y conserva las escrituras aceptadas. Un resultado de otra página o workspace no ofrece una descarga tardía. En carpeta pueden quedar archivos parciales ya escritos, como antes; no hay rollback de lo confirmado por el destino. El formato del archivo y la reimportación conservan su contrato.
 
 *Export PDF*, *Prepare part…* y *Export again* preparan el título abierto y esperan hasta ocho segundos las escrituras locales. El sobrante de un título largo debe haber pasado al documento y quedar guardado antes de tomar su copia para exportar. La espera usa el consumidor habitual del sobrante y sus identificadores, sin duplicarlo. Si falla el guardado o cambia el workspace, la página o el dueño de la ventana, no empieza el PDF; *Cancel* invalida la preparación sin cancelar una escritura aceptada. No se espera la subida al servidor.
 
 **Qué cuenta como pendiente (v0.210, D303).** La espera de *Export* cuenta lo que todavía no llegó al dispositivo (el contenido, el título abierto y su sobrante, los cambios del árbol, un archivo a medio guardar y los comentarios) y una importación o un reemplazo en curso en el proyecto, porque se exportaría a medio escribir. No cuenta una carpeta que se está subiendo: lo de adentro va al Drive y no forma parte del PDF ni del zip, donde solo está la tarjeta de la carpeta con su link, así que los dos arrancan igual. Si se exporta durante la subida, la tarjeta sale como va a quedar, con *Google Drive folder* y el peso que se sabe (el de lo que se soltó), sin la nota de avance (*Uploading 3 of 10*), que es de ese momento y de ese dispositivo (desde v0.213; en la página abierta la nota se sigue viendo). Cerrar la pestaña, recargar y cambiar de workspace siguen contando también la subida.
 
-**Lo que esperar no arregla corta en el acto (v0.213).** Con una importación o un reemplazo en curso (también al deshacer o rehacer uno), la ventana no espera: vuelve como estaba y el aviso dice la causa (*An import is still running…*, *Replacing in the project is still running…*); se exporta de nuevo cuando terminan. El zip lo mira en el mismo clic, antes de pedir el destino: no se elige un nombre para enterarse después. Si la causa aparece mientras se espera el guardado, corta ahí. Y si el título abierto no se pudo guardar, el aviso general de cambios sin guardar sale enseguida, sin gastar los ocho segundos. El plazo queda para lo que de verdad se está guardando. Lo comprueba `src/ui/exportFromApp.test.tsx`, que abre *Export* desde la app montada entera: sin nada pendiente, con una carpeta subiendo (y su tarjeta sin la nota), con una importación, con un reemplazo, con un título que todavía se está guardando y con uno que no se pudo guardar.
+**Lo que esperar no arregla corta en el acto (v0.213).** Con una importación o un reemplazo en curso (también al deshacer o rehacer uno), la ventana no espera: vuelve como estaba y el aviso dice la causa (*An import is still running…*, *Replacing in the project is still running…*); se exporta de nuevo cuando terminan. El zip lo mira en el mismo click, antes de pedir el destino: no se elige un nombre para enterarse después. Si la causa aparece mientras se espera el guardado, corta ahí. Y si el título abierto no se pudo guardar, el aviso general de cambios sin guardar sale enseguida, sin gastar los ocho segundos. El plazo queda para lo que de verdad se está guardando. Lo comprueba `src/ui/exportFromApp.test.tsx`, que abre *Export* desde la app montada entera: sin nada pendiente, con una carpeta subiendo (y su tarjeta sin la nota), con una importación, con un reemplazo, con un título que todavía se está guardando y con uno que no se pudo guardar.
 
 **El zip vacío en el destino (v0.213, D308).** Con el selector de archivos, el navegador crea el `.zip` vacío apenas se elige el nombre. Si después se cancela, falla la escritura o no se pudo guardar antes de escribir, ese archivo vacío se saca. Uno que al elegirlo tenía contenido (se eligió reemplazar un zip anterior) no se borra: lo escrito a medias se descarta. **Chrome y Edge, los únicos con ese selector, vacían el archivo existente en el momento de elegirlo** (sale de leer el código de Chromium: al guardar, crea el archivo si no existe y lo trunca si existe; no se vio en un navegador). Por eso, hoy, un zip que se eligió reemplazar se pierde igual: queda vacío al elegirlo y se saca al cancelar; la regla solo evita llevarse un archivo con contenido en un navegador que no lo vacíe, y conservar el zip anterior pide otro diseño (`Doc_Roadmap.md`). Si el navegador no dice cuánto pesa el archivo elegido, no se borra. Un zip que terminó de escribirse no se borra aunque después cambie el contexto. Probado con el selector simulado; **falta verlo en Chrome y Edge de verdad**. Desde v0.216 *Download all* de una carpeta sigue la misma regla (`Doc_Carpetas.md`).
 
@@ -247,7 +247,7 @@ Reporte_FARO/
   y la vista es un link al original si el original está en el zip (`Files/IMG_0413.HEIC`); si no está (casilla
   destildada, sin red, no se pudo bajar), la vista sola, con el nombre del archivo debajo. Un video, su cuadro con un
   link al archivo; un adjunto, su tarjeta con el link. Todo con rutas relativas (`../01_Dia_1/Files/…` para un archivo
-  que guarda otra página), así se abre con doble clic y sin red. Los links entre páginas van al `.html` de la otra
+  que guarda otra página), así se abre con doble click y sin red. Los links entre páginas van al `.html` de la otra
   página; afuera de lo exportado, el texto visible sin link. Arriba, el camino desde la raíz de lo exportado; abajo, los comentarios
   (si la casilla está tildada). Se imprime con la hoja de la página (`@page` en el mismo archivo).
 - **El contraste del texto (v0.165):** cada `.html` lleva `data-contrast` en el `<html>` con el que eligió quien exporta
@@ -536,7 +536,7 @@ de empezar y ofrece el zip liviano (EX12). Un zip grande se arma desde una compu
 ## 7. La interfaz (EX14)
 
 - **Menú de la página** (arriba y en la barra lateral): *Export…* debajo de *Export PDF / Print*, que sigue igual (un
-  clic, Ctrl/⌘+P). **Menú ⋯ de cada proyecto** en el selector (con *Available offline…*): *Export project…*,
+  click, Ctrl/⌘+P). **Menú ⋯ de cada proyecto** en el selector (con *Available offline…*): *Export project…*,
   también en *Archived projects*. **Selector de proyectos:** *Import Shot Docs archive* (dueño y admins), en el
   menú *New ▾* junto al buscador, con *New project*.
 - **La ventana *Export "<título>"*:**
@@ -770,11 +770,11 @@ Cada entrega con su auditoría independiente antes de pasar a `main`, su entrada
 
 ### EX14 · Dónde está en la interfaz
 
-- **Qué pasaba:** ya existe *Export PDF / Print* (un clic, Ctrl/⌘+P) para una página.
+- **Qué pasaba:** ya existe *Export PDF / Print* (un click, Ctrl/⌘+P) para una página.
 - **Las opciones:** A) *Export…* nuevo debajo, en el menú de la página, y *Export project…* en el menú de cada proyecto;
   *Export PDF / Print* sigue igual. B) Reemplazar *Export PDF / Print* por *Export…*. C) Solo en el proyecto.
 - **Elegí A porque** no le cambia nada a lo que ya usás y lo nuevo está donde se busca.
-- **Si preferís otra:** B es renombrar y que la ventana tenga "Esta página, PDF" como primera opción (un clic más).
+- **Si preferís otra:** B es renombrar y que la ventana tenga "Esta página, PDF" como primera opción (un click más).
 
 ### EX15 · El link público y la papelera
 

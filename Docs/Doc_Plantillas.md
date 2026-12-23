@@ -532,7 +532,7 @@ Cada entrega con su auditoría independiente antes de `main`.
 ### PL3 · Dónde se elige la plantilla
 
 - **Qué pasaba:** el "+" crea la página al instante. Si siempre preguntara "¿qué plantilla?", crear una carpeta para
-  *Escena 12* costaría un clic de más cada vez.
+  *Escena 12* costaría un click de más cada vez.
 - **Las opciones:** A) la tira en la página vacía, más *More…* y *Apply template…*; B) una ventana al tocar "+"; C) un
   "+" con flecha y menú de plantillas.
 - **Elegí A porque** no frena el caso común (se escribe y la tira se va) y la plantilla queda a un toque, como en
@@ -569,7 +569,7 @@ Cada entrega con su auditoría independiente antes de `main`.
   B) crear directo sin preguntar; C) la ubicación del dispositivo.
 - **Elegí A porque** casi siempre es Enter y listo, pero el nocturno o el reporte de ayer hecho tarde se corrigen antes
   de crear; la ubicación pide permiso, red para la dirección y no dice el nombre del set.
-- **Si preferís otra:** B es saltear el globito (queda para un clic largo); C se suma como botón en el campo.
+- **Si preferís otra:** B es saltear el globito (queda para un click largo); C se suma como botón en el campo.
 
 ### PL7 · El nombre de la página del día
 
@@ -837,10 +837,10 @@ plantilla y crear el reporte pasan por la cola del árbol y por IndexedDB.
 > salía como plantilla común con un aviso. Ahora **en la raíz no se crea un reporte de set**: la app ofrece primero la
 > carpeta de reportes y el reporte va adentro, como siempre (`2026-10-02 | Day 01`). Sin migración.
 
-- **El flujo (el mínimo de clics).** En una página de la raíz, *On-Set Report* (la tira, *More…* o *Apply template…*, y
+- **El flujo (el mínimo de clicks).** En una página de la raíz, *On-Set Report* (la tira, *More…* o *Apply template…*, y
   también una plantilla propia con *Use for day reports*) abre la ventana **Day reports go in a folder**; todavía no se
   toca nada. **Sin carpeta de reportes en el proyecto:** el nombre de la carpeta ya escrito y elegido (*On-Set Reports*,
-  *Reportes de rodaje*) y el botón *Create folder and report*; con **Enter** (un clic en *On-Set Report* y Enter) queda
+  *Reportes de rodaje*) y el botón *Create folder and report*; con **Enter** (un click en *On-Set Report* y Enter) queda
   hecho, o se escribe otro nombre encima. **Con una carpeta de reportes ya hecha** (marcada, o deducida por un reporte
   adentro, a cualquier profundidad): se propone usarla, con el foco en *Create report in folder*; un Enter y listo. El
   selector *Folder* lista todas las que la persona puede usar (con el camino si están anidadas) y *New folder…* para crear

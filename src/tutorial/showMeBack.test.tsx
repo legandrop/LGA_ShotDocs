@@ -84,7 +84,7 @@ afterEach(() => {
 });
 
 describe('la copia del ‹ en «Show me»', () => {
-  it('con atrás disponible aparece justo sobre el ‹ de la barra; el clic vuelve como el de la barra', async () => {
+  it('con atrás disponible aparece justo sobre el ‹ de la barra; el click vuelve como el de la barra', async () => {
     mount();
     const button = copy();
     expect(button).not.toBeNull();

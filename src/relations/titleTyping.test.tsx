@@ -186,7 +186,7 @@ describe('el título escrito en la página con pausas', () => {
     await markFolderHolds(device.tree, desglose, 'scene');
     const esc = await device.tree.create(desglose, '101_074 | Llegan');
     const title = await open(device, esc);
-    // El título de una escena se ve partido (D818): el campo tiene solo el nombre; un clic en el número gris pone el
+    // El título de una escena se ve partido (D818): el campo tiene solo el nombre; un click en el número gris pone el
     // título entero en el campo, para cambiar el número.
     expect(title.value).toBe('Llegan');
     act(() => title.parentElement!.querySelector<HTMLButtonElement>('.page-title-code')!.click());

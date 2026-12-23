@@ -12,7 +12,7 @@ Drive: .zip, .rar, lo que sea, y que alguien lo pueda bajar desde ahí". Sale de
 1. Arrastrar, pegar o elegir **cualquier archivo** (PDF, .zip, .rar, .exe, .psd, .nk…). Va al Drive del dueño,
    igual que las fotos.
 2. En la página se ve como una **tarjeta con ícono** según el tipo, con nombre y tamaño.
-3. **Clic:** el primero elige y el segundo abre, como las fotos desde v0.044. Un PDF (o lo que el navegador
+3. **Click:** el primero elige y el segundo abre, como las fotos desde v0.044. Un PDF (o lo que el navegador
    sepa mostrar) se abre en una **pestaña nueva**; un .zip, un .exe y el resto se **bajan** con su nombre.
 4. La vista previa (la primera página del PDF como miniatura), en una segunda entrega.
 
@@ -68,21 +68,21 @@ Cuatro frenos en la app; el portero y la base ya aceptan cualquier tipo.
   `KnownFile`, sin cambiar la versión de la base local); método sincrónico `fileInfo(id)` (tipo, nombre,
   tamaño, si está en el dispositivo) desde un `Map` que llenan `display()`, `source()` y `fetchMeta`;
   `foreignTo` también para adjuntos.
-- **Una versión vieja (v0.041 en adelante)** ve el recuadro gris con el ícono de foto y el nombre; dos clics
+- **Una versión vieja (v0.041 en adelante)** ve el recuadro gris con el ícono de foto y el nombre; dos clicks
   abren su carrete con el aviso y *Download*, que con el portero nuevo baja el archivo con su nombre. No puede
   agregar adjuntos. **No se pierde nada** aunque edite o mueva el bloque: no hay propiedad nueva.
 
-## 3. Clic, abrir y bajar
+## 3. Click, abrir y bajar
 
 | | Foto o video | Adjunto |
 |---|---|---|
-| Mouse, 1.er clic | Elige | Elige |
-| Mouse, 2.º clic o doble clic | Carrete | Abre (pestaña nueva) o baja, según el tipo |
+| Mouse, 1.er click | Elige | Elige |
+| Mouse, 2.º click o doble click | Carrete | Abre (pestaña nueva) o baja, según el tipo |
 | Toque (teléfono) | Carrete | Abre o baja; tocarlo ya elegido muestra la barra |
 | Barra espaciadora con el bloque elegido | Carrete | Abre o baja |
 | Barra: *View* | Carrete | *Open*, con otro ícono |
 | Barra: *Download* | Original | Original con su nombre (forzado a descarga) |
-| Solo lectura | Un clic abre | Un clic abre o baja |
+| Solo lectura | Un click abre | Un click abre o baja |
 
 - **Qué se abre (`inline`)**, una lista compartida por la app y el portero, con prueba: `application/pdf`,
   `text/plain`, imágenes comunes y audio. **Todo lo demás se baja (`attachment`)**, incluidos HTML, XHTML, SVG,
@@ -97,8 +97,8 @@ Cuatro frenos en la app; el portero y la base ya aceptan cualquier tipo.
   `<a download>` y un `blob:`; se abre solo si es de la lista `inline`, **envuelto de nuevo con ese tipo** (un
   `blob:` tiene el origen de la app: abrir ahí un HTML o un SVG sería peligroso). Si no está, un pase:
   `window.open` para abrir, `?download=1` para bajar. Safari bloquea `window.open` después de un `await`: el
-  pase o el `blob:` se preparan al elegir el bloque (primer clic o `pointerdown`), así el segundo clic abre en
-  el acto; si no está listo, se abre en el mismo clic una pestaña vacía y después se la lleva a la dirección.
+  pase o el `blob:` se preparan al elegir el bloque (primer click o `pointerdown`), así el segundo click abre en
+  el acto; si no está listo, se abre en el mismo click una pestaña vacía y después se la lleva a la dirección.
 - **Barra:** *Open* para un adjunto; *Download* con `?download=1` también en las fotos (baja con su nombre); sin
   *Rename* para `sdmedia://` (la tarjeta usa `files.name`); sin *Toggle preview* para `sdmedia://`.
 
@@ -163,7 +163,7 @@ Detalles:
 
 - **El carrete muestra los adjuntos en grande** (entrega 2), en su lugar entre las fotos: la vista previa (la
   primera página de un PDF, a su tamaño, sin agrandarla) o la tarjeta, el tipo y el peso, y *Open* (si el navegador lo
-  sabe mostrar) y *Download*. Las carpetas siguen afuera (tienen su visor). El segundo clic en un adjunto sigue
+  sabe mostrar) y *Download*. Las carpetas siguen afuera (tienen su visor). El segundo click en un adjunto sigue
   abriéndolo o bajándolo (sección 3); al carrete se llega desde una foto.
 - Un adjunto puede tener `rowWidth`: los tamaños rápidos lo ponen en fila como a una foto. **"Acomodar en filas"
   corta la tanda en los adjuntos** (una tarjeta de 3,75:1 desarmaría la galería); con un adjunto elegido, el
@@ -258,7 +258,7 @@ nuevas, sin migración) se mantiene. Cambios:
    se agrega: el texto de las páginas vive en la misma cuota); `navigator.storage.persist()` al empezar.
 9. **En pantallas táctiles, un toque en un adjunto abre una hoja** con la tarjeta grande y *Open*, *Download* y
    *Share* (el pase se prepara mientras está abierta; cada botón es un gesto nuevo, sin pestañas vacías). Con el
-   mouse, el segundo clic abre si el pase está listo y si no, la misma hoja. En iOS, para lo que está en el
+   mouse, el segundo click abre si el pase está listo y si no, la misma hoja. En iOS, para lo que está en el
    dispositivo, *Share* con `navigator.share({ files })` ("Guardar en Archivos").
 10. **Nunca se agrega nada a `sdmedia://<uuid>`** (las versiones viejas dejarían de reconocer el archivo y lo
     mandarían a la papelera).
@@ -269,7 +269,7 @@ nuevas, sin migración) se mantiene. Cambios:
    **Hecha**: detalle en `Doc_Portero.md` (*Lo que se sirve*). El PDF va sin `sandbox` y, por ahora, sin
    `frame-ancestors` (falta probar a mano el visor de Chrome con él).
 2. **Entrega 1b, app (hecha, v0.049; ver "Cómo quedó"):** `fileKind` y `normalizeMime`, nombres limpios, `blob:` envueltos, tarjeta y `display()`,
-   el manejador de archivos, abrir y bajar (computadora: segundo clic y barra; teléfono: la hoja), carrete y
+   el manejador de archivos, abrir y bajar (computadora: segundo click y barra; teléfono: la hoja), carrete y
    "Acomodar" que cortan, impresión y papelera, espacio.
 3. **Entrega 2, hecha:** vista previa de los PDF y la tarjeta grande en el carrete (ver "Cómo quedó (entrega 2)").
    Después: la miniatura de Drive para Office y PSD, tarjeta por tema, `/Archivo`.
@@ -316,7 +316,7 @@ nuevas, sin migración) se mantiene. Cambios:
   en los archivos del Drive. El carrete y "Acomodar" cortan en los adjuntos. La papelera muestra la etiqueta
   del tipo.
 - Probado en Chromium (`attach.mjs`, en el repo de pruebas privado; sin llegar al portero real ni escribir en
-  la base): tres archivos soltados quedan en orden, las tarjetas miden 360 px, el primer clic elige y el
+  la base): tres archivos soltados quedan en orden, las tarjetas miden 360 px, el primer click elige y el
   segundo abre el PDF (desde el dispositivo, con su tipo), el zip se baja con su nombre, la barra, el carrete
   con solo la foto, soltar afuera no navega, la hoja en el teléfono y el aviso sin portero.
 - Auditoría de la entrega 1b (independiente): arregladas antes de publicar la descarga sin `?download=1`, el

@@ -843,7 +843,7 @@ las plantillas: el mail trae el link pero no el código. Para usar la app hace f
 [Resend](https://resend.com) (gratis hasta 3000 mails por mes):
 
 1. En Resend, agregar el dominio propio (por ejemplo `ejemplo.com`) con el *return-path* `send` y **sin
-   seguimiento de clics ni de aperturas** (reescribir los links rompe el de login). Cargar los registros
+   seguimiento de clicks ni de aperturas** (reescribir los links rompe el de login). Cargar los registros
    DNS que pide (un TXT de DKIM y los de `send`; no tocan el correo que ya tenga el dominio) y esperar a que
    figure como verificado.
 2. Crear una API key solo de envío para ese dominio.

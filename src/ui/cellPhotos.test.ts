@@ -206,12 +206,12 @@ describe('dónde entra', () => {
 });
 
 describe('lo que se ve y se usa', () => {
-  it('el carrete las recorre en el orden de la página (celda por celda, fila por fila) y el clic encuentra cada una', () => {
+  it('el carrete las recorre en el orden de la página (celda por celda, fila por fila) y el click encuentra cada una', () => {
     const E = mountCreating(page([[[sdPhoto(2), sdPhoto(3)], [text('x ')]], [[text('y')], [sdPhoto(4)]]]));
     const items = collectCarrete(E.document as unknown as BlockLike[]);
     expect(items.map((i) => i.name)).toEqual(['F1.jpg', 'F2.jpg', 'F3.jpg', 'F4.jpg', 'F9.jpg']);
     expect(items.map((i) => i.key)).toEqual(['a#0', 'tb#0', 'tb#1', 'tb#2', 'z#0']);
-    // La clave que da el editor para cada foto de la tabla (el clic, la barra espaciadora) es la del carrete.
+    // La clave que da el editor para cada foto de la tabla (el click, la barra espaciadora) es la del carrete.
     const keys: string[] = [];
     viewOf(E).state.doc.descendants((n, pos) => {
       if (n.type.name === PHOTO) keys.push(photoKeyAtPos(viewOf(E).state.doc, pos)!);

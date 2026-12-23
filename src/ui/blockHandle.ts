@@ -1,7 +1,7 @@
 import { NodeSelection } from '@tiptap/pm/state';
 import type { EditorView } from '@tiptap/pm/view';
 
-// Los puntos a la izquierda de cada bloque (BlockSideMenu.tsx): un clic elige el bloque entero, como hace
+// Los puntos a la izquierda de cada bloque (BlockSideMenu.tsx): un click elige el bloque entero, como hace
 // BlockNote al empezar a arrastrarlo (una `NodeSelection` del `blockContainer`). Con el bloque elegido aparece la
 // barra de formato entera (tipo de bloque, colores…), y Retroceso, Supr o Cortar lo borran; un título colapsado
 // elegido así se va con su sección entera (Docs/Doc_Colapsar.md, sección 5, (A)).

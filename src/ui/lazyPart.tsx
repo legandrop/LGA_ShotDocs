@@ -81,7 +81,7 @@ export function watchPendingWrites(writes: PendingWrites): () => void {
 
 /**
  * Por qué no se puede exportar ahora (ver `exportBlocked`), o `null`. Se sabe en el acto: quien necesita pedir un
- * selector en el mismo clic lo mira antes, para no hacer elegir un destino y recién después decir que no se puede.
+ * selector en el mismo click lo mira antes, para no hacer elegir un destino y recién después decir que no se puede.
  */
 export function exportBlockedNow(owner: object | null): string | null {
   return pendingWrites && pendingWrites.owner === owner ? (pendingWrites.exportBlocked?.() ?? null) : null;

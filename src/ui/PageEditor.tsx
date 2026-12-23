@@ -477,7 +477,7 @@ export function BlockEditor({
   /** La página de este editor (el `/` de escenas la lee al momento). */
   const pageIdRef = useRef(pageId);
   pageIdRef.current = pageId;
-  /** Si se puede colapsar o abrir para todos (Shift+clic): con permiso de editar, conocido. */
+  /** Si se puede colapsar o abrir para todos (Shift+click): con permiso de editar, conocido. */
   const canShare = editable && permsKnown;
   const canShareRef = useRef(canShare);
   const [carrete, setCarrete] = useState<OpenCarrete | null>(null);
@@ -498,9 +498,9 @@ export function BlockEditor({
   useEffect(() => (editable ? preloadWhenIdle(Annotator) : undefined), [editable]);
   /** El toque empezó sobre una foto que ya estaba elegida (ver `openCarrete`). */
   const pressedSelected = useRef(false);
-  /** Con el mouse: el clic empezó sobre la foto ya elegida (o en solo lectura), así que la abre. */
+  /** Con el mouse: el click empezó sobre la foto ya elegida (o en solo lectura), así que la abre. */
   const mouseOpens = useRef(false);
-  /** Con qué empezó el último clic o toque (`mouse`, `touch`, `pen`). */
+  /** Con qué empezó el último click o toque (`mouse`, `touch`, `pen`). */
   const pressKind = useRef('');
   /** El bloque de la última foto tocada (`null` si el último toque fue en otro lado; ver `notePress`). */
   const lastPress = useRef<string | null>(null);
@@ -1422,10 +1422,10 @@ export function BlockEditor({
   }, []);
 
   // El carrete (paso 7): abre todas las fotos y videos de la página, empezando por el tocado
-  // (Docs/Doc_Carrete.md, Docs/Doc_Imagenes.md). Con el mouse, el primer clic en una foto solo la elige (el
-  // borde, los tiradores y su barra: ver, reemplazar, leyenda, nombre, bajar, borrar) y el segundo clic, o
-  // un doble clic, la abre; con ⌘/Ctrl no abre (ese clic elige el bloque de afuera). En solo lectura, un
-  // clic abre. Se decide al apretar (`notePress`), antes de que el editor elija la foto al soltar. Al
+  // (Docs/Doc_Carrete.md, Docs/Doc_Imagenes.md). Con el mouse, el primer click en una foto solo la elige (el
+  // borde, los tiradores y su barra: ver, reemplazar, leyenda, nombre, bajar, borrar) y el segundo click, o
+  // un doble click, la abre; con ⌘/Ctrl no abre (ese click elige el bloque de afuera). En solo lectura, un
+  // click abre. Se decide al apretar (`notePress`), antes de que el editor elija la foto al soltar. Al
   // cerrar con Escape o el mouse, el foco vuelve al editor y la foto queda elegida. Los tiradores para
   // cambiar el tamaño y el de arrastrar el bloque son otros elementos: nunca abren el carrete. Con el dedo,
   // al cerrar el foco no vuelve al editor (abriría el teclado); para editar, se toca otra vez la foto: si está elegida y el editor tiene el foco,
@@ -1446,7 +1446,7 @@ export function BlockEditor({
 
   const notePress = (e: PointerEvent) => {
     const target = e.target as HTMLElement;
-    // Sobre un adjunto, se prepara ya la dirección para abrirlo o bajarlo (el clic la usa en el acto).
+    // Sobre un adjunto, se prepara ya la dirección para abrirlo o bajarlo (el click la usa en el acto).
     const pressed = target.closest?.('img.bn-visual-media') ? photoKeyOf(target) : null;
     const attachment = pressed ? attachmentOf(pressed) : null;
     if (attachment) void prepareAttachment(media, attachment);
@@ -1454,7 +1454,7 @@ export function BlockEditor({
     mouseOpens.current =
       e.pointerType === 'mouse' &&
       !!target.closest?.('img.bn-visual-media') &&
-      // Shift+clic en una foto en línea elige texto hasta ella (inlinePhotoEditor.ts): no abre.
+      // Shift+click en una foto en línea elige texto hasta ella (inlinePhotoEditor.ts): no abre.
       !shiftSelects({ editable, shiftKey: e.shiftKey, inlinePhoto: !!target.closest?.('.sd-photo') }) &&
       mousePressOpens({ editable, focused: editor.isFocused(), selectedId: selectedKey(), targetId: photoKeyOf(target) });
     pressedSelected.current =
@@ -1573,7 +1573,7 @@ export function BlockEditor({
 
   /**
    * La foto elegida en el editor (selección de la foto misma, no un texto), o `null`: su clave. No el bloque de
-   * afuera, que se elige con ⌘/Ctrl+clic o al arrastrar el bloque.
+   * afuera, que se elige con ⌘/Ctrl+click o al arrastrar el bloque.
    */
   const selectedKey = (): string | null => {
     const view = editor.prosemirrorView;
@@ -1590,7 +1590,7 @@ export function BlockEditor({
       detail: e.detail,
       modifier: e.metaKey || e.ctrlKey || shiftSelects({ editable, shiftKey: e.shiftKey, inlinePhoto: !!target.closest('.sd-photo') }),
     });
-    // El próximo clic sin `pointerdown` (uno sintético) no usa lo de este.
+    // El próximo click sin `pointerdown` (uno sintético) no usa lo de este.
     const kind = pressKind.current;
     pressKind.current = '';
     if (opens) openAt(photoKeyOf(target), kind);
@@ -1688,7 +1688,7 @@ export function BlockEditor({
         <PageLinkToolbarController />
         {/* La barra de la foto en línea elegida (PhotoToolbar.tsx). */}
         {editable && <PhotoToolbarController />}
-        {/* Los tres puntos de cada bloque: arrastrar lo mueve, un clic lo elige y abre la barra de formato. */}
+        {/* Los tres puntos de cada bloque: arrastrar lo mueve, un click lo elige y abre la barra de formato. */}
         <BlockSideMenuController />
         {photoExport && <PhotoAnnotatedSheet item={photoExport.item} map={markupMap} loader={photoExport.loader} trigger={photoExport.trigger} isCurrent={photoExport.isCurrent} onClose={closePhotoExport} />}
         {photoReplacement && <PhotoReplaceSheet attempt={photoReplacement} />}

@@ -216,7 +216,7 @@ export function DictationPanel({ pageId }: { pageId: string }) {
   const run = useRef<Run | null>(null);
   /**
    * Cuándo se tocó *Apply* (N1): los botones que aparecen en su lugar no toman el segundo toque de un doble toque. Solo
-   * con un clic o un toque sobre *Apply*: aplicado con Ctrl/⌘+Enter no hay doble toque que frenar, y un *Undo* a
+   * con un click o un toque sobre *Apply*: aplicado con Ctrl/⌘+Enter no hay doble toque que frenar, y un *Undo* a
    * propósito enseguida tiene que andar.
    */
   const appliedAt = useRef(0);
@@ -490,7 +490,7 @@ export function DictationPanel({ pageId }: { pageId: string }) {
 
   const removePending = (id: string) => setPending((list) => list.filter((p) => p.id !== id));
 
-  /** `tap`: con un clic o un toque sobre *Apply* (solo entonces corre el resguardo contra el doble toque, N1). */
+  /** `tap`: con un click o un toque sobre *Apply* (solo entonces corre el resguardo contra el doble toque, N1). */
   const apply = (tap = false) => {
     if (phase.kind !== 'preview' || !run.current) return;
     const current = run.current;

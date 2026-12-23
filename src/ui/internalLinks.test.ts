@@ -39,7 +39,7 @@ describe('links a páginas de la app', () => {
     expect(internalPageId(`javascript:alert(1)//p/${ID}`, origin)).toBeNull();
   });
 
-  it('un clic simple abre la página en esta pestaña (sin recargar)', () => {
+  it('un click simple abre la página en esta pestaña (sin recargar)', () => {
     const open = vi.spyOn(window, 'open').mockReturnValue(null);
     const event = click(`/p/${ID}`);
     expect(editorLinkClick(event)).toBe(true);
@@ -48,7 +48,7 @@ describe('links a páginas de la app', () => {
     expect(open).not.toHaveBeenCalled();
   });
 
-  it('⌘/Ctrl+clic en una página de la app: otra pestaña, como un link', () => {
+  it('⌘/Ctrl+click en una página de la app: otra pestaña, como un link', () => {
     const open = vi.spyOn(window, 'open').mockReturnValue(null);
     for (const init of [{ metaKey: true }, { ctrlKey: true }]) {
       expect(editorLinkClick(click(`/p/${ID}`, init))).toBe(true);
@@ -65,7 +65,7 @@ describe('links a páginas de la app', () => {
     expect(location.pathname).toBe('/');
   });
 
-  it('solo lectura: el clic en captura toma solo los links a páginas de la app', () => {
+  it('solo lectura: el click en captura toma solo los links a páginas de la app', () => {
     expect(followInternalLink(click('https://x.com/'))).toBe(false);
     expect(followInternalLink(click(`/p/${ID}`, { button: 1 }))).toBe(false);
     const event = click(`/p/${ID}`);

@@ -61,7 +61,7 @@ async function placa(texto: string): Promise<File> {
 /** Pega una foto generada en el editor que tiene el foco (donde está el cursor). */
 async function foto(texto: string): Promise<string> {
   const target = document.activeElement?.closest('[contenteditable="true"]');
-  if (!target) return 'no hay un editor con el foco: hacé clic en el renglón donde va la foto';
+  if (!target) return 'no hay un editor con el foco: hacé click en el renglón donde va la foto';
   const dt = new DataTransfer();
   dt.items.add(await placa(texto));
   target.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));

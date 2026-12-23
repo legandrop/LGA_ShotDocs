@@ -11,7 +11,7 @@ import { IS_MAC, shortcutLabel } from './shortcuts';
 //
 // Los atajos salen del registro (shortcuts.ts) con su forma de cada plataforma (⌘ en la Mac, Ctrl en el resto),
 // nunca escritos a mano. En una pantalla táctil no hay atajos de teclado ni gestos de mouse que no existen ahí
-// (Shift+clic, doble clic, la rueda): esos renglones no salen, y si no queda ninguno no hay tooltip. Quien no puede
+// (Shift+click, doble click, la rueda): esos renglones no salen, y si no queda ninguno no hay tooltip. Quien no puede
 // hacer una acción no ve su renglón: el que arma el tooltip no lo pasa (o pasa `false`).
 //
 // Una prueba (tipFormat.test.ts) recorre los tooltips de la app y falla si alguno nombra un gesto o un atajo fuera
@@ -30,7 +30,7 @@ export type Gesture =
   | 'scroll'
   | 'pinch';
 
-/** Los gestos que existen en una pantalla táctil (tocar es el clic; pellizcar). Arrastrar, solo si el renglón lo dice. */
+/** Los gestos que existen en una pantalla táctil (tocar es el click; pellizcar). Arrastrar, solo si el renglón lo dice. */
 const TOUCH_GESTURES = new Set<Gesture>(['click', 'pinch']);
 
 export interface TipRow {

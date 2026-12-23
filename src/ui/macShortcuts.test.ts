@@ -5,7 +5,7 @@ import { isPrintShortcut } from './printPage';
 import { isSearchShortcut } from './projectSearchUi';
 import { isRedoShortcut, isUndoShortcut } from './undoTimelineUi';
 
-// Regla del repo: en la Mac, siempre ⌘ y nunca Ctrl (Ctrl+clic y Ctrl+tecla son otra cosa ahí); en Windows y
+// Regla del repo: en la Mac, siempre ⌘ y nunca Ctrl (Ctrl+click y Ctrl+tecla son otra cosa ahí); en Windows y
 // Linux, Ctrl y nunca la tecla de Windows.
 
 const none = { ctrlKey: false, metaKey: false, altKey: false, shiftKey: false };

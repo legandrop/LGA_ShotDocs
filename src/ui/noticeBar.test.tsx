@@ -99,7 +99,7 @@ describe('el aviso con el mouse encima', () => {
     expect(bar()).toBeNull();
   });
 
-  it('el foco que deja un clic o un toque no lo sostiene: solo el del teclado', async () => {
+  it('el foco que deja un click o un toque no lo sostiene: solo el del teclado', async () => {
     act(() => notify('Merged', { label: 'Undo', run: () => undefined }));
     const undo = [...host.querySelectorAll('button')].find((b) => b.textContent === 'Undo')!;
     act(() => void undo.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true })));
@@ -108,7 +108,7 @@ describe('el aviso con el mouse encima', () => {
     expect(bar()).not.toBeNull();
     await wait(1);
     expect(bar()).toBeNull();
-    // Y un foco de teclado después (sin clic antes) sí lo sostiene.
+    // Y un foco de teclado después (sin click antes) sí lo sostiene.
     act(() => notify('Merged again', { label: 'Undo', run: () => undefined }));
     const again = [...host.querySelectorAll('button')].find((b) => b.textContent === 'Undo')!;
     act(() => again.focus());

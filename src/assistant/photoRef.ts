@@ -66,7 +66,7 @@ export function inlinePhotoRef(doc: PMNode, pos: number): PhotoRef | null {
 }
 
 /**
- * La foto elegida en la página: una foto en línea sola (elegida con un clic), o la foto-bloque donde está la selección.
+ * La foto elegida en la página: una foto en línea sola (elegida con un click), o la foto-bloque donde está la selección.
  * `null` con otra cosa (texto, varias fotos, nada).
  */
 export function selectedPhotoRef(state: EditorState): PhotoRef | null {

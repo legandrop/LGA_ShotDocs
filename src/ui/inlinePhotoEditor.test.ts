@@ -207,7 +207,7 @@ describe('la imagen', () => {
 });
 
 describe('la selección de texto marca las fotos que abarca', () => {
-  it('Shift+flechas, Shift+clic o arrastrar: las fotos del medio llevan la marca; una foto elegida no', () => {
+  it('Shift+flechas, Shift+click o arrastrar: las fotos del medio llevan la marca; una foto elegida no', () => {
     const E = mount([p('a', 'Antes ', ph('F1', 0.25), ' entre ', ph('F2', 0.2), ' después'), p('b', ph('F3', 0.5))]);
     const v = view(E);
     const marked = () => [...v.dom.querySelectorAll(`.sd-photo.${IN_RANGE_CLASS}`)].map((d) => (d as HTMLElement).dataset.name);
@@ -470,7 +470,7 @@ describe('arrastrar para elegir y soltar sobre una foto', () => {
   });
 });
 
-describe('Shift+clic en una foto', () => {
+describe('Shift+click en una foto', () => {
   const shiftDown = (E: BlockNoteEditor, name: string) => {
     const event = new MouseEvent('mousedown', { bubbles: true, cancelable: true, shiftKey: true, button: 0 });
     el(E, name).querySelector('img')!.dispatchEvent(event);
@@ -501,11 +501,11 @@ describe('Shift+clic en una foto', () => {
     expect(sel(E)).toEqual({ kind: 'text', anchor: at(E, 'F4'), head: at(E, 'F6') + 1 });
   });
 
-  it('sin Shift, con otro botón o en solo lectura, no lo toca (sigue el clic de ProseMirror)', () => {
+  it('sin Shift, con otro botón o en solo lectura, no lo toca (sigue el click de ProseMirror)', () => {
     const E = mount([p('b', ph('F3', 0.5), ph('F4', 0.5))]);
     choose(E, 'F3');
     const target = el(E, 'F4').querySelector('img')!;
-    // Directo al manejo propio: jsdom no sabe ubicar un clic (el de ProseMirror).
+    // Directo al manejo propio: jsdom no sabe ubicar un click (el de ProseMirror).
     const down = (init: MouseEventInit) => {
       const event = new MouseEvent('mousedown', { bubbles: true, cancelable: true, button: 0, ...init });
       Object.defineProperty(event, 'target', { value: target });

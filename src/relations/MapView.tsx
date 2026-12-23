@@ -525,7 +525,7 @@ function Locations({ data, fq, complete }: { data: ProjectMapData; fq: string; c
                 <span className="mp-tl" role="cell" ref={measure}>
                   {ticks}
                   {/* Un punto por día (los días sin fecha en el título no tienen lugar en la línea). Los días muy cerca
-                      van juntos, uno al lado del otro desde el primero: encimados, el de arriba tapaba el clic del
+                      van juntos, uno al lado del otro desde el primero: encimados, el de arriba tapaba el click del
                       otro (O3 de la auditoría). */}
                   {groupDots(l.days.flatMap((id) => (days.get(id)?.date ? [days.get(id)!] : [])), pos, gap).map((g) => (
                     <span key={g[0].pageId} className="mp-dots" style={{ left: `${pos(g[0].date!).toFixed(2)}%` }}>

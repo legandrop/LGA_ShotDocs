@@ -12,7 +12,7 @@ import { BlockSideMenuController } from './BlockSideMenu';
 import { schema } from './editorSchema';
 import { PageFormattingToolbar, pageToolbarItems } from './PageToolbar';
 
-// El menú lateral de cada bloque (pedido de Lega): solo tres puntos, sin el "+"; un clic elige el bloque entero y
+// El menú lateral de cada bloque (pedido de Lega): solo tres puntos, sin el "+"; un click elige el bloque entero y
 // abre la barra de formato entera (tipo de bloque, colores…), sin el menú del tirador de BlockNote ni "Borrar";
 // arrastrar los puntos sigue siendo el arrastre de BlockNote.
 
@@ -105,7 +105,7 @@ describe('los puntos de cada bloque', () => {
     expect(document.querySelector('[aria-label="Add block"], [aria-label="Agregar bloque"]')).toBeNull();
   });
 
-  it('un clic elige el bloque entero y abre la barra de formato, sin el menú del tirador ni "Borrar"', async () => {
+  it('un click elige el bloque entero y abre la barra de formato, sin el menú del tirador ni "Borrar"', async () => {
     const editor = await mount();
     await hover(editor, 0);
     const handle = sideMenu()!.querySelector<HTMLButtonElement>('.sd-drag-handle')!;

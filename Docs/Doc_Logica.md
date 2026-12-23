@@ -22,7 +22,7 @@ scoutings, las pruebas, cada semana de rodaje con el plan y el reporte de cada d
 decorado abre un resumen con links a cada página que habla de eso. Cada página vive en un solo lugar: *Pages*. (La v0.302
 había pasado las escenas, locaciones y decorados al *Overview*, D813 parte 1; Lega lo vio con DEMO y no tenía sentido:
 el Panorama tiene que armarse solo, D815.) Un proyecto nuevo arranca con esas carpetas vacías (D817), y las carpetas
-de Escenas y Locaciones muestran arriba *New scene* / *New location* y una tabla armada sola (D818). Un clic en la
+de Escenas y Locaciones muestran arriba *New scene* / *New location* y una tabla armada sola (D818). Un click en la
 foto de una fila abre sus fotos, y ahí *Use as thumbnail* elige la que muestra la tabla (D824); una página abierta desde
 una fila vuelve a la tabla con Esc (D822). Las locaciones van siempre en azul y los decorados en violeta (D823).
 

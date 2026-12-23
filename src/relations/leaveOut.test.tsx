@@ -158,7 +158,7 @@ describe('Leave out of relations en el menú ⋯ (D540)', () => {
     await shown(() => expect(d.tree.get(ids.scene)!.settings).toEqual(before));
   });
 
-  it('heredado de una carpeta: marcado, deshabilitado, «By folder», y el clic no escribe nada', async () => {
+  it('heredado de una carpeta: marcado, deshabilitado, «By folder», y el click no escribe nada', async () => {
     const { d, ids } = await project();
     const host = menu(d, ids.copia);
     const box = await shown(() => item(host)!);

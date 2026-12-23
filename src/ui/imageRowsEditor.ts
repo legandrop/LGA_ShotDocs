@@ -108,7 +108,7 @@ function findContainer(doc: PMNode, id: string): Sibling | null {
 
 /**
  * Al soltar un tirador, BlockNote guarda `previewWidth` (px). Si fue un arrastre de este dispositivo (con
- * movimiento: un clic sin mover guardaría el ancho viejo), en la misma transacción se guarda `rowWidth` con
+ * movimiento: un click sin mover guardaría el ancho viejo), en la misma transacción se guarda `rowWidth` con
  * la inversa exacta del CSS, imantado. Los cambios que llegan de otros dispositivos no pasan por acá (no
  * hay arrastre abierto), así que dos pantallas de distinto ancho nunca se pisan.
  */
@@ -136,7 +136,7 @@ function watchResize(view: EditorView): { destroy: () => void } {
   let stop: (() => void) | null = null;
   const onDown = (e: PointerEvent) => {
     const handle = (e.target as Element | null)?.closest?.('.bn-resize-handle');
-    // Solo el botón principal: un clic derecho (en la Mac el `mouseup` puede no llegar) no abre un arrastre.
+    // Solo el botón principal: un click derecho (en la Mac el `mouseup` puede no llegar) no abre un arrastre.
     if (!handle || !view.editable || e.button !== 0) return;
     const container = handle.closest<HTMLElement>('[data-node-type="blockContainer"][data-id]');
     const outer = handle.closest<HTMLElement>('.bn-block-outer');

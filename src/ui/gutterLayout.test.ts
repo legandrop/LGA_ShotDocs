@@ -40,7 +40,7 @@ function block(opts: { heading?: number; type?: string; fontSize: number; lineHe
   return { editor, container, text, top };
 }
 
-/** El dibujo del triángulo donde lo pone CollapseToggles.tsx: centrado en su zona del clic. */
+/** El dibujo del triángulo donde lo pone CollapseToggles.tsx: centrado en su zona del click. */
 function drawnTriangle(box: ReturnType<typeof triangleBox>) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   document.body.appendChild(svg);
@@ -102,7 +102,7 @@ describe('los puntos', () => {
   });
 
   // Las listas: el texto va después de la casilla, el botón que abre, la viñeta o el número (24–28 px); los
-  // puntos van a la izquierda de eso, nunca encima (un clic en la casilla la marca, no elige el bloque).
+  // puntos van a la izquierda de eso, nunca encima (un click en la casilla la marca, no elige el bloque).
   for (const type of ['checkListItem', 'toggleListItem', 'bulletListItem', 'numberedListItem']) {
     it(`en una lista (${type}): a ${GUTTER_GAP} px del borde del contenido, sin tapar lo que va antes del texto`, () => {
       const { container, top } = block({ type, fontSize: 16, lineHeight: 24, editorLeft: 0, contentLeft: 54, textLeft: 80 });

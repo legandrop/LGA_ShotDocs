@@ -116,7 +116,7 @@ describe('el anotador', () => {
     expect(arrow.strokeWidth).toBeCloseTo(3 * (4000 / 1920), 1);
   });
 
-  it('la primera forma de una foto escribe el marco con ella; un clic sin arrastrar no crea nada', async () => {
+  it('la primera forma de una foto escribe el marco con ella; un click sin arrastrar no crea nada', async () => {
     const doc = new Y.Doc();
     // Sin marco guardado: el anotador espera la medida de la foto. Se le da el marco como lo haría la imagen.
     writeFrame(doc, ID, 1600, 1000);
@@ -220,7 +220,7 @@ describe('el anotador', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
-  it('el texto: clic, escribir, Esc; el número: cada clic el siguiente', async () => {
+  it('el texto: click, escribir, Esc; el número: cada click el siguiente', async () => {
     const doc = new Y.Doc();
     writeFrame(doc, ID, FRAME.w, FRAME.h);
     const { el, stage } = await open(doc);

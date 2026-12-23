@@ -15,7 +15,7 @@ import { useCurrentProject } from '../ui/project';
 import './shots.css';
 
 // *Overview › Shots* (D813, parte 3): la tabla de planos de todas las escenas, en lugar de `BD Main`. Solo lee: cada fila
-// lleva al plano en su escena (la sección resaltada, o la ficha), y se escribe ahí. Un clic en el encabezado ordena por
+// lleva al plano en su escena (la sección resaltada, o la ficha), y se escribe ahí. Un click en el encabezado ordena por
 // esa columna (otro, al revés); *Copy* copia lo que se ve como tabla para pegar en una planilla.
 
 type Sort = { key: string; desc: boolean } | null;

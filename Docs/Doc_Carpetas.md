@@ -20,7 +20,7 @@ donde se soltó (después de los archivos sueltos del mismo soltar) y muestra c�
 1,2 of 4,2 GB", lo que falta, *Pause* / *Resume*, los errores por archivo con *Retry*, *Open the folder* y
 *Close* (sigue en segundo plano). La tarjeta de la carpeta (SVG de 360×96, como la de un adjunto, con una
 carpeta) dice "Google Drive folder · 4,2 GB" o, en el dispositivo que sube, "Uploading 34 of 512", "Paused…",
-"N files left: drop the folder here again" o "N files could not be uploaded". Un clic la elige y el segundo la
+"N files left: drop the folder here again" o "N files could not be uploaded". Un click la elige y el segundo la
 abre (en solo lectura y en el teléfono, uno); *Open* de la barra y la barra espaciadora también. Mientras sube
 desde este dispositivo, abrirla muestra cómo va; si no, el visor.
 
@@ -88,17 +88,17 @@ bajan (accesos directos, documentos de Google, una subcarpeta que no se pudo abr
   medida que llega, sin tope; *Download to a folder…* (`showDirectoryPicker`) escribe el árbol tal cual en una carpeta
   nueva adentro de la elegida (`Referencias`, o `Referencias (2)` si ya hay una: nunca mezcla).
 - **Firefox, Safari y los teléfonos** (D24): *Download as .zip* lo arma en memoria hasta 1 GB (500 MB en un teléfono:
-  iPhone, iPad o Android, según el navegador); al terminar, *Save Referencias.zip* lo guarda con un clic (un gesto
+  iPhone, iPad o Android, según el navegador); al terminar, *Save Referencias.zip* lo guarda con un click (un gesto
   nuevo: Safari no deja bajar sin uno después de minutos de espera). Pasado el tope, el aviso de bajar de a uno o desde
   una computadora con Chrome o Edge, sin botón para bajar. El service worker no cambia (`generateSW`).
 
 Mientras baja: la barra, "34 of 340 files · 1,2 of 2,1 GB", el archivo en curso, "Keep this tab open until it
-finishes" y *Cancel* (Escape y el clic afuera no cierran nada mientras baja). Sin red se queda esperando ("No
+finishes" y *Cancel* (Escape y el click afuera no cierran nada mientras baja). Sin red se queda esperando ("No
 connection: it continues when it comes back") sin gastar reintentos; también con el wifi conectado y sin internet
 (el navegador sigue diciendo que hay red): un pedido que falla por la red prueba el portero (`/health`) y, si tampoco
 contesta, espera probándolo cada 5 segundos en vez de anotar el archivo como faltante. Al terminar dice dónde quedó y cuántas cosas no
 están. Cancelar un zip lo borra (no queda un archivo a medias); cancelar una carpeta deja lo ya bajado. Sin red, el
-botón se ve apagado y, con el clic, dice que hace falta conexión.
+botón se ve apagado y, con el click, dice que hace falta conexión.
 
 **Cancelar un error que queda a medias (v0.176):** también se corta en el acto cuando el servidor ya contestó un
 error HTTP pero su cuerpo JSON dejó de llegar. El lector de ese cuerpo pertenece a la bajada: *Cancel* y el plazo
@@ -202,7 +202,7 @@ el ZWJ. Recorrido en Chromium con el mismo arnés: 22 de 22 (los tres destinos, 
   `start`, con los mismos nombres limpios que en la primera). Lo que sigue sin poder bajarse queda en la lista nueva.
   - *Download to a folder…*: escribe en la misma carpeta, sin volver a pedirla; si ya no falta nada, borra
     `MISSING_FILES.txt`, y si falta, lo reescribe.
-  - Zip con selector: pide dónde guardar `Referencias (missing files).zip` (el clic es el gesto que pide Chrome; la
+  - Zip con selector: pide dónde guardar `Referencias (missing files).zip` (el click es el gesto que pide Chrome; la
     lista se arma después) con la misma carpeta de arriba, para descomprimirlo encima del primero. Lleva siempre su
     `MISSING_FILES.txt`, que reemplaza al viejo (si ya no falta nada, lo dice). **Cada ronda lleva su número**
     (`(missing files 2).zip`, `3`…): cada una trae solo lo que faltó en la anterior, y con el mismo nombre aceptar
@@ -210,12 +210,12 @@ el ZWJ. Recorrido en Chromium con el mismo arnés: 22 de 22 (los tres destinos, 
     descomprimen encima del primero, en orden.
   - En memoria (Firefox, Safari, teléfonos): el botón aparece recién después de *Save*: el segundo zip reemplaza al
     primero en la memoria.
-  - Se puede reintentar otra vez lo que siga fallando. Sin red, el clic dice que hace falta conexión.
+  - Se puede reintentar otra vez lo que siga fallando. Sin red, el click dice que hace falta conexión.
   - **Cancelar un reintento** vuelve al resultado de antes, con su *Retry missing* y el aviso "Retry cancelled…" (a una
     carpeta, lo que ya bajó queda; la lista vieja sigue nombrándolo hasta el próximo reintento, que lo vuelve a
     bajar). A una carpeta, un archivo que vuelve a fallar no borra uno que ya estaba en esa ruta (`createWritable`
     lo deja como estaba): solo se borra el que se acababa de crear.
-  - **Doble clic:** el segundo clic de un doble clic (`event.detail` 2) no aprieta *Cancel*, que aparece en el mismo
+  - **Doble click:** el segundo click de un doble click (`event.detail` 2) no aprieta *Cancel*, que aparece en el mismo
     lugar que *Retry missing* y que los botones de bajar.
 - **El ZWJ de los emojis compuestos (O4), en la app:** `cleanFileName` deja el U+200D cuando está entre dos emojis (antes
   un emoji, su selector de variante U+FE0F o su tono de piel; después, un emoji): una familia sigue siendo una en el
@@ -540,7 +540,7 @@ llegó una vez. Lo del portero con Drive colgado, en `Doc_Portero.md`, "Subidas 
 
 1. Arrastrar una carpeta (con subcarpetas) a la página. Va al Drive del dueño, a `<Proyecto>/Carpetas/<nombre>`.
 2. Antes y durante la subida, una **ventana que muestra qué se sube**: "esta carpeta, con todo esto".
-3. En la página queda **un bloque de carpeta**. Al hacer clic muestra, **adentro de la app, lo que hay hoy en esa
+3. En la página queda **un bloque de carpeta**. Al hacer click muestra, **adentro de la app, lo que hay hoy en esa
    carpeta del Drive**: si el dueño (o alguien con acceso al Drive) agrega o saca archivos ahí, la app lo muestra.
    Es "como un link a esa carpeta", pero con los permisos de la app.
 4. **Permisos:** quien ve la página ve y baja lo de esa carpeta y sus subcarpetas, pero **nunca** puede subir a la
@@ -611,8 +611,8 @@ puede abrir la misma página en otro dispositivo.
   de carpeta, el nombre y abajo el estado: "subiendo 120 de 512" (en el dispositivo que sube), "subiendo desde otro
   dispositivo", o "Carpeta de Drive" con el peso subido. No dice cuántos archivos tiene "ahora" (eso pide listar el
   Drive: lo dice el visor). Variantes: de otro proyecto, en la papelera de Drive. `fileKind` sigue diciendo `'file'`
-  (el carrete la saltea y "Acomodar" corta solos) y `isFolderMime(mime)` hace que el clic abra el visor.
-- **Clic:** como un adjunto: con el mouse, el primero elige y el segundo abre el visor; en el teléfono un toque lo
+  (el carrete la saltea y "Acomodar" corta solos) y `isFolderMime(mime)` hace que el click abra el visor.
+- **Click:** como un adjunto: con el mouse, el primero elige y el segundo abre el visor; en el teléfono un toque lo
   abre; la barra espaciadora también. En la barra, *Open* abre el visor y *Download* ofrece *Bajar todo*.
 
 ## 3. La carpeta es una vista en vivo del Drive
@@ -714,7 +714,7 @@ no puede ir nunca al navegador de un miembro.
   él), así cada parte es **un pedido al Worker y cero al Durable Object**, con partes de hasta 64 MiB. Entra igual en
   el plan gratis (sección 12).
 - **Retomar después de cerrar la pestaña:** en Chrome y Edge se guarda el acceso a la carpeta (el `FileSystemHandle`
-  que da el soltar o `showDirectoryPicker()`) y, al volver, un clic en "Seguir" pide permiso y continúa. En los demás,
+  que da el soltar o `showDirectoryPicker()`) y, al volver, un click en "Seguir" pide permiso y continúa. En los demás,
   la ventana (y la tarjeta) dicen "faltan 120 archivos: soltá de nuevo la carpeta acá para terminar"; la app compara
   por ruta y peso con lo que ya está en Drive y sube solo lo que falta (las direcciones de menos de una semana se
   retoman donde quedaron).

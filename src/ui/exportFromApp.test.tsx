@@ -217,7 +217,7 @@ it('una carpeta subiendo no frena el PDF ni el zip, su tarjeta sale sin la nota 
   // Lo mismo en el zip: ni la página para abrir en el navegador ni su texto traen la nota de avance.
   const saved: Blob[] = [];
   vi.spyOn(URL, 'createObjectURL').mockImplementation((blob) => (saved.push(blob as Blob), 'blob:zip'));
-  // jsdom no navega: el clic del link de descarga no hace nada acá.
+  // jsdom no navega: el click del link de descarga no hace nada acá.
   vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
   await act(async () => [...document.querySelectorAll('button')].find((b) => b.textContent?.startsWith('Save '))!.click());
   expect(saved).toHaveLength(1);

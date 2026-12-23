@@ -57,7 +57,7 @@ describe('un solo recorrido', () => {
     expect(sidebarStep(q('[data-page="pre"]'), 1)).toBeNull();
   });
 
-  it('una fila del árbol la abre Sidebar; una del Overview se abre como un clic, y la marca va con el foco', () => {
+  it('una fila del árbol la abre Sidebar; una del Overview se abre como un click, y la marca va con el foco', () => {
     vi.useFakeTimers();
     bar();
     const got: TreeGo[] = [];

@@ -493,7 +493,7 @@ const userInputs = {
 describe('sin pelearse con la persona (auditoría de v0.057)', () => {
   afterEach(() => vi.restoreAllMocks());
 
-  it('mientras espera a que aparezca la coincidencia, desplazar, un clic, una tecla o soltar algo lo corta', async () => {
+  it('mientras espera a que aparezca la coincidencia, desplazar, un click, una tecla o soltar algo lo corta', async () => {
     for (const [name, input] of Object.entries(userInputs)) {
       const main = scroller();
       const editor = mountEditor(['nada por ahora'], main);

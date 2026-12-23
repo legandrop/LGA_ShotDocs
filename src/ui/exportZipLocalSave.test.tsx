@@ -246,7 +246,7 @@ it('el zip que terminó de escribirse no se borra aunque el selector lo haya cre
   expect(f.handle.remove).not.toHaveBeenCalled();
 });
 
-it('con una importación o un reemplazo en curso no se pide ni el destino: la causa se avisa en el mismo clic', async () => {
+it('con una importación o un reemplazo en curso no se pide ni el destino: la causa se avisa en el mismo click', async () => {
   const s = await setup(); const f = filePicker(Promise.resolve(), 0);
   let blocked: string | null = 'Hay una importación en curso';
   cleanups.push(watchPendingWrites({ owner: s.services, current: () => true, unsaved: () => false, flush: () => device.docs.flush(), exportBlocked: () => blocked }));

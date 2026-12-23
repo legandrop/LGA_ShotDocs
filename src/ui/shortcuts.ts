@@ -84,8 +84,8 @@ export const SHORTCUTS: Shortcut[] = [
   // El salto de hoja (Docs/Doc_Hojas_PDF.md): Ctrl+Enter como en los procesadores de texto (⌘↩ en la Mac).
   { id: 'pageBreak', keys: ['Mod-Enter'], place: 'editor', owner: 'app', source: 'keymap' },
   { id: 'collapse', keys: ['Mod-Alt-Enter'], place: 'editor', owner: 'app', source: 'keymap' },
-  // Para todos (Doc_Colapsar.md, entrega 2): solo quien puede editar; si no, como sin Shift. Shift+clic en el
-  // triángulo hace lo mismo (es un clic: va en el texto de la ayuda, no en el registro).
+  // Para todos (Doc_Colapsar.md, entrega 2): solo quien puede editar; si no, como sin Shift. Shift+click en el
+  // triángulo hace lo mismo (es un click: va en el texto de la ayuda, no en el registro).
   { id: 'collapseEveryone', keys: ['Shift-Mod-Alt-Enter'], place: 'editor', owner: 'app', source: 'keymap' },
   { id: 'selectAll', keys: ['Mod-a'], place: 'editor', owner: 'app', source: 'dom' },
   // Volver link la escena o la locación subrayada donde está el cursor (Docs/Doc_Relaciones.md, sección 14). Tab no (es

@@ -16,8 +16,8 @@ const followNoticeHeight = followHeight('--notice-height', 0, 'parent');
 export function NoticeBar() {
   const [notice, dismissNotice, noticeAction, noticeSecond, holdNotice] = useNotice();
   const tr = useT();
-  // Un clic o un toque en un botón del aviso también le da el foco: ese foco no lo sostiene (si no, el aviso que sigue
-  // queda quieto hasta un clic afuera). Solo el que llega con el teclado (Tab) lo sostiene.
+  // Un click o un toque en un botón del aviso también le da el foco: ese foco no lo sostiene (si no, el aviso que sigue
+  // queda quieto hasta un click afuera). Solo el que llega con el teclado (Tab) lo sostiene.
   const byPointer = useRef(false);
   if (!notice) return null;
   return (

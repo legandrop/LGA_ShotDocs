@@ -460,7 +460,7 @@ export function subscribeAppUpdating(fn: () => void): () => void {
 function trackUpdate<T>(run: () => Promise<T>): Promise<T> {
   updating++;
   for (const fn of [...updatingListeners]) fn();
-  // El estado cambia antes del primer pedido: el clic tiene respuesta incluso con una red lenta.
+  // El estado cambia antes del primer pedido: el click tiene respuesta incluso con una red lenta.
   return Promise.resolve().then(run).finally(() => {
     updating--;
     for (const fn of [...updatingListeners]) fn();

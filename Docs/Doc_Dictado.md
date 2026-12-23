@@ -1046,7 +1046,7 @@ activo y las correcciones como señales propias) y el pedido (`prompt.ts`).
 documento en la fase de burbuja y, como el foco quedaba en el botón del panel (el primer campo todavía no estaba), el
 mismo Esc cerraba también el panel o la hoja. Ahora la ventana lo toma en la fase de captura y no sigue, el foco entra
 cuando lo guardado se leyó, y el panel y la hoja ignoran Esc con una ventana arriba. El resguardo de 600 ms contra el
-doble toque vale solo para un clic o un toque sobre *Apply* (con Ctrl/⌘+Enter, un *Undo* enseguida anda). Y la hoja
+doble toque vale solo para un click o un toque sobre *Apply* (con Ctrl/⌘+Enter, un *Undo* enseguida anda). Y la hoja
 guarda al cerrarse lo escrito en los últimos 250 ms (antes se perdía si se cerraba enseguida).
 
 **Versiones viejas.** Nada nuevo en el editor: el reporte recibe lo mismo que en V1, y la página del plano, texto en una

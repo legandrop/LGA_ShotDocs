@@ -27,7 +27,7 @@ function popped(): Promise<void> {
   return new Promise((resolve) => window.addEventListener('popstate', () => resolve(), { once: true }));
 }
 
-/** Pasa el tiempo en que otro atrás o adelante no se acepta (un doble clic va una sola página, D742). */
+/** Pasa el tiempo en que otro atrás o adelante no se acepta (un doble click va una sola página, D742). */
 function later(ms = 600): void {
   vi.setSystemTime(Date.now() + ms);
 }
@@ -129,7 +129,7 @@ describe('el registro de posición', () => {
     expect(readNavTag(history.state)).toMatchObject({ i: 1 });
   });
 
-  it('un doble clic en atrás no salta dos veces mientras la primera vuelta está en camino', async () => {
+  it('un doble click en atrás no salta dos veces mientras la primera vuelta está en camino', async () => {
     navigate(A);
     const done = popped();
     expect(goBack()).toBe(true);
@@ -139,14 +139,14 @@ describe('el registro de posición', () => {
     expect(navDebug().idx).toBe(0);
   });
 
-  it('dos clics a 150 ms van una sola página; pasado el medio segundo, otro clic sí', async () => {
+  it('dos clicks a 150 ms van una sola página; pasado el medio segundo, otro click sí', async () => {
     navigate(A);
     navigate(B);
     navigate(C);
     const done = popped();
     expect(goBack()).toBe(true);
     await done;
-    // La vuelta ya llegó, pero el segundo clic del doble clic llega a los 150 ms: no cuenta.
+    // La vuelta ya llegó, pero el segundo click del doble click llega a los 150 ms: no cuenta.
     later(150);
     expect(goBack()).toBe(false);
     expect(location.pathname).toBe(B);

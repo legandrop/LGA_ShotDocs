@@ -3,7 +3,7 @@ import { es } from '@blocknote/core/locales';
 import type { Language } from '../prefs';
 
 // Los textos propios del editor (menú "/", barras, menús de tablas, placeholders) vienen en los
-// diccionarios de BlockNote. El castellano de BlockNote es de España ("Escribe", "Haz clic", "Vídeo"): acá
+// diccionarios de BlockNote. El castellano de BlockNote es de España ("Escribe", "Haz click", "Vídeo"): acá
 // se pasan a vos y a "video" los que se ven en la app. En inglés se usa el de fábrica.
 
 type Deep<T> = { [K in keyof T]?: T[K] extends (...args: never[]) => unknown ? T[K] : T[K] extends object ? Deep<T[K]> : T[K] };
@@ -28,7 +28,7 @@ const RIOPLATENSE: Deep<Dictionary> = {
     comment_reply: 'Agregá un comentario…',
   },
   file_blocks: { add_button_text: { ...es.file_blocks.add_button_text, video: 'Agregar video' } },
-  toggle_blocks: { add_block_button: 'Lista plegable vacía. Hacé clic para agregar un bloque.' },
+  toggle_blocks: { add_block_button: 'Lista plegable vacía. Hacé click para agregar un bloque.' },
   // "Borrar" en toda la app (no "Eliminar"), y "link" (no "enlace").
   drag_handle: { delete_menuitem: 'Borrar' },
   table_handle: { delete_column_menuitem: 'Borrar columna', delete_row_menuitem: 'Borrar fila' },

@@ -377,7 +377,7 @@ export interface PickExtra {
 
 /**
  * El menú "/" (Image): abre el selector de archivos del sistema y pone lo elegido donde estaba el cursor. Se llama
- * dentro del clic o la tecla (el iPhone no abre el selector fuera de un toque). Con `extra.capture`, la cámara.
+ * dentro del click o la tecla (el iPhone no abre el selector fuera de un toque). Con `extra.capture`, la cámara.
  */
 export function pickFiles(editor: PhotoEditor, accept: string, opts: AddFilesOptions, extra: PickExtra = {}): void {
   // También se guarda la entrada directa: un callback viejo no abre captura en una computadora o tableta.

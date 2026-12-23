@@ -563,7 +563,7 @@ de su título, D398; «planeada en» = lo que nombra su desglose, D393):
   columnas son los rótulos de esos campos (`fields.ts`, normalizados): primero los que se buscan siempre (descripción,
   decorado, locación, fecha de rodaje, INT/EXT, consulta abierta, categoría VFX) y después los demás por cuántos planos
   los tienen. El nombre de la fila es el título de la sección (con su « · 2» si se repite) o el de la ficha; un *Shot
-  Name* que dice lo mismo no es columna, uno distinto sí. Un clic en un encabezado ordena por esa columna (otro, al
+  Name* que dice lo mismo no es columna, uno distinto sí. Un click en un encabezado ordena por esa columna (otro, al
   revés; otro, sin orden): las fechas como fechas y los números como números, lo vacío siempre al final; el filtro lee
   el número de escena como *Scenes* (`5029`, «Escena 29») y si no, busca en todo; mientras el índice lee, no dice
   cuántas escenas no tienen planos (D402); *Copy table* copia lo que se ve
@@ -707,7 +707,7 @@ montada: tira, galería, fuente con su lugar, carrete de varias páginas con *Go
 
 ### Lo que falta (E8)
 
-- En Chromium con toque emulado, el primer toque después de deslizar en el carrete no hace clic (lo mismo en el carrete
+- En Chromium con toque emulado, el primer toque después de deslizar en el carrete no hace click (lo mismo en el carrete
   de una página: es de antes). Probable causa: la foto grande que tocó el dedo se saca al cambiar de foto y el gesto
   queda sin terminar. Mirarlo en un iPhone real.
 
@@ -897,7 +897,7 @@ faltaba, «Read here» (R.6b, sin construir).
 |---|---|---|
 | Lector | Número pelado en un título (`0116B`, `H1067`, `2065A_PD`), formas compactas, dos escenas en un título, partes con letra | `reader.ts` |
 | Secciones | Cada título abre una sección hasta el próximo de su nivel o mayor, a cualquier nivel; las fotos de adentro (y de sus subtítulos) son suyas | `pageRelations.ts`, `relationIndex.ts` |
-| Cabecera de escena (sección 10) | *Shoot*: un renglón por día con cada sección suya, extracto, 3 fotos y un clic al lugar exacto, abierto y resaltado | `liveView.ts`, `LiveHeader.tsx`, `goToPlace.ts` |
+| Cabecera de escena (sección 10) | *Shoot*: un renglón por día con cada sección suya, extracto, 3 fotos y un click al lugar exacto, abierto y resaltado | `liveView.ts`, `LiveHeader.tsx`, `goToPlace.ts` |
 | Fotos (sección 13) | «Día 59 · Escena 105_027b» como fuente propia y el carrete | `photoGallery.ts`, `GalleryCarrete.tsx` |
 | Día (sección 11) y mapa (sección 12) | Las escenas del día; cada día con sus secciones; las sin número a *Pending* | `dayLive.ts`, `projectMap.ts` |
 | *Assign* (sección 15) | Una sección con fotos y sin número se asigna a una escena sin mover nada | `assign.ts` |
@@ -1338,7 +1338,7 @@ Archivo que la persona no ve sigue cerrado.
 práctica no tiene; lo explica la ayuda (*Bring a scene’s shots into its page*).
 
 **Pruebas.** `mergedLinks.test.tsx` (la app entera sobre el servidor en memoria: la dueña, un vendor con la escena y sin
-ella, el clic, sin red en una ventana nueva, lo que viaja y lo que se guarda, quién pregunta, perder la escena, una ficha
+ella, el click, sin red en una ventana nueva, lo que viaja y lo que se guarda, quién pregunta, perder la escena, una ficha
 restaurada, una base anterior) y `supabase/tests/enlaces_integrados_permisos.sql`. A mano:
 `src/dev/barra-lateral.html?vendor&integradas`.
 
@@ -1460,8 +1460,8 @@ su pestaña; aparece en un proyecto con escenas) y *Pending* (sin lista: solo ab
 *Sets*, y *Scouting* ya no está en la barra (sigue como pestaña del centro); desde v0.307 (D815), de solo lectura. Una parte vacía no aparece; el bloque
 entero, solo en un proyecto con escenas, locaciones o días.
 
-**Cómo se toca, como una página del árbol.** Clic en el nombre de una parte abre su pestaña en el centro y despliega su
-lista; la flecha solo pliega o despliega, sin cambiar de vista. Clic en el título abre el mapa en la parte desplegada
+**Cómo se toca, como una página del árbol.** Click en el nombre de una parte abre su pestaña en el centro y despliega su
+lista; la flecha solo pliega o despliega, sin cambiar de vista. Click en el título abre el mapa en la parte desplegada
 (o en *Locations*). **Una sola parte desplegada a la vez:** abrir una pliega las otras, así *Pages* no queda cientos de
 filas más abajo. La vista del centro manda: abrir una pestaña (desde la barra, desde la vista, por la dirección) o una
 escena despliega su parte (y el episodio de la escena). La fila de lo abierto (una escena, el resumen de una locación o
@@ -1470,7 +1470,7 @@ un decorado, un día) se marca como en el árbol. Lo plegado (el bloque, la part
 abierto con *Scenes* desplegada. Al bajar, el título y la parte desplegada quedan pegados arriba (D771). Cada lista
 dibuja 60 filas y «Show 60 more», y la fila abierta siempre se ve.
 **Un solo árbol con *Pages* (D806):** ↑/↓ recorren las partes, los episodios y las filas y siguen en *Pages* sin cortes;
-una parte o una fila se abre como un clic y un episodio solo recibe el foco. Con el colapso automático (D805), una
+una parte o una fila se abre como un click y un episodio solo recibe el foco. Con el colapso automático (D805), una
 vista abierta desde acá pliega *Pages* (un día no: se ve en su semana, D815), y una página abierta por otro camino pliega
 la parte desplegada: lo recordado vale hasta la próxima página.
 

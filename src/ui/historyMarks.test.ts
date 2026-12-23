@@ -221,7 +221,7 @@ describe('copiar con Show changes prendido', () => {
     expect(pasted).toContain('cámara en mano');
     expect(pasted).not.toMatch(/strike|underline|rgb|color\(/);
     expect(JSON.stringify(BlockNoteEditor.create({ schema }).tryParseHTMLToBlocks(out.clipboardHTML))).not.toContain('fija');
-    // Elegir SOLO lo borrado (un triple clic en el párrafo tachado, para recuperarlo): se copia como texto común.
+    // Elegir SOLO lo borrado (un triple click en el párrafo tachado, para recuperarlo): se copia como texto común.
     let start = -1;
     let size = 0;
     v.state.doc.descendants((node, pos) => {

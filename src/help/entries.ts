@@ -282,7 +282,7 @@ export const HELP_ENTRIES: HelpEntry[] = [
     text: 'help.tabs.text',
     keys: { new: 'newTab', close: 'closeTab', next: 'nextTab', prev: 'prevTab' },
     words: ['tab', 'tabs', 'pestaña', 'pestañas', 'new tab', 'tab nuevo', 'ventana', 'window', 'browser', 'navegador', 'Ctrl+T', 'abrir aparte', 'color', 'proyecto', 'project'],
-    // Subió con el punto de color de cada tab y Ctrl/⌘+clic en la lista de proyectos (v0.320).
+    // Subió con el punto de color de cada tab y Ctrl/⌘+click en la lista de proyectos (v0.320).
     since: '0.320',
   },
   {
@@ -296,7 +296,7 @@ export const HELP_ENTRIES: HelpEntry[] = [
     // de rodaje que se abre en *Pages* desde el *Overview* (D815).
     since: '0.307',
   },
-  { id: 'pagesExpand', section: 'pages', title: 'help.pagesExpand.title', text: 'help.pagesExpand.text', words: ['expand', 'subpages', 'click', 'manual', 'account', 'expandir', 'subpáginas', 'clic', 'cuenta'], since: '0.311' },
+  { id: 'pagesExpand', section: 'pages', title: 'help.pagesExpand.title', text: 'help.pagesExpand.text', words: ['expand', 'subpages', 'click', 'manual', 'account', 'expandir', 'subpáginas', 'cuenta'], since: '0.311' },
   { id: 'pagesArrange', section: 'pages', title: 'help.pagesArrange.title', text: 'help.pagesArrange.text', showMe: 'pages', since: BEFORE_HELP },
   {
     id: 'pagesKeys',
@@ -387,7 +387,7 @@ export const HELP_ENTRIES: HelpEntry[] = [
     text: 'help.relationsMap.text',
     words: ['overview', 'panorama', 'map', 'mapa', 'locations', 'locaciones', 'sets', 'decorados', 'timeline', 'scenes', 'escenas', 'scouting', 'tests', 'pruebas', 'shoot days', 'días', 'shots', 'planos', 'bd main', 'breakdown table', 'tabla', 'pending', 'pendientes', 'copy map', 'copy overview', 'json', 'assistant', 'asistente', 'ai', 'ia'],
     // Subió con *Sets* (D804), con *Shots*, la tabla de planos (D813), con el Overview de solo lectura (D815) y con
-    // otro clic que pliega la parte abierta (D826).
+    // otro click que pliega la parte abierta (D826).
     since: '0.311',
   },
   {
@@ -737,7 +737,7 @@ export const HELP_ENTRIES: HelpEntry[] = [
     text: 'help.photosInline.text',
     keys: { select: 'photoInlineSelect', delete: 'photoDelete' },
     more: ['photoInlineType', 'photoOpen'],
-    words: ['shift', 'clic', 'click', 'arrastrar', 'drag', 'elegir', 'select'],
+    words: ['shift', 'click', 'arrastrar', 'drag', 'elegir', 'select'],
     showMe: 'practice-photos',
     since: BEFORE_HELP,
   },
@@ -1036,7 +1036,7 @@ export const HELP_ENTRIES: HelpEntry[] = [
     title: 'help.collapseEveryone.title',
     text: 'help.collapseEveryone.text',
     keys: { everyone: 'collapseEveryone' },
-    words: ['shift', 'clic', 'click', 'para todos', 'everyone', 'compartido', 'shared', 'tooltip'],
+    words: ['shift', 'click', 'para todos', 'everyone', 'compartido', 'shared', 'tooltip'],
     since: COLLAPSE_2,
   },
   {

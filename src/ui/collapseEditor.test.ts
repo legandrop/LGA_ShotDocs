@@ -451,7 +451,7 @@ describe('editar al lado de lo escondido', () => {
 });
 
 describe('borrar un título colapsado borra su sección entera', () => {
-  it('clic en los puntos (el bloque elegido) y Retroceso: el título, lo escondido, los hijos y las secciones colapsadas de adentro; un aviso; deshacer trae todo', async () => {
+  it('click en los puntos (el bloque elegido) y Retroceso: el título, lo escondido, los hijos y las secciones colapsadas de adentro; un aviso; deshacer trae todo', async () => {
     const seen = notices();
     const { editor } = page([p('antes'), h(1, 'Acto', [p('hijo')]), p('a'), h(2, 'Sub'), p('b'), h(1, 'Otro'), p('c')]);
     await tick();
@@ -1143,7 +1143,7 @@ describe('Retroceso al principio de un título', () => {
 });
 
 // --- Verificación de cbed5dc: lo escondido se borra solo a propósito ----------------------------------------
-// (A) a propósito: el título elegido entero (clic en los puntos) (o la sección, o varios bloques) y borrar, cortar, pegar o
+// (A) a propósito: el título elegido entero (click en los puntos) (o la sección, o varios bloques) y borrar, cortar, pegar o
 // escribir encima; Ctrl+A. (B) una selección de texto que cruza la sección entera: empieza antes del título (en
 // un bloque de arriba) y termina en un bloque después de lo escondido. Cualquier otra cosa que borraría algo
 // escondido no hace nada: se abre la sección.
@@ -1195,7 +1195,7 @@ describe('verificación de cbed5dc: lo escondido se borra solo a propósito', ()
     ['texto de dos renglones', (e) => view(e).pasteText('Uno\n\nDos')],
   ];
   for (const [name, paste] of pastes) {
-    it(`2. el texto exacto del título (triple clic) y pegar ${name}: la sección no se borra`, async () => {
+    it(`2. el texto exacto del título (triple click) y pegar ${name}: la sección no se borra`, async () => {
       const { editor } = page(SECTION());
       collapse(editor, 'Heading');
       selectText(editor, textPos(editor, 'Heading', 'start'), textPos(editor, 'Heading'));

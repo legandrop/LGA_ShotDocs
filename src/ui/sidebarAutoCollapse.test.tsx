@@ -182,13 +182,13 @@ function press(key: string, target: EventTarget | null = document.activeElement,
   return e;
 }
 
-/** Un clic de verdad en la fila: primero `pointerdown` y `mousedown` (lo que anota que se tocó el árbol), después `click`. */
+/** Un click de verdad en la fila: primero `pointerdown` y `mousedown` (lo que anota que se tocó el árbol), después `click`. */
 function clickRow(title: string) {
   const el = row(title).querySelector('.title')!;
   act(() => {
     el.dispatchEvent(new Event('pointerdown', { bubbles: true }));
     el.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
-    // `detail` 1, como un clic del mouse (un `click()` sin mouse llega con 0).
+    // `detail` 1, como un click del mouse (un `click()` sin mouse llega con 0).
     el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 }));
   });
 }
@@ -228,7 +228,7 @@ describe('al abrir una página quedan abiertas solo sus madres', () => {
     expect(titles()).toEqual(['Uno', 'Dos', 'Tres', 'Tres.C']);
   });
 
-  it('desplegar deja abierto lo que ya estaba abierto adentro; un clic en Manual no pliega nada', async () => {
+  it('desplegar deja abierto lo que ya estaba abierto adentro; un click en Manual no pliega nada', async () => {
     const { ids } = await app();
     clickRow('Dos');
     expect(path()).toBe(pagePath(ids.dos));
@@ -239,14 +239,14 @@ describe('al abrir una página quedan abiertas solo sus madres', () => {
     expect(titles()).toEqual(['Uno', 'Uno.A', 'Uno.A.1', 'Uno.B', 'Dos', 'Tres']);
   });
 
-  it('un clic con «On click» deja abierta la página elegida y pliega lo demás', async () => {
+  it('un click con «On click» deja abierta la página elegida y pliega lo demás', async () => {
     const { ids } = await app({ expandSubpages: 'onClick' });
     clickRow('Tres');
     expect(path()).toBe(pagePath(ids.tres));
     expect(titles()).toEqual(['Uno', 'Dos', 'Tres', 'Tres.C']);
   });
 
-  it('con «On click», otro clic en la página abierta la pliega y el siguiente la despliega (D826)', async () => {
+  it('con «On click», otro click en la página abierta la pliega y el siguiente la despliega (D826)', async () => {
     const { ids } = await app({ expandSubpages: 'onClick' });
     clickRow('Tres');
     expect(titles()).toEqual(['Uno', 'Dos', 'Tres', 'Tres.C']);
@@ -255,17 +255,17 @@ describe('al abrir una página quedan abiertas solo sus madres', () => {
     expect(titles()).toEqual(['Uno', 'Dos', 'Tres']);
     clickRow('Tres');
     expect(titles()).toEqual(['Uno', 'Dos', 'Tres', 'Tres.C']);
-    // Dos clics en el mismo lugar llegan como doble clic (`detail` 2 y 3; en la Mac de Lega, durante 1,8 s): igual
+    // Dos clicks en el mismo lugar llegan como doble click (`detail` 2 y 3; en la Mac de Lega, durante 1,8 s): igual
     // pliegan y despliegan.
     const again = (detail: number) => act(() => void row('Tres').querySelector('.title')!.dispatchEvent(new MouseEvent('click', { bubbles: true, detail })));
     again(2);
     expect(titles()).toEqual(['Uno', 'Dos', 'Tres']);
     again(3);
     expect(titles()).toEqual(['Uno', 'Dos', 'Tres', 'Tres.C']);
-    // Un clic sin mouse (`detail` 0) solo abre.
+    // Un click sin mouse (`detail` 0) solo abre.
     again(0);
     expect(titles()).toEqual(['Uno', 'Dos', 'Tres', 'Tres.C']);
-    // Una madre desplegada que no es la abierta: el clic la abre y la deja desplegada.
+    // Una madre desplegada que no es la abierta: el click la abre y la deja desplegada.
     clickRow('Uno');
     clickRow('Uno.A');
     clickRow('Uno');
@@ -273,7 +273,7 @@ describe('al abrir una página quedan abiertas solo sus madres', () => {
     expect(titles()).toEqual(['Uno', 'Uno.A', 'Uno.A.1', 'Uno.B', 'Dos', 'Tres']);
   });
 
-  it('con «Manual», otro clic en la página abierta no la pliega', async () => {
+  it('con «Manual», otro click en la página abierta no la pliega', async () => {
     const { ids } = await app();
     go(pagePath(ids.uno));
     clickRow('Uno');
@@ -344,7 +344,7 @@ describe('las flechas siguen en el árbol si el foco se perdió después de toca
     const { ids } = await app();
     clickRow('Uno.B');
     expect(focusedTitle()).toBe('Uno.B');
-    // El foco se va al documento (la fila se volvió a dibujar, o el clic cayó en lo que se desplaza).
+    // El foco se va al documento (la fila se volvió a dibujar, o el click cayó en lo que se desplaza).
     act(() => (document.activeElement as HTMLElement).blur());
     expect(document.activeElement).toBe(document.body);
     await wait(OPEN_DELAY_MS + 30);

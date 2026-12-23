@@ -223,7 +223,7 @@ describe('buscar con secciones colapsadas', () => {
     await tick();
     const [a, b, c, d] = heads(editor);
     setCollapsed(view(editor), [a, b], true);
-    // C se colapsa para todos (Shift+clic).
+    // C se colapsa para todos (Shift+click).
     expect(toggleShared(view(editor), c)).toBe(true);
     await tick();
     expect([...doc.getMap(SHARED_COLLAPSE_MAP).keys()]).toEqual([c]);
@@ -272,7 +272,7 @@ describe('buscar con secciones colapsadas', () => {
     expect(hiddenTexts(editor)).toEqual([]);
   });
 
-  it('O2: Shift+clic (colapsar para todos) sobre una sección que abrió la búsqueda no deja el registro viejo en el dispositivo', async () => {
+  it('O2: Shift+click (colapsar para todos) sobre una sección que abrió la búsqueda no deja el registro viejo en el dispositivo', async () => {
     const { editor, doc, saves } = page(PAGE(), { shared: true });
     await tick();
     const [a, b] = heads(editor);

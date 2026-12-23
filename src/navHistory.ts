@@ -33,8 +33,8 @@ const TAG = 'sdNav';
 const OVERLAY = 'sdNavOverlay';
 const STORAGE_KEY = 'shotdocs.navHistory';
 /**
- * Después de un atrás o adelante, otro no se acepta hasta que pasaron estos milisegundos desde el clic (y llegó la
- * vuelta del primero): un doble clic va una sola página. El doble clic de Windows es de hasta 500 ms.
+ * Después de un atrás o adelante, otro no se acepta hasta que pasaron estos milisegundos desde el click (y llegó la
+ * vuelta del primero): un doble click va una sola página. El doble click de Windows es de hasta 500 ms.
  */
 const QUIET_MS = 500;
 /** Si la vuelta del navegador no llega en este tiempo, se deja de esperarla. */

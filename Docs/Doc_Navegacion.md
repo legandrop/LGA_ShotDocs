@@ -34,8 +34,8 @@ El navegador no dice si la entrada de atrás es de la app o del sitio de antes. 
   vería ahí: no con el cajón abierto ni si su lugar se cruza con el globito o la barra lateral. Se vuelve a medir con
   `ResizeObserver` (barra y globito), al cambiar la ventana, al terminar una transición (el cajón) y en cada dibujo
   del paso. Recorridos los 18 «Show me» de la ayuda a 375 y 1440 px: la copia nunca pisa el globito ni el cajón.
-- Después de un atrás o adelante, otro no se acepta hasta que llegó su vuelta y pasaron 500 ms desde el clic (D742):
-  un doble clic va una sola página.
+- Después de un atrás o adelante, otro no se acepta hasta que llegó su vuelta y pasaron 500 ms desde el click (D742):
+  un doble click va una sola página.
 
 ## Esc vuelve a la tabla (v0.309, D822)
 
@@ -75,7 +75,7 @@ del navegador y la página no los recibe; ahí se usan sus pestañas (sección s
 
 - **Qué ve el usuario** (`src/ui/TabStrip.tsx`): la barra de tabs arriba de la columna de la página, afuera de lo que se
   desplaza (`.main-col`, que sin tabs es `display: contents` y no cambia nada). Aparece recién con dos tabs. Ctrl/⌘+T
-  abre un tab con la página que se ve; Ctrl/⌘+clic o la rueda en una fila del árbol o en un link de la app, y *Open in
+  abre un tab con la página que se ve; Ctrl/⌘+click o la rueda en una fila del árbol o en un link de la app, y *Open in
   new tab* del menú de página, abren de fondo; Ctrl/⌘+W cierra el de ahora (con uno solo hace lo de siempre: cerrar la
   ventana); Ctrl+Tab / Ctrl+Shift+Tab pasan (⌘⇧] / ⌘⇧[ en la Mac). La rueda sobre un tab lo cierra. Hasta 20 tabs.
 - **Un tab por vez** (`src/ui/tabs.ts`): el de ahora es la dirección de la ventana y todo lo demás de la app sigue
@@ -200,10 +200,10 @@ sola (un gris más) cuando el puntero está sobre ella.
 
 ## Abrir un proyecto en un tab (v0.320)
 
-En la lista de proyectos, **Ctrl/⌘+clic** (o la rueda) sobre un proyecto lo abre en un tab nuevo de fondo, como una
+En la lista de proyectos, **Ctrl/⌘+click** (o la rueda) sobre un proyecto lo abre en un tab nuevo de fondo, como una
 página, y el selector queda abierto para abrir otros. El tab va a la última página que se vio de ese proyecto en el
 dispositivo o, si no hay, a su inicio, con ese proyecto elegido (`newTab(path, { background, project })`). En un
-navegador (sin tabs) se abre en otra pestaña solo si hay una página a la que ir; si no, el clic abre el proyecto acá.
+navegador (sin tabs) se abre en otra pestaña solo si hay una página a la que ir; si no, el click abre el proyecto acá.
 
 ## Varias pestañas del navegador (v0.300, D812)
 
@@ -230,7 +230,7 @@ al soltarlo, la fila se lo volvía a dar y no lo soltaba nunca (`acquireTabLock`
 ## Pruebas
 
 `src/navHistory.test.tsx`: registro, recarga, vuelta desde otro sitio, tramo nuevo, `replaceState`, `#`, doble
-clic (dos clics a 150 ms), tecla mantenida, carrete, «Show me», atajos, capas abiertas y los botones.
+click (dos clicks a 150 ms), tecla mantenida, carrete, «Show me», atajos, capas abiertas y los botones.
 `src/tutorial/showMeBack.test.tsx`: la copia del ‹ en «Show me» (aparece, cajón abierto, globito encima, vuelve). `src/ui/shortcuts.test.ts`: rótulos por plataforma,
 choques por plataforma y las funciones `isNavBackShortcut` / `isNavForwardShortcut`.
 `src/ui/tabs.test.tsx`: el historial de cada tab (atrás y adelante recorren solo sus páginas), abrir de fondo, cerrar el

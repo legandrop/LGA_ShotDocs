@@ -4,7 +4,7 @@ Estado: **la lista por peso (P.8), primera entrega hecha (v0.220), sin migració
 peso", al final). El peso (P.7): **primera entrega hecha (v0.050)**; migración aplicada en Wanka el 2026-09-30 ~13:35 UTC, con la copia de seguridad en verde antes y las 10 pruebas SQL ok (ver "Cómo quedó", al final). "Correcciones de la auditoría previa" manda sobre lo anterior. Pedido de Lega: "sería
 bueno tener el peso en Drive de cada proyecto, de alguna forma que esté visible, tal vez al momento de elegir
 proyectos… para que el usuario vea 'este proyecto me está ocupando 30 gigas en el Drive'. Más adelante (no
-urgente) ver toda la media ordenada por peso, cliquear e ir a la página donde está, y decidir si la deja, la
+urgente) ver toda la media ordenada por peso, clickear e ir a la página donde está, y decidir si la deja, la
 borra o la reemplaza." En el roadmap, P.7 y P.8.
 
 ## Resumen

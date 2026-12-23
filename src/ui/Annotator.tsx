@@ -874,7 +874,7 @@ export function Annotator({ doc, fileId, name, item, loader, size, onClose, onUn
     const raw = toFramePoint(e.clientX, e.clientY);
     if (!raw || !frame) return;
     const touchy = input !== 'mouse';
-    // Un clic afuera termina el texto (y no empieza otra cosa). Con el dedo, al soltar: un pellizco no lo cierra.
+    // Un click afuera termina el texto (y no empieza otra cosa). Con el dedo, al soltar: un pellizco no lo cierra.
     if (text) {
       e.preventDefault();
       if (touchy) begin({ mode: 'tap', pointerId: e.pointerId, at: raw, clientX: e.clientX, clientY: e.clientY, commit: true });
@@ -1110,7 +1110,7 @@ export function Annotator({ doc, fileId, name, item, loader, size, onClose, onUn
     redraw();
   };
 
-  /** Con el dedo o el lápiz no hay doble clic: dos toques seguidos en un texto lo editan, en un número lo renumeran. */
+  /** Con el dedo o el lápiz no hay doble click: dos toques seguidos en un texto lo editan, en un número lo renumeran. */
   const tapped = (e: { timeStamp: number; clientX: number; clientY: number }, input: InputType, id: string) => {
     if (input === 'mouse') return;
     const tap = { at: e.timeStamp, x: e.clientX, y: e.clientY };
@@ -1141,7 +1141,7 @@ export function Annotator({ doc, fileId, name, item, loader, size, onClose, onUn
     );
   };
 
-  /** Editar un texto o renumerar un número (doble clic, o dos toques con el dedo). */
+  /** Editar un texto o renumerar un número (doble click, o dos toques con el dedo). */
   const editShape = (hit: MarkupShape, now: boolean) => {
     if (hit.type === 'text') startTextEdit(hit, now);
     else if (hit.type === 'numbered_marker') {
@@ -1599,7 +1599,7 @@ export function Annotator({ doc, fileId, name, item, loader, size, onClose, onUn
   );
 }
 
-/** El número de un marcador, en una caja chica encima (doble clic con Select). */
+/** El número de un marcador, en una caja chica encima (doble click con Select). */
 function NumberEditor({ value, style, onDone }: { value: string; style: Record<string, string>; onDone: (value: string) => void }) {
   const tr = useT();
   const ref = useRef<HTMLInputElement>(null);

@@ -84,7 +84,7 @@ function ProjectColorPanel(props: { id: string; name: string; touch: boolean; on
   const [recents] = useState(loadRecentColors);
   // Aceptado: la vista previa queda hasta que el color nuevo está en la vista (si no, el punto parpadea con el viejo).
   const accepted = useRef(false);
-  // Cerrar el selector a mitad de camino (un clic afuera) también descarta la vista previa.
+  // Cerrar el selector a mitad de camino (un click afuera) también descarta la vista previa.
   useEffect(
     () => () => {
       if (!accepted.current) previewColor(id, null);
@@ -140,7 +140,7 @@ export function openProjectTrash(): void {
 
 /**
  * Arriba de la barra lateral: el proyecto abierto (y, con varios workspaces en el dispositivo, antes el
- * workspace: Workspace › Proyecto). Abre el selector con un clic. Ctrl/⌘+K ya no lo abre: abre la búsqueda del
+ * workspace: Workspace › Proyecto). Abre el selector con un click. Ctrl/⌘+K ya no lo abre: abre la búsqueda del
  * proyecto, que también lista los proyectos (Docs/Doc_Buscar.md, sección 9).
  */
 export function ProjectSwitcher() {
@@ -545,7 +545,7 @@ function ProjectMenu(props: {
   };
 
   /**
-   * Abre el proyecto en un tab nuevo de fondo (Ctrl/⌘+clic o la rueda): en su última página, si la hay; si no, en su
+   * Abre el proyecto en un tab nuevo de fondo (Ctrl/⌘+click o la rueda): en su última página, si la hay; si no, en su
    * inicio. Sin tabs (el navegador), solo una página se puede abrir aparte; `false` si no se abrió.
    */
   const openProjectInNewTab = (id: string): boolean => {
@@ -1023,7 +1023,7 @@ function ProjectMenu(props: {
                   className="project-open"
                   tabIndex={-1}
                   onClick={(e) => {
-                    // Ctrl/⌘+clic: en un tab nuevo de fondo, como una página; el selector queda abierto para abrir otros.
+                    // Ctrl/⌘+click: en un tab nuevo de fondo, como una página; el selector queda abierto para abrir otros.
                     if (modPressed(e) && !e.altKey && !e.shiftKey && openProjectInNewTab(p.id)) return;
                     pick(p.id);
                   }}

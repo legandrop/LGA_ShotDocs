@@ -85,7 +85,7 @@ function group(host: HTMLElement, label: string): HTMLButtonElement[] {
 const names = (buttons: HTMLButtonElement[]) => buttons.map((b) => b.getAttribute('aria-label'));
 
 describe('panel de la cuenta: Appearance, Font y Contrast', () => {
-  it('Expand subpages arranca al hacer clic, permite Manual y guarda la elección local', async () => {
+  it('Expand subpages arranca al hacer click, permite Manual y guarda la elección local', async () => {
     prefs.set({ expandSubpages: 'onClick' });
     const host = await menu();
     const buttons = group(host, 'Expand subpages');

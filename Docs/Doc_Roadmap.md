@@ -8,7 +8,7 @@
 
 **Ventana Export v0.205:** el título completo se ajusta al ancho y las acciones pasan a otro renglón cuando el nombre del ZIP no deja sitio para *Close*. El cierre queda accesible; selectores del sistema, dispositivos y los demás recorridos de exportación mantienen sus pendientes.
 
-**LF21, tramo de guardado local v0.199:** preparación explícita del título y barrera de ocho segundos para *Reload* de avisos y cambio/unión/creación de workspace desde uno abierto. En v0.200 el título completo se conserva hasta confirmar su encabezado y sobrante en el dispositivo; un rechazo mantiene el borrador para reintentar en la misma sesión. En v0.202 el PDF prepara esas escrituras y espera la transferencia durable del sobrante antes de tomar su copia; las partes siguientes comprueban continuidad del plan y conservan el libro anterior si cambió. El ZIP incorpora esa barrera antes de abrir el escritor y toma títulos, documentos y selección actuales, invalidando resultados tardíos. En v0.206 se incorpora el tramo de editor/arranque: anchors propios calificados sin escribir el documento, w normal prioritaria sobre el link público recordado y barrera local para un clic del editor hacia otra cuenta. **Hecho en v0.216:** copiar o cortar una selección con links a páginas propias lleva el workspace en lo que se pega afuera de la app, sin cambiar el documento (`Doc_Links_PDF.md`, "LF21 · Copiar y cortar"). De esa entrega quedan (BAJO): (a) un link a una página propia cuyo texto visible es su propia dirección (una dirección pegada en el texto) sale sin el workspace en el texto plano del portapapeles; en el HTML la dirección del link sí lo lleva, así que solo se nota al pegar en un lugar que toma texto sin formato; (b) sospecha sin verificar: si un navegador deja leer el formato propio del editor (`blocknote/html`) mientras se copia pero después no lo entrega al pegar (puede ser Safari), pegar adentro de la app leería el HTML común y escribiría el workspace en el documento; hay que copiar y pegar un link a una página en Safari de Mac y de iPhone y mirar que la dirección guardada no cambie. Sigue parcial: faltan pegar adentro de la app en otro workspace, drag, hashes públicos antiguos, transporte completo por importación/exportación, cuentas/RLS reales y Safari/iPhone físicos. O1/Request access y los demás recorridos no se cierran con este tramo. Auth y salidas externas conservan sus recorridos.
+**LF21, tramo de guardado local v0.199:** preparación explícita del título y barrera de ocho segundos para *Reload* de avisos y cambio/unión/creación de workspace desde uno abierto. En v0.200 el título completo se conserva hasta confirmar su encabezado y sobrante en el dispositivo; un rechazo mantiene el borrador para reintentar en la misma sesión. En v0.202 el PDF prepara esas escrituras y espera la transferencia durable del sobrante antes de tomar su copia; las partes siguientes comprueban continuidad del plan y conservan el libro anterior si cambió. El ZIP incorpora esa barrera antes de abrir el escritor y toma títulos, documentos y selección actuales, invalidando resultados tardíos. En v0.206 se incorpora el tramo de editor/arranque: anchors propios calificados sin escribir el documento, w normal prioritaria sobre el link público recordado y barrera local para un click del editor hacia otra cuenta. **Hecho en v0.216:** copiar o cortar una selección con links a páginas propias lleva el workspace en lo que se pega afuera de la app, sin cambiar el documento (`Doc_Links_PDF.md`, "LF21 · Copiar y cortar"). De esa entrega quedan (BAJO): (a) un link a una página propia cuyo texto visible es su propia dirección (una dirección pegada en el texto) sale sin el workspace en el texto plano del portapapeles; en el HTML la dirección del link sí lo lleva, así que solo se nota al pegar en un lugar que toma texto sin formato; (b) sospecha sin verificar: si un navegador deja leer el formato propio del editor (`blocknote/html`) mientras se copia pero después no lo entrega al pegar (puede ser Safari), pegar adentro de la app leería el HTML común y escribiría el workspace en el documento; hay que copiar y pegar un link a una página en Safari de Mac y de iPhone y mirar que la dirección guardada no cambie. Sigue parcial: faltan pegar adentro de la app en otro workspace, drag, hashes públicos antiguos, transporte completo por importación/exportación, cuentas/RLS reales y Safari/iPhone físicos. O1/Request access y los demás recorridos no se cierran con este tramo. Auth y salidas externas conservan sus recorridos.
 
 Lo que falta, por importancia. El orden de trabajo lo manda `Plan_Workspaces.md` (secciones 10 y 11); las
 fases originales están en `Plan_ShotDocs.md`, sección 9.
@@ -134,13 +134,13 @@ listas generadas y fechadas; para que se sostenga en los proyectos nuevos, la ap
 6. **«Repartir por escenas» un reporte.** **Cerrado en v0.246 (R6, D581): no se reparte, la escena lo muestra en vivo.**
    No se mueve ni se copia texto entre páginas (pierde lo que otro dispositivo escribe sin red, rompe comentarios, fotos
    por página y el PDF del día; copiar duplica y envejece). Cada escena ya muestra su parte de cada reporte (texto,
-   fotos y un clic al lugar exacto) y el reporte queda entero. Los encabezados con solo el número, las escenas en títulos
+   fotos y un click al lugar exacto) y el reporte queda entero. Los encabezados con solo el número, las escenas en títulos
    de segundo nivel y las secciones que no son de una escena los resuelve el lector (D582). La «prueba de conservación»
    es `src/relations/sectionCoverage.test.ts` (D583). Reemplaza al punto R.6 de la especificación de FARO (D-FARO-10);
    Lega puede cambiarlo.
    - **R.6b · «Read here»: leer la sección entera en la escena** (diseñado, **sin construir**, D584–D586; 14–20 h, riesgo
      medio-bajo, solo lectura). Lo único que el reparto daba y la vista no: hoy el extracto corta a 280 caracteres y un
-     clic lleva al día. Idea: un renglón *Read here* por extracto de sección (y *Read all* en *Shoot*) que despliega la
+     click lleva al día. Idea: un renglón *Read here* por extracto de sección (y *Read all* en *Shoot*) que despliega la
      sección entera, leída de una copia (`docs.snapshot` → bloques desde el título hasta el cierre → un `Y.Doc` en memoria
      → el editor de solo lectura del historial con sus servicios), con tope de 200 bloques y *Edit in Día 59* (el lugar
      exacto) para escribir; no se edita desde la escena. Vale la pena cuando un proyecto junte muchas partes por escena:
@@ -336,7 +336,7 @@ renglones de día y de los extractos van a su lugar, no abren el carrete (D471);
 páginas (hoy solo se ven las anotaciones, D470); (3) las anotaciones de otra página salen de una copia de lo guardado: una
 nueva de otro dispositivo se ve al reabrir el carrete; (4) la leyenda del bloque de cada foto no viaja al carrete de
 varias páginas (el índice no la guarda); (5) dos scoutings del mismo tipo y la misma fecha se rotulan igual; (6) de la
-re-verificación: en el teléfono el primer toque después de deslizar el carrete a veces no hace clic (ya pasaba con el
+re-verificación: en el teléfono el primer toque después de deslizar el carrete a veces no hace click (ya pasaba con el
 carrete de una página; falta un iPhone real), la leyenda de un scouting se corta y en el tema oscuro el contorno de la
 foto resaltada es tenue.
 
@@ -373,7 +373,7 @@ locales, la segunda entrega de adjuntos (vista previa) y P.8.
 
 - **P.1 Hecho (v0.043): el PDF corta donde marca la pantalla.** Las fotos del Drive salían en el PDF con el
   original a todo el ancho (más altas que en pantalla, con la miniatura). Ver `Doc_Hojas_PDF.md`.
-- **P.2 Hecho (v0.044): el primer clic en una foto la elige, el segundo la abre.** Contorno, tiradores a la
+- **P.2 Hecho (v0.044): el primer click en una foto la elige, el segundo la abre.** Contorno, tiradores a la
   vista y su barra. Ver `Doc_Imagenes.md`.
 - **P.3 Hecho (v0.045): fotos y videos en fila** (`Doc_Imagenes.md`, entrega 2): tamaños rápidos 1/1, 1/2, 1/3 y 1/4 en la
   barra, fotos seguidas que entran quedan en una fila, tiradores que imantan a esos tamaños, flechas y Enter
@@ -383,7 +383,7 @@ locales, la segunda entrega de adjuntos (vista previa) y P.8.
 - **P.15 🔴 Fotos en línea: la foto como un carácter del renglón** (Lega, 2026-10-01; **lo primero: sin esto no
   se importa ningún doc de Coda de forma definitiva**). Hoy la foto es un bloque: no se puede poner el cursor a
   su lado, ni escribir o pegar otra foto en su renglón, ni subirla al renglón de arriba con Backspace, ni
-  elegir varias con Shift+flechas o Shift+clic. Lo pedido: que fluya en el texto como en Coda (lo que no
+  elegir varias con Shift+flechas o Shift+click. Lo pedido: que fluya en el texto como en Coda (lo que no
   entra baja de renglón), elegir varias fotos seguidas como se eligen letras, y acomodar las elegidas.
   **Diseño en [`Doc_Fotos_En_Linea.md`](Doc_Fotos_En_Linea.md)** (auditado). Por entregas: un prototipo en
   navegador; el nodo propio, el parche de huecos de y-prosemirror y el teclado; crear, dar tamaño, acomodar las
@@ -393,7 +393,7 @@ locales, la segunda entrega de adjuntos (vista previa) y P.8.
   `photo` (nada lo crea todavía), el resguardo de versiones anteriores también en la importación de Coda, el
   parche de los huecos y los huecos estables (0 letras perdidas en 300 agendas por caso; los párrafos sin fotos
   guardan lo mismo que antes, byte a byte), y lo que se ve y se toca medido en Chromium (filas, teclado, mouse,
-  Shift+flechas y Shift+clic, carrete, imprimir, `[Image]` en comentarios; D-22).
+  Shift+flechas y Shift+click, carrete, imprimir, `[Image]` en comentarios; D-22).
   **Entrega 2 hecha (v0.078):** pegar, soltar y "/Image" crean fotos y videos en el renglón (una con su ancho
   natural, varias a 1/3); **paridad con la foto-bloque (D-24):** tiradores que imantan, la misma barra para las dos
   por sectores (ver, bajar | tamaños y *Arrange in rows* de las elegidas | alinear | comentar | reemplazar, renombrar,
@@ -444,7 +444,7 @@ locales, la segunda entrega de adjuntos (vista previa) y P.8.
   los costados de una foto (el texto rodea la foto), no solo un renglón alineado abajo.
 - **P.4 Hecho a medias (v0.046): acomodar en filas** (`Doc_Imagenes.md`, entrega 3): con una foto elegida, reparte la tanda de fotos
   y videos seguidos en una o más filas de la misma altura, sin cambiar el orden. Se audita antes y después.
-  **No es lo que pidió Lega** (confirmado el 2026-10-01): pidió elegir varias fotos seguidas (Shift+clic,
+  **No es lo que pidió Lega** (confirmado el 2026-10-01): pidió elegir varias fotos seguidas (Shift+click,
   Shift+flechas) y acomodar **las elegidas**; hoy no se puede elegir más de una y el botón reparte toda la
   tanda. **Resuelto para las fotos en línea en P.15 (v0.078):** *Arrange in rows* acomoda las elegidas. Las
   fotos-bloque siguen con la tanda hasta convertirse (P.15, entrega 3).
@@ -470,7 +470,7 @@ locales, la segunda entrega de adjuntos (vista previa) y P.8.
 - **P.9 Arrastrar una carpeta** (pedido de Lega, 2026-09-30, al responder las decisiones de P.6): hoy se
   rechaza pidiendo que se comprima. Lo que quiere: subir la carpeta entera, con sus subcarpetas, al Drive del
   dueño, con una ventana que muestre qué se está subiendo ("esta carpeta, con todo esto"); en la página queda
-  como un bloque de carpeta que al hacer clic muestra su contenido. **Permisos:** quien ve la página tiene que
+  como un bloque de carpeta que al hacer click muestra su contenido. **Permisos:** quien ve la página tiene que
   poder ver y bajar lo de esa carpeta (como las fotos), pero nunca navegar hacia arriba ni ver otras carpetas
   del Drive. Por eso no puede ser un link a Drive con permisos de Google (los miembros no tienen acceso al
   Drive del dueño, y un link compartido deja subir a la carpeta de arriba): la carpeta se muestra adentro de
@@ -519,9 +519,9 @@ locales, la segunda entrega de adjuntos (vista previa) y P.8.
   título esconde todo lo que sigue hasta el próximo título de su nivel o mayor (un H1 esconde sus H2 y H3, que
   guardan su propio estado al abrirlo). El triángulo aparece al pasar el mouse por el título; en un título
   colapsado se ve siempre. Nada que activar: todos los títulos lo tienen. **Por defecto es de cada persona**
-  (un filtro suyo, no cambia lo que ven los demás). **Shift+clic lo colapsa o lo abre para todos** los que
+  (un filtro suyo, no cambia lo que ven los demás). **Shift+click lo colapsa o lo abre para todos** los que
   miran la página; solo quien puede editar la página, y el tooltip lo dice (a quien solo ve, el tooltip no
-  menciona Shift y Shift+clic hace lo mismo que el clic). Diseño y auditoría antes de implementar, sin tipo
+  menciona Shift y Shift+click hace lo mismo que el click). Diseño y auditoría antes de implementar, sin tipo
   de bloque nuevo. Respuestas de Lega: en el teléfono el triángulo se ve siempre (tenue) y "para todos" solo desde
   la computadora; lo personal, por dispositivo (a futuro, que siga a la persona); "Colapsar todo / Abrir todo"
   en el menú de la página y un atajo; el tooltip dice si está colapsado para todos o solo para vos; el PDF
@@ -531,7 +531,7 @@ locales, la segunda entrega de adjuntos (vista previa) y P.8.
   plegable" del menú `/`. **Diseño en [`Doc_Colapsar.md`](Doc_Colapsar.md)** (sin tipo de bloque ni propiedad
   nueva). **Entrega 1a hecha (v0.053):** colapsar para vos, con toda la seguridad al editar, las marcas de hoja
   contadas con todo abierto y el PDF todo abierto. **"Imprimir como se ve" hecho
-  (v0.067).** **Arrastrar la sección entera, Shift+Ctrl/⌘+↑/↓ y la 2 (para todos, Shift+clic) hechos (v0.084)**;
+  (v0.067).** **Arrastrar la sección entera, Shift+Ctrl/⌘+↑/↓ y la 2 (para todos, Shift+click) hechos (v0.084)**;
   el mover se escribe en Yjs en dos pasadas y recrea solo el lado más chico (medido con dos editores: el texto que
   nadie tocó no se pierde nunca; lo que otro escribe a la vez en el lado recreado, sí). Decidido el 2026-10-01: ese
   mover solo con secciones colapsadas en juego (1A) y los tooltips como la tabla del §3. Falta probar a mano en
@@ -693,7 +693,7 @@ locales, la segunda entrega de adjuntos (vista previa) y P.8.
     `20261103120000_purgados_peso_link_total.sql` (schema 25), **aplicada** (`Doc_Proyectos_Borrar.md`, "Restos de la
     auditoría de la entrega 3").
 - **P.16 Hecho (v0.074): el árbol de páginas con el teclado** (Lega, 2026-10-01). Con el foco en una fila
-  (queda ahí después de un clic): ↑ / ↓ abren la página visible anterior o siguiente (una pulsación al
+  (queda ahí después de un click): ↑ / ↓ abren la página visible anterior o siguiente (una pulsación al
   instante; con la tecla apretada el foco corre y se abre la última al frenar, 150 ms), → despliega o pasa a la
   primera subpágina, ← pliega o va a la página madre, Inicio / Fin a la primera o la última, Enter / Espacio
   abren. Solo con el foco en el árbol y sin Ctrl, ⌘, Alt ni Shift. Y el defecto: plegar con el triángulo (o
@@ -704,13 +704,13 @@ locales, la segunda entrega de adjuntos (vista previa) y P.8.
   el mouse encima, el foco en la fila o en sus botones, o el menú ⋯ abierto. En el teléfono (`hover: none`) la página
   abierta los muestra siempre, como antes. Pendientes menores de su auditoría: (O2) `:hover` y `.menu-open` no se pueden
   calcular en jsdom; la prueba afirma el texto del selector y la medición real está en Chromium; (O3, resuelta en
-  v0.160) un clic con el mouse en el triángulo o en la fila dejaba el foco ahí y, por `:focus-within`, sus ⋯ y + (y el
+  v0.160) un click con el mouse en el triángulo o en la fila dejaba el foco ahí y, por `:focus-within`, sus ⋯ y + (y el
   nombre cortado) hasta que el foco se iba; ahora la regla es `:is(:focus-visible, :has(:focus-visible))`: con el
   teclado (flechas, Tab) siguen apareciendo, con el mouse no se quedan.
   El árbol sigue a la página (v0.235): una página abierta por un link, una mención, la lupa ⌘K, el breadcrumb, atrás o
   adelante, la dirección o una página nueva abre sus madres y desplaza la barra lateral hasta dejar su fila entera a la
   vista, con 8 px de aire (`revealRow` en `src/ui/treeNav.ts`, efecto en `Sidebar.tsx`). Si la fila ya se ve, no se
-  mueve nada; lo abierto por el árbol mismo (clic, Enter, flechas, plegar una madre) tampoco lo desplaza; hacia arriba, si
+  mueve nada; lo abierto por el árbol mismo (click, Enter, flechas, plegar una madre) tampoco lo desplaza; hacia arriba, si
   la fila cabe en la primera pantalla, vuelve al principio (reaparece el selector de proyectos). Si la persona desplazó el
   árbol a mano en los últimos 200 ms, se espera a que frene (hasta 5 s). Solo toca el desplazamiento de la barra lateral
   (nunca la ventana ni el editor); en el teléfono con el cajón cerrado queda desplazado para cuando se abra. Arnés para
@@ -1305,7 +1305,7 @@ Supabase Auth y PostgREST la escriben literal, y Storage igual lo frena, O9). Pa
   sincronizar, *Sign out other devices*, preguntar si cambia a dónde va la clave; riesgo alto, con auditoría) y S2
   (cambiar la frase, aviso entre dispositivos, copia más vieja, computadora prestada). **D77 (Lega):** el MCP también
   mueve y manda a la papelera, siempre con la confirmación de la persona y una casilla al conectar (dos pasos, la
-  pregunta directa del cliente si la tiene, *Undo* a un clic; `Doc_Asistente.md` 9.3 bis, IA11), y nunca cambia quién
+  pregunta directa del cliente si la tiene, *Undo* a un click; `Doc_Asistente.md` 9.3 bis, IA11), y nunca cambia quién
   ve algo; compartir e invitar, nunca. Va en M2. Al roadmap, sin diseño: que una sesión robada no pueda seguir una hora
   con su token de acceso (acortar su vida en Supabase cuesta más pedidos de refresco; para decidir con M0).
 - **P.26 ⌘Z en el orden en que editaste** (Lega, 2026-10-02, al responder cómo se deshace un reemplazo en todo el
@@ -1355,7 +1355,7 @@ Supabase Auth y PostgREST la escriben literal, y Storage igual lo frena, O9). Pa
   V1 (texto dictado con el teclado → ubicar; requiere A2 de P.24 en `main`), V2 (la cola sin red), V3 (el micrófono
   propio, guantes y ruido), V4 (plano activo, correcciones, la página del plano, el botón de acción del iPhone).
   Queda para medir: transcripción adentro del teléfono (Whisper en WebAssembly), sin red y privada.
-  El resguardo de 600 ms contra el doble toque en *Apply* vale solo para un clic o un toque (v0.150). Queda de V4
+  El resguardo de 600 ms contra el doble toque en *Apply* vale solo para un click o un toque (v0.150). Queda de V4
   (chico): copiar a la página del plano solo el lente (otras columnas con su fila en la ficha se suman en `FIELDS` de
   `shotPage.ts`); lo escrito en la página del plano no entra en el ⌘Z de esa página (se deshace con *Undo* de la hoja,
   como el reemplazo del proyecto antes de D10).
@@ -1804,7 +1804,7 @@ Supabase Auth y PostgREST la escriben literal, y Storage igual lo frena, O9). Pa
    exactamente su documento (la reparación del esquema, ya conocida).
 27. **Hecho (v0.219 y v0.223): las pruebas que fallaban solo con la máquina cargada.** Con la suite entera corriendo junto a
    otros procesos, cada corrida terminaba con entre 0 y 7 pruebas caídas que solas pasaban. No era la app: eran las
-   pruebas. Cuatro causas, cada una con su arreglo: (a) esperar "un rato" después de un clic y mirar: ahora se espera
+   pruebas. Cuatro causas, cada una con su arreglo: (a) esperar "un rato" después de un click y mirar: ahora se espera
    a que termine lo que quedó en marcha (`src/test/settle.ts`) o la condición misma, y las esperas por condición ya no
    se rinden al segundo (`src/test/patience.ts`); (b) el motor que sincroniza solo, un rato después de la última
    escritura, en medio de una prueba que afirma que nada cambió o que algo está sin subir: la prueba lo frena o
@@ -1843,7 +1843,7 @@ Supabase Auth y PostgREST la escriben literal, y Storage igual lo frena, O9). Pa
    `settled` (el mismo rato y, después, a que termine lo que quedó en marcha), y donde después del rato había una
    afirmación de algo que tiene que llegar se espera eso (`templateHost`, `ownHost`, `exportLocalSave`, `linkAsideUi`,
    `mentions`, `projectSearch`, `offlineUi`, que además terminaba con la app todavía borrando copias).
-   (k) **carreras contra el reloj.** El resguardo del doble toque del dictado (600 ms de reloj real entre tres clics)
+   (k) **carreras contra el reloj.** El resguardo del doble toque del dictado (600 ms de reloj real entre tres clicks)
    se prueba llevando el reloj a mano, a 1 ms del borde; «no se ofrece mientras el índice lee» frenaba una lectura 1,2 s
    contra una espera de medio segundo, y ahora la frena hasta que la prueba la suelta.
    (l) **topes de rendimiento.** `collapseEditor` «7.» ya no compara la mediana de una página contra la de la otra

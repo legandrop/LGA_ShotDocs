@@ -31,7 +31,7 @@ import { detectPlatform, isMobilePlatform } from './install';
 // - Chrome y Edge de computadora (`showSaveFilePicker`): el zip se escribe en el archivo que se elige, a medida que
 //   llega (sin tope). Y "Download to a folder…" (`showDirectoryPicker`): el árbol tal cual, sin zip.
 // - Firefox, Safari y los teléfonos: el zip se arma en memoria con tope (1 GB; 500 MB en un teléfono, D24) y al
-//   final se guarda con un clic (un gesto nuevo: Safari no deja bajar sin uno después de minutos de espera).
+//   final se guarda con un click (un gesto nuevo: Safari no deja bajar sin uno después de minutos de espera).
 
 /** Lo más que se arma en memoria (sin `showSaveFilePicker`): 1 GB, o 500 MB en un teléfono (en las unidades de `formatSize`). */
 export function memoryCap(mobile = isMobilePlatform(detectPlatform())): number {
@@ -192,7 +192,7 @@ export function FolderDownloadDialog({ fileId, name, onClose }: { fileId: string
   const missingOf = useRef(new WeakMap<DownloadPlan, MissingItem[]>());
 
   /**
-   * Abre el destino: el selector del zip o de la carpeta (tiene que ser en el clic: el navegador no los abre sin un
+   * Abre el destino: el selector del zip o de la carpeta (tiene que ser en el click: el navegador no los abre sin un
    * gesto), la carpeta de antes (`dir`, *Retry missing*) o el zip en memoria. `null` si se cerró el selector o falló.
    */
   const openTarget = async (mode: Mode, root: string, zipName: string, dir: DirHandle | null): Promise<Opened | null> => {
@@ -487,7 +487,7 @@ export function FolderDownloadDialog({ fileId, name, onClose }: { fileId: string
     <div
       className="modal-backdrop folder-download-backdrop"
       onClick={(e) => {
-        // El clic no llega al visor de abajo (lo cerraría); mientras baja, afuera no cierra.
+        // El click no llega al visor de abajo (lo cerraría); mientras baja, afuera no cierra.
         e.stopPropagation();
         if (!running) close();
       }}

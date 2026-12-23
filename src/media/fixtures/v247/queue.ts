@@ -2726,7 +2726,7 @@ export class MediaQueue {
 
   /**
    * Lo que ya se sabe del archivo (tipo, nombre, peso, si está en este dispositivo), sin esperar a nada:
-   * `null` si todavía no pasó por `resolve`, `source` o la base. Para decidir en el acto (un clic, "Acomodar",
+   * `null` si todavía no pasó por `resolve`, `source` o la base. Para decidir en el acto (un click, "Acomodar",
    * el carrete) si es un adjunto.
    */
   fileInfo(id: string): FileInfo | null {

@@ -354,7 +354,7 @@ async function atOpenScenes() {
 }
 
 describe('el globito', () => {
-  it('un paso de acción: *Next* queda gris y nunca la hace (ni con clic, ni con → o Enter); hecha de verdad, «Done» y sigue solo', async () => {
+  it('un paso de acción: *Next* queda gris y nunca la hace (ni con click, ni con → o Enter); hecha de verdad, «Done» y sigue solo', async () => {
     const world = await atOpenScenes();
     expect(where()).toBe('Ch. 1/9 · Step 6/7');
     expect(bubble()!.textContent).toContain('Do this:');

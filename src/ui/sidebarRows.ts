@@ -51,7 +51,7 @@ export function sidebarStep(from: Element, dir: 1 | -1): HTMLElement | null {
 /**
  * Desde algo que no es una fila (el título *Overview*, su botón de plegar, el título *Pages*): la primera fila que viene
  * después (`dir` 1) o la última que viene antes (-1). Así las flechas recorren la barra desde ahí, en vez de desplazarla
- * (lo encontró la auditoría con clics reales, D808).
+ * (lo encontró la auditoría con clicks reales, D808).
  */
 export function sidebarStepAround(from: Element, dir: 1 | -1): HTMLElement | null {
   const rows = [...(from.closest('.sidebar-scroll')?.querySelectorAll<HTMLElement>(ROWS) ?? [])];
@@ -117,7 +117,7 @@ function mark(row: HTMLElement): void {
   }
 }
 
-// El clic que da `goToRow` (no la persona): una parte se abre sin desplegarse, como una carpeta a la que se llega con
+// El click que da `goToRow` (no la persona): una parte se abre sin desplegarse, como una carpeta a la que se llega con
 // las flechas en *Pages*.
 let keyClick = false;
 export function clickedByKeys(): boolean {
@@ -128,7 +128,7 @@ let target: HTMLAnchorElement | null = null;
 const opener = createOpenScheduler(() => {
   const row = target;
   target = null;
-  // Si el foco se fue a otro lado (un clic en *Pages*, Tab al editor), lo pendiente ya no va.
+  // Si el foco se fue a otro lado (un click en *Pages*, Tab al editor), lo pendiente ya no va.
   if (!row?.isConnected || document.activeElement !== row) {
     unmark();
     return;

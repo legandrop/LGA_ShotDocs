@@ -54,9 +54,9 @@ export const annotator = {
   'annotate.fontSize': { en: "Size", es: "Tamaño" },
   'annotate.selectHint': {
     en: "Click a shape to select it, or drag around several. Double-click a text or a number to change it.",
-    es: "Hacé clic en una forma para elegirla, o arrastrá alrededor de varias. Doble clic en un texto o un número para cambiarlo.",
+    es: "Hacé click en una forma para elegirla, o arrastrá alrededor de varias. Doble click en un texto o un número para cambiarlo.",
   },
-  'annotate.textHint': { en: "Type, then Esc or click outside", es: "Escribí y después Esc o clic afuera" },
+  'annotate.textHint': { en: "Type, then Esc or click outside", es: "Escribí y después Esc o click afuera" },
   'annotate.numberValue': { en: "Number", es: "Número" },
   'annotate.saved': { en: "Saved automatically: every shape is saved as you draw it.", es: "Se guarda solo: cada forma se guarda apenas la dibujás." },
   'annotate.loading': { en: "Loading the photo…", es: "Cargando la foto…" },

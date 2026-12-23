@@ -192,11 +192,11 @@ export const assistant = {
   'assistant.caption': { en: "Suggest caption", es: "Sugerir un pie de foto" },
   'assistant.caption.hint': {
     en: "Click a photo first. The assistant looks at it and suggests a line to put under it.",
-    es: "Primero hacé clic en una foto. El asistente la mira y propone un renglón para poner debajo.",
+    es: "Primero hacé click en una foto. El asistente la mira y propone un renglón para poner debajo.",
   },
   'assistant.caption.select': {
     en: "Select a photo first: click it, then choose Suggest caption.",
-    es: "Primero elegí una foto: hacé clic en ella y después tocá Sugerir un pie de foto.",
+    es: "Primero elegí una foto: hacé click en ella y después tocá Sugerir un pie de foto.",
   },
   'assistant.caption.confirm': { en: "Send this photo to {provider}?", es: "¿Mandar esta foto a {provider}?" },
   'assistant.caption.confirmText': {

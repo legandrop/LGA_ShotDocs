@@ -632,7 +632,7 @@ export function AssistantPanel({ pageId }: { pageId: string }) {
   }, []);
 
   // El botón que se tocó desaparece al pedir (y otra vez con la respuesta) y el foco queda en la nada: vuelve al panel,
-  // así Esc y Ctrl/⌘+Enter andan sin hacer clic. Si la persona siguió escribiendo en la página, el foco queda donde está.
+  // así Esc y Ctrl/⌘+Enter andan sin hacer click. Si la persona siguió escribiendo en la página, el foco queda donde está.
   useEffect(() => {
     const active = document.activeElement;
     if (!active || active === document.body) root.current?.focus({ preventScroll: true });

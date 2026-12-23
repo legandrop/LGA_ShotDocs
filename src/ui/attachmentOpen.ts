@@ -4,7 +4,7 @@ import { downloadTarget, openTarget } from './carreteLoader';
 
 // Abrir o bajar un adjunto (Docs/Doc_Adjuntos.md). Un PDF (o lo que el navegador sabe mostrar) se abre en una
 // pestaña nueva; el resto se baja con su nombre. Safari no deja abrir una pestaña después de esperar algo, así
-// que la dirección se prepara antes (al elegir el bloque, o al apretar sobre él) y el clic la usa en el acto.
+// que la dirección se prepara antes (al elegir el bloque, o al apretar sobre él) y el click la usa en el acto.
 // Si todavía no está lista, quien llama muestra la hoja del adjunto (AttachmentSheet), donde cada botón es un
 // gesto nuevo con la dirección ya preparada.
 

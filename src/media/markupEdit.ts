@@ -594,7 +594,7 @@ export function handleFields(s: MarkupShape, handle: Handle, p: Point, mods: Mod
   return { posX: round2(box.x), posY: round2(box.y), rectX: 0, rectY: 0, rectW: round2(box.w), rectH: round2(box.h) };
 }
 
-/** Si un arrastre ya es un arrastre (y no un clic): más de `slop` en unidades del marco. */
+/** Si un arrastre ya es un arrastre (y no un click): más de `slop` en unidades del marco. */
 export const moved = (a: Point, b: Point, slop: number): boolean => Math.hypot(b.x - a.x, b.y - a.y) > slop;
 
 /** Lo que cambia en una forma elegida al cambiar el estilo (y que pasa a ser el de su herramienta, como FrameRev). */

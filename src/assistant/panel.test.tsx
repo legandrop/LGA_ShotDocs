@@ -308,7 +308,7 @@ describe('el panel', () => {
     expect(blockText(ed, 'p')).toBe('La cámara se movió en la toma 3');
   });
 
-  it('el foco vuelve al panel cuando el botón tocado desaparece: Ctrl+Enter aplica sin hacer clic en el panel', async () => {
+  it('el foco vuelve al panel cuando el botón tocado desaparece: Ctrl+Enter aplica sin hacer click en el panel', async () => {
     const { host, ed } = await setup();
     provider('La cámara se movió en la toma 3');
     selectAll(ed, 'p', 0, 31);

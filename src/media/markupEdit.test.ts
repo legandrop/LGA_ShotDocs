@@ -178,7 +178,7 @@ describe('formas nuevas', () => {
     expect(shapeBounds(n)).toEqual({ x: 484, y: 484, w: 32, h: 32 });
   });
 
-  it('el texto: la primera letra donde se hizo clic, la caja con holgura y el relleno; editarlo solo cambia texto y caja', () => {
+  it('el texto: la primera letra donde se hizo click, la caja con holgura y el relleno; editarlo solo cambia texto y caja', () => {
     const fields = textShape({ x: 200, y: 100 }, 'Borrar\ncable', DEFAULT_STYLES.text, F1920, 5, roughMeasure, '24px x');
     const s = read(fields, F1920);
     expect(s.type).toBe('text');

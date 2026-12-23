@@ -105,7 +105,7 @@ describe('un link a una ficha integrada en su escena', () => {
     await landsOnShot(reader, w);
   });
 
-  it('con un clic desde la locación', async () => {
+  it('con un click desde la locación', async () => {
     const w = await world();
     const reader = await w.vendor();
     const host = mount(reader, pagePath(w.ids.bar));

@@ -300,7 +300,7 @@ describe('la tira de la página vacía', () => {
     const chip = host.querySelector('.template-strip [data-template="prepro"]') as HTMLElement;
     const doc = await device.docs.open(page);
     const other = mountEditor(doc, 'otra');
-    // El texto y el clic en la misma pasada: la tira todavía está a la vista y el botón todavía llama a aplicar.
+    // El texto y el click en la misma pasada: la tira todavía está a la vista y el botón todavía llama a aplicar.
     act(() => {
       typeAt(other, 'initialBlockId', 'start', 'Hola');
       chip.click();

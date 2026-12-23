@@ -372,7 +372,7 @@ function fileName(m: CodaMedia, stored: string): string {
 // Más ancho que esto en Coda es "a lo ancho de la página": el bloque va sin ancho propio.
 const FULL_WIDTH = 700;
 
-/** Le da un respiro al navegador entre página y página (dibujar el progreso, atender clics). */
+/** Le da un respiro al navegador entre página y página (dibujar el progreso, atender clicks). */
 const breathe = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 
 const pageTitle = (page: CodaManifestPage) => page.name.replace(/\s+/g, ' ').trim() || t('common.untitled');

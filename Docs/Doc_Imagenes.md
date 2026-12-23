@@ -35,9 +35,9 @@ Los controles causales distinguen la prioridad, su duración fuera de la barra y
 
 ## Lo que se pide
 
-1. **El primer clic elige, el segundo abre.** Hoy, con el mouse, un clic en una foto abre el carrete. El
-   primer clic tiene que elegirla: un borde alrededor, tiradores para cambiar el tamaño y la barra de arriba
-   (la que hoy aparece pero no sirve porque la foto ya se abrió). El segundo clic (o doble clic) abre el
+1. **El primer click elige, el segundo abre.** Hoy, con el mouse, un click en una foto abre el carrete. El
+   primer click tiene que elegirla: un borde alrededor, tiradores para cambiar el tamaño y la barra de arriba
+   (la que hoy aparece pero no sirve porque la foto ya se abrió). El segundo click (o doble click) abre el
    carrete.
 2. **Tamaños rápidos en la barra:** ancho entero, 1/2, 1/3 y 1/4 del ancho de la página.
 3. **Una al lado de la otra:** hoy cada foto va debajo de la anterior. Dos de 1/2, tres de 1/3 o cuatro
@@ -98,10 +98,10 @@ Los controles causales distinguen la prioridad, su duración fuera de la barra y
 
 ## Elegir, tiradores y la barra
 
-- **Clic:** si la foto no está elegida, el clic la elige (lo que BlockNote ya hace: selección de nodo) y
-  NO abre el carrete. Si ya estaba elegida (el mismo bloque, con el editor con foco), el clic abre el
-  carrete. Doble clic también lo abre. En el teléfono queda como hoy: tocar abre; tocar una foto elegida
-  muestra la barra (Doc_Carrete.md). En solo lectura (sin permiso de editar) un clic abre, como hoy.
+- **Click:** si la foto no está elegida, el click la elige (lo que BlockNote ya hace: selección de nodo) y
+  NO abre el carrete. Si ya estaba elegida (el mismo bloque, con el editor con foco), el click abre el
+  carrete. Doble click también lo abre. En el teléfono queda como hoy: tocar abre; tocar una foto elegida
+  muestra la barra (Doc_Carrete.md). En solo lectura (sin permiso de editar) un click abre, como hoy.
 - **Borde:** una foto elegida (`.ProseMirror-selectednode`) lleva un borde de 2 px del color de acento,
   también cuando se llega con las flechas. Varias fotos en una selección de varios bloques: el mismo borde
   en cada una.
@@ -159,7 +159,7 @@ se reordenan: el orden de la página lo decide Lega).
   la última fila y de la foto apaisada, orden intacto).
 - El esquema viejo (el de `main` antes del cambio) abre un documento con `width` y conserva la foto y su
   `previewWidth`.
-- Clic: elegir y después abrir; doble clic; teléfono igual que antes; solo lectura igual que antes.
+- Click: elegir y después abrir; doble click; teléfono igual que antes; solo lectura igual que antes.
 - Imantado de los tiradores.
 - Paginación: una fila es una unidad.
 
@@ -194,8 +194,8 @@ Una auditoría independiente revisó este diseño contra el código real de Bloc
    fotos. Por eso **"Arrange in rows" actúa sobre la tanda de fotos seguidas de la foto elegida** (una
    sola foto elegida alcanza). Los tamaños rápidos se aplican a la foto elegida.
 6. **Borde de la elegida con `outline`**, nunca `border` (cambiaría el ancho y partiría la fila).
-7. **Clic:** se decide en `pointerdown` mirando la selección del modelo (NodeSelection de esa misma foto y
-   el editor con foco). Con el mouse, el clic abre solo si ya estaba elegida o si es doble clic
+7. **Click:** se decide en `pointerdown` mirando la selección del modelo (NodeSelection de esa misma foto y
+   el editor con foco). Con el mouse, el click abre solo si ya estaba elegida o si es doble click
    (`detail >= 2`); con ⌘/Ctrl no abre. Sin escuchar `dblclick` (abriría dos veces). Teléfono y solo
    lectura, como hoy. `cursor: zoom-in` solo en la elegida o en solo lectura.
 8. **Acomodar en filas:** en orden, programación dinámica con como mucho 4 por fila (6 si son todas verticales, D800), costo `ln(h/H)²` con
@@ -217,7 +217,7 @@ quedan alineadas arriba).
 
 ## Entregas
 
-1. **v0.044 — Elegir y abrir (hecho):** primer clic elige, segundo abre; borde visible; tiradores visibles con la foto
+1. **v0.044 — Elegir y abrir (hecho):** primer click elige, segundo abre; borde visible; tiradores visibles con la foto
    elegida; cursor de hueco visible. Sin propiedad nueva.
 2. **v0.045 — Anchos y filas (hecho):** `rowWidth`, filas del plugin, tamaños rápidos en la barra, tiradores que
    imantan, paginación y PDF, flechas, Enter, comentarios. Sube `min_app_version`.
@@ -254,7 +254,7 @@ quedan alineadas arriba).
 ## Acomodar en filas (v0.046)
 
 - Botón en la barra de una foto elegida (ícono de grilla, *Arrange in rows*), solo si la foto tiene al lado
-  otras fotos o videos seguidos. Actúa sobre esa tanda entera, tomada al hacer clic. Se apaga mientras carga
+  otras fotos o videos seguidos. Actúa sobre esa tanda entera, tomada al hacer click. Se apaga mientras carga
   alguna miniatura (la proporción sale de ahí) y se prende solo cuando terminan; una foto sin miniatura,
   rota o con el marcador de "todavía no está" cuenta como 3:2.
 - `arrangeRows` (`src/ui/imageRows.ts`): partición en orden por programación dinámica, como mucho 4 por fila (6 si son todas verticales, D800),

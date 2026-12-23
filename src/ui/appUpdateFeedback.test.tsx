@@ -45,8 +45,8 @@ function deferred() {
   return { promise, resolve, reject };
 }
 
-describe('el clic de actualizar tiene respuesta mientras espera', () => {
-  it('avisa enseguida, conserva la cantidad pendiente y un segundo clic no empieza otro intento', async () => {
+describe('el click de actualizar tiene respuesta mientras espera', () => {
+  it('avisa enseguida, conserva la cantidad pendiente y un segundo click no empieza otro intento', async () => {
     const waiting = deferred();
     const run = vi.spyOn(updates, 'updateNow').mockReturnValue(waiting.promise);
     const button = host.querySelector<HTMLButtonElement>('.sync-details .link')!;

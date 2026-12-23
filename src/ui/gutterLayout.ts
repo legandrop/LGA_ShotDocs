@@ -8,7 +8,7 @@ export const GUTTER_GAP = 6;
 /** El botón de los puntos (px): angosto, así entra en el margen del teléfono (20 px) sin tapar el texto. */
 export const DOTS_BUTTON = { width: 14, height: 24 };
 /**
- * Los puntos van contra el borde derecho de su botón (a 1 px): así la zona del clic de los puntos no pisa la del
+ * Los puntos van contra el borde derecho de su botón (a 1 px): así la zona del click de los puntos no pisa la del
  * triángulo (cada una tiene menos de `GUTTER_GAP` de aire hacia la otra).
  */
 const DOTS_RIGHT_PAD = 1;
@@ -47,9 +47,9 @@ export function firstLineCenter(text: Element, rect: DOMRect): number {
 export interface TriangleBox {
   /** El lado del dibujo (px): más grande en los títulos más grandes. */
   size: number;
-  /** El lado de la zona del clic (px). */
+  /** El lado de la zona del click (px). */
   box: number;
-  /** La esquina de la zona del clic, en coordenadas de la ventana. */
+  /** La esquina de la zona del click, en coordenadas de la ventana. */
   left: number;
   top: number;
 }
@@ -101,7 +101,7 @@ function partsOf(block: Element): { content: Element; text: Element } | null {
  * Los puntos de un bloque: a `GUTTER_GAP` del triángulo (si el bloque tiene uno a la vista) o del borde izquierdo
  * del contenido, y centrados en su primer renglón. Del contenido, no del texto: en las listas el texto va después
  * de la casilla (lista de tareas), del botón que abre (lista desplegable) o de la viñeta o el número, y los puntos
- * encima los taparían (un clic en la casilla elegiría el bloque en vez de marcarla).
+ * encima los taparían (un click en la casilla elegiría el bloque en vez de marcarla).
  */
 export function handlePlace(block: Element, triangle: Element | null): HandlePlace | null {
   const parts = partsOf(block);

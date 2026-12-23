@@ -605,12 +605,12 @@ de distinta audiencia no vale nunca.
 - **Sin *elicitation*, se rechaza la confirmación después de leer contenido no confiable:** si en los últimos 10
   minutos ese mismo permiso (`mcp_grants`) leyó una página que ve un invitado, una con link público o una con bloques
   escritos por un invitado, `confirm_action` responde *Confirm this in Shot Docs or in an assistant app that can ask
-  you directly.* y la acción queda en *Connected assistants* para confirmarla ahí con un clic. Son los caminos por los
+  you directly.* y la acción queda en *Connected assistants* para confirmarla ahí con un click. Son los caminos por los
   que entra una instrucción escondida. Las `mcp_*` de lectura anotan la hora de esa lectura en el permiso (una columna).
 - **Nunca borra de verdad.** Una página va a la papelera de la app con sus hijas (se restaura desde *Trash*, como
   cualquier otra); los bloques sacados quedan en el historial (*Show changes* o restaurar la versión). No vacía la
   papelera, no borra proyectos ni toca archivos de Drive.
-- **Deshacer cada acción a un clic:** *Connected assistants* (9.8) lista las acciones confirmadas de cada cliente con
+- **Deshacer cada acción a un click:** *Connected assistants* (9.8) lista las acciones confirmadas de cada cliente con
   *Undo*: *Move back* (a la madre y el lugar guardados en la acción, con los permisos de la app y sus avisos de
   siempre), *Restore* (de la papelera) y, para bloques sacados, el historial de la página abierto en la versión de
   antes con *Restore*.
@@ -622,7 +622,7 @@ de distinta audiencia no vale nunca.
 **Lo que no se puede garantizar:** sin *elicitation*, un agente engañado por una instrucción escondida puede llamar
 `confirm_action` sin preguntar. Lo acotan: que el MCP nunca cambia quién ve algo (lo interno no puede terminar a la
 vista de un invitado, un miembro con una sola página o un link público), el rechazo después de leer contenido de
-invitados o del link, nunca entre proyectos, nada se pierde (papelera e historial, con *Undo* a un clic) y 5 por día.
+invitados o del link, nunca entre proyectos, nada se pierde (papelera e historial, con *Undo* a un click) y 5 por día.
 Lo peor que queda es reordenar o mandar a la papelera páginas internas, todo recuperable.
 
 ### 9.4 Cómo lee y escribe
@@ -900,7 +900,7 @@ documentación y las reglas del repo). M1 y M2 llevan además pruebas SQL con mu
 | La CSP rompe la app | Script del tema a un archivo o hash, `'wasm-unsafe-eval'`, prueba con pdf.js, HEIC, tema y recorrida (10.4) |
 | Un cliente MCP (tercero) usa el token para más que el MCP | Rol propio o plan B cerrado de fábrica, el portero rechaza esos tokens fuera de `/mcp`, la prueba de la API de Auth en M0 (9.2) |
 | Inyección por MCP: lo interno termina en una página que ve un cliente | No escribe, no comenta ni mueve nada adentro de páginas con invitados sin la casilla aparte (9.7, 9.3 bis) |
-| El agente mueve o manda a la papelera algo que la persona no quería | Casilla aparte al conectar; siempre dos pasos con la frase armada por el portero (títulos limpios); *elicitation* si el cliente la tiene; `confirm_action` solo con el id, una vez (atómico), en 5 minutos y volviendo a comprobar; sin *elicitation*, rechazado después de leer contenido de invitados o del link; nunca entre proyectos; nunca borrado de verdad (papelera e historial) y *Undo* a un clic; topes más bajos sin *elicitation* (9.3 bis) |
+| El agente mueve o manda a la papelera algo que la persona no quería | Casilla aparte al conectar; siempre dos pasos con la frase armada por el portero (títulos limpios); *elicitation* si el cliente la tiene; `confirm_action` solo con el id, una vez (atómico), en 5 minutos y volviendo a comprobar; sin *elicitation*, rechazado después de leer contenido de invitados o del link; nunca entre proyectos; nunca borrado de verdad (papelera e historial) y *Undo* a un click; topes más bajos sin *elicitation* (9.3 bis) |
 | Mover funciona como compartir: una página interna queda a la vista de un invitado, de un miembro con una sola página o de internet (link público) | El MCP nunca cambia quién ve algo: el conjunto de quienes ven (con su nivel) y el link público tienen que ser iguales en la madre vieja y la nueva, al proponer y al confirmar, con o sin la casilla de invitados (9.3 bis); prueba 12 |
 | El MCP lee la papelera o lo borrado | Filtro propio de la papelera en las `mcp_*`; solo la base limpia a quien no ve lo borrado; solo el estado actual (9.4, 9.5) |
 | La CPU del plan gratis no alcanza | Medido: no alcanza para páginas grandes. Plan pago del dueño o MCP local; M0 decide (9.6) |
@@ -1098,7 +1098,7 @@ Ejemplo: en el set, "pasá la toma 4 del día 3 al día 4".
   de los que M0 comprueba que se la muestran), la pregunta le llega a ella; si no, el asistente repite la frase y
   llama `confirm_action` con el sí de la persona. En los dos casos la base hace solo lo propuesto, una vez, en 5
   minutos, volviendo a comprobar todo; **nunca cambia quién ve algo** (ni con la casilla de invitados), nunca entre
-  proyectos, y nada se borra de verdad (papelera e historial, con *Undo* a un clic). Sin *elicitation*, además: se
+  proyectos, y nada se borra de verdad (papelera e historial, con *Undo* a un click). Sin *elicitation*, además: se
   rechaza confirmar en los 10 minutos siguientes a leer contenido de invitados o del link (se confirma en la app), y
   topes de 5 por día y ramas de 10 páginas.
 - **B:** solo con *elicitation*: si el cliente no la tiene, no se puede mover ni borrar.
@@ -1106,7 +1106,7 @@ Ejemplo: en el set, "pasá la toma 4 del día 3 al día 4".
 
 **Elegí A** porque es lo que pediste (el asistente dice qué va a hacer y espera tu sí) y anda con cualquier cliente. Lo
 que no frena del todo (un agente engañado que confirma solo, en un cliente sin *elicitation*) queda acotado a reordenar
-o mandar a la papelera páginas internas, sin que nadie nuevo las vea, con *Undo* a un clic y 5 por día; y justo
+o mandar a la papelera páginas internas, sin que nadie nuevo las vea, con *Undo* a un click y 5 por día; y justo
 después de leer lo que escribió un cliente, ni eso.
 **Si preferís otra:** B es la más segura y depende de qué clientes la tengan (M0 lo mira). C exige tener la app abierta,
 que en el set con el teléfono en el bolsillo no sirve.
@@ -1310,7 +1310,7 @@ cada uno con su prueba que cae sin el arreglo:
 | B4. Un `⟦link:N⟧` sin cierre se aplicaba y el link se extendía | `parseInline` exige que cada link se cierre en su bloque, sin cierres sueltos ni links adentro de otro: si no, *The suggestion would remove a photo or a block.* |
 | B5. La entrada `v0.113` chocaba con `main` | La rama usa `v0.118` (changelog, docs) y `'0.118'` en la ayuda; el número lo pone quien publica |
 
-Y de las observaciones: el foco vuelve al panel cuando el botón tocado desaparece (Esc y Ctrl/⌘+Enter andan sin clic,
+Y de las observaciones: el foco vuelve al panel cuando el botón tocado desaparece (Esc y Ctrl/⌘+Enter andan sin click,
 salvo que la persona esté escribiendo en la página); a los modelos que razonan (OpenAI `o…` y `gpt-5` o más, Gemini 2.5
 o más) se les suman 16 000 tokens al tope de salida, porque lo que piensan cuenta adentro y podía agotarlo; un pedido
 manda como máximo 20 000 caracteres (eran 60 000), así la respuesta, aun una traducción del doble, entra en el tope de

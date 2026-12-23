@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { clickOpens, mousePressOpens, shiftSelects } from './carreteClick';
 
-describe('el clic en una foto', () => {
+describe('el click en una foto', () => {
   const press = { editable: true, focused: true, selectedId: 'a', targetId: 'a' };
 
   it('con el mouse, apretar la foto ya elegida la abre; otra foto o sin foco, no', () => {
@@ -15,7 +15,7 @@ describe('el clic en una foto', () => {
     expect(mousePressOpens({ editable: false, focused: false, selectedId: null, targetId: 'a' })).toBe(true);
   });
 
-  it('con el mouse, el primer clic elige y no abre; el segundo (o el doble clic) abre', () => {
+  it('con el mouse, el primer click elige y no abre; el segundo (o el doble click) abre', () => {
     const click = { kind: 'mouse', mouseOpens: false, pressedSelected: false, detail: 1, modifier: false };
     expect(clickOpens(click)).toBe(false);
     expect(clickOpens({ ...click, mouseOpens: true })).toBe(true);
@@ -32,13 +32,13 @@ describe('el clic en una foto', () => {
     expect(clickOpens({ ...tap, pressedSelected: true })).toBe(false);
   });
 
-  it('Shift+clic en una foto en línea elige texto (no abre) solo si se puede editar; en solo lectura abre', () => {
+  it('Shift+click en una foto en línea elige texto (no abre) solo si se puede editar; en solo lectura abre', () => {
     expect(shiftSelects({ editable: true, shiftKey: true, inlinePhoto: true })).toBe(true);
     expect(shiftSelects({ editable: false, shiftKey: true, inlinePhoto: true })).toBe(false);
     expect(shiftSelects({ editable: true, shiftKey: false, inlinePhoto: true })).toBe(false);
     // Una foto-bloque: Shift no cambia nada (como antes).
     expect(shiftSelects({ editable: true, shiftKey: true, inlinePhoto: false })).toBe(false);
-    // En solo lectura, apretar abre y el clic con Shift no cuenta como modificador.
+    // En solo lectura, apretar abre y el click con Shift no cuenta como modificador.
     const modifier = shiftSelects({ editable: false, shiftKey: true, inlinePhoto: true });
     expect(clickOpens({ kind: 'mouse', mouseOpens: mousePressOpens({ editable: false, focused: false, selectedId: null, targetId: 'p#0' }), pressedSelected: false, detail: 1, modifier })).toBe(true);
   });

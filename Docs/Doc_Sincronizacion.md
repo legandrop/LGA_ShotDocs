@@ -8,7 +8,7 @@ La comprobación final vuelve a mirar dueño, página, título y escrituras. Una
 
 El PDF usa también esta preparación y espera a que el consumidor del sobrante del título lo haya escrito y guardado en el documento antes de tomar la copia exportable. La continuación de una parte comprueba el plan actual antes de liberar la anterior; si cambió su estructura u opciones, conserva ese libro y ofrece reiniciar explícitamente. El ZIP también usa la barrera desde v0.204 antes de abrir su escritor. LF21 sigue parcial: la reimportación y el transporte completo de enlaces continúan pendientes. No cambia Auth, el cierre externo del navegador ni *beforeunload*, que continúa como aviso y no puede garantizar una espera. Desde v0.200 el título completo espera la confirmación de encabezado y sobrante; ante un rechazo mantiene el borrador en la misma sesión, como se detalla en «Límites».
 
-Desde v0.206, el clic normal sobre un link del editor que sale a otro workspace prepara esas mismas escrituras locales antes de abrir la dirección capturada. La vista sigue montada durante la espera; error, límite de tiempo, cambios de contexto o referencia y desmontaje cancelan la salida. Cada gesto toma el contexto vigente, incluida una sesión renovada del mismo usuario, pero una espera previa conserva su captura y se invalida ante la renovación. No cambia Auth, beforeunload ni otros enlaces fuera del editor.
+Desde v0.206, el click normal sobre un link del editor que sale a otro workspace prepara esas mismas escrituras locales antes de abrir la dirección capturada. La vista sigue montada durante la espera; error, límite de tiempo, cambios de contexto o referencia y desmontaje cancelan la salida. Cada gesto toma el contexto vigente, incluida una sesión renovada del mismo usuario, pero una espera previa conserva su captura y se invalida ante la renovación. No cambia Auth, beforeunload ni otros enlaces fuera del editor.
 
 La dirección normal conserva w del origen fijado una vez por documento; el arranque selecciona esa entrada conocida antes de crear el cliente y no recupera por encima un link público recordado. El modo público conserva su cliente, sesión y almacenamiento separados. Calificar el anchor nuevo de un link propio no cambia href del modelo ni escribe Yjs/dirty, incluso al montar en solo lectura. Clipboard rico, drag, hashes públicos antiguos, importación/exportación completa y pruebas de RLS real y dispositivos físicos siguen pendientes (Doc_Links_PDF.md, sección 19).
 
@@ -1021,7 +1021,7 @@ Paso 10 de `Plan_Workspaces.md` (sección 4), con la base en la versión 5
     waiting for you to choose… What you are writing here can't be saved until you choose: copy it, then cancel…*), el
     cuadro suma ***Copy text*** de lo escrito, *Cancel* **pide confirmación** si hay algo escrito (solo en ese
     estado; Escape ya la pedía en todos), y el error de guardar (`commentError.decideFirst`) dice lo mismo. Ningún
-    clic ni tecla adentro del cuadro descarta lo tipeado sin confirmar. Lo que le pasa a un cuadro abierto (este y
+    click ni tecla adentro del cuadro descarta lo tipeado sin confirmar. Lo que le pasa a un cuadro abierto (este y
     cualquier otro de comentarios) cuando el cambio llega de afuera está en el punto que sigue.
   - **Un cuadro abierto y lo que llega de afuera (v0.229, D337 a D339; las salidas, v0.230, D341 a D344; la app que
     se reemplaza sola, v0.232, D348 y D349).** Lo
@@ -1329,7 +1329,7 @@ Paso 10 de `Plan_Workspaces.md` (sección 4), con la base en la versión 5
 - **En la pantalla:** el botón de comentarios de la barra de arriba (con la cantidad de hilos abiertos)
   abre el panel: a la derecha en la computadora (si hay lugar, la página se corre) y como hoja desde abajo
   en el teléfono. Arriba los hilos abiertos, en el orden de la página; los resueltos, plegados. Cada hilo
-  muestra el bloque al que apunta: un clic lleva al bloque y lo resalta (en el teléfono, la hoja se
+  muestra el bloque al que apunta: un click lleva al bloque y lo resalta (en el teléfono, la hoja se
   cierra). En el margen derecho de cada bloque, la cantidad de comentarios abiertos, y en el bloque que se
   señala (o se toca) un botón para comentarlo. También "Comment" en la barra de formato, en el menú del
   bloque (el tirador de la izquierda) y con Ctrl/⌘+Alt+M (con AltGr no). Si la base de comentarios del
@@ -2117,7 +2117,7 @@ mensaje `app_outdated`. Todas las versiones publicadas tratan un 503 como pasaje
 cola** (la ronda se corta ahí y se reintenta en la próxima) y el comentario **queda pendiente**; nada pasa a la lista
 de rechazados, donde la versión vieja ofrecería *descartarlo*. Al actualizar, la versión nueva lo sube en el orden de
 siempre. Con un 400 (como `push_page_update`) la versión vieja lo marcaba rechazado y un renombre o un movimiento
-quedaban a un clic de perderse. Un comentario o una página ya rechazados por otra razón no cambian.
+quedaban a un click de perderse. Un comentario o una página ya rechazados por otra razón no cambian.
 
 **La versión nueva:** si la base contesta `app_outdated` a un cambio del árbol (subieron la mínima entre la consulta y
 el pedido), el cambio queda en la cola, la ronda se corta y se ve el aviso de actualizar (`status.outdated`); en la

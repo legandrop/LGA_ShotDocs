@@ -33,7 +33,7 @@ import { validateAnswer } from './answer';
 // tabla de entregas): 1) el plano activo fijo entre tres notas sin decir el plano, 2) «no, era un 35» y otra corrección
 // encima, 3) también en la página *Shot Breakdown* del plano (otra página, destildado, con su guarda y *Undo*), 4) la
 // entrada `/dictate` del Atajo de iOS (el texto al campo, nada se manda solo); *Add as comment* para quien comenta; el
-// resguardo del doble toque solo con un clic en *Apply*; Esc en las ventanas de ajustes cierra solo esas.
+// resguardo del doble toque solo con un click en *Apply*; Esc en las ventanas de ajustes cierra solo esas.
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -539,7 +539,7 @@ describe('V4 · /dictate (Atajo de iOS)', () => {
 });
 
 describe('V4 · restos del asistente', () => {
-  it('(c) aplicado con Ctrl/⌘+Enter, un Undo enseguida anda (el resguardo es solo para un clic en Apply)', async () => {
+  it('(c) aplicado con Ctrl/⌘+Enter, un Undo enseguida anda (el resguardo es solo para un click en Apply)', async () => {
     const s = await setup();
     provider(answer([LENS]));
     await type(s.host, 'el 12_010 setup 3 con un 50');

@@ -42,7 +42,7 @@ const NONE: Partial<Record<RowId, [Key, Key]>> = {
   shoot: ['live.noReport', 'live.noReportSeen'],
 };
 
-/** Un link: con el clic va (a la página o al bloque exacto, resaltado); con ⌘/Ctrl o el medio, el navegador lo abre aparte. */
+/** Un link: con el click va (a la página o al bloque exacto, resaltado); con ⌘/Ctrl o el medio, el navegador lo abre aparte. */
 function StageA({ link, children }: { link: StageLink; children?: ReactNode }) {
   const go = useGo();
   const tr = useT();

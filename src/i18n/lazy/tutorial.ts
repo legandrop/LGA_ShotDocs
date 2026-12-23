@@ -66,7 +66,7 @@ export const tutorial = {
   'tour.pages.title': { en: "Your pages", es: "Tus páginas" },
   'tour.pages.text': {
     en: "Your project's pages live here, nested. Clicking a page shows its subpages by default. + creates one; drag to reorder.",
-    es: "Acá están las páginas del proyecto, unas adentro de otras. De fábrica, un clic en la página muestra sus subpáginas. Con + creás una; arrastrándolas las ordenás.",
+    es: "Acá están las páginas del proyecto, unas adentro de otras. De fábrica, un click en la página muestra sus subpáginas. Con + creás una; arrastrándolas las ordenás.",
   },
   'tour.projects.title': { en: "Projects", es: "Proyectos" },
   'tour.projects.text': {
@@ -86,11 +86,11 @@ export const tutorial = {
   'tour.photos.title': { en: "Images", es: "Fotos" },
   'tour.photos.text': {
     en: "Photos go in the line, like letters: you can write right next to them. One click selects one, another opens it full screen; its bar sets the size or arranges them in rows.",
-    es: "Las fotos van en el renglón, como letras: podés escribir al lado. Un clic elige una y otro la abre en grande; en su barra elegís el tamaño o las acomodás en filas.",
+    es: "Las fotos van en el renglón, como letras: podés escribir al lado. Un click elige una y otro la abre en grande; en su barra elegís el tamaño o las acomodás en filas.",
   },
   'tour.photos.textDrive': {
     en: "Photos go in the line, like letters: you can write right next to them. One click selects one, another opens it full screen; its bar sets the size or arranges them in rows. With Google Drive connected, drop any file (PDF, zip) to attach it.",
-    es: "Las fotos van en el renglón, como letras: podés escribir al lado. Un clic elige una y otro la abre en grande; en su barra elegís el tamaño o las acomodás en filas. Con Google Drive conectado, soltá cualquier archivo (PDF, zip) y queda como tarjeta.",
+    es: "Las fotos van en el renglón, como letras: podés escribir al lado. Un click elige una y otro la abre en grande; en su barra elegís el tamaño o las acomodás en filas. Con Google Drive conectado, soltá cualquier archivo (PDF, zip) y queda como tarjeta.",
   },
   'tour.photos.textPhone': {
     en: "Photos go in the line, like letters. Tap one to see it full screen; back on the page, tap it again for its bar: size, or arrange them in rows.",

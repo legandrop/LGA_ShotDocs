@@ -72,7 +72,7 @@
 
 /* Una carpeta (D797): la grilla de Google se arma con un ancho fijo (cinco archivos por fila) y driveCard.ts la achica
    al ancho real de la tarjeta (`folderGridFit`): mismo espacio, más archivos. Es de otro origen: no se puede cambiar
-   adentro. Los clics siguen cayendo donde se ven (el navegador traslada las coordenadas del iframe transformado). */
+   adentro. Los clicks siguen cayendo donde se ven (el navegador traslada las coordenadas del iframe transformado). */
 .drive-card-player.drive-card-folder {
   right: auto;
   bottom: auto;

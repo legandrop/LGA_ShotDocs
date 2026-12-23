@@ -149,7 +149,7 @@ describe('la barra lateral de un vendor: las secciones', () => {
     expect(bar.querySelectorAll('.row-actions button').length).toBe(1);
   });
 
-  it('una sección no se abre ni ofrece acciones: el clic la pliega y la despliega, y la página abierta no cambia', async () => {
+  it('una sección no se abre ni ofrece acciones: el click la pliega y la despliega, y la página abierta no cambia', async () => {
     const { w } = await app();
     const section = row('1.2 | Locaciones');
     expect(section.classList.contains('section')).toBe(true);
@@ -179,7 +179,7 @@ describe('la barra lateral de un vendor: las secciones', () => {
     expect(location.pathname).toBe(pagePath(w.ids.s1));
     // Lo plegado se recuerda en el dispositivo.
     expect(JSON.parse(localStorage.getItem('shotdocs-sections-closed')!)).toEqual([w.ids.rodaje]);
-    // Con el clic del medio o Ctrl+clic tampoco se abre nada.
+    // Con el click del medio o Ctrl+click tampoco se abre nada.
     act(() => void row('1.2 | Locaciones').dispatchEvent(new MouseEvent('click', { bubbles: true, ctrlKey: true, metaKey: true })));
     await wait();
     expect(location.pathname).toBe(pagePath(w.ids.s1));

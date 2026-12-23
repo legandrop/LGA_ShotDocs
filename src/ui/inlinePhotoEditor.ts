@@ -157,7 +157,7 @@ export { flushPhotoRows } from './photoAspects';
 
 // --- Las fotos que abarca una selección de texto -----------------------------------------------------------
 //
-// Una selección de texto que abarca fotos (Shift+flechas, Shift+clic, arrastrar) no se ve sobre ellas: el
+// Una selección de texto que abarca fotos (Shift+flechas, Shift+click, arrastrar) no se ve sobre ellas: el
 // navegador pinta el fondo del texto, no las imágenes. Sin esta marca, una selección de solo fotos no se ve.
 
 export const IN_RANGE_CLASS = 'sd-photo-in-range';
@@ -368,11 +368,11 @@ export function handlePhotoKey(view: EditorView, event: KeyboardEvent): boolean 
 }
 
 /**
- * Shift+clic EN una foto en línea. Con Shift, ProseMirror deja el clic al navegador, que sobre un elemento que no
+ * Shift+click EN una foto en línea. Con Shift, ProseMirror deja el click al navegador, que sobre un elemento que no
  * se edita no hace nada. Acá pasa a ser una selección de texto desde el ancla (o desde la foto que estaba
- * elegida) hasta el borde lejano de la foto del clic, así abarca las dos y lo del medio. Shift+clic en un texto
+ * elegida) hasta el borde lejano de la foto del click, así abarca las dos y lo del medio. Shift+click en un texto
  * con una foto elegida: la foto pasa a ser el principio de la selección (si no, el navegador extiende desde su
- * borde y la deja afuera) y el clic sigue.
+ * borde y la deja afuera) y el click sigue.
  */
 export function handlePhotoShiftClick(view: EditorView, event: MouseEvent): boolean {
   if (!event.shiftKey || event.button !== 0 || !view.editable) return false;
@@ -399,7 +399,7 @@ export function handlePhotoShiftClick(view: EditorView, event: MouseEvent): bool
 }
 
 /**
- * Varias fotos elegidas (una selección de texto de solo fotos: Shift+clic, Shift+flechas, arrastrar, o después de
+ * Varias fotos elegidas (una selección de texto de solo fotos: Shift+click, Shift+flechas, arrastrar, o después de
  * "Arrange in rows" o de un tamaño): `null` si no. La barra de la foto las trata como fotos elegidas, y el teclado
  * también (auditoría de la entrega 2: una letra, Enter o la barra espaciadora las borraban).
  */
@@ -483,7 +483,7 @@ const dragPlugin = new Plugin<null>({
     let drag: PhotoDrag | null = null;
     const doc = view.dom.ownerDocument;
     const onDown = (e: PointerEvent) => {
-      // Solo un arrastre que empieza en el texto (en una foto, el clic la elige o la arrastra para moverla).
+      // Solo un arrastre que empieza en el texto (en una foto, el click la elige o la arrastra para moverla).
       const onPhoto = !!(e.target as Element | null)?.closest?.('.sd-photo');
       drag = e.button === 0 && !e.shiftKey && !onPhoto && view.editable ? { over: null, x: e.clientX } : null;
       dragOf.set(view, drag);

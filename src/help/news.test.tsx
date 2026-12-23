@@ -444,7 +444,7 @@ describe('Mostrame', () => {
     await openHelp(host);
     click(dialog()!.querySelector('[data-help-id="share"] .help-show-me'));
     await until(() => bubble(), 'el paso del menú de la página');
-    // Un clic afuera: el foco vuelve al documento.
+    // Un click afuera: el foco vuelve al documento.
     act(() => (document.activeElement as HTMLElement | null)?.blur());
     act(() => void document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })));
     await until(() => !bubble() && path() === `/p/${page}`, 'volver con Esc desde afuera');

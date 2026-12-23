@@ -67,7 +67,7 @@ function blocks(d: Y.Doc): string[] {
   return out;
 }
 
-/** Elige el bloque como en la app: una foto con un clic (el nodo de la foto), un renglón con el cursor. */
+/** Elige el bloque como en la app: una foto con un click (el nodo de la foto), un renglón con el cursor. */
 function pick(E: BlockNoteEditor, id: string): void {
   const v = view(E);
   const p = posOf(E, id);

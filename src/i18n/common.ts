@@ -30,9 +30,9 @@ export const common = {
   'common.continue': { en: "Continue", es: "Seguir" },
   // Los gestos de los tooltips con renglones «gesto o atajo: acción» (D226, src/ui/tipRows.ts). El modificador
   // (Shift, ⌥/Alt, ⌘/Ctrl) y la tecla que se mantiene apretada los pone tipRows según la plataforma.
-  'tip.click': { en: "Click", es: "Clic" },
-  'tip.clickMod': { en: "click", es: "clic" },
-  'tip.doubleClick': { en: "Double-click", es: "Doble clic" },
+  'tip.click': { en: "Click", es: "Click" },
+  'tip.clickMod': { en: "click", es: "click" },
+  'tip.doubleClick': { en: "Double-click", es: "Doble click" },
   'tip.drag': { en: "Drag", es: "Arrastrar" },
   'tip.dragMod': { en: "drag", es: "arrastrar" },
   'tip.scroll': { en: "Scroll", es: "Rueda" },

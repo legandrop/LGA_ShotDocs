@@ -329,7 +329,7 @@ export function createDriveCardView({ link, node, editor, view, getPos }: CardVi
       if (chrome.some((el) => el.contains(target))) return true;
       return m.type === 'attributes' && target === card;
     },
-    // Los toques y clics en el reproductor y los botones los maneja el navegador, no el editor.
+    // Los toques y clicks en el reproductor y los botones los maneja el navegador, no el editor.
     stopEvent: (e: Event) => chrome.some((el) => el.contains(e.target as Node)),
     destroy: () => {
       stopWatching();

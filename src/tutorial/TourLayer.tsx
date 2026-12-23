@@ -39,7 +39,7 @@ import {
 // sin librerías. Un foco de luz (un solo `div` con una sombra enorme que oscurece el resto, 27 %) con un aro verde que
 // pulsa, y un globito con el capítulo y el paso, *Back*, *Next*, *Skip chapter* y ×. Los pasos salen del catálogo
 // (src/tour/catalog.ts), por id:
-// - `info`: explica; la app queda tapada (un clic afuera hace pulsar el globito) y *Next* sigue.
+// - `info`: explica; la app queda tapada (un click afuera hace pulsar el globito) y *Next* sigue.
 // - `do`: la persona hace la acción de verdad en la app, que queda a mano y sin oscurecer. Cuando la condición del paso
 //   se cumple, el globito dice «Done» medio segundo y avanza solo. *Next* queda gris: nunca hace la acción.
 // - `card`: tarjeta centrada.
@@ -102,7 +102,7 @@ function ShowMe({ id, onPractice }: { id: string; onPractice: boolean }) {
     if (onPractice) setEntered(true);
     else if (entered) endShowStep({ goBack: false });
   }, [onPractice]);
-  // Esc termina "Mostrame" también con el foco afuera del globito (un clic en la página, el renglón del paso del menú
+  // Esc termina "Mostrame" también con el foco afuera del globito (un click en la página, el renglón del paso del menú
   // "/"), salvo que sea de otro (`escTakenElsewhere`) o que algo ya lo haya usado (la barra de buscar). En el editor,
   // Esc no es de nadie más (BlockNote lo usa para soltar el foco).
   useEffect(() => {
@@ -505,12 +505,12 @@ function StepView({ step, phone, nav }: { step: TourStep; phone: boolean; nav?: 
 
   const back = () => from && setTourAt(from.chapter, from.step, 'back');
   const next = () => nav && advance(nav.tour, nav.place, to);
-  // Un clic en lo tapado: el globito pulsa (dónde seguir).
+  // Un click en lo tapado: el globito pulsa (dónde seguir).
   const poke = () => setNudge((n) => n + 1);
 
   return createPortal(
     <>
-      {/* Lo que no se puede tocar mientras tanto (un clic en el "+" de verdad crearía una página real). */}
+      {/* Lo que no se puede tocar mientras tanto (un click en el "+" de verdad crearía una página real). */}
       {!acting && <div className="tour-blocker" aria-hidden="true" onClick={poke} />}
       {spot ? (
         <div className={`tour-spot${acting ? ' interactive' : ''}`} aria-hidden="true" style={{ left: spot.left, top: spot.top, width: spot.width, height: spot.height }} />
@@ -528,7 +528,7 @@ function StepView({ step, phone, nav }: { step: TourStep; phone: boolean; nav?: 
         aria-labelledby="tour-title"
         aria-describedby="tour-text"
         style={bubbleStyle}
-        // El globito no se lleva el foco: un clic en sus botones deja el foco donde estaba (en la app, en un paso de acción).
+        // El globito no se lleva el foco: un click en sus botones deja el foco donde estaba (en la app, en un paso de acción).
         onMouseDown={(e) => e.preventDefault()}
       >
         <div className="tour-head">

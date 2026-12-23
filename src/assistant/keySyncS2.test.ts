@@ -117,7 +117,7 @@ describe('Change passphrase…', () => {
 });
 
 describe('Change passphrase… desde un dispositivo atrasado (O5)', () => {
-  it('si la copia cambió en otro dispositivo antes del clic, este no queda anotado como al día', async () => {
+  it('si la copia cambió en otro dispositivo antes del click, este no queda anotado como al día', async () => {
     const store = new KeySyncStore();
     await saveSettings(EMAIL, ANT, KEY);
     await turnOnSync(ctx(store), PHRASE);

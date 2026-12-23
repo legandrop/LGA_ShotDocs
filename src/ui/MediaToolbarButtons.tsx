@@ -42,7 +42,7 @@ function useSelectedImage(): { id: string; url: string; name: string; rowWidth: 
 export function OriginalDownloadButton({ fileId, label: given, onOpen, isCurrent }: { fileId: string; label?: string; onOpen?: (trigger: HTMLElement | null) => boolean; isCurrent?: () => boolean }) {
   const dict = useDictionary();
   const { media } = useServices();
-  // Se prepara apenas se elige la imagen: así el clic baja enseguida (Safari no abre otra pestaña si hay
+  // Se prepara apenas se elige la imagen: así el click baja enseguida (Safari no abre otra pestaña si hay
   // que esperar). El pase se reusa por horas, así que no cuesta pedirlo.
   const ready = useRef<Promise<Awaited<ReturnType<typeof originalFor>>> | null>(null);
   const settled = useRef<Awaited<ReturnType<typeof originalFor>> | null>(null);
@@ -199,7 +199,7 @@ export function ImageSizeButtons() {
   const run = runOf(editor as never, block.id, isPhoto);
   const ready = run.every((id) => aspectOf(editor.domElement, id) !== null);
   const arrange = () => {
-    // La tanda y las proporciones al hacer clic: pudo cambiar (otra persona, un deshacer) sin cambiar la foto
+    // La tanda y las proporciones al hacer click: pudo cambiar (otra persona, un deshacer) sin cambiar la foto
     // elegida.
     const now = runOf(editor as never, block.id, isPhoto);
     const aspects = now.map((id) => aspectOf(editor.domElement, id));

@@ -3126,7 +3126,7 @@ página nueva.
 ```
 
 - **Archivados:** lista local (anda sin red para abrir; desarchivar y borrar piden red). Tocar uno lo abre, con
-  la marca *Archived*. Desarchivar no pregunta (se deshace con un clic).
+  la marca *Archived*. Desarchivar no pregunta (se deshace con un click).
 - **Borrados:** solo con red (`trashed_projects()`, más el peso de `project_sizes` para quien lo puede
   restaurar). No se abren: un proyecto borrado no se ve. *Restore* no pregunta; en la entrega 2, si la carpeta
   está en la papelera de Drive, primero la trae (sección 3.4). La línea *Deleted projects* se muestra a los
@@ -3762,7 +3762,7 @@ hoja de abajo de siempre en el teléfono:
 3. ***Empty* solo con el filtro *Files*.** Qué pasaba: con *All*, un *Empty* parecería vaciar también páginas y
    proyectos, y eso no existe. Opciones: (A) solo en *Files*; (B) en *All* con otro nombre. Elegí A: es lo de antes
    (la pestaña Archivos) y no confunde. Si preferís B, se agrega el botón en el modo *All*.
-4. **El selector se cierra al hacer clic afuera**, como siempre: un *Empty* en curso se corta ahí (lo mandado queda
+4. **El selector se cierra al hacer click afuera**, como siempre: un *Empty* en curso se corta ahí (lo mandado queda
    mandado, lo demás sigue en la papelera), igual que antes al salir de la vista `/trash`.
 5. ***Empty* vacía solo la papelera de archivos del proyecto abierto (decisión de Lega, después de la auditoría).**
    La auditoría encontró que con *All projects* vaciaba las de todos los proyectos y la pregunta no lo decía. Ahora

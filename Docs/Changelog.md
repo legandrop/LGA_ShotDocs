@@ -1,5 +1,17 @@
 # Changelog — LGA Shot Docs
 
+v0.343 :
+
+En castellano la app escribía la palabra sin la K en la ayuda, los tooltips, los recorridos y el documento de práctica.
+Lega pidió que se escriba siempre «click», con CK. Nada lo cuidaba, y cada texto nuevo copiaba a los anteriores. Ahora
+dice «click», «clicks» y «clickear» en todo el repo: los textos de la app, los documentos, los comentarios y las pruebas;
+las migraciones aplicadas y las entradas anteriores de este archivo no se tocan. Una prueba nueva
+(`src/i18n/clickSpelling.test.ts`) lee todos los archivos de la app y falla si vuelve a aparecer sin la K. Al revisar que
+la letra entrara apareció un corte anterior: con letra chica, la indicación de la caja de texto del anotador no se leía
+entera; ahora la caja vacía mide lo que ocupa. Además, el reparto entre artistas de un vendor dice «las escenas asignadas»
+y no «tus escenas». D859.
+[ v0.343: Click con CK - en todos los textos en castellano, con una prueba que lo cuida ]
+
 v0.342 :
 
 Los datos de ejemplo, las pruebas, los comentarios y los documentos usaban nombres tomados de trabajos de verdad:

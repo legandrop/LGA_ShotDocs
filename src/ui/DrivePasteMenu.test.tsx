@@ -106,7 +106,7 @@ describe('menú al pegar un link de Drive', () => {
     expect(linked(e)).toBe(false);
   });
 
-  it('un clic en Card arma la tarjeta', () => {
+  it('un click en Card arma la tarjeta', () => {
     const { editor: e } = setup();
     pasteLink(e);
     act(() => menu()!.querySelectorAll('button')[2].click());

@@ -133,7 +133,7 @@ function paste(E: BlockNoteEditor, data: Clip): void {
   view(E).dom.dispatchEvent(event);
 }
 
-/** Elige el bloque de la foto (como un clic en ella). */
+/** Elige el bloque de la foto (como un click en ella). */
 function selectBlock(E: BlockNoteEditor, id: string): void {
   const v = view(E);
   let pos = -1;

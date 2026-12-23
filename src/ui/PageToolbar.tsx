@@ -29,7 +29,7 @@ import { PhotoSizeButtons } from './PhotoToolbar';
 import { TableThumbsButton } from './CellThumbsMenu';
 import { ToolbarTips } from './toolbarTips';
 
-// La barra de formato de la página (PageEditor.tsx). Aparece al elegir texto y también al hacer clic en los
+// La barra de formato de la página (PageEditor.tsx). Aparece al elegir texto y también al hacer click en los
 // puntos de un bloque (BlockSideMenu.tsx, el bloque entero elegido): ahí trae además los colores del bloque (los
 // que antes estaban en el menú del tirador, así se pueden sacar con "Default") y no trae "Link" (BlockNote pondría
 // el link sobre otra parte del texto: toma el principio de la selección y el largo del texto).
@@ -178,8 +178,8 @@ function usePhotoSelection(): 'only' | 'mixed' | null {
 /**
  * El controlador de BlockNote para la barra de formato, que no se abre con una foto en línea elegida o solo fotos
  * elegidas (ahí va la barra propia, PhotoToolbar.tsx). No alcanza con no dibujar su contenido: su contenedor
- * flotante igual aparece un instante al soltar el clic (arriba a la izquierda, antes de ubicarse) y se queda con el
- * clic en otra foto (medido en Chromium: el clic en la foto vecina no la elegía).
+ * flotante igual aparece un instante al soltar el click (arriba a la izquierda, antes de ubicarse) y se queda con el
+ * click en otra foto (medido en Chromium: el click en la foto vecina no la elegía).
  */
 export function PageFormattingToolbarController({ formattingToolbar }: { formattingToolbar: () => JSX.Element }) {
   const photos = usePhotoSelection();

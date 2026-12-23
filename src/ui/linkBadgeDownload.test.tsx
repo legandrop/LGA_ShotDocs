@@ -197,7 +197,7 @@ describe('la insignia de sincronización con un link vivo: archivo que no se reg
         </ServicesContext.Provider>,
       ));
       await settle();
-      // La insignia avisa y el detalle se abre con un clic.
+      // La insignia avisa y el detalle se abre con un click.
       await act(async () => host.querySelector<HTMLButtonElement>('.sync-pill')!.click());
       for (let i = 0; i < 20 && !host.textContent?.includes('toma-01.mp4'); i++) await settle();
       const details = host.querySelector('.sync-details')!;

@@ -21,8 +21,8 @@ puntos, el triángulo y "Borrar".
 3. En un H1 o un H2 el triángulo se ve siempre (D777, v0.274). En los demás aparece al pasar el mouse por el título; si está colapsado localmente o en la vista compartida, o los estados difieren, se ve siempre. Nada que
    activar: todos los títulos lo tienen.
 4. **Por defecto es de cada persona**: un filtro de su vista, los demás no ven ningún cambio.
-5. **Shift+clic colapsa o abre la vista compartida**; cada persona puede ajustar su vista local. Solo quien puede editar la página; el
-   tooltip lo explica. A quien solo ve, el tooltip no menciona Shift y Shift+clic hace lo mismo que el clic.
+5. **Shift+click colapsa o abre la vista compartida**; cada persona puede ajustar su vista local. Solo quien puede editar la página; el
+   tooltip lo explica. A quien solo ve, el tooltip no menciona Shift y Shift+click hace lo mismo que el click.
 6. (Respuestas de Lega.) "Colapsar todo / Abrir todo" y un atajo; el PDF sale todo abierto, con una casilla
    para imprimirlo como se ve; **las marcas de hoja en pantalla cuentan todo abierto** ("acá corta la página 5,
    por más que haya colapsado las dos primeras"); arrastrar un título colapsado mueve toda su sección.
@@ -108,7 +108,7 @@ Decidido (Lega):
   (v0.059: sin el "+", tres puntos y [puntos] [triángulo] [texto] con el mismo espacio; ver al final.)
 - **Accesibilidad:** es un `button` con `aria-expanded` y un `aria-label` con el texto del título; no entra en
   el orden de Tab (en el editor Tab anida bloques). Con el teclado se usa el atajo.
-- **Shift+clic:** el `pointerdown` del botón hace `preventDefault`, así Shift no extiende la selección del
+- **Shift+click:** el `pointerdown` del botón hace `preventDefault`, así Shift no extiende la selección del
   texto.
 - **Pista de lo escondido (opcional, no en la primera entrega):** algo tenue después del título colapsado
   ("…" o "12 bloques"). Tiene el mismo problema del cursor si va adentro del texto; en la capa hay que medir
@@ -122,10 +122,10 @@ mismo de todos los tooltips con gesto o atajo (Doc_Decisiones.md, D226).
 
 | Estado | Quien puede editar | Quien solo ve o comenta |
 |---|---|---|
-| Tu vista y la compartida abiertas | **Clic o ⌘⌥↩**: colapsar solo para vos<br>**Shift+clic o ⌘⌥⇧↩**: para todos | **Clic o ⌘⌥↩**: colapsar solo para vos |
-| Colapsado solo para vos | **Clic o ⌘⌥↩**: abrir<br>**Shift+clic o ⌘⌥⇧↩**: colapsar para todos | **Clic o ⌘⌥↩**: abrir |
-| Colapsado para todos | **Clic o ⌘⌥↩**: abrir solo para vos<br>**Shift+clic o ⌘⌥⇧↩**: abrir para todos | **Clic o ⌘⌥↩**: abrir solo para vos |
-| Tu vista abierta y la compartida colapsada | **Clic o ⌘⌥↩**: colapsar<br>**Shift+clic o ⌘⌥⇧↩**: abrir para todos | **Clic o ⌘⌥↩**: colapsar |
+| Tu vista y la compartida abiertas | **Click o ⌘⌥↩**: colapsar solo para vos<br>**Shift+click o ⌘⌥⇧↩**: para todos | **Click o ⌘⌥↩**: colapsar solo para vos |
+| Colapsado solo para vos | **Click o ⌘⌥↩**: abrir<br>**Shift+click o ⌘⌥⇧↩**: colapsar para todos | **Click o ⌘⌥↩**: abrir |
+| Colapsado para todos | **Click o ⌘⌥↩**: abrir solo para vos<br>**Shift+click o ⌘⌥⇧↩**: abrir para todos | **Click o ⌘⌥↩**: abrir solo para vos |
+| Tu vista abierta y la compartida colapsada | **Click o ⌘⌥↩**: colapsar<br>**Shift+click o ⌘⌥⇧↩**: abrir para todos | **Click o ⌘⌥↩**: colapsar |
 
 En inglés: *Click or ⌘⌥↩: collapse just for you / Shift+click or ⌘⌥⇧↩: for everyone*, etc. Quien solo ve o comenta
 ve solo el primer renglón de acción; en una pantalla táctil, sin atajos (*Click: …*). Una explicación adicional indica si tu vista está abierta o colapsada y cómo está la vista compartida. Cuando difieren, el triángulo usa el tono de acento; cuando coinciden, el color normal. El color acompaña esa explicación y no la sustituye.
@@ -191,11 +191,11 @@ a la persona en todos sus dispositivos, como las preferencias.
 
 - `G` = colapsado para todos (el mapa). `P` = lo tuyo, si hay: `{colapsado}`.
 - **Lo que ves:** `P.colapsado` si `P` existe; si no, `G`.
-- **Clic:** lo contrario de lo que ves, guardado como `P` (si coincide con `G`, igual queda: lo tuyo se mantiene
+- **Click:** lo contrario de lo que ves, guardado como `P` (si coincide con `G`, igual queda: lo tuyo se mantiene
   aunque después cambie `G`).
-- **Shift+clic (quien edita):** `G` pasa a lo contrario de lo que ves y se borra tu `P` (ves lo de todos). Si lo
+- **Shift+click (quien edita):** `G` pasa a lo contrario de lo que ves y se borra tu `P` (ves lo de todos). Si lo
   que ves es solo tuyo, lo tuyo pasa a todos, como la tabla del §3 (decisión 21).
-- **Un Shift+clic de otro nunca cambia lo que ve alguien que tiene lo suyo en ese título.** Quien no tiene nada
+- **Un Shift+click de otro nunca cambia lo que ve alguien que tiene lo suyo en ese título.** Quien no tiene nada
   propio ve el `G` nuevo. "Abrir todo" y "Colapsar todo" del menú guardan lo tuyo en todos los títulos.
 
 ## 5. Editar con secciones colapsadas
@@ -205,12 +205,12 @@ y-prosemirror con `isChangeOrigin` y sin `isUndoRedoOperation` es de otro; desha
 
 - **Si la selección quedó adentro de algo escondido por un cambio del documento** (escribir, pegar, soltar,
   deshacer), **esa sección se abre para vos**, con todos los títulos que la escondían.
-- **Si quedó ahí solo por moverse** (clic, flechas, algo que pone la selección), **pasa al final del título
+- **Si quedó ahí solo por moverse** (click, flechas, algo que pone la selección), **pasa al final del título
   colapsado**, sin abrir nada.
 - **Si una edición local cambió bloques escondidos** sin que la selección quede adentro, también se abre la
   sección.
 - **Lo escondido se borra solo a propósito** (verificación de `cbed5dc`, lo que manda): (A) el
-  título elegido entero (clic en los puntos: el bloque; la sección, varios bloques) o toda la página (Ctrl+A de verdad: elegir de
+  título elegido entero (click en los puntos: el bloque; la sección, varios bloques) o toda la página (Ctrl+A de verdad: elegir de
   punta a punta con el mouse o con Shift+flechas no cuenta) y borrar, cortar,
   pegar o escribir encima; (B) una selección de texto que cruza la sección entera: empieza antes del texto del
   título (en un bloque de arriba) y termina en un bloque después de todo lo escondido. **Cualquier otra edición
@@ -230,11 +230,11 @@ Los casos, uno por uno:
 | Enter al final de un título colapsado | **Un título nuevo del mismo nivel después de la sección**, con la selección ahí (un párrafo ahí quedaría adentro de la sección, escondido). Alternativa: abrir la sección y seguir como siempre. |
 | Enter en el medio o al principio de un título colapsado | Abre la sección y sigue como siempre. |
 | Cambiar el nivel o el tipo de un título colapsado (barra, Ctrl/⌘+Alt+1…6, "## ") | Se abre para vos; y para todos si estaba colapsado para todos (quien lo cambia puede editar). Si no, un H2 que pasa a H1 escondería de golpe las secciones de al lado. |
-| ~~"Borrar" del menú del bloque en un título colapsado~~ | (v0.059: ya no hay "Borrar" en un menú.) Clic en los puntos y Retroceso, Supr o Cortar: se va la sección entera (decisión 12, corrección 1). |
+| ~~"Borrar" del menú del bloque en un título colapsado~~ | (v0.059: ya no hay "Borrar" en un menú.) Click en los puntos y Retroceso, Supr o Cortar: se va la sección entera (decisión 12, corrección 1). |
 | Arrastrar un título colapsado | **Se mueve la sección entera.** BlockNote arrastra todo lo elegido si el bloque está en la selección (`dragStart` de `SideMenu/dragging.ts`): en la captura del `dragstart` del tirador se elige del título al último bloque escondido (`MultipleNodeSelection`) y BlockNote hace el resto. El estado viaja con el id. (Decidido por Lega: siempre la sección entera.) |
 | ~~"+" del menú lateral~~ (sacado en v0.059), o soltar algo justo debajo de un título colapsado | El bloque nuevo queda adentro de la sección: se abre. |
 | Una selección que cruza una sección colapsada, y se borra o se escribe encima | Si empieza arriba del título y termina después de lo escondido (B), se borra también lo escondido, con un aviso (Ctrl+Z lo trae). Si no (empieza en el título, por ejemplo con Shift+→ o Shift+↓ desde su final), no se hace: la sección se abre. |
-| Una selección que toma el texto del título (o parte), sin pasar lo escondido | Se borra ese texto (el título puede juntarse con el renglón de arriba); lo escondido queda y se abre. Pegar varios bloques sobre el texto exacto del título (triple clic) tampoco borra la sección. |
+| Una selección que toma el texto del título (o parte), sin pasar lo escondido | Se borra ese texto (el título puede juntarse con el renglón de arriba); lo escondido queda y se abre. Pegar varios bloques sobre el texto exacto del título (triple click) tampoco borra la sección. |
 | Copiar o cortar | Lleva lo escondido (está en el documento); cortar lleva justo lo que se borra (el título elegido entero corta la sección entera; Ctrl+A, todo, también lo escondido del final). Un corte que no se puede hacer no lleva nada y abre la sección. Al pegar, BlockNote da ids nuevos: lo pegado aparece abierto. |
 | Tab / Shift+Tab sobre un título colapsado | Cambia de grupo y su sección se recalcula (los que eran sus hermanos pueden quedar a la vista). |
 | Deshacer | Colapsar no se deshace. Si deshacer cambia algo escondido o deja la selección ahí, se abre. |
@@ -373,7 +373,7 @@ recalcula (hoy igual). A verificar en Safari del iPhone, que puede demorar las i
    adentro" en el título), el PDF todo abierto y la casilla "Imprimir como se ve", arrastrar la sección entera,
    los encabezados plegables fuera de los menús y neutralizados, textos y docs. Lo tuyo ya se guarda con el `G` que viste (falso), así la entrega 2 no
    cambia el formato.
-2. **Entrega 2, para todos:** el `Y.Map`, Shift+clic y el atajo con Shift, los tooltips completos, la regla
+2. **Entrega 2, para todos:** el `Y.Map`, Shift+click y el atajo con Shift, los tooltips completos, la regla
    entre los dos.
 3. **Después:** la pista de lo escondido, la suma de comentarios en el título, el toque largo en el teléfono,
    lo tuyo en todos tus dispositivos (Lega lo quiere, a futuro) y, si hace falta, `hidden="until-found"`. La
@@ -390,7 +390,7 @@ Pruebas:
   cambia el Y.Doc (mismo vector de estado); la selección pasa al título; Supr no une; Enter crea el título
   después de la sección; Retroceso en el título siguiente abre; cambiar el nivel abre; pegar y deshacer
   adentro abren; un update de otro documento adentro de lo escondido no abre; arrastrar mueve la sección
-  entera; sin permiso, Shift+clic no escribe el mapa; con permiso, lo escribe y otro editor conectado lo ve.
+  entera; sin permiso, Shift+click no escribe el mapa; con permiso, lo escribe y otro editor conectado lo ve.
 - **Sincronización:** la versión publicada (`fixtures/publishedDocs.ts`) abre un documento con el mapa, edita,
   sube, y el mapa sigue en el servidor y en un dispositivo nuevo. La subida de alguien con Ver o Comentar se
   rechaza (ya lo prueban las pruebas de permisos).
@@ -400,7 +400,7 @@ Pruebas:
   y `--sheet-end` con los últimos cortes escondidos; la vista de salida abierta por defecto y colapsada con la
   casilla; el Y.Doc sigue igual al paginar.
 - **De punta a punta** (`colapsar.mjs`, en el repo de pruebas privado, sin escribir en la base de producción):
-  pasar el mouse y ver el triángulo, colapsar un H1 con un H2 colapsado adentro y reabrir, flechas, Shift+clic
+  pasar el mouse y ver el triángulo, colapsar un H1 con un H2 colapsado adentro y reabrir, flechas, Shift+click
   con dos usuarios (quien edita y quien solo ve), recargar y que siga, las marcas de hoja con una sección
   colapsada que ocupa varias hojas, imprimir con y sin la casilla (en el iPhone, el diálogo en el mismo toque),
   arrastrar una sección, un encabezado plegable viejo. A mano: Safari de Mac, iPhone, Firefox.
@@ -434,9 +434,9 @@ Pruebas:
     estaba colapsado", y cómo deshacerlo).
 14. **El carrete muestra todas las fotos**, también las escondidas.
 15. **Sin pista de lo escondido** (a lo sumo en el tooltip; no hace falta).
-16. **Un invitado con Editar sobre la página puede usar Shift+clic.**
+16. **Un invitado con Editar sobre la página puede usar Shift+click.**
 17. **Lo tuyo se mantiene aunque alguien cambie "para todos"** (2026-09-30): lo que ves es lo tuyo si lo hay, y
-    si no, lo de todos. Un Shift+clic de otro nunca cambia lo que ve quien tiene lo suyo (sección 4).
+    si no, lo de todos. Un Shift+click de otro nunca cambia lo que ve quien tiene lo suyo (sección 4).
 18. **Retroceso al principio de un título "sube la línea"** como cualquier renglón (2026-09-30): no lo pasa a
     párrafo; su texto se une al renglón de arriba. Un título colapsado que se une deja de existir y lo que
     escondía se ve (nunca se borra). En el primer bloque de la página no hace nada. (Las listas, a confirmar.)
@@ -458,8 +458,8 @@ sus reglas para mover la sección entera; la guarda no añade otra pasada cuando
     lo escrito en el lado recreado no se extiende a los movimientos comunes. Lo fija `collapseMove.test.ts`
     ("decisión 1A"). El costo del lado recreado (sección "Mover la sección entera") queda aceptado para estos
     movimientos.
-21. **Tooltips y Shift+clic: se sigue la tabla del §3.** Donde la regla del §4 y la tabla no coinciden (lo que
-    ves es solo tuyo), Shift+clic pasa lo tuyo a todos, como dice la tabla. Queda como está.
+21. **Tooltips y Shift+click: se sigue la tabla del §3.** Donde la regla del §4 y la tabla no coinciden (lo que
+    ves es solo tuyo), Shift+click pasa lo tuyo a todos, como dice la tabla. Queda como está.
 
 ### A confirmar por Lega
 
@@ -474,7 +474,7 @@ modelo (secciones, decoraciones, sin tipo de bloque ni propiedad nueva) se manti
 de la auditoría; lo que decidió Lega después (borrar la sección entera, Enter sin abrir) ya va incluido.
 
 1. **Borrar un título colapsado borra su sección entera, siempre de una vez** (decisión de Lega). Vale para
-   ~~"Borrar" del menú del bloque~~ (sacado en v0.059), el bloque elegido entero (clic en los puntos, Ctrl/⌘+clic) con
+   ~~"Borrar" del menú del bloque~~ (sacado en v0.059), el bloque elegido entero (click en los puntos, Ctrl/⌘+click) con
    Retroceso, Supr o Cortar, y cualquier otra edición local que saque el bloque del título entero. Cómo: después
    de cada transacción local de la app (no de Yjs: ni de otro ni deshacer), si un paso borró el
    `blockContainer` entero de un título colapsado, en la misma pasada (`appendTransaction`, un solo Ctrl+Z) se
@@ -501,7 +501,7 @@ de la auditoría; lo que decidió Lega después (borrar la sección entera, Ente
    demás bloques saltan una sección colapsada como si fuera uno. Con prioridad sobre BlockNote (sus atajos van
    con prioridad 50; los nuestros, por encima de 100). Entrega 1b; mientras tanto, la corrección 2 evita que algo
    quede escondido sin querer.
-5. **Para todos, de otro:** si un Shift+clic de otro escondería tu selección (y no tenés nada propio en ese
+5. **Para todos, de otro:** si un Shift+click de otro escondería tu selección (y no tenés nada propio en ese
    título), esa sección queda abierta para vos (se guarda como tuya), con un aviso chico. Entrega 2.
 6. **Lo tuyo va en la base local del dispositivo (IndexedDB), no en `localStorage`:** en `meta`, clave
    `collapse:<página>` (sin cambiar la versión de la base, como las marcas `docDirty:`). Se lee junto con
@@ -686,7 +686,7 @@ Entrega 1a, v0.053. Sin tipo de bloque ni propiedad nueva, sin migración ni cam
      con (B) lo escondido ya está adentro. Ctrl+A en el navegador elige todo como texto y la selección ya no se
      achica al título si la página termina en una sección colapsada (`selectsAll`): cortar lleva lo escondido
      del final. Un corte que no se puede hacer no lleva nada (`preventDefault`) y abre la sección.
-  2. El texto exacto de un título (triple clic) y pegar varios bloques borraba la sección (la regla vieja
+  2. El texto exacto de un título (triple click) y pegar varios bloques borraba la sección (la regla vieja
      contaba "todo su texto elegido" como borrar el título): ahora lo escondido queda y se abre.
   3. Del final del renglón de arriba al final del texto del título (Shift+Inicio, Shift+←) y Retroceso: igual,
      se borra el texto y lo escondido queda y se ve.
@@ -789,7 +789,7 @@ Entrega 1a, v0.053. Sin tipo de bloque ni propiedad nueva, sin migración ni cam
 - **Pendiente:**
   - 1b: arrastrar la sección entera (corrección 7), Shift+Ctrl/⌘+↑/↓ (corrección 4), "Imprimir como se ve"
     (corrección 13).
-  - 2: para todos (Shift+clic), con las correcciones 5, 8 y 9.
+  - 2: para todos (Shift+click), con las correcciones 5, 8 y 9.
   - Probar a mano en Safari, Firefox, el iPhone y un lector de pantalla (las flechas alrededor de lo escondido,
     el toque en el margen de 20 px, el atajo).
   - Opcional: la suma de comentarios de lo escondido en el título, `hidden="until-found"` si la búsqueda (P.12)
@@ -808,10 +808,10 @@ Pedido de Lega sobre v0.053/v0.054. **Manda sobre lo de arriba.**
   centrado en el primer renglón del título y los puntos en el primer renglón del bloque (a la misma altura en un
   título). Las medidas salen de un solo lugar, `gutterLayout.ts`: el triángulo (`triangleBox`) y los puntos
   (`handlePlace`, con un `middleware` propio de floating-ui en vez del corrimiento fijo de BlockNote, pensado para
-  sus tamaños de título). Las zonas del clic no se pisan: los puntos van contra el borde derecho de su botón.
+  sus tamaños de título). Las zonas del click no se pisan: los puntos van contra el borde derecho de su botón.
   Los puntos se miden desde el **borde izquierdo del contenido** del bloque (`.bn-block-content`), no desde el
   texto: en las listas el texto va después de la casilla (tareas), del botón que abre (desplegable) o de la viñeta
-  o el número (24–28 px), y los puntos encima los tapaban (un clic en la casilla elegía el bloque en vez de
+  o el número (24–28 px), y los puntos encima los tapaban (un click en la casilla elegía el bloque en vez de
   marcarla, y la lista desplegable no se podía abrir; auditoría de la rama).
 - **Teléfono:** todo entra en el margen de 20 px sin tapar el texto: el triángulo se achica si hace falta; en
   un título, si no entran los puntos al lado del triángulo, va solo el triángulo (en pantallas táctiles BlockNote
@@ -830,7 +830,7 @@ Pedido de Lega sobre v0.053/v0.054. **Manda sobre lo de arriba.**
   como parte del editor (`registerPortalElement`): el triángulo y los puntos siguen a la vista en todo el camino.
   Por eso BlockNote no mueve los puntos con el mouse sobre el triángulo: al llegar a uno (también de un salto, sin
   pasar por el título) se le avisa un movimiento sobre el principio de su título y los puntos pasan a ese título.
-- **Un clic en los puntos elige el bloque entero** (una `NodeSelection` del `blockContainer`, como BlockNote al
+- **Un click en los puntos elige el bloque entero** (una `NodeSelection` del `blockContainer`, como BlockNote al
   arrastrar; `blockHandle.ts`), deja el foco en el editor y aparece **la barra de formato entera**: tipo de bloque
   ("Turn into"), negrita…, colores, alinear, comentar (`PageToolbar.tsx`). Ya no está el menú del tirador de
   BlockNote, así que **no hay "Borrar"** (Lega: "saquemos el borrar"). Lo que tenía: "Colors" (los colores del
@@ -842,7 +842,7 @@ Pedido de Lega sobre v0.053/v0.054. **Manda sobre lo de arriba.**
   elige el texto. Los puntos **no se alcanzan con el teclado** (como antes el tirador de BlockNote): aparecen con
   el mouse; con el teclado se elige texto o bloques con Shift+flechas.
 - **Cómo se borra un bloque ahora** (sin "Borrar" en un menú):
-  - Clic en los puntos (elige el bloque entero) y **Retroceso** o **Supr**; o **Cortar** (Ctrl/⌘+X), que además
+  - Click en los puntos (elige el bloque entero) y **Retroceso** o **Supr**; o **Cortar** (Ctrl/⌘+X), que además
     lo lleva al portapapeles. Un título colapsado elegido así se va con su sección entera.
   - Varios bloques: elegir de un bloque a otro con el mouse o con Shift+flechas y Retroceso, Supr o Cortar (con
     lo escondido, lo de "Borrar lo escondido a propósito", abajo).
@@ -854,8 +854,8 @@ Pedido de Lega sobre v0.053/v0.054. **Manda sobre lo de arriba.**
     Ctrl/⌘+Z la trae entera.
 - **Arrastrar los puntos** es el arrastre de BlockNote, igual que antes (con lo de "mover un título colapsado" de
   arriba: hasta la 1b se abre lo que escondía).
-- **Borrar lo escondido a propósito**, sin "Borrar": (A) el título elegido entero (clic en los puntos,
-  Ctrl/⌘+clic, varios bloques, la sección) y Retroceso, Supr, Cortar, pegar o escribir encima; o Ctrl/⌘+A; (B) una
+- **Borrar lo escondido a propósito**, sin "Borrar": (A) el título elegido entero (click en los puntos,
+  Ctrl/⌘+click, varios bloques, la sección) y Retroceso, Supr, Cortar, pegar o escribir encima; o Ctrl/⌘+A; (B) una
   selección de texto que cruza la sección entera. `removeWithSections` y `SECTION_DELETE_META` se sacaron (no los
   usaba nada más); un `removeBlocks` sin selección sigue sin borrar lo escondido: lo abre. La prueba al azar
   (`collapseProperty.test.ts`) cambió el paso de "Borrar" por los puntos y Retroceso o Supr.
@@ -884,17 +884,17 @@ Pedido de Lega sobre v0.053/v0.054. **Manda sobre lo de arriba.**
   escribir y escribir enseguida después de borrar; una selección de texto de un bloque a otro; el deshacer del
   navegador cancelado, sin tocar la página con el foco en otro campo, sin poder cancelarse y en solo lectura;
   escribir sobre un título colapsado elegido: la sección se va con aviso y vuelve con un Ctrl+Z),
-  `blockSideMenu.test.tsx` (con la barra de la página: tres puntos, sin "+", el clic elige el bloque y abre la
+  `blockSideMenu.test.tsx` (con la barra de la página: tres puntos, sin "+", el click elige el bloque y abre la
   barra sin "Delete" ni "Link" y con los colores del bloque, que se cambian y se sacan con "Default"; con texto
   elegido, "Link" sí; arrastrar llama al de BlockNote), `gutterLayout.test.ts` (el triángulo crece con el título,
   los espacios parejos [puntos] [triángulo] [texto], la misma altura, el teléfono sin pisar el texto, y en las
   listas de tareas, desplegables, de viñetas y numeradas los puntos a la izquierda del contenido).
   En `collapse.mjs`: espacios parejos y alturas del margen, el camino real del mouse del texto al triángulo por el
-  hueco (sigue a la vista, del color del título, y el clic colapsa), el clic en los puntos con la barra, borrar con
+  hueco (sigue a la vista, del color del título, y el click colapsa), el click en los puntos con la barra, borrar con
   Retroceso y Supr, y deshacer un borrado con el foco en el editor y afuera; capturas del margen
   (`shots/collapse/gutter-*.png`: claro y oscuro, H1, H2 y párrafo, con el mouse en el texto y sobre el triángulo,
   y el ancho del teléfono), con el color del triángulo comparado con el del título de verdad; llegar de un salto al
-  triángulo (los puntos pasan a su título); en las listas, los puntos a la izquierda y un clic de verdad en la
+  triángulo (los puntos pasan a su título); en las listas, los puntos a la izquierda y un click de verdad en la
   casilla la marca y en el botón abre la desplegable; arrastrar los puntos con el mouse mueve el bloque.
 
 ## Cómo quedó (1b, primer paso: "Imprimir como se ve", v0.067)
@@ -1030,23 +1030,23 @@ Sin tipo de bloque ni propiedad nueva, sin migración, sin cambios en el portero
   `true`. Abrir para todos borra la clave. Se escribe con su propio origen (`ORIGIN_SHARED_COLLAPSE`), así se guarda
   y se sube como cualquier edición; el deshacer no lo toca (mira solo el contenido).
 - **Lo que vale** (`effective` en `collapse.ts`): lo tuyo si lo hay; si no, lo de todos. El plugin guarda los dos
-  (`records`, `shared`) y lo que vale (`merged`). Un clic guarda lo tuyo (también abrir: `{c: false}`), y "Colapsar
+  (`records`, `shared`) y lo que vale (`merged`). Un click guarda lo tuyo (también abrir: `{c: false}`), y "Colapsar
   todo" / "Abrir todo" lo guardan en todos los títulos: un cambio de otro para todos ya no los mueve (decisión 17).
   Lo que se abre solo (una edición, "Ir al bloque", la búsqueda) borra lo tuyo, salvo que esté colapsado para
   todos. Enter al final de un título colapsado para todos le pone un fin: pasa a ser tuyo.
-- **Shift+clic** (`toggleShared`) y **Ctrl/⌘+Alt+Shift+Enter**: si lo que ves es solo tuyo, pasa a ser de todos; si
+- **Shift+click** (`toggleShared`) y **Ctrl/⌘+Alt+Shift+Enter**: si lo que ves es solo tuyo, pasa a ser de todos; si
   no, colapsa o abre para todos. Lo tuyo en ese título se borra. Solo con el editor editable y los permisos
-  conocidos (`canShare` = `editable && perms.known` en `PageEditor`); si no, no escribe el mapa y hace lo del clic.
+  conocidos (`canShare` = `editable && perms.known` en `PageEditor`); si no, no escribe el mapa y hace lo del click.
   En pantallas táctiles, solo para vos.
 - **Lo que llega de otro** (`sharedChanged`): se aplica después de que Yjs termina de avisar (un microtask): si el
   mismo cambio trae contenido, y-prosemirror lo dibuja primero; despachar antes haría que el editor, con lo de antes,
   lo escribiera encima. Si otro colapsa para todos y eso escondería tu selección (y no tenés nada tuyo ahí), queda
   abierto para vos con un aviso (`collapse.keptOpen`, corrección 5).
 - **Tooltips** (`toggleTip` en `CollapseToggles.tsx`), como la tabla de la sección 3: quien puede editar ve
-  "Colapsar solo para vos / Shift+clic: para todos", "Colapsado solo para vos / Clic: abrir · Shift+clic: colapsar
-  para todos", "Colapsado para todos / Clic: abrir solo para vos · Shift+clic: abrir para todos" y "Abierto solo para
-  vos / Clic: colapsar · Shift+clic: abrir para todos"; quien solo ve o comenta, la acción sin Shift. **Diferencia
-  con la sección 4:** la regla de ahí ("Shift+clic: lo de todos pasa a lo contrario de lo que ves") y la tabla no
+  "Colapsar solo para vos / Shift+click: para todos", "Colapsado solo para vos / Click: abrir · Shift+click: colapsar
+  para todos", "Colapsado para todos / Click: abrir solo para vos · Shift+click: abrir para todos" y "Abierto solo para
+  vos / Click: colapsar · Shift+click: abrir para todos"; quien solo ve o comenta, la acción sin Shift. **Diferencia
+  con la sección 4:** la regla de ahí ("Shift+click: lo de todos pasa a lo contrario de lo que ves") y la tabla no
   coinciden cuando lo que ves es solo tuyo; se siguió la tabla (lo tuyo pasa a ser de todos). Decidido: queda así
   (decisión 21).
 - **Versiones viejas:** no ven el mapa (ven todo abierto, como lo de cada uno) y lo conservan: no toca el fragmento
@@ -1066,7 +1066,7 @@ llamada) y las fotos en línea de una sección que se mueve.
 login; fuera del repo): los tooltips de quien edita y de quien solo comenta, colapsar para vos y para todos, que el
 otro lo vea al sincronizar, abrir solo para vos, Ctrl+Shift+↓ con dos secciones colapsadas y Ctrl+Z, arrastrar los
 puntos de un título colapsado con el mouse (la sección entera, lo escondido sigue escondido, el otro lo recibe),
-Shift+clic de quien solo comenta (solo para él, el mapa vacío) y Ctrl+Shift+↓ en solo lectura: 26 de 26. Unido
+Shift+click de quien solo comenta (solo para él, el mapa vacío) y Ctrl+Shift+↓ en solo lectura: 26 de 26. Unido
 con `main` v0.081 suma las fotos en línea (una sección colapsada con dos fotos salta otra con una, que Yjs recrea;
 el otro escribe a la vez en el renglón de las fotos; deshacer; arrastrar): 37 de 37, las tres fotos siempre una
 vez, en su bloque, en los dos.
@@ -1076,7 +1076,7 @@ vez, en su bloque, en los dos.
 
 - **I-1.** Soltar una sección justo debajo de otro título colapsado la metía entre el título y lo que esconde (se
   abría y le robaba la sección). Ahora cae después de toda la sección de ese título (`dropTarget`), como el teclado.
-- **I-2.** Shift+clic en un título colapsado solo para vos con un fin (un renglón agregado con Enter) escondía ese
+- **I-2.** Shift+click en un título colapsado solo para vos con un fin (un renglón agregado con Enter) escondía ese
   renglón: el fin queda tuyo al pasarlo a todos.
 - **I-3.** "Texto que nadie tocó: 0" tenía una excepción, anidar a la vez con Tab (medido y escrito arriba; la
   agenda tiene el paso `I`).

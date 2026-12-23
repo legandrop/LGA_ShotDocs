@@ -355,7 +355,7 @@ export class MouseGate {
     this.y = y;
   }
 
-  /** Un clic: dónde está el puntero, sin armar (el clic para empezar a escribir deja el mouse ahí). */
+  /** Un click: dónde está el puntero, sin armar (el click para empezar a escribir deja el mouse ahí). */
   place(x: number, y: number): void {
     this.x = x;
     this.y = y;
@@ -418,7 +418,7 @@ class UnderlineView {
   }
 
   update(view: EditorView, prev: EditorState): void {
-    // Texto elegido (doble clic sobre un subrayado): la barra de formato y el adelanto no salen juntos (O4).
+    // Texto elegido (doble click sobre un subrayado): la barra de formato y el adelanto no salen juntos (O4).
     if (!view.state.selection.empty && !prev.selection.eq(view.state.selection)) this.events()?.select();
     if (prev.doc.eq(view.state.doc)) return;
     this.lastEdit = Date.now();
@@ -609,7 +609,7 @@ export function relUnderlineExtension(info: () => UnderlineInfo | null, events: 
             events()?.close();
             return false;
           }
-          // Teclado cerrado: el adelanto, sin abrir el teclado (sin el clic que pondría el foco).
+          // Teclado cerrado: el adelanto, sin abrir el teclado (sin el click que pondría el foco).
           event.preventDefault();
           events()?.open(current.target);
           return true;

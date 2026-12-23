@@ -438,7 +438,7 @@ export function ImageBlockBar() {
             {!id && <RenameButton name={block.name} kind={kind} onRename={(name) => update({ name })} />}
             <DeleteButton many={false} kind={kind} onDelete={() => {
                 editor.removeBlocks([block.id]);
-                // La barra se va con el bloque y el foco quedaba en ningún lado: Ctrl/⌘+Z no deshacía hasta un clic.
+                // La barra se va con el bloque y el foco quedaba en ningún lado: Ctrl/⌘+Z no deshacía hasta un click.
                 editor.focus();
               }}
             />

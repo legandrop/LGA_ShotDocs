@@ -64,12 +64,12 @@ Panorama, en *Scenes*, *Share scenes…* al lado de *Copy overview* (solo en la 
      *Shared · View/Comment*, *Edit: change it in Share* o *Can't be shared*. Locación, decorado e INT/EXT salen del
      índice de relaciones (`sceneLive`, lo mismo que el índice de una carpeta de escenas): solo del proyecto abierto, así
      que compartiendo otro desde el selector (o antes de la primera pasada del índice) esas tres columnas no están.
-   - **Orden:** un clic en el título de una columna ordena por ella y otro lo invierte; lo vacío va siempre al final y
+   - **Orden:** un click en el título de una columna ordena por ella y otro lo invierte; lo vacío va siempre al final y
      los empates van por número. De fábrica, por número.
    - **Filtros:** el buscador (número, escena, locación o decorado), los desplegables de locación y decorado, y las vistas
-     de un clic: *All*, *Selected*, *Not selected*, *Seen from outside* y *Can't be shared* (las dos últimas solo si hay
+     de un click: *All*, *Selected*, *Not selected*, *Seen from outside* y *Can't be shared* (las dos últimas solo si hay
      alguna). *Select shown* / *Clear shown* (y la casilla de los títulos, que queda a medias) marcan lo que se ve.
-   - **Marcar:** la casilla o un clic en la fila; **Shift+clic** marca o desmarca el rango desde la última tocada, en el
+   - **Marcar:** la casilla o un click en la fila; **Shift+click** marca o desmarca el rango desde la última tocada, en el
      orden que se ve. Lo tocado queda resaltado (turquesa si se suma; rojo y tachado si se saca) y el pie dice `+n −m`.
    - **Quién más la ve de afuera** se dice **una vez**, arriba de la tabla («N escenas ya las ven de afuera del equipo
      a, b: se ven entre ellos los comentarios y los correos», M5), sin contar a la persona elegida. Antes se repetía en
@@ -646,7 +646,7 @@ tener correo. Lega aprobó la maqueta (en `LGA_RepoTools`, `DISENO.md`) y las de
 - `src/sync/vendors.test.ts`: las mismas reglas en el servidor en memoria, con un mutante por chequeo
   (`VENDOR_MUTANTS`), y los permisos del cliente.
 - `src/ui/shareScenes.test.tsx`: la ventana (crear, planificar, cargar un correo, invitar, dos vendors, un correo en otro
-  vendor, Shift+clic, vistas, borrar y sacar, errores, la compuerta, sin red, el orden, con la casilla y Ver), la casilla
+  vendor, Shift+click, vistas, borrar y sacar, errores, la compuerta, sin red, el orden, con la casilla y Ver), la casilla
   en *Share* y las entradas.
 
 ### 11.6 Lo que queda
@@ -750,7 +750,7 @@ El dueño ve todo lo que se armó debajo de cada vendor y lo puede sacar. Lega a
 - `src/ui/shareScenes.test.tsx`: el ⋯ de quien es del equipo (y de un artista, y con la base 31), *Share all scenes*
   (candado, uno mismo, un artista, invitar y sacar), *Share scenes with artists* (solo las del vendor, un artista con
   una escena y un correo) con el tope de nivel, y lo que ve y hace el proyecto con los artistas.
-- Con clics, en el arnés (`src/dev/barra-lateral.html?compartir` y `?equipo`): el ⋯ de Vera, las dos ventanas, sacarle a
+- Con clicks, en el arnés (`src/dev/barra-lateral.html?compartir` y `?equipo`): el ⋯ de Vera, las dos ventanas, sacarle a
   DUNA una escena que tiene una artista, borrar un artista y sacarle un correo; en escritorio, a ancho mediano y en el
   teléfono.
 
@@ -1012,7 +1012,7 @@ nada que se mueva o se cree adentro de una página relacionada queda a la vista.
   desaparece. Una sección nunca entra a la cola de salida: renombrar, mover, borrar, cambiar ajustes, crear o mover
   adentro tiran `SECTION_READ_ONLY` antes de escribir. No se les pide contenido, no se buscan, no se indexan, no entran a
   `pagesOf` ni a lo que se guarda para usar sin red, y `Permissions` les da nivel 0 (así *Move to…* no las ofrece).
-- **La barra lateral** (`Sidebar.tsx`): una sección se dibuja como una carpeta con su triángulo; el clic la pliega o la
+- **La barra lateral** (`Sidebar.tsx`): una sección se dibuja como una carpeta con su triángulo; el click la pliega o la
   despliega y nada más (sin «+», sin ⋯, sin menú contextual, sin arrastrar, y nada se puede soltar encima). Arrancan
   desplegadas; lo que la persona pliega se recuerda en el dispositivo. Abrir una página despliega sus secciones.
 - **El breadcrumb** (`Workspace.tsx`) y la línea de arriba del título (`PageView.tsx`) las nombran como texto, sin link.
@@ -1081,7 +1081,7 @@ cargados y N mayor que cero. Al guardar, publica las relaciones sin esperar los 
   cuándo no corre, quién publica, las tandas).
 - `src/ui/sidebarSections.test.tsx`: la barra de un vendor (las secciones a la vista y en orden, ninguna vacía; una
   sección no se abre ni ofrece acciones; el breadcrumb sin link; la dirección de una sección no abre nada).
-- A mano, con clics, en el arnés sin red (`src/dev/barra-lateral.html?vendor`): un proyecto con la forma de DEMO y un
+- A mano, con clicks, en el arnés sin red (`src/dev/barra-lateral.html?vendor`): un proyecto con la forma de DEMO y un
   vendor con tres escenas, en escritorio y en teléfono.
 
 ### 14.5 Lo que queda

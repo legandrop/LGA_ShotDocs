@@ -670,7 +670,7 @@ describe('el adelanto: el toque, el mouse, elegir, editar y lo que lo cierra', (
       el.dispatchEvent(m);
     };
     const u = () => [...v.dom.querySelectorAll('.rel-u')].find((x) => x.textContent === '105_026')!;
-    // Clic para empezar a escribir (el mouse queda ahí) y teclas.
+    // Click para empezar a escribir (el mouse queda ahí) y teclas.
     mouse(v.dom, 'pointerdown', 40, 12);
     v.someProp('handleKeyDown', (f) => f(v, new KeyboardEvent('keydown', { key: '1' })));
     // Medio segundo después aparece el subrayado debajo del puntero quieto: el navegador manda pointerover (y puede mandar

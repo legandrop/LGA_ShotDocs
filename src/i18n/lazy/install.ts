@@ -98,13 +98,13 @@ export const installDialog = {
   'installDialog.pc.chrome': { en: "Chrome or Edge", es: "Chrome o Edge" },
   'installDialog.pc.icon': {
     en: "Click the **Install** icon at the right of the address bar",
-    es: "Hacé clic en el ícono de **Instalar** a la derecha de la barra de la dirección",
+    es: "Hacé click en el ícono de **Instalar** a la derecha de la barra de la dirección",
   },
   'installDialog.pc.iconNote': {
     en: "If it isn't there: in Chrome, menu **⋮** → **Cast, save and share** → **Install page as app…**; in Edge, menu **⋯** → **Apps** → **Install this site as an app**.",
     es: "Si no está: en Chrome, menú **⋮** → **Transmitir, guardar y compartir** → **Instalar página como app…**; en Edge, menú **⋯** → **Aplicaciones** → **Instalar este sitio como una aplicación**.",
   },
-  'installDialog.pc.confirm': { en: "Click **Install**", es: "Hacé clic en **Instalar**" },
+  'installDialog.pc.confirm': { en: "Click **Install**", es: "Hacé click en **Instalar**" },
   'installDialog.pc.confirmNote': {
     en: "Shot Docs opens in its own window and shows up in the Start menu or in Applications, like any app.",
     es: "Shot Docs se abre en su propia ventana y aparece en el menú Inicio o en Aplicaciones, como cualquier app.",
@@ -117,7 +117,7 @@ export const installDialog = {
   },
   'installDialog.mac.confirm': {
     en: "Click **Add**, open Shot Docs from the Dock and sign in",
-    es: "Hacé clic en **Agregar**, abrí Shot Docs desde el Dock y entrá con tu mail",
+    es: "Hacé click en **Agregar**, abrí Shot Docs desde el Dock y entrá con tu mail",
   },
   'installDialog.mac.confirmNote': {
     en: "Like on the iPhone, it keeps its own data apart from Safari.",

@@ -42,7 +42,7 @@ import { CloseIcon, CollapseIcon, ExpandIcon, QuestionIcon } from './icons';
 
 // El panel de comentarios de la página (paso 10): a la derecha en la computadora y como hoja desde abajo en
 // el teléfono. Los hilos abiertos arriba, en el orden de la página; los resueltos, plegados abajo. Cada hilo
-// dice a qué bloque apunta (un clic lleva al bloque y lo resalta). Todo se guarda primero en el dispositivo
+// dice a qué bloque apunta (un click lleva al bloque y lo resalta). Todo se guarda primero en el dispositivo
 // (ver sync/comments.ts): sin red se escribe igual y sube después.
 
 /** Re-renderiza cuando cambian los comentarios; mientras está montado, la página se baja y se mantiene al día. */
@@ -631,7 +631,7 @@ function Comment({
   const canDelete = !comment.deleted && comments.writable && ((mine && canComment) || canDeleteAny);
   // El cuadro está abierto sobre un texto que no es el que quedó esperando decisión (una edición anterior, rechazada,
   // se reintentó y chocó): guardar desde acá se rechaza siempre (`commentError.decideFirst`). El aviso lo dice, y el
-  // cuadro ofrece copiar lo escrito y pide confirmación antes de cerrarse: ningún clic ni tecla adentro del cuadro
+  // cuadro ofrece copiar lo escrito y pide confirmación antes de cerrarse: ningún click ni tecla adentro del cuadro
   // descarta lo tipeado sin confirmar. Tampoco lo que llega de afuera: con el cuadro abierto, el panel no mueve ni saca
   // el hilo (ver "Los cuadros abiertos"), y si el comentario se borró desde otro lado el cuadro sigue acá (`gone`),
   // con lo tipeado para copiar. Al cambiar de página, un aviso deja copiarlo (`closeDraft`, commentsUi.ts).

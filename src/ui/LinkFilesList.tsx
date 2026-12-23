@@ -43,7 +43,7 @@ export function LinkFilesList({ pageId, linkId }: { pageId: string; linkId: stri
     };
   }, [client, pageId, supported]);
 
-  // Las direcciones para bajar, preparadas antes del clic (Safari no deja abrir otra pestaña después de esperar).
+  // Las direcciones para bajar, preparadas antes del click (Safari no deja abrir otra pestaña después de esperar).
   useEffect(() => {
     for (const r of rows.slice(0, SHOWN)) if (r.uploaded) void prepareAttachment(media, r.id);
   }, [rows, media]);

@@ -39,7 +39,7 @@ export function visibleRows(
 }
 
 /**
- * Colapso automático: cada vez que se abre una página (clic, flechas, un link, atrás y adelante, la búsqueda), el árbol
+ * Colapso automático: cada vez que se abre una página (click, flechas, un link, atrás y adelante, la búsqueda), el árbol
  * de *Pages* deja abiertas solo las madres de la página abierta (y la página misma, si ya estaba abierta) y su fila queda
  * centrada en la barra (`centerRow`). Lo plegado o desplegado a mano se pisa al abrir otra página. Más adelante va a ser
  * un switch en Settings; hoy queda prendido.
@@ -88,7 +88,7 @@ export function isTreeMoveKey(key: string): boolean {
 /** Lo que hace una tecla en el árbol. */
 export type TreeAction =
   | { type: 'none' }
-  /** Pasar el foco a esa fila y abrir su página (navegar, como un clic; ver `createOpenScheduler`). */
+  /** Pasar el foco a esa fila y abrir su página (navegar, como un click; ver `createOpenScheduler`). */
   | { type: 'go'; id: string }
   /** Abrir ya la página de la fila (Enter, Espacio). */
   | { type: 'open'; id: string }

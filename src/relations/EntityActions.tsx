@@ -250,7 +250,7 @@ export function ScenePicker({
   const [shift, setShift] = useState(0);
   useEffect(() => {
     const away = (e: PointerEvent) => {
-      // Su propio botón lo abre y lo cierra (si no, cerrar acá y el clic lo volvía a abrir).
+      // Su propio botón lo abre y lo cierra (si no, cerrar acá y el click lo volvía a abrir).
       if ((e.target as Element | null)?.closest?.('.rel-assign')) return;
       if (box.current && !box.current.contains(e.target as Node)) onClose();
     };

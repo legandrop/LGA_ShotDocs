@@ -61,7 +61,7 @@ describe('descargar una foto anotada en el carrete', () => {
     await s.click('Download'); await s.click('With annotations');
     expect(JSON.stringify(s.map.toJSON())).toBe(before); expect(old.document.length).toBeGreaterThan(0);
   });
-  it('lector normal: prepara snapshot, espera segundo clic y nunca escribe mapa', async () => {
+  it('lector normal: prepara snapshot, espera segundo click y nunca escribe mapa', async () => {
     const s = await setup(), before = Y.encodeStateAsUpdate(s.doc), updates = vi.fn(); s.doc.on('update', updates);
     await s.click('Download'); await s.click('With annotations');
     expect(s.host.textContent).toContain('400 × 300'); expect(startDownload).not.toHaveBeenCalled();

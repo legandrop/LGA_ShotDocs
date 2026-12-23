@@ -90,7 +90,7 @@ madres ni centra la fila (`Sidebar.tsx`, `shutFor`, `collapseToBranch`, `follow`
    la ficha (la de la escena también: hoy abre la vista del mapa, `/map/scenes?scene=…`, que queda en la pestaña central
    *Scenes* con *N pages*). Si la ficha tiene subpáginas (un plano con comentarios que no se trajo, un anexo, un scouting
    o una prueba guardados adentro de su locación), la fila se despliega con el **mismo componente del árbol de *Pages***:
-   menú ⋯, «+», renombrar, reordenar y arrastrar, ⌘/Ctrl+clic, los puntos de menciones (`mentionDots.tsx`) y el mismo
+   menú ⋯, «+», renombrar, reordenar y arrastrar, ⌘/Ctrl+click, los puntos de menciones (`mentionDots.tsx`) y el mismo
    teclado (D806). Cada parte tiene además un ⋯ para su carpeta (*Type*, *Share*, *Leave out of relations*).
 3. **La fila se marca se abra como se abra.** Una ficha abierta por un link, la búsqueda, Atrás o un tab despliega su
    parte (y su episodio) y marca su fila, como hoy pasa solo con una escena abierta en el mapa
@@ -251,7 +251,7 @@ Cada parte sale entera (código, ayuda, pruebas), auditada por alguien que no la
 5. La simulación de punta a punta (2026-10-28): un proyecto nuevo armado solo con la interfaz, sobre el servidor en
    memoria (`src/dev/simulacion.html`, sin tocar la base): página a página, scouting de director y técnico de la misma
    locación, una prueba, consultas por departamento, plan y reporte de dos días y la mirada de post desde la escena.
-   Desde la escena se llega con un clic a su desglose, sus scoutings, su plan y la sección exacta del reporte. Lo que
+   Desde la escena se llega con un click a su desglose, sus scoutings, su plan y la sección exacta del reporte. Lo que
    cortaba la cadena se arregló en v0.305 (sección 12).
 6. Los títulos de las escenas de DEMO (parte 4, punto 4): hecho (D830).
 

@@ -141,13 +141,13 @@ const path = () => location.pathname;
 const expandedOf = (title: string) => row(title).getAttribute('aria-expanded');
 
 describe('expandir subpáginas al elegir una página', () => {
-  it('el clic muestra todas las hijas directas y conserva cerradas las ramas más profundas', async () => {
+  it('el click muestra todas las hijas directas y conserva cerradas las ramas más profundas', async () => {
     const { ids } = await app({ open: 'none', expandSubpages: 'onClick' });
     act(() => row('Uno').click());
     expect(path()).toBe(pagePath(ids.uno));
     expect(titles()).toEqual(['Uno', 'Uno.A', 'Uno.B', 'Dos', 'Tres']);
     expect(expandedOf('Uno.A')).toBe('false');
-    // La flecha puede cerrarla, incluso siendo la página abierta. Otro clic en la misma la abre de nuevo.
+    // La flecha puede cerrarla, incluso siendo la página abierta. Otro click en la misma la abre de nuevo.
     act(() => row('Uno').querySelector<HTMLButtonElement>('.toggle')!.click());
     expect(expandedOf('Uno')).toBe('false');
     act(() => row('Uno').click());
@@ -155,7 +155,7 @@ describe('expandir subpáginas al elegir una página', () => {
     expect(JSON.parse(localStorage.getItem('shotdocs-expanded')!)).toContain(ids.uno);
   });
 
-  it('Manual conserva el comportamiento anterior y cambiar la opción afecta el próximo clic', async () => {
+  it('Manual conserva el comportamiento anterior y cambiar la opción afecta el próximo click', async () => {
     await app({ open: 'none' });
     act(() => row('Tres').click());
     expect(expandedOf('Tres')).toBe('false');
@@ -203,7 +203,7 @@ function focusRow(title: string) {
 }
 
 describe('↑ y ↓', () => {
-  it('cliquear una fila la abre y deja el foco en ella; ↓ y ↑ abren la siguiente y la anterior visibles, con el foco en el árbol', async () => {
+  it('clickear una fila la abre y deja el foco en ella; ↓ y ↑ abren la siguiente y la anterior visibles, con el foco en el árbol', async () => {
     const { ids } = await app();
     expect(titles()).toEqual(['Uno', 'Uno.A', 'Uno.A.1', 'Uno.B', 'Dos', 'Tres']);
     act(() => row('Uno.B').click());
@@ -291,7 +291,7 @@ describe('lo que las flechas iban a abrir', () => {
     return made;
   }
 
-  it('un clic en otra fila lo anula', async () => {
+  it('un click en otra fila lo anula', async () => {
     const { ids } = await pending();
     act(() => row('Dos').click());
     await wait(OPEN_DELAY_MS + 60);
@@ -313,7 +313,7 @@ describe('lo que las flechas iban a abrir', () => {
     expect(path()).toBe(pagePath(ids.a1));
   });
 
-  it('si el foco sale del árbol (un clic en el editor), la página no cambia bajo el cursor', async () => {
+  it('si el foco sale del árbol (un click en el editor), la página no cambia bajo el cursor', async () => {
     const { ids } = await pending();
     const outside = document.createElement('input');
     document.body.append(outside);
@@ -750,7 +750,7 @@ describe('ancho del nombre de la fila', () => {
     expect(shown.replace(/\s+/g, ' ').trim()).toBe(
       '.tree-row:hover .row-actions, .tree-row.menu-open .row-actions, .tree-row:is(:focus-visible, :has(:focus-visible)) .row-actions',
     );
-    // P.16 O3: con `:focus-within` un clic del mouse (en el triángulo, la fila o un botón) dejaba ⋯ y + a la vista hasta que
+    // P.16 O3: con `:focus-within` un click del mouse (en el triángulo, la fila o un botón) dejaba ⋯ y + a la vista hasta que
     // el foco se iba. Es solo el foco que se ve (teclado); lo medido con el mouse está en el recorrido de Chromium.
     expect(shown).not.toContain(':focus-within');
   });

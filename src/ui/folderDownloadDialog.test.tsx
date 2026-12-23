@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // La ventana de "Download all" (P.9) con *Retry missing*: el nombre de cada zip de reintento, el botón en memoria
-// recién después de guardar, la carpeta que no se vuelve a pedir, el doble clic que no cancela y cancelar un
+// recién después de guardar, la carpeta que no se vuelve a pedir, el doble click que no cancela y cancelar un
 // reintento que vuelve al resultado de antes. Un portero y un Drive de mentira; los selectores de Chrome, a mano.
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -233,7 +233,7 @@ describe('Download all: la ventana con Retry missing', () => {
     expect(top.files.has('MISSING_FILES.txt')).toBe(false);
   });
 
-  it('el segundo clic de un doble clic no cancela; cancelar un reintento vuelve al resultado de antes, con su botón', async () => {
+  it('el segundo click de un doble click no cancela; cancelar un reintento vuelve al resultado de antes, con su botón', async () => {
     failing.add('a');
     await mount();
     await click('Download as .zip…');
@@ -242,7 +242,7 @@ describe('Download all: la ventana con Retry missing', () => {
     hanging.add('a');
     await click('Retry missing');
     await until(() => button('Cancel') !== null && /of 1 files?/.test(text()));
-    // El doble clic en "Retry missing": su segundo clic cae en "Cancel".
+    // El doble click en "Retry missing": su segundo click cae en "Cancel".
     await click('Cancel', 2);
     await act(async () => {
       await new Promise((r) => setTimeout(r, 50));

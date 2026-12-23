@@ -14,7 +14,7 @@ const errorKey: Record<RasterFailure, Key> = {
   unsupported: 'carrete.raster.unsupported', size: 'carrete.raster.size', annotations: 'carrete.raster.annotations',
   source: 'carrete.raster.source', encode: 'carrete.raster.encode',
 };
-/** Menú del carrete: el último clic descarga un Blob ya listo, también en Safari. */
+/** Menú del carrete: el último click descarga un Blob ya listo, también en Safari. */
 export function AnnotatedDownload({ item, map, loader, original, presentation = 'menu', onDone }: { item: CarreteItem; map: Y.Map<unknown>; loader: CarreteLoader; original: ReactNode; presentation?: 'menu' | 'body'; onDone?: () => void }) {
   const tr = useT(), link = useLinkMode();
   const [open, setOpen] = useState(false), [state, setState] = useState<State>({ at: 'idle' }), [, revised] = useState(0);

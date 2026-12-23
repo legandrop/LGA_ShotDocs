@@ -43,7 +43,7 @@ sección 7 con `schema_version` 22), probada contra la base real en una transacc
   (riesgo alto). E3 (opcional, bajo) = *Request access* también al abrir `/p/<id>` sin acceso.
 
 **En términos simples:** cada archivo de una página pasa a tener una dirección propia que no vence. El PDF la lleva en
-cada tarjeta y en cada video, así quien lo recibe hace clic y abre el archivo en Shot Docs si tiene permiso, igual que
+cada tarjeta y en cada video, así quien lo recibe hace click y abre el archivo en Shot Docs si tiene permiso, igual que
 si lo abriera desde la página. Si no lo tiene, ve un cartel que no dice nada del archivo y un botón para pedirlo; el
 dueño ve el pedido en la campana y lo acepta dándole permiso a la página donde está el archivo. Si la página estaba
 compartida con un link público, el PDF usa ese link, así el cliente sin cuenta también abre; y si se corta el link, se
@@ -52,13 +52,13 @@ cortan los del PDF.
 ## Qué se pide
 
 Lega, 2026-10-03: hoy en el PDF los adjuntos, los videos y las carpetas salen solo como imagen. Quiere que quien recibe el
-PDF pueda hacer clic y abrir el video, el PDF o la carpeta (y bajarla) si tiene acceso, y si no lo tiene, que pueda
+PDF pueda hacer click y abrir el video, el PDF o la carpeta (y bajarla) si tiene acceso, y si no lo tiene, que pueda
 pedirlo. Decidido por Lega (se respeta tal cual; donde el código pide un ajuste, está marcado):
 
 1. **Dirección fija por archivo**, una ruta de la app (`/f/<workspace>/<id>`): con sesión y permiso abre la foto o el
    PDF, reproduce el video, y la carpeta abre en su visor con *Download all*; sin sesión, el login y después vuelve a esa
    ruta; con sesión y sin permiso, «You don't have access» con **Request access**.
-2. **Cada tarjeta y cada video del PDF** llevan un link a esa ruta: la tarjeta entera cliqueable y abajo el nombre como
+2. **Cada tarjeta y cada video del PDF** llevan un link a esa ruta: la tarjeta entera clickeable y abajo el nombre como
    texto de link. El link de la tarjeta de Drive pegada sigue como está.
 3. **Request access:** un pedido en la base, tabla nueva con Row Level Security (quién, qué archivo o página, cuándo). El
    dueño y los admins lo ven en la app y lo aceptan dando un permiso con los grants que ya existen, o lo rechazan. Sin
@@ -723,8 +723,8 @@ página se mandó a la papelera dentro de la prueba. **42 de 42 comprobaciones c
 
 ### LF8 · Abrir un PDF adjunto desde la dirección
 
-- **Qué pasaba:** el plano del set es un PDF; desde el PDF del reporte, el clic abre la app.
-- **Las opciones:** **A.** La hoja del adjunto con *Open* y *Download* (un clic más). **B.** Ir directo a `/m/<pase>` en la
+- **Qué pasaba:** el plano del set es un PDF; desde el PDF del reporte, el click abre la app.
+- **Las opciones:** **A.** La hoja del adjunto con *Open* y *Download* (un click más). **B.** Ir directo a `/m/<pase>` en la
   misma pestaña.
 - **Elegí A porque** Safari no deja abrir una pestaña después de esperar el pase, y B deja el pase (una credencial por 8
   horas) en la barra de la pestaña, fácil de copiar y reenviar.
@@ -1191,7 +1191,7 @@ El editor representa la marca link existente con su especificación original y c
 
 En una dirección normal /p/<id>, una única w válida elige una entrada conocida y no pendiente antes de crear el cliente. Vacía, repetida, mal formada o desconocida deja la bienvenida con aviso, sin consultar otra isla. Esa selección prevalece sobre un link público recordado al recargar o volver al documento; un hash público o invitación explícitos y las direcciones de archivo conservan sus prioridades. La cuenta normal fija una copia inmutable del origen para ese documento: la navegación propia conserva w y otra identidad requiere un documento nuevo. El modo público no fija ese origen normal ni adopta su sesión.
 
-El clic normal del editor hacia otro workspace usa la barrera local existente: prepara título y documento antes de abrir la dirección capturada. Un rechazo, demora fuera del límite, cambio de servicios/dueño, página, referencia o pathname/search/hash, o desmontaje cancela la salida. El gesto lee el contexto vigente después de renovar la sesión del mismo usuario; una espera iniciada antes de esa renovación conserva su captura anterior y se invalida. No espera confirmación remota ni cubre las salidas externas del navegador.
+El click normal del editor hacia otro workspace usa la barrera local existente: prepara título y documento antes de abrir la dirección capturada. Un rechazo, demora fuera del límite, cambio de servicios/dueño, página, referencia o pathname/search/hash, o desmontaje cancela la salida. El gesto lee el contexto vigente después de renovar la sesión del mismo usuario; una espera iniciada antes de esa renovación conserva su captura anterior y se invalida. No espera confirmación remota ni cubre las salidas externas del navegador.
 
 Dentro de un link público, un link propio antiguo sin w ni hash reproduce en el anchor el acceso público vigente, sin modificar el documento ni ampliar permisos. Una w explícita representa una cuenta normal, incluso si coincide la clave; usa la barrera para salir del modo público. Un hash previo queda literal. Siguen pendientes clipboard de selección rica, drag, hashes públicos antiguos, transporte completo por importación/exportación y la verificación con usuarios/RLS reales y Safari/iPhone físicos. LF21 continúa abierto.
 

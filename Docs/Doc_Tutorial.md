@@ -33,7 +33,7 @@ Manda sobre lo que sigue donde choquen. Plan completo: `Docs/Plan_Proyecto_Desde
   (PLN, con sus escenas como link), el reporte (REP, una sección por escena) y el *Overview* para postproducción (la
   cabecera de la escena junta locación, decorado, scouting, plan y reporte). Las fechas de rodaje del corto se cuentan
   desde hoy, así el plan y el reporte se crean con la fecha que propone la app.
-- **Prueba:** cada capítulo se recorrió con clics de verdad, también entrando por el medio. Lo que el recorrido mostró que
+- **Prueba:** cada capítulo se recorrió con clicks de verdad, también entrando por el medio. Lo que el recorrido mostró que
   no cerraba se arregló en la app: la cabecera de la escena muestra una locación escrita que todavía no tiene página,
   con *Create page*; el plan propone la locación del desglose y escribe sus escenas como link (si no, el reporte no leía
   el plan); y un error que dejaba la página en blanco al volver a montarse el editor (`clearFind`).
@@ -54,7 +54,7 @@ La ayuda de Version history también explica Recover drawing: recupera campos fa
 
 - **Todo cambio de una función se revisa en el recorrido** (Lega, 2026-10-29). Si un recorrido la muestra, se ajusta su
   paso; si alguien que arma un proyecto la tiene que conocer y ningún recorrido la muestra, se le suma un paso (o se dice
-  por qué no va). Con el mismo nombre que en la interfaz, en inglés y en castellano, y probado con clics en el documento
+  por qué no va). Con el mismo nombre que en la interfaz, en inglés y en castellano, y probado con clicks en el documento
   de práctica, en la misma tanda que la función. La auditoría de la tanda lo revisa.
 - **La práctica no toca nada real.** El documento de ejemplo no es una página del árbol, no se guarda en la
   base local de páginas, no sube a Supabase ni al Drive, no cuenta en "cambios sin subir" ni frena el cierre
@@ -86,8 +86,8 @@ Relevado del código de `main`. Son los lugares a los que puede apuntar un globi
 | Menú "⋯" de la página | `PageMenu` en `menus.tsx` | Compartir, página nueva adentro, renombrar, mover, tamaño de hoja, **Exportar PDF / Imprimir**, títulos cortos, mandar a la papelera. Desde P.11 (v0.053): colapsar todo / abrir todo. |
 | Título de la página | `PageView.tsx` | Enter pasa al texto. |
 | Editor | `PageEditor.tsx` (BlockNote 0.55) | Menú "/" (títulos, listas, tabla, cita, código, divisor, foto, Script, pregunta), tirador "⋮⋮" y "+" al costado de cada bloque, barra de formato al elegir texto, atajos de Markdown ("# ", "- ", "1. ", "[] ", "> "). |
-| Fotos y videos | `inlinePhotoCreate.ts`, `PhotoToolbar.tsx`, `inlinePhotoEditor.ts`; las fotos-bloque viejas, `imageRowsEditor.ts`, `MediaToolbarButtons.tsx` | Desde v0.078 entran en el renglón (pegar, soltar, "/Image"), como letras: texto al lado, Shift+clic o Shift+flechas para elegir varias. Primer clic elige, segundo abre el carrete; tiradores que imantan a 1/1, 1/2, 1/3 y 1/4; la barra de la foto (la misma para la foto-bloque, por sectores, D-24): ver, bajar, tamaños rápidos (para todas las elegidas) y "Acomodar en filas" de las elegidas, alinear el renglón, comentar, reemplazar, renombrar y borrar. Desde v0.182, Download de una sola foto anotada del Drive en una página editable ofrece Original y descarga/copia con anotaciones, a tamaño completo y con segundo gesto; también en una celda. |
-| Adjuntos | `attachments.ts`, `AttachmentSheet.tsx` | Soltar o pegar cualquier archivo: tarjeta con ícono; segundo clic abre o baja; en el teléfono, la hoja con *Open*, *Download*, *Share*. |
+| Fotos y videos | `inlinePhotoCreate.ts`, `PhotoToolbar.tsx`, `inlinePhotoEditor.ts`; las fotos-bloque viejas, `imageRowsEditor.ts`, `MediaToolbarButtons.tsx` | Desde v0.078 entran en el renglón (pegar, soltar, "/Image"), como letras: texto al lado, Shift+click o Shift+flechas para elegir varias. Primer click elige, segundo abre el carrete; tiradores que imantan a 1/1, 1/2, 1/3 y 1/4; la barra de la foto (la misma para la foto-bloque, por sectores, D-24): ver, bajar, tamaños rápidos (para todas las elegidas) y "Acomodar en filas" de las elegidas, alinear el renglón, comentar, reemplazar, renombrar y borrar. Desde v0.182, Download de una sola foto anotada del Drive en una página editable ofrece Original y descarga/copia con anotaciones, a tamaño completo y con segundo gesto; también en una celda. |
+| Adjuntos | `attachments.ts`, `AttachmentSheet.tsx` | Soltar o pegar cualquier archivo: tarjeta con ícono; segundo click abre o baja; en el teléfono, la hoja con *Open*, *Download*, *Share*. |
 | Carrete | `Carrete.tsx` | Pantalla completa, flechas, zoom y Original; desde v0.178/v0.180 también bajar/copiar una JPEG/PNG con las anotaciones, con preparación y segundo gesto. |
 | Links de Drive | `DrivePasteMenu.tsx`, `driveCard.ts` | Pegar un link de Drive ofrece link, texto o tarjeta con reproductor. |
 | Comentarios y preguntas | `EditorComments.tsx`, `CommentsPanel.tsx` | Comentar un bloque (ícono al costado, botón de la barra, Ctrl/⌘+Alt+M), el panel con los hilos, las preguntas (un párrafo marcado que se contesta con un hilo). |
@@ -126,16 +126,16 @@ BlockNote 0.55 que usamos (y los de Tiptap que trae). "Mod" es ⌘ en la Mac y C
 | "/" | Menú de bloques (↑ / ↓, Enter elige, Esc cierra; seguir escribiendo filtra) | Editor | BlockNote |
 | "# ", "## "…, "- ", "1. ", "[] ", "> " o `" `, "---", "```" | Título, viñeta, numerada, casilla, cita, divisor, código | Editor, al principio del renglón | BlockNote |
 | Esc | Cerrar la hoja de un adjunto | Hoja del adjunto (teléfono) | App (`AttachmentSheet.tsx`) |
-| Clic en una foto elegida, doble clic, barra espaciadora | Abrir el carrete (en un adjunto: abrir o bajar) | Editor | App (`PageEditor.tsx`) |
+| Click en una foto elegida, doble click, barra espaciadora | Abrir el carrete (en un adjunto: abrir o bajar) | Editor | App (`PageEditor.tsx`) |
 | Una letra, Enter, un emoji o el dictado con una foto en línea elegida | Escribe después de la foto (no la reemplaza); Enter parte el renglón ahí | Editor | App (`inlinePhotoEditor.ts`; v0.076, emojis y dictado v0.078) |
-| Shift+← / →, Shift+clic, arrastrar | Elegir varias fotos en línea (y texto), como letras | Editor | ProseMirror y app (`inlinePhotoEditor.ts`) |
+| Shift+← / →, Shift+click, arrastrar | Elegir varias fotos en línea (y texto), como letras | Editor | ProseMirror y app (`inlinePhotoEditor.ts`) |
 | Una letra, Enter, Espacio con varias fotos en línea elegidas | Escribe después de la última / parte el renglón ahí / abre el carrete en la primera (no las borra) | Editor | App (v0.078) |
 | Supr o Retroceso con fotos elegidas | Borrarlas (también *Delete image* en su barra) | Editor | ProseMirror |
 | Mod+V con archivos, soltar archivos | Fotos y videos en el renglón, donde está el cursor o donde se sueltan; otros archivos, como tarjeta debajo | Editor | App (`inlinePhotoCreate.ts`; v0.078) |
 | ← / → | De una foto a otra en una fila | Foto de una fila elegida | App (`imageRowsEditor.ts`) |
 | ↑ / ↓ | Salir de la fila | Foto de una fila elegida | App |
 | Enter | Párrafo nuevo después de toda la fila | Foto de una fila elegida | App |
-| ← / →, Inicio / Fin, Esc, rueda o doble clic | Anterior / siguiente, primera / última, cerrar, zoom | Carrete | App (`Carrete.tsx`) |
+| ← / →, Inicio / Fin, Esc, rueda o doble click | Anterior / siguiente, primera / última, cerrar, zoom | Carrete | App (`Carrete.tsx`) |
 | ↑ / ↓, Enter, Esc | Elegir cómo pegar un link de Drive | Menú de pegar Drive | App (`DrivePasteMenu.tsx`) |
 | ↑ / ↓, Inicio / Fin | Abrir la página visible anterior o siguiente, la primera o la última (con la tecla apretada, al frenar) | Árbol | App (`Sidebar.tsx`, `treeNav.ts`; v0.074) |
 | → / ← | Desplegar o pasar a la primera subpágina; plegar o ir a la página madre | Árbol | App |
@@ -146,7 +146,7 @@ BlockNote 0.55 que usamos (y los de Tiptap que trae). "Mod" es ⌘ en la Mac y C
 | ↑ / ↓, Inicio / Fin, Esc | Recorrer y cerrar menús; Esc cierra diálogos | Menús y diálogos | App (`menus.tsx`) |
 | Enter | Pasar al texto | Título de la página | App (`PageView.tsx`) |
 | Mod+Alt+Enter (con Shift: para todos) | Colapsar o abrir la sección del título; con Shift, para todos (solo quien puede editar; si no, para vos) | Editor | App (`collapseEditor.ts`; v0.053, para todos v0.084) |
-| Clic / Shift+clic en el triángulo de un título | Colapsar o abrir para vos / para todos (Shift solo quien puede editar, y no en pantallas táctiles) | Editor | App (`CollapseToggles.tsx`, v0.084) |
+| Click / Shift+click en el triángulo de un título | Colapsar o abrir para vos / para todos (Shift solo quien puede editar, y no en pantallas táctiles) | Editor | App (`CollapseToggles.tsx`, v0.084) |
 | Arrastrar los puntos de un título colapsado | Mueve su sección entera | Editor | App (`startSectionDrag`, v0.084) |
 
 Dos observaciones del relevamiento:
@@ -299,10 +299,10 @@ Diez en la computadora, nueve en el teléfono. Textos cortos, de vos, sin jerga.
 | # | Ancla (`data-tour`) | Título es / en | Texto es | Texto en |
 |---|---|---|---|---|
 | 1 | (centrado) | ¡Hola! / Hi! | Esta es una página de práctica: podés escribir, mover y borrar lo que quieras, no se guarda ni lo ve nadie. Te muestro lo principal en dos minutos. | This is a practice page: write, move and delete anything, nothing is saved and nobody else sees it. Here's the tour, two minutes. |
-| 2 | `pages` (árbol y su "+") | Tus páginas / Your pages | Acá están las páginas del proyecto, unas adentro de otras. De fábrica, un clic en la página muestra sus subpáginas. Con + creás una; arrastrándolas las ordenás. | Your project's pages live here, nested. Clicking a page shows its subpages by default. + creates one; drag to reorder. |
+| 2 | `pages` (árbol y su "+") | Tus páginas / Your pages | Acá están las páginas del proyecto, unas adentro de otras. De fábrica, un click en la página muestra sus subpáginas. Con + creás una; arrastrándolas las ordenás. | Your project's pages live here, nested. Clicking a page shows its subpages by default. + creates one; drag to reorder. |
 | 3 | `project-switcher` | Proyectos / Projects | Un workspace tiene varios proyectos. Acá cambiás de proyecto o creás uno ({Mod+K}). | A workspace has several projects. Switch or create one here ({Mod+K}). |
 | 4 | `practice-empty-line` (interactivo) | El menú / / The / menu | Escribí / en un renglón vacío: títulos, listas, tablas, guion, preguntas y fotos. Con ⋮⋮, al costado, arrastrás un bloque. | Type / on an empty line: headings, lists, tables, script, questions and images. Drag a block by its ⋮⋮ handle. |
-| 5 | `practice-photos` | Fotos / Images | Las fotos van en el renglón, como letras: podés escribir al lado. Un clic elige una y otro la abre en grande; en su barra elegís el tamaño o las acomodás en filas. Con Google Drive conectado, soltá cualquier archivo (PDF, zip) y queda como tarjeta. | Photos go in the line, like letters: you can write right next to them. One click selects one, another opens it full screen; its bar sets the size or arranges them in rows. With Google Drive connected, drop any file (PDF, zip) to attach it. |
+| 5 | `practice-photos` | Fotos / Images | Las fotos van en el renglón, como letras: podés escribir al lado. Un click elige una y otro la abre en grande; en su barra elegís el tamaño o las acomodás en filas. Con Google Drive conectado, soltá cualquier archivo (PDF, zip) y queda como tarjeta. | Photos go in the line, like letters: you can write right next to them. One click selects one, another opens it full screen; its bar sets the size or arranges them in rows. With Google Drive connected, drop any file (PDF, zip) to attach it. |
 | 6 | `comments` (ícono de arriba) | Comentarios y preguntas / Comments and questions | Comentá cualquier bloque ({Mod+Alt+M}) y acá ves todos los hilos. Una pregunta, como la del ejemplo, la puede contestar quien solo comenta. | Comment on any block ({Mod+Alt+M}); all threads are here. A question, like the one above, can be answered by anyone who can comment. |
 | 7 | `find` (lupa) | Buscar / Find | Buscá y reemplazá en la página ({Mod+F}). | Find and replace in the page ({Mod+F}). |
 | 8 | `page-menu` ("⋯") | La página / The page | Compartir, mover, tamaño de hoja y Exportar PDF ({Mod+P}). | Share, move, page size and Export PDF ({Mod+P}). |
@@ -365,7 +365,7 @@ Arriba, un campo de búsqueda; abajo, las secciones:
 3. **Escribir:** menú "/", títulos, listas, tabla, cita, código, divisor, atajos de Markdown, Script (con sus
    colores de escena), deshacer.
 4. **Fotos y videos:** agregarlas al renglón (pegar, soltar, "/Image"; una con su tamaño, varias a un tercio),
-   escribir al lado, elegir varias (Shift+clic, Shift+flechas, arrastrar), elegir y abrir, los tiradores (imantan a
+   escribir al lado, elegir varias (Shift+click, Shift+flechas, arrastrar), elegir y abrir, los tiradores (imantan a
    1/1, 1/2, 1/3 y 1/4), la barra de la foto (ver, bajar, tamaños para las elegidas, "Acomodar en filas" de las
    elegidas, alinear, comentar, reemplazar, renombrar, borrar), el carrete, el teléfono (en fila o apiladas), el PDF
    (un párrafo de fotos se parte por filas), qué pasa sin red.
@@ -374,7 +374,7 @@ Arriba, un campo de búsqueda; abajo, las secciones:
 6. **Links de Drive:** pegar un link y elegir link, texto o tarjeta.
 7. **Comentarios y preguntas.**
 8. **Buscar y reemplazar** (y, con P.12 entrega 2, buscar en el proyecto).
-9. **Colapsar secciones** (P.11): colapsar, colapsar para todos (Shift+clic) y mover la sección entera; ver "Entrada de ayuda: colapsar".
+9. **Colapsar secciones** (P.11): colapsar, colapsar para todos (Shift+click) y mover la sección entera; ver "Entrada de ayuda: colapsar".
 10. **Compartir y miembros:** permisos, invitados.
 11. **Papelera:** páginas y archivos, qué se recupera (desde v0.162, una sola en el selector de proyectos, también con los proyectos borrados).
 12. **Sin red y sincronización:** qué quiere decir cada estado, por qué no se pierde nada.
@@ -682,7 +682,7 @@ sobre lo que quede.
 10. **Capas y toques.** BlockNote usa `z-index` 20 (menú lateral), 50 (barra), 80 (menú "/"), 90 (panel de
     archivos); la app 50 (menús), 60 (diálogos), 70 (avisos), 95 (carrete), 100 (tooltips). Se fija un orden
     preciso para el foco de luz y el globito. En los pasos interactivos no se oscurece nada; en los demás, el
-    foco de luz **no deja tocar lo señalado** (un clic en el "+" real o un arrastre crearía o movería una página
+    foco de luz **no deja tocar lo señalado** (un click en el "+" real o un arrastre crearía o movería una página
     real). Las teclas se escuchan solo en el globito, no en `window`. En un diálogo no modal no se atrapa Tab (o
     se hace modal de verdad, con `aria-modal` e `inert` en el resto).
 15. **Lo que no se puede reusar tal cual:** `Tooltip.tsx` solo pone arriba o abajo y se esconde al desplazar o
@@ -719,13 +719,13 @@ Respondidas por Lega el 2026-09-30: ver "Decisiones".
 
 **Hecha** al unir colapsar 1b y 2 con la ayuda: en la sección 9 de la ayuda (`src/help/entries.ts`) quedan
 *Collapse a section* (el triángulo, solo para vos, Mod+Alt+Enter, el menú ⋯ y qué dice el tooltip), *Collapse for
-everyone* (Shift+clic o Mod+Alt+Shift+Enter, si podés editar; en el teléfono, solo para vos) y *Move a collapsed
+everyone* (Shift+click o Mod+Alt+Shift+Enter, si podés editar; en el teléfono, solo para vos) y *Move a collapsed
 section* (arrastrar los puntos o Mod+Shift+↑/↓; deshacer en un paso), con sus textos en los dos idiomas
 (`src/i18n/lazy/help.ts`). En el registro (`src/ui/shortcuts.ts`), `collapseEveryone` se muestra (ya no está
 escondido) y `moveUp` / `moveDown` son de la app (con una sección colapsada en juego la mueven entera; si no, se
-los deja a BlockNote). Shift+clic es un clic: va en el texto, no en el registro, como en las fotos en línea. Sin
+los deja a BlockNote). Shift+click es un click: va en el texto, no en el registro, como en las fotos en línea. Sin
 `when`: la ayuda no conoce el permiso de cada página, y el texto dice "si podés editarla". La práctica deja probar
-Shift+clic (el mapa vive en su documento, que no se guarda). La recorrida no muestra colapsar.
+Shift+click (el mapa vive en su documento, que no se guarda). La recorrida no muestra colapsar.
 
 ## Cómo quedó (entregas 1 y 2, v0.082)
 
@@ -757,7 +757,7 @@ Shift+clic (el mapa vive en su documento, que no se guarda). La recorrida no mue
   de lo que ya existía llevan `since: '0.081'`; las nuevas, `0.082` (para las novedades de la entrega 3).
 - **Textos de otras funciones que ya están:** el árbol con el teclado (v0.074), archivar y borrar proyectos (v0.077) y
   sus archivos en Drive (v0.080, solo dueño y admins), las fotos HEIC como JPEG (v0.075), las fotos en el renglón
-  (v0.078: pegar y soltar donde está el cursor, elegir varias con Shift+clic, Shift+flechas o arrastrando, escribir
+  (v0.078: pegar y soltar donde está el cursor, elegir varias con Shift+click, Shift+flechas o arrastrando, escribir
   al lado, borrar, los tiradores que imantan, la barra por sectores y el PDF por filas), instalar la app (v0.079,
   apagada con "Esta ya es la app instalada" si lo es, con el botón que abre la ventana de instalar) y las carpetas
   (v0.081, cuatro entradas en "Archivos adjuntos", solo con portero). *Convert photos to inline* no tiene entrada en
@@ -844,10 +844,10 @@ Shift+clic (el mapa vive en su documento, que no se guarda). La recorrida no mue
   sobre su ancla; "/" y elegir avanza el paso 4; Esc, volver a verla desde la ayuda, recargar a mitad y retomar, el
   punto, la tarjeta del link, sin red al terminar, movimiento reducido y cero pedidos de red en la práctica. Después
   de la unión con main (v0.078 a v0.081): la recorrida en el teléfono en 10 tamaños (360×640 a 428×926) y los dos
-  idiomas sin trabarse; las fotos de la práctica (se ven, un clic elige con barra y tiradores, Shift+clic elige las
+  idiomas sin trabarse; las fotos de la práctica (se ven, un click elige con barra y tiradores, Shift+click elige las
   tres, 1/2, *Arrange in rows*, escribir al lado, el carrete; en el teléfono el toque abre y el segundo muestra la
   barra); y los recorridos de fotos en línea, carpetas e instalar la app comparados con los de main.
-- **Auditoría independiente** (antes de cerrar): sin bloqueantes. Se corrigieron la ayuda que prometía Shift+clic
+- **Auditoría independiente** (antes de cerrar): sin bloqueantes. Se corrigieron la ayuda que prometía Shift+click
   "para todos" en colapsar (todavía no existe), la prueba de atajos (ahora mira cada tecla, no solo el archivo), los
   tooltips apagados durante la pausa, el cajón que quedaba cerrado al retomar en el teléfono, el teclado que llegaba a
   la app durante un paso, el `Proxy` sin los objetos anidados, la hoja del teléfono que no seguía al teclado y textos
@@ -870,7 +870,7 @@ Shift+clic (el mapa vive en su documento, que no se guarda). La recorrida no mue
   dice *Show me* en lugar de "3/10" y tiene un solo botón, *Done* / *Listo*. *Done*, Esc, → o Enter terminan y
   **vuelven a donde estaba la persona**, con el desplazamiento de la página y la selección del editor de antes (y el
   foco en el editor, salvo en un táctil: abriría el teclado); si ya estaba en la práctica, se queda ahí.
-- **Esc** termina también con el foco afuera del globito (un clic en la página) y desde el renglón del paso del menú
+- **Esc** termina también con el foco afuera del globito (un click en la página) y desde el renglón del paso del menú
   "/" (ahí el foco está en el editor para escribir "/"), salvo que el Esc sea de otro, mirado antes de que nadie lo
   atienda porque varios cierran sin `preventDefault` (`escTakenElsewhere` en `TourLayer.tsx`): el menú "/" abierto, un
   diálogo o el carrete, un menú flotante abierto (`.menu` de `useFloating`: el ⋯ de la página, el selector de
@@ -960,7 +960,7 @@ auditoría lo vio porque el arnés entraba con el correo de Lega.
   Chromium, además, el desplazamiento al volver en el teléfono (375 px) cuando se abrió la ayuda desde el cajón.
 - En Chromium sin ventana (arnés fuera del repo, con el servidor en memoria; 93 comprobaciones): la ayuda con
   novedades en computadora y teléfono (375 px, táctil; también en castellano y oscuro), *Show me* de las 16 entradas en
-  los dos con toques y clics de verdad, *Done* y Esc, el foco de luz sobre su ancla y el globito dentro de la pantalla,
+  los dos con toques y clicks de verdad, *Done* y Esc, el foco de luz sobre su ancla y el globito dentro de la pantalla,
   sin atajos en el teléfono, la recorrida guardada sin cambios y ningún pedido fuera del servidor local.
 
 ### Decisiones de esta entrega (sin Lega)

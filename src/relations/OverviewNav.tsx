@@ -26,7 +26,7 @@ import './scenesNav.css';
 // *Scenes*, *Shoot days*, *Shots* y *Pending*. Reemplaza a la fila *Map* y a la sección *Scenes*, que eran hermanas
 // aunque las escenas son una parte del mapa. Es de solo lectura (D815): una escena, una locación o un decorado abre su
 // resumen armado solo, con links a las páginas donde está escrito; las páginas viven todas en *Pages*. Un día abre su
-// página, que se ve en *Pages*, en su semana de Rodaje. Como en el árbol de páginas: clic en el nombre abre su vista (y despliega su lista);
+// página, que se ve en *Pages*, en su semana de Rodaje. Como en el árbol de páginas: click en el nombre abre su vista (y despliega su lista);
 // la flecha solo pliega o despliega. Una sola parte abierta a la vez (pedido de Lega): abrir una cierra las otras. Sale
 // del registro de lo que la persona ve (no arma el mapa entero), aparece solo en un proyecto con escenas, locaciones o
 // días, y lo plegado se recuerda por proyecto en este dispositivo. Con un link público no está.
@@ -80,7 +80,7 @@ function writeFold(projectId: string, fold: Fold): void {
   }
 }
 
-/** Un clic común (no Ctrl/⌘, Shift ni la rueda, que abren otra pestaña como cualquier link). */
+/** Un click común (no Ctrl/⌘, Shift ni la rueda, que abren otra pestaña como cualquier link). */
 const plainClick = (e: MouseEvent) => !(e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0);
 
 export function OverviewNav() {
@@ -97,7 +97,7 @@ function OverviewFor({ session }: { session: NonNullable<ReturnType<typeof exist
   const sceneQuery = useSearchParam('scene');
   const pageQuery = useSearchParam('page');
   const projectId = useCurrentProject();
-  // Un clic en una parte la despliega solo con *Expand subpages: On click*, como una carpeta de *Pages* (D737).
+  // Un click en una parte la despliega solo con *Expand subpages: On click*, como una carpeta de *Pages* (D737).
   const { expandSubpages } = usePrefs();
   const tree = useTree();
   const perms = usePermissions();
@@ -309,7 +309,7 @@ function OverviewFor({ session }: { session: NonNullable<ReturnType<typeof exist
     browsedPart.current = part;
     go(part);
   };
-  // *Shots* y *Pending* no tienen lista: llegar ahí (con las flechas o un clic) pliega la parte desplegada, como las demás
+  // *Shots* y *Pending* no tienen lista: llegar ahí (con las flechas o un click) pliega la parte desplegada, como las demás
   // partes.
   const openView = (part: ViewPart) => {
     const f = readFold(projectId);
@@ -501,8 +501,8 @@ function OverviewFor({ session }: { session: NonNullable<ReturnType<typeof exist
           // Una parte vacía (D825) abre su vista sin tocar lo plegado: no tiene nada que desplegar.
           else if (!body) go(part);
           else if (clickedByKeys() || expandSubpages !== 'onClick') browsePart(part);
-          // Otro clic en la parte abierta y desplegada la pliega, como una página de *Pages* (D826): cualquier clic del
-          // mouse, también el segundo de un doble clic. Enter y Espacio llegan como un clic con `detail` 0 y solo abren.
+          // Otro click en la parte abierta y desplegada la pliega, como una página de *Pages* (D826): cualquier click del
+          // mouse, también el segundo de un doble click. Enter y Espacio llegan como un click con `detail` 0 y solo abren.
           else if (on && open && e.detail > 0) togglePart(part as Part);
           else openPart(part);
         }}

@@ -300,8 +300,8 @@ describe('Overview y Scenes en la barra lateral', () => {
     await shown(() => expect(location.pathname).toBe('/map/days'));
     expect(open()).toEqual(['Shoot days']);
     expect(part('Shoot days').classList.contains('on')).toBe(true);
-    // Otro clic del mouse en la parte abierta la pliega, sin cambiar de vista, también el segundo de un doble clic; el
-    // siguiente la despliega (D826). Enter (un clic sin mouse, `detail` 0) no la pliega.
+    // Otro click del mouse en la parte abierta la pliega, sin cambiar de vista, también el segundo de un doble click; el
+    // siguiente la despliega (D826). Enter (un click sin mouse, `detail` 0) no la pliega.
     const mouse = (el: Element | null, detail = 1) => act(() => void el!.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail })));
     click(part('Shoot days').querySelector('.ov-part-name'));
     expect(open()).toEqual(['Shoot days']);
@@ -328,7 +328,7 @@ describe('Overview y Scenes en la barra lateral', () => {
     click(part('Shoot days').querySelector('.toggle'));
     expect(open()).toEqual([]);
     expect(location.pathname).toBe(pagePath(built.ids.d59));
-    // Un clic en cualquier lugar de la fila (o en su flecha) deja el foco en la parte, como en *Pages*: si quedara en
+    // Un click en cualquier lugar de la fila (o en su flecha) deja el foco en la parte, como en *Pages*: si quedara en
     // el documento o en el botón, las flechas desplazarían la barra en vez de recorrerla (Lega, D808).
     host.querySelector<HTMLElement>('.ov-fold')!.focus();
     click(part('Scenes'));
@@ -376,7 +376,7 @@ describe('Overview y Scenes en la barra lateral', () => {
     await shown(() => expect(locations.querySelector('.scene-nav-n')?.textContent).toBe('0'));
     expect(locations.querySelector('.scene-nav-n')!.className).toBe('scene-nav-n zero');
     expect(locations.querySelector('.toggle')).toBeNull();
-    // Un clic en la parte vacía abre su vista y no pliega Scenes, que estaba desplegada.
+    // Un click en la parte vacía abre su vista y no pliega Scenes, que estaba desplegada.
     const before = scenesPart(host)!.querySelector('.toggle')!.getAttribute('aria-expanded');
     click(locations.querySelector('.ov-part-name'));
     await wait();

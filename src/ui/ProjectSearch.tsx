@@ -296,7 +296,7 @@ export function ProjectSearch({ onClose, onGo }: { onClose: () => void; onGo?: (
     } else if (e.key === 'Enter') {
       e.preventDefault();
       // Crear un proyecto es para siempre: con Enter, solo si la persona llegó a esa opción con las flechas
-      // (nunca por ser la primera, ni con el mouse encima). Con un clic, sí.
+      // (nunca por ser la primera, ni con el mouse encima). Con un click, sí.
       if (current?.kind === 'create' && !arrowed) return;
       activate(current);
     }

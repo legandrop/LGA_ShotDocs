@@ -389,7 +389,7 @@ describe('colapsar, al azar', () => {
             kind += ` ${k} ${b.text} ${from}-${to}`;
             act(k);
           } else if (r < 0.56) {
-            // El texto exacto de un título colapsado (triple clic) y pegar varios bloques: la sección no se borra.
+            // El texto exacto de un título colapsado (triple click) y pegar varios bloques: la sección no se borra.
             kind = 'exact-paste';
             const hd = pick(hidersNow().filter((x) => bl.has(x) && bl.get(x)!.node.firstChild!.type.name === 'heading' && bl.get(x)!.text));
             if (!hd) continue;
@@ -465,7 +465,7 @@ describe('colapsar, al azar', () => {
             kind += ` ${k} ${b.text}`;
             act(k);
           } else if (r < 0.7) {
-            // Clic en los puntos (el bloque elegido, con la sección) y Retroceso o Supr, o `removeBlocks` de BlockNote
+            // Click en los puntos (el bloque elegido, con la sección) y Retroceso o Supr, o `removeBlocks` de BlockNote
             // (sin ella: lo escondido se abre, no se borra).
             let menu = rand() < 0.5;
             if (!visibleIds.length) continue;

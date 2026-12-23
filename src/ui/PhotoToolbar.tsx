@@ -38,7 +38,7 @@ import { ArrangeIcon, SIZE_LABELS } from './MediaToolbarButtons';
 // tamaños rápidos (para todas las fotos elegidas) y "Arrange in rows" (las elegidas, o las seguidas a la elegida).
 //
 // Con una foto elegida o una selección de solo fotos, BlockNote no tiene qué mostrar (su barra es de texto: con una
-// foto elegida aparecía encima de la foto vecina y tapaba el clic, auditoría de v0.076), así que esta barra es
+// foto elegida aparecía encima de la foto vecina y tapaba el click, auditoría de v0.076), así que esta barra es
 // propia y va arriba de las fotos (o abajo, si arriba no entra). Con una selección de texto que también abarca fotos,
 // la barra de texto de BlockNote suma los tamaños y "Arrange in rows" (`PhotoSizeButtons`, PageToolbar.tsx).
 
@@ -344,7 +344,7 @@ function replacePhoto(editor: AnyEditor, pos: number, oldUrl: string, file: File
 
 /**
  * El rectángulo que abarca las fotos (en la pantalla), o `null`. Arriba, el de la foto más alta de su renglón: las
- * fotos se alinean abajo, y una barra puesta arriba de una foto baja taparía a la vecina más alta (y el clic en la
+ * fotos se alinean abajo, y una barra puesta arriba de una foto baja taparía a la vecina más alta (y el click en la
  * vecina caería en la barra, como pasaba en la auditoría de v0.076 con la barra de texto).
  */
 function photosRect(editor: AnyEditor, positions: readonly number[]): DOMRect | null {

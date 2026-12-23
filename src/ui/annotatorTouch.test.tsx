@@ -337,7 +337,7 @@ describe('el anotador con el dedo', () => {
     expect(el.isConnected).toBe(true);
   });
 
-  it('tocar o hacer clic en un tirador sin moverlo no cambia la forma', async () => {
+  it('tocar o hacer click en un tirador sin moverlo no cambia la forma', async () => {
     const doc = new Y.Doc();
     writeFrame(doc, ID, FRAME.w, FRAME.h);
     const { el, stage } = await open(doc);

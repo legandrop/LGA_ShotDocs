@@ -265,7 +265,7 @@ describe('el mapa en la app', () => {
     expect(part?.textContent).toBe('Shots');
     const shotsOf = () => [...host.querySelectorAll('.mp-shots tbody tr')].map((r) => r.children[1].textContent);
     expect(shotsOf()).toContain('FARO_105_029_010');
-    // Ordenar por *Complejidad*: «Alta» antes que «Baja»; otro clic, al revés; lo vacío siempre al final.
+    // Ordenar por *Complejidad*: «Alta» antes que «Baja»; otro click, al revés; lo vacío siempre al final.
     const header = [...host.querySelectorAll<HTMLButtonElement>('.mp-shots th button')].find((b) => b.textContent === 'Complejidad')!;
     click(header);
     const mine = () => shotsOf().filter((s) => s!.startsWith('FARO_105_029'));
@@ -283,7 +283,7 @@ describe('el mapa en la app', () => {
     expect([...host.querySelectorAll('.mp-shots tbody tr')].every((r) => r.children[0].textContent === '5029')).toBe(true);
     type(host.querySelector<HTMLInputElement>('.mp-filter input')!, 'rueda');
     expect(shotsOf()).toEqual(['FARO_105_029_020']);
-    // Un clic en el plano lleva a su sección en la escena.
+    // Un click en el plano lleva a su sección en la escena.
     click(host.querySelector('.mp-shots tbody a.mp-link'));
     await wait();
     expect(location.pathname).toBe(pagePath(built.ids.s029));

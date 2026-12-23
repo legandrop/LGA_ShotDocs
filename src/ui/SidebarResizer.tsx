@@ -38,7 +38,7 @@ function store(width: number): void {
 if (typeof window !== 'undefined') apply(readWidth());
 
 /**
- * El borde derecho de la barra lateral: se arrastra para cambiar el ancho, doble clic vuelve al de
+ * El borde derecho de la barra lateral: se arrastra para cambiar el ancho, doble click vuelve al de
  * fábrica y con el teclado se mueve con las flechas.
  */
 export function SidebarResizer() {

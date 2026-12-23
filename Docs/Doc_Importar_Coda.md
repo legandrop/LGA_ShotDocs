@@ -133,7 +133,7 @@ archivos ya guardados en vez de guardarlos (y subirlos al Drive) de nuevo.
   después se crea el proyecto con esos ids: la operación entra a la cola de salida junto con su recibo y con el
   registro de a qué operación pertenece ese proyecto, también en una sola transacción (si se aborta, no queda
   ninguna de las tres cosas). Si se corta entre la reserva y el proyecto, reintentar o **Seguir** usa los mismos
-  ids: no aparece un segundo proyecto ni una segunda operación en la cola, tampoco con un doble clic, después de
+  ids: no aparece un segundo proyecto ni una segunda operación en la cola, tampoco con un doble click, después de
   cerrar y abrir la app o cuando el servidor ya confirmó la operación. Un recibo que no coincide con la reserva
   (otro id, otro nombre, incompleto o de un formato que la app no conoce) frena la importación sin escribir nada, y
   una reserva nunca toma un proyecto que no creó ella. El nombre se reserva como se guarda, cortado a 200 caracteres
@@ -302,7 +302,7 @@ BlockNote convierte texto, títulos, listas, checklists, tablas, citas y código
   primera pasada espera a la segunda, para no quedar en el primer nivel). Uno a un id que no está en el
   manifest (o cuya página no se pudo crear) queda como su texto, sin link, y se anota una vez por página con
   el texto del link. Un link a una página
-  que después se mandó a la papelera sigue apuntándola (si vuelve, anda). En la app, un clic en un link a una
+  que después se mandó a la papelera sigue apuntándola (si vuelve, anda). En la app, un click en un link a una
   página de la app la abre en la misma pestaña (ver `src/ui/internalLinks.ts`).
 - **Las marcas** son caracteres de uso privado (U+E000, U+E001). Antes de marcar se sacan del texto y de los
   atributos que trae Coda, así nada escrito se confunde con una marca.

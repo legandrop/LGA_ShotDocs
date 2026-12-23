@@ -194,7 +194,7 @@ async function click(el: HTMLElement): Promise<void> {
   await wait();
 }
 
-/** Pide con *Request access* (el primer clic muestra el aviso, el segundo manda). */
+/** Pide con *Request access* (el primer click muestra el aviso, el segundo manda). */
 async function ask(host: HTMLElement): Promise<void> {
   await click(button(t('file.request'), host));
   await click(button(t('file.request'), host));

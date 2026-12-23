@@ -4,7 +4,7 @@ import type { ExportPlanPage } from './exportPages';
 
 // Cómo se ordena el zip de exportar (P.22, Docs/Doc_Exportar.md, sección 2.3; entrega 2). Funciones sin estado: una
 // carpeta por página, anidadas como el árbol, con el número de orden adelante y el título limpio sin espacios (EX11);
-// las rutas relativas entre páginas y archivos, para que todo se abra con doble clic y sin red.
+// las rutas relativas entre páginas y archivos, para que todo se abra con doble click y sin red.
 //
 // Las rutas largas de Windows (auditoría O1): el Explorador no abre ni descomprime una ruta de más de 260 caracteres,
 // contando la carpeta donde se descomprime (`C:\Users\<usuario>\Downloads\<nombre del zip>\`). Por eso: el zip no repite

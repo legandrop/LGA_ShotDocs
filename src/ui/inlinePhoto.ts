@@ -421,7 +421,7 @@ function addResizeHandles(dom: HTMLElement, img: HTMLImageElement, target: () =>
     handle.dataset.tip = tipRows([{ gesture: 'drag', action: t('photoBar.resize'), touch: true }]) ?? '';
     dom.append(handle);
     let drag: { id: number; startX: number; startW: number; px: number; moved: boolean } | null = null;
-    // Que el editor no lo tome como un clic en la foto (elegirla, arrastrarla para moverla).
+    // Que el editor no lo tome como un click en la foto (elegirla, arrastrarla para moverla).
     const swallow = (e: Event) => {
       e.preventDefault();
       e.stopPropagation();

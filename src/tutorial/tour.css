@@ -118,7 +118,7 @@
   cursor: not-allowed;
 }
 
-/* Un clic en lo tapado: el globito pulsa una vez (dónde seguir). */
+/* Un click en lo tapado: el globito pulsa una vez (dónde seguir). */
 .tour-bubble.nudge {
   animation: tour-nudge 0.4s ease-in-out;
 }

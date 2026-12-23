@@ -308,7 +308,7 @@ export interface Point {
 
 export const NO_ZOOM: Zoom = { scale: 1, x: 0, y: 0 };
 export const MAX_SCALE = 5;
-/** A cuánto amplía el doble toque o doble clic. */
+/** A cuánto amplía el doble toque o doble click. */
 export const DOUBLE_TAP_SCALE = 2.5;
 
 export const isZoomed = (z: Zoom): boolean => z.scale > 1.01;
@@ -340,7 +340,7 @@ export function zoomAt(z: Zoom, scale: number, at: Point, fit: Size, stage: Size
   return clampZoom({ scale: next, x: at.x - k * (at.x - z.x), y: at.y - k * (at.y - z.y) }, fit, stage);
 }
 
-/** Doble toque o doble clic: amplía en ese punto, o vuelve a la foto entera. */
+/** Doble toque o doble click: amplía en ese punto, o vuelve a la foto entera. */
 export function toggleZoom(z: Zoom, at: Point, fit: Size, stage: Size): Zoom {
   return isZoomed(z) ? NO_ZOOM : zoomAt(z, DOUBLE_TAP_SCALE, at, fit, stage);
 }

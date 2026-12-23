@@ -319,7 +319,7 @@ export const teamDialogs = {
   'scenes.artists.all': { en: "All artists", es: "Todos los artistas" },
   'scenes.artists.overview': {
     en: "The whole split of your scenes. To assign scenes, pick an artist on the left.",
-    es: "El reparto completo de tus escenas. Para asignar escenas, elegí un artista a la izquierda.",
+    es: "El reparto completo de las escenas asignadas. Para asignar escenas, elegí un artista a la izquierda.",
   },
   'scenes.artists.overviewEmpty': {
     en: "No artists yet. Create one with New artist: give them a name and their scenes, and add their emails when you have them.",

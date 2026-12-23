@@ -143,7 +143,7 @@ export function useTabsHost(enabled: boolean): void {
     return () => window.removeEventListener('keydown', onKey, true);
   }, [on]);
 
-  // Ctrl/⌘+clic o la rueda en un link de la app: en un tab nuevo de fondo, como en un navegador.
+  // Ctrl/⌘+click o la rueda en un link de la app: en un tab nuevo de fondo, como en un navegador.
   useEffect(() => {
     if (!on) return;
     const take = (e: MouseEvent) => {
@@ -155,7 +155,7 @@ export function useTabsHost(enabled: boolean): void {
       const path = link ? appPath(link.getAttribute(LOGICAL_PAGE_HREF) ?? link.getAttribute('href')) : null;
       if (!link || !path) return;
       e.preventDefault();
-      // En el editor mientras se edita, Ctrl/⌘+clic ya lo abrió el editor al soltar el botón (internalLinks.ts).
+      // En el editor mientras se edita, Ctrl/⌘+click ya lo abrió el editor al soltar el botón (internalLinks.ts).
       if (withMod && link.closest('[contenteditable="true"]')) return;
       e.stopPropagation();
       void newTab(path, { background: true });

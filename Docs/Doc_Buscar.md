@@ -694,7 +694,7 @@ Buscar en todo el proyecto, con las correcciones 5 a 8, 11, 12 y 15 a 17 y lo qu
     proyecto no se puede borrar, se ofrece **solo con los resultados al día**: lo escrito ya se buscó (no un nombre
     a medio corregir), el índice no está leyendo y no faltan páginas por bajar. Y **Enter lo crea solo si la
     persona llegó a esa opción con las flechas** (nunca por ser la primera o la única, ni con el mouse encima); un
-    clic lo crea.
+    click lo crea.
   - **Teclado:** ↑ ↓ por todas las opciones (dan la vuelta), Enter; Esc cierra con el foco en cualquier lado del
     panel; Tab no sale del panel. Al cerrar sin ir a ningún lado (Esc, la cruz, afuera o Ctrl/⌘+K otra vez) el
     foco vuelve adonde estaba. Sin Ctrl/⌘+Enter (corrección 11).
@@ -722,9 +722,9 @@ Buscar en todo el proyecto, con las correcciones 5 a 8, 11, 12 y 15 a 17 y lo qu
   deja elegida la coincidencia** (entrega 1), y con texto elegido Ctrl/⌘+K sería "link": si lo elegido es
   exactamente lo que dejó Esc (`closeFind` lo anota con `recordFindSelection` en `findUi.ts`: el editor, el
   documento y el tramo) y nadie lo tocó, un escucha en `window` en la fase de captura abre la búsqueda antes que
-  BlockNote (`preventDefault` y `stopPropagation`), salvo con un diálogo abierto. **Cualquier clic o tecla en el
+  BlockNote (`preventDefault` y `stopPropagation`), salvo con un diálogo abierto. **Cualquier click o tecla en el
   editor lo olvida** (menos ⌘, Ctrl, Shift o Alt solos: el principio del atajo), y también si el editor ya no
-  está: si la persona vuelve a elegir lo mismo (un doble clic en la palabra para hacerle un link), es "link". **El
+  está: si la persona vuelve a elegir lo mismo (un doble click en la palabra para hacerle un link), es "link". **El
   selector de proyectos se quedó sin atajo** (su tooltip dice ahora "⌘K busca páginas y proyectos"); crear un
   proyecto desde el teclado sigue andando desde el panel.
 - **La lupa** en `Sidebar.tsx`, a la izquierda del "+" de "Páginas", también para quien no puede crear páginas
@@ -734,7 +734,7 @@ Buscar en todo el proyecto, con las correcciones 5 a 8, 11, 12 y 15 a 17 y lo qu
   `isSendShortcut`), comentar (⌘⌥M, `isCommentShortcut`) e imprimir (⌘P, `isPrintShortcut`). Quedan como están,
   a propósito: el zoom del carrete con la rueda (`ctrlKey` ahí es el pellizco del trackpad, también en la Mac),
   el carrete que no deja pasar ninguna combinación con Ctrl o ⌘ al resto de la app, y en `PageEditor.tsx` el
-  clic con modificador (que no abre el carrete) y la barra espaciadora con modificador (que no lo abre): son
+  click con modificador (que no abre el carrete) y la barra espaciadora con modificador (que no lo abre): son
   exclusiones, no atajos.
 - Sin cambios en la base, en el esquema ni en `min_app_version`. Los comentarios y la papelera no entran.
 
@@ -760,7 +760,7 @@ coincidencia al completarse; la misma página (cierra el cajón, dos veces segui
 barra); el pedido por instancia de servicios. `src/ui/macShortcuts.test.ts`: los atajos con ⌘ en la Mac y Ctrl
 en el resto (buscar, comentar, mandar, imprimir). De punta a punta: `search.mjs` en el repo de pruebas privado
 (Chromium, usuario temporal que se borra al final, puerto 4176), y `projects.mjs` actualizado (el selector se
-abre con un clic; Ctrl+K con texto elegido no abre la búsqueda; a 700 px, Ctrl+K abre la búsqueda a pantalla
+abre con un click; Ctrl+K con texto elegido no abre la búsqueda; a 700 px, Ctrl+K abre la búsqueda a pantalla
 completa y el selector sube como hoja desde el cajón).
 
 **Auditoría del código (independiente, 2026-09-30).** Nada bloqueante; los cambios en la sincronización se
@@ -778,7 +778,7 @@ creaba con Enter aunque hubiera páginas que coincidían (con el índice leyendo
 escrito todavía sin buscar: un nombre viejo o a medio corregir), y un proyecto no se puede borrar. Ahora se
 ofrece solo con los resultados al día y Enter lo crea solo después de llegar con las flechas (pruebas: una
 lectura lenta, páginas por bajar, "Bosquex" corregido a "Bosque", Enter sin flechas). Además: el nombre hasta 200
-caracteres; lo que dejó Esc se olvida con un clic o una tecla en el editor (lo encontró la prueba de punta a
+caracteres; lo que dejó Esc se olvida con un click o una tecla en el editor (lo encontró la prueba de punta a
 punta: Ctrl sola no cuenta) o con un diálogo abierto; la coincidencia pedida lleva su página y se descarta al
 cambiar lo buscado o cerrar la barra; esperar a que se guarde tiene un tope por pasada y no espera si guardar
 falla; `onWriteError` después de `stop()`; los topes de tiempo de las pruebas, holgados; una letra en chino o
@@ -810,20 +810,20 @@ vale esto.
      cuando hay una coincidencia pedida), la coincidencia **se sigue centrando mientras la página se acomoda**
      (`keepInView`): con cada cambio de tamaño del editor o de la página (`ResizeObserver`) y con cada foto que
      termina de bajar (`load`), a lo sumo una vez por cuadro, **hasta 4 s o hasta que la persona desplaza
-     (rueda o trackpad), toca, hace clic o aprieta una tecla**: nunca se pelea con ella. Ir a otra coincidencia,
+     (rueda o trackpad), toca, hace click o aprieta una tecla**: nunca se pelea con ella. Ir a otra coincidencia,
      cerrar la barra o borrar lo buscado corta lo anterior. Ir con Enter a la siguiente la centra una sola vez.
    - **Si el documento todavía no tiene la coincidencia** cuando se busca (se está dibujando o terminando de
      bajar), espera hasta 3 s a que aparezca y recién ahí va a la pedida; si mientras tanto se busca otra cosa,
      no salta. La espera es lo que acomoda ese editor (`holdKeeper`, uno por editor): otra llegada, cerrar la
      barra o **cualquier cosa que haga la persona la corta**, con los mismos escuchas que el centrado
-     (`watchUser`: rueda o trackpad, toque, clic, arrastrar o soltar algo, una tecla).
+     (`watchUser`: rueda o trackpad, toque, click, arrastrar o soltar algo, una tecla).
    - **Si la persona se va a otro lado** (esperando o ya acomodando), la coincidencia pedida se descarta
      (`dropFindTarget`): con la página a medio bajar, cuando termina y el editor se vuelve a montar, no se
      vuelve a ir ahí. Y cuando el editor se vuelve a montar sin nada nuevo que buscar (la misma búsqueda), se
      busca otra vez pero la página no se mueve. Al desmontarse la barra o el editor se sueltan los escuchas y el
      `ResizeObserver`.
    - No hay un escucha de `scroll` para cortar: el ajuste del navegador al crecer algo arriba (*scroll
-     anchoring*) también dispara `scroll` y se confundiría con la persona; la rueda, el toque, el clic en la
+     anchoring*) también dispara `scroll` y se confundiría con la persona; la rueda, el toque, el click en la
      barra de desplazamiento y las teclas ya cubren cómo se desplaza a mano.
    - Un resultado del título vuelve arriba **y al borde izquierdo** de la hoja.
 2. **El campo enfocado tenía un marco doble y grueso**: el `:focus-visible` global (contorno de 2 px de acento),
@@ -856,7 +856,7 @@ página a medio bajar que al completarse no vuelve si la persona se fue, y al de
 
 **Pruebas (1050 en total en esta rama antes de la auditoría, 1055 después; 1101 con v0.055 de `main`):** `src/ui/findScroll.test.ts` (el contenedor que se desplaza; centrar
 debajo de la barra de arriba; de costado con una hoja ancha y sin mover si ya se ve; una escondida no mueve;
-volver a centrar con cada cambio de tamaño y con el `load` de una foto; desplazar, un clic o una tecla lo
+volver a centrar con cada cambio de tamaño y con el `load` de una foto; desplazar, un click o una tecla lo
 cortan; se termina a los 4 s, al ir a otra o al cerrar; con Enter, una sola vez) y en `src/ui/findBar.test.tsx`
 (esperar a que aparezca la coincidencia pedida y no saltar si se busca otra cosa; el ancho visible del ancla,
 sin el panel de comentarios). De punta a punta, en el repo de pruebas privado: `search.mjs` (una página larga
@@ -1398,8 +1398,8 @@ búsqueda del proyecto. Antes solo se abría la sección de la coincidencia actu
   la barra cuenta las cerradas: "in closed toggle lists"): no son secciones. Las escondidas en secciones que la persona
   cerró a mano durante la búsqueda (o que otro colapsó para todos) se cuentan aparte: "in collapsed sections". El aviso de
   las abiertas ("N collapsed sections opened for the search") se calcula al dibujar, así que después de *Collapse all*,
-  *Expand all*, un triángulo o un Shift+clic dice lo cierto (las que pasaron a ser de la persona ya no cuentan).
-- **Lo que pasa a ser de la persona se guarda como suyo** (auditoría, O2 y O3): un Shift+clic sobre una sección que abrió la
+  *Expand all*, un triángulo o un Shift+click dice lo cierto (las que pasaron a ser de la persona ya no cuentan).
+- **Lo que pasa a ser de la persona se guarda como suyo** (auditoría, O2 y O3): un Shift+click sobre una sección que abrió la
   búsqueda deja sin registro tuyo (como siempre), no se restaura el viejo; y una sección que queda abierta por el cursor
   se guarda abierta al cerrar la búsqueda, no vuelve colapsada al reabrir la página.
 - **Solo la vista, solo en este dispositivo.** Abrir va por lo mismo que "abrir para vos" (`records` de P.11): nunca

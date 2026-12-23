@@ -146,15 +146,15 @@ interface ViewLike {
 
 let findSelection: { view: ViewLike; doc: unknown; from: number; to: number; stop: () => void } | null = null;
 
-/** Se olvida lo que dejó Esc (y se dejan de escuchar el clic y las teclas del editor). */
+/** Se olvida lo que dejó Esc (y se dejan de escuchar el click y las teclas del editor). */
 export function clearFindSelection(): void {
   findSelection?.stop();
   findSelection = null;
 }
 
 /**
- * La barra se cerró dejando elegida esa coincidencia (`closeFind`). Cualquier clic o tecla en el editor lo
- * olvida: si después la persona elige lo mismo (un doble clic en la palabra para hacerle un link), lo eligió
+ * La barra se cerró dejando elegida esa coincidencia (`closeFind`). Cualquier click o tecla en el editor lo
+ * olvida: si después la persona elige lo mismo (un doble click en la palabra para hacerle un link), lo eligió
  * ella. Ctrl/⌘+K no llega hasta acá cuando abre la búsqueda (la captura de `Workspace.tsx` lo frena antes).
  */
 export function recordFindSelection(view: ViewLike, from: number, to: number): void {

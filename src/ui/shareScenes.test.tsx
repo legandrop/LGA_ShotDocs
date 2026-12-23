@@ -592,7 +592,7 @@ describe('Share scenes: la ventana con vendors', () => {
     expect(document.querySelector('.share-scenes-table th.c-status')).toBeNull();
   });
 
-  it('dos vendors en una escena se avisan; un correo va en un solo vendor; uno nuevo queda invitado; Shift+clic y las vistas', async () => {
+  it('dos vendors en una escena se avisan; un correo va en un solo vendor; uno nuevo queda invitado; Shift+click y las vistas', async () => {
     const { server, owner, built } = await workspace();
     const { s027, s029 } = built.ids;
     await twoVendors(owner, built);
@@ -613,7 +613,7 @@ describe('Share scenes: la ventana con vendors', () => {
     expect(document.querySelector('.share-vendor-hint.err')!.textContent).toContain('already in Fiordos');
     expect(document.querySelectorAll('.share-vendor-mail').length).toBe(1);
 
-    // Shift+clic: de la primera a la tercera que se ven, las tres asignadas.
+    // Shift+click: de la primera a la tercera que se ven, las tres asignadas.
     const ids = [...document.querySelectorAll<HTMLElement>('.share-scenes-table tr[data-scene]')].map((r) => r.dataset.scene!);
     click(checkbox(ids[0]));
     act(() => void checkbox(ids[2])!.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, shiftKey: true })));
@@ -713,7 +713,7 @@ describe('Share scenes: la ventana con vendors', () => {
     expect(server.vendors).toEqual([]);
   });
 
-  it('la tabla se ordena con un clic en cada título y se busca por vendor', async () => {
+  it('la tabla se ordena con un click en cada título y se busca por vendor', async () => {
     const { owner, built } = await workspace();
     await twoVendors(owner, built);
     mount(owner, <ShareScenesDialog projectId={built.projectId} onClose={() => undefined} />);

@@ -1,7 +1,7 @@
 # Carrete de fotos y videos
 
 El carrete es el visor a pantalla completa de las fotos y los videos de una página (paso 7 de
-`Plan_Workspaces.md`, sección 5 y D-17). Un toque (o, con el mouse, un segundo clic) en una foto o un video de la página abre
+`Plan_Workspaces.md`, sección 5 y D-17). Un toque (o, con el mouse, un segundo click) en una foto o un video de la página abre
 **todas** las de esa página, en el orden en que aparecen, empezando por la tocada. Pensado primero para
 el teléfono.
 
@@ -29,10 +29,10 @@ cambia nada de lo que se guarda en el documento**: el carrete solo lee la págin
 
 | | Teléfono | Computadora |
 |---|---|---|
-| Abrir | Tocar la foto o el video | Un clic la elige y otro la abre (o doble clic); con la foto elegida, la barra espaciadora o *View* en su barra |
+| Abrir | Tocar la foto o el video | Un click la elige y otro la abre (o doble click); con la foto elegida, la barra espaciadora o *View* en su barra |
 | Anterior / siguiente | Deslizar de costado, o los botones ‹ › | Flechas ← →, los botones, o arrastrar con el mouse |
 | Primero / último | | Inicio / Fin |
-| Zoom (fotos) | Pellizco; doble toque para ampliar ahí o volver | Rueda del mouse o pellizco del trackpad (con o sin Ctrl); doble clic |
+| Zoom (fotos) | Pellizco; doble toque para ampliar ahí o volver | Rueda del mouse o pellizco del trackpad (con o sin Ctrl); doble click |
 | Mover la foto ampliada | Arrastrar | Arrastrar |
 | Cerrar | Deslizar hacia abajo, la X, o "atrás" (Android) | Escape, la X, o "atrás" del navegador |
 | Bajar el original | *Download* (arriba) | *Download* (arriba) |
@@ -110,15 +110,15 @@ navegador pide ahorrar datos (`Save-Data`), no se precarga nada.
   link iba sin `?download=1`).
 - Sin red y sin copia en el dispositivo, el botón queda deshabilitado.
 - **En la barra de la imagen del editor**, *Download* de una foto o un video del Drive baja lo mismo (el
-  original, nunca la miniatura que muestra la página). Se prepara apenas se elige la imagen, así el clic
+  original, nunca la miniatura que muestra la página). Se prepara apenas se elige la imagen, así el click
   baja enseguida (Safari no abre otra pestaña si hay que esperar). Las demás imágenes usan el botón de
   siempre.
 
 ## En el editor
 
-- **Computadora (mouse), desde v0.044:** el **primer clic elige** la foto (contorno del color de acento,
+- **Computadora (mouse), desde v0.044:** el **primer click elige** la foto (contorno del color de acento,
   los tiradores a la vista y su barra: ver, reemplazar, leyenda, nombre, bajar, borrar) y **el segundo
-  clic, o un doble clic, abre** el carrete. Con ⌘/Ctrl no abre. En solo lectura, un clic abre. La lupa
+  click, o un doble click, abre** el carrete. Con ⌘/Ctrl no abre. En solo lectura, un click abre. La lupa
   del cursor aparece solo sobre la foto elegida. Al cerrar (Escape o la X) el foco vuelve al editor y la
   foto queda elegida. Los tiradores y el de arrastrar el bloque nunca abren el carrete. La decisión es
   `src/ui/carreteClick.ts` (con pruebas). Ver `Doc_Imagenes.md`.
@@ -155,7 +155,7 @@ del historial y la espera de respaldo) avisa una sola vez.
 
 ## La miniatura de una fila (v0.310, D824)
 
-En la tabla de Escenas o de Locaciones (`src/relations/FolderIndex.tsx`), un clic en la foto de una fila abre el carrete
+En la tabla de Escenas o de Locaciones (`src/relations/FolderIndex.tsx`), un click en la foto de una fila abre el carrete
 de varias páginas con **las fotos de esa fila** (en una escena, las de su desglose: la página y lo de adentro; en una
 locación, todas las de su cabecera), empezando por la miniatura. El resto de la fila sigue abriendo la página. Es la
 opción A del canvas «Carrete y miniatura de la fila», con la tira de la B más chica:

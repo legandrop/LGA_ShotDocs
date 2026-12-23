@@ -153,7 +153,7 @@ describe('abrir, cambiar y cerrar tabs', () => {
     expect(navPosition()).toEqual({ canBack: false, canForward: true });
   });
 
-  it('de fondo (Ctrl/⌘+clic o la rueda) se suma al lado sin dejar el de ahora', async () => {
+  it('de fondo (Ctrl/⌘+click o la rueda) se suma al lado sin dejar el de ahora', async () => {
     bind();
     navigate(A);
     const first = tabsState().active;
@@ -179,7 +179,7 @@ describe('abrir, cambiar y cerrar tabs', () => {
     expect(tabsState().tabs).toHaveLength(1);
   });
 
-  it('el de otro proyecto (Ctrl/⌘+clic en la lista de proyectos) se abre de fondo en su inicio, con ese proyecto', async () => {
+  it('el de otro proyecto (Ctrl/⌘+click en la lista de proyectos) se abre de fondo en su inicio, con ese proyecto', async () => {
     bind();
     navigate(A);
     const first = tabsState().active;

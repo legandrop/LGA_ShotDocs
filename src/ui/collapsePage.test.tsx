@@ -163,7 +163,7 @@ describe('colapsar en la página', () => {
     await wait();
     expect(hiddenCount(first.host)).toBe(2);
     expect(toggles(first.host)[0].getAttribute('aria-expanded')).toBe('false');
-    // Colapsado solo para vos: el clic lo abre y Shift+clic lo colapsa para todos (D226: «gesto o atajo: acción»).
+    // Colapsado solo para vos: el click lo abre y Shift+click lo colapsa para todos (D226: «gesto o atajo: acción»).
     expect(toggles(first.host)[0].dataset.tip).toMatch(/^\*\*Click or [^*]+\*\*: expand just for you$/m);
     expect(toggles(first.host)[0].classList.contains('only-you')).toBe(true);
     expect(toggles(first.host)[0].getAttribute('aria-label')).toContain('Your view: collapsed. Shared view: expanded.');

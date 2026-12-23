@@ -63,7 +63,7 @@ o antes con `focus`/`online`). Es lo que muestra la fila de 12 s. No llega a 40 
 
 **(a) B abre la página en solo lectura.** `PageEditor` espera hasta 4 s a bajar lo que falta
 (`prefetchPage`); si no llega, abre en solo lectura con el aviso "Part of this page is still downloading" y
-se reabre para editar cuando llega. La prueba hace clic y escribe igual: lo escrito no entra. Con la bajada
+se reabre para editar cuando llega. La prueba hace click y escribe igual: lo escrito no entra. Con la bajada
 demorada 5 s: B abrió con `contenteditable="false"`, su línea no quedó ni en el editor ni en el Y.Doc, los
 dos dijeron "All synced" (a los 1,5 a 3,7 s), A nunca mostró la línea de B y el servidor nunca la tuvo.
 Coincide con lo anotado en v0.015: "uno de los dos tardó más de 40 s" y "no se confirmó pérdida" (no hubo
@@ -121,7 +121,7 @@ título (4 de 25 en la prueba enfocada; en `main`, 0 de 25).
 
 ## El `TimeoutError` de `features.mjs`
 
-Con el script original: `main` falló 1 de 3 y la rama 2 de 3, siempre en el mismo lugar: el clic en
+Con el script original: `main` falló 1 de 3 y la rama 2 de 3, siempre en el mismo lugar: el click en
 *Script* del menú "Turn into" ("element was detached from the DOM"). La barra de formato se pasa a
 BlockNote como una función escrita en línea (`formattingToolbar={() => <FormattingToolbar … />}`) y BlockNote
 la usa como componente. `PageEditor` se vuelve a dibujar con cada cambio del estado de sincronización (lee

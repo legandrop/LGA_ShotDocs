@@ -26,7 +26,7 @@ export function folderSlashOffer(o: { editable: boolean; practice: boolean; port
 
 /**
  * Abre el selector de carpetas del sistema y entrega lo elegido como carpetas leídas (una lista vacía si la carpeta
- * no tiene archivos). Se llama dentro del clic o la tecla (el navegador no abre el selector sin un gesto). Cerrar el
+ * no tiene archivos). Se llama dentro del click o la tecla (el navegador no abre el selector sin un gesto). Cerrar el
  * selector sin elegir no hace nada. `alive`: si quien lo pidió sigue ahí (se cambió de página con el selector
  * abierto: lo elegido no va a otra página).
  */

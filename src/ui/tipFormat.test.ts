@@ -57,7 +57,7 @@ function sourceFiles(): Map<string, string> {
 const GESTURE_WORDS = new RegExp(
   [
     // Mouse y teclado.
-    'click\\w*|clic|double[- ]click|right[- ]click|doble clic|clic derecho|drag\\w*|arrastr\\w*|scroll\\w*|rueda|hover\\w*|mouse|trackpad',
+    'click\\w*|double[- ]click|right[- ]click|doble click|drag\\w*|arrastr\\w*|scroll\\w*|rueda|hover\\w*|mouse|trackpad',
     'keyboard|teclado|arrow keys|hold|press\\w*|apret\\w*|pulsa\\w*|mantené|mantener',
     // El dedo.
     'tap\\w*|toc[aá]\\w*|toque\\w*|pinch\\w*|pellizc\\w*|swipe\\w*|desliz\\w*|long[- ]press|finger\\w*|dedos?',
@@ -252,8 +252,8 @@ describe('tipRows: los renglones', () => {
       '**Shift+click or Ctrl+Alt+Shift+Enter**: for everyone',
     ]);
     expect(tipRows(rows, { mac: true, lang: 'es', touch: false })!.split('\n')).toEqual([
-      '**Clic o ⌘⌥↩**: collapse just for you',
-      '**Shift+clic o ⌘⌥⇧↩**: for everyone',
+      '**Click o ⌘⌥↩**: collapse just for you',
+      '**Shift+click o ⌘⌥⇧↩**: for everyone',
     ]);
     for (const line of tipRows(rows, { mac: false, touch: false })!.split('\n')) expect(line).toMatch(row);
     // Los nombres de las teclas en castellano (el tooltip viejo de la foto decía «Supr o Retroceso» a mano).
@@ -269,11 +269,11 @@ describe('tipRows: los renglones', () => {
     expect(gestureLabel('altDrag', { mac: true, lang: 'en' })).toBe('⌥+drag');
     expect(gestureLabel('altDrag', { mac: false, lang: 'en' })).toBe('Alt+drag');
     expect(gestureLabel('modClick', { mac: true, lang: 'en' })).toBe('⌘+click');
-    expect(gestureLabel('modClick', { mac: false, lang: 'es' })).toBe('Ctrl+clic');
+    expect(gestureLabel('modClick', { mac: false, lang: 'es' })).toBe('Ctrl+click');
     expect(gestureLabel('shiftDrag', { mac: true, lang: 'es' })).toBe('Shift+arrastrar');
     expect(gestureLabel('drag', { mac: false, lang: 'en' }, 'annotatePan')).toBe('Space+drag');
     expect(gestureLabel('drag', { mac: false, lang: 'es' }, 'annotatePan')).toBe('Espacio+arrastrar');
-    expect(gestureLabel('doubleClick', { lang: 'es' })).toBe('Doble clic');
+    expect(gestureLabel('doubleClick', { lang: 'es' })).toBe('Doble click');
   });
 
   it('en una pantalla táctil: sin atajos ni gestos de mouse; sin renglones, sin tooltip', () => {

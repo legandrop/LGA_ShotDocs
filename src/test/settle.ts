@@ -1,7 +1,7 @@
 // Esperar a que la app termine lo que tiene en marcha, para las pruebas de pantallas.
 //
-// Muchas pruebas hacen clic y esperan "un rato" (30, 100, 200 ms) antes de mirar la pantalla. Ese rato alcanza con la
-// máquina libre y no con la suite entera corriendo: lo que dispara un clic (leer y escribir en IndexedDB, hablar con
+// Muchas pruebas hacen click y esperan "un rato" (30, 100, 200 ms) antes de mirar la pantalla. Ese rato alcanza con la
+// máquina libre y no con la suite entera corriendo: lo que dispara un click (leer y escribir en IndexedDB, hablar con
 // el servidor de prueba, volver a dibujar) son cientos de pasos encadenados, y con la máquina cargada cada paso tarda
 // más. La prueba miraba antes de que terminaran y fallaba sin que nada estuviera mal; sola pasaba siempre.
 //

@@ -14,10 +14,10 @@ import { tipRows } from './tipRows';
 // mouse, aparece al pasar por el título o por su margen (la franja de la izquierda donde están el triángulo y
 // los puntos, así se llega del título al triángulo sin que desaparezca); colapsado, o en un H1 o un H2 (D777), se ve
 // siempre. En pantallas táctiles se ve siempre, tenue (H1 y H2, enteros). Gris; con el mouse encima, del color del
-// título. La zona del clic queda entera en el margen izquierdo, sin tapar el texto (corrección 14); las medidas, en
+// título. La zona del click queda entera en el margen izquierdo, sin tapar el texto (corrección 14); las medidas, en
 // gutterLayout.ts.
 //
-// Para todos (entrega 2, Doc_Colapsar.md §3 y §4): quien puede editar colapsa o abre para todos con Shift+clic, y
+// Para todos (entrega 2, Doc_Colapsar.md §3 y §4): quien puede editar colapsa o abre para todos con Shift+click, y
 // el triángulo queda visible si la vista compartida está colapsada. Si tu vista difiere, usa el acento;
 // tooltip y nombre accesible explican ambos estados. En pantallas táctiles, solo para vos.
 
@@ -27,7 +27,7 @@ interface Toggle {
   id: string;
   top: number;
   left: number;
-  /** El lado del dibujo y el de la zona del clic (px). */
+  /** El lado del dibujo y el de la zona del click (px). */
   size: number;
   box: number;
   color: string;
@@ -97,7 +97,7 @@ export function CollapseToggles({
   editor: AnyEditor;
   host: RefObject<HTMLDivElement | null>;
   editable: boolean;
-  /** Puede colapsar o abrir para todos (Shift+clic): permiso de editar, conocido. */
+  /** Puede colapsar o abrir para todos (Shift+click): permiso de editar, conocido. */
   canShare?: boolean;
 }) {
   const tr = useT();
@@ -227,7 +227,7 @@ export function CollapseToggles({
     text.dispatchEvent(new MouseEvent('mousemove', { bubbles: true, clientX: r.left + 1, clientY: r.top + Math.min(r.height, 24) / 2 }));
   };
 
-  // Shift+clic, para todos (si se puede editar y no es una pantalla táctil); si no, para vos.
+  // Shift+click, para todos (si se puede editar y no es una pantalla táctil); si no, para vos.
   const shareable = canShare && !touch;
   const toggle = (id: string, shift: boolean) => {
     const view = editor.prosemirrorView;

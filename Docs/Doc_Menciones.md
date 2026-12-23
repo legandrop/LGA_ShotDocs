@@ -88,7 +88,7 @@ auditoría», al final. **Va después del link público** (su migración sube a 
   (`outsidersFor`): compartir pide red, y una versión de la entrega 1 que leyera la lista guardada los ofrecería como si
   vieran la página. `shareForMention` pasa a la persona a la lista con acceso y la vuelve a pedir.
 - **La interfaz**: en la lista del `@`, debajo de los que ven la página (hasta 8), el título *Can't see this page* y
-  hasta 4 más en gris, solo con red. Elegir a uno (↓ y Enter, o un clic) cierra la lista y abre la pregunta debajo del
+  hasta 4 más en gris, solo con red. Elegir a uno (↓ y Enter, o un click) cierra la lista y abre la pregunta debajo del
   campo (`src/ui/MentionShare.tsx`): *pedro can't see this page. Share it with them (Comment) and mention them?*, con
   *Share and mention* enfocado y *Cancel*; Esc la cierra sin cancelar el comentario (atajo `mentionShareCancel`). Pasa
   por `useShareGate`, como *Share*: sube antes lo pendiente de la página (o deja el aviso con *Retry* y *Share
@@ -174,7 +174,7 @@ Medido en el código de `main` v0.108 y en la base de Wanka (solo lectura, 2026-
   (`ana@estudio.test`) no abre nada.
 - La lista filtra mientras se escribe, por la parte del correo antes de la `@` y por el correo entero; muestra hasta 8
   personas: **el nombre corto en negrita** (`lega`) y el correo completo en gris. Con ↑ ↓ se elige, Enter o Tab la
-  pone, Esc cierra la lista sin borrar lo escrito; con el mouse, un clic. Estas teclas van al registro
+  pone, Esc cierra la lista sin borrar lo escrito; con el mouse, un click. Estas teclas van al registro
   `src/ui/shortcuts.ts` con su texto de ayuda, como pide la prueba del registro.
 - Elegir a alguien escribe **`@lega `** (con un espacio) en el texto. El campo sigue siendo el `<textarea>` de hoy;
   detrás tiene una copia del texto que pinta cada mención elegida con el color de las menciones (la técnica de la capa

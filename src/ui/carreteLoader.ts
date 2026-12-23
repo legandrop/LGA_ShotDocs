@@ -59,7 +59,7 @@ export interface CarreteLoader {
   /** La foto grande o el video. Tira si no se puede (sin red, sin portero, error del portero). */
   full(item: CarreteItem): Promise<Full>;
   /**
-   * La dirección para abrir un adjunto en otra pestaña (lo prepara antes del clic: Safari no deja abrir una
+   * La dirección para abrir un adjunto en otra pestaña (lo prepara antes del click: Safari no deja abrir una
    * pestaña después de esperar), o `null` si no se puede abrir (se baja) o no está a mano (sin red).
    */
   open?(item: CarreteItem): Promise<string | null>;
@@ -240,7 +240,7 @@ export function startDownload(target: Full | Blob, name: string): void {
   document.body.appendChild(a);
   a.click();
   a.remove();
-  // La descarga empieza después del clic: la dirección se suelta un rato más tarde.
+  // La descarga empieza después del click: la dirección se suelta un rato más tarde.
   if (blobUrl) setTimeout(() => URL.revokeObjectURL(blobUrl), 60_000);
 }
 

@@ -43,7 +43,7 @@ describe('buscar en la ayuda', () => {
     // Lo que llegó con main antes que la ayuda: instalar, carpetas, fotos en el renglón, sus archivos en Drive.
     expect(first('instalar', 'es')).toBe('install');
     expect(ids('carpeta', 'es')).toEqual(expect.arrayContaining(['folderDrop', 'folderUpload', 'folderOpen', 'folderWho']));
-    expect(ids('shift clic', 'es')).toContain('photosInline');
+    expect(ids('shift click', 'es')).toContain('photosInline');
     expect(ids('ctrl v')[0]).toBe('photosAdd');
     expect(ids('look for its files again')).toContain('projectsDrive');
     // Borrar un proyecto para siempre (P.14, entrega 3).
@@ -202,7 +202,7 @@ describe('el diálogo de la ayuda', () => {
     expect([...d.querySelectorAll('[role="tab"]')].map((t) => t.textContent)).toEqual(['Tours', 'Topics', 'Shortcuts']);
     expect(tab('tours').getAttribute('aria-selected')).toBe('true');
     expect([...d.querySelectorAll('.help-tour strong')].map((t) => t.textContent)).toEqual(['Getting around', 'A project from scratch']);
-    // *Topics*: las secciones, con las entradas plegadas; un clic despliega una.
+    // *Topics*: las secciones, con las entradas plegadas; un click despliega una.
     act(() => tab('topics').click());
     expect(d.querySelectorAll('[data-help-section]').length).toBe(15);
     expect(d.querySelector('[data-help-id="collapseEveryone"]')).not.toBeNull();

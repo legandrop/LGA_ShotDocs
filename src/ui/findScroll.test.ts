@@ -131,7 +131,7 @@ describe('llevar a la vista', () => {
     expect(after).toHaveBeenCalledWith(match);
   });
 
-  it('no se pelea con la persona: desplazar, hacer clic o una tecla lo corta', () => {
+  it('no se pelea con la persona: desplazar, hacer click o una tecla lo corta', () => {
     for (const stopWith of ['wheel', 'pointerdown', 'touchstart', 'dragenter', 'drop', 'keydown'] as const) {
       document.body.innerHTML = '';
       vi.restoreAllMocks();

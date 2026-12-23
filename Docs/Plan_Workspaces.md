@@ -140,7 +140,7 @@ Caso típico: Lega arma un brief o un desglose, y se lo manda al cliente con pre
   mano en Drive la app no lo ve: el Drive es el respaldo, no una carpeta que la app lea.
 - En la página: una miniatura chica guardada en Supabase. La foto grande y el video vienen del Drive por
   el portero.
-- **Carrete:** clic en una foto o video abre todas las de la página, en orden, con siguiente/anterior,
+- **Carrete:** click en una foto o video abre todas las de la página, en orden, con siguiente/anterior,
   zoom y play. Es parte central de la app.
 - **Video:** se reproduce en la app lo que el navegador del dispositivo pueda (H.264 en todos lados;
   HEVC del iPhone en Apple y en la mayoría de las computadoras con Windows). Lo que no, siempre muestra la

@@ -25,7 +25,7 @@ import { schema } from './editorSchema';
 import { schema as mainSchema } from './fixtures/editorSchemaMain';
 
 // Colapsar para todos (P.11, entrega 2; Docs/Doc_Colapsar.md §4): un mapa de la página, al lado del contenido en el
-// mismo Y.Doc. Shift+clic (quien puede editar) lo escribe; lo tuyo, si lo hay, manda sobre lo de todos; el mapa no
+// mismo Y.Doc. Shift+click (quien puede editar) lo escribe; lo tuyo, si lo hay, manda sobre lo de todos; el mapa no
 // es contenido (no se deshace con Ctrl+Z, no cambia el fragmento) y una versión vieja lo conserva sin verlo.
 
 Range.prototype.getClientRects ??= (() => []) as never;
@@ -83,7 +83,7 @@ function two(options: { canShareB?: boolean } = {}) {
   return { docA, docB, A: A.editor, B: B.editor, savesA: A.saves };
 }
 
-describe('Shift+clic: para todos', () => {
+describe('Shift+click: para todos', () => {
   it('colapsa para todos: el otro lo ve colapsado; el contenido no cambia; Ctrl+Z no lo deshace', async () => {
     const { docA, docB, A, B } = two();
     const text = yText(docA);
@@ -103,10 +103,10 @@ describe('Shift+clic: para todos', () => {
     expect(hidden(A)).toEqual([]);
   });
 
-  it('lo tuyo manda: un Shift+clic de otro no cambia lo que ve quien tiene lo suyo (decisión 17)', async () => {
+  it('lo tuyo manda: un Shift+click de otro no cambia lo que ve quien tiene lo suyo (decisión 17)', async () => {
     const { A, B } = two();
     (await share(A, 'S'));
-    // B lo abre solo para B (un clic): queda guardado como suyo.
+    // B lo abre solo para B (un click): queda guardado como suyo.
     toggleCollapsed(view(B), 'S');
     expect(hidden(B)).toEqual([]);
     expect(headingCollapse(B.prosemirrorState, 'S')).toEqual({ collapsed: false, forAll: true, onlyYou: true });
@@ -117,23 +117,23 @@ describe('Shift+clic: para todos', () => {
     expect(hidden(B)).toEqual([]);
   });
 
-  it('si lo que ves es solo tuyo, Shift+clic lo pasa a todos; si no, lo cambia para todos (la tabla del §3)', async () => {
+  it('si lo que ves es solo tuyo, Shift+click lo pasa a todos; si no, lo cambia para todos (la tabla del §3)', async () => {
     const { docA, A, B } = two();
-    // Colapsado solo para vos → Shift+clic: colapsar para todos.
+    // Colapsado solo para vos → Shift+click: colapsar para todos.
     toggleCollapsed(view(A), 'S');
     expect(headingCollapse(A.prosemirrorState, 'S')).toEqual({ collapsed: true, forAll: false, onlyYou: true });
     (await share(A, 'S'));
     expect(map(docA).get('S')).toBe(true);
     expect(headingCollapse(A.prosemirrorState, 'S')).toEqual({ collapsed: true, forAll: true, onlyYou: false });
     expect(hidden(B)).toEqual(['s1']);
-    // Abierto solo para vos (para los demás colapsado) → Shift+clic: abrir para todos.
+    // Abierto solo para vos (para los demás colapsado) → Shift+click: abrir para todos.
     toggleCollapsed(view(A), 'S');
     expect(headingCollapse(A.prosemirrorState, 'S')).toEqual({ collapsed: false, forAll: true, onlyYou: true });
     (await share(A, 'S'));
     expect(map(docA).has('S')).toBe(false);
     expect(hidden(A)).toEqual([]);
     expect(hidden(B)).toEqual([]);
-    // Abierto para todos → Shift+clic: colapsar para todos; colapsado para todos → abrir para todos.
+    // Abierto para todos → Shift+click: colapsar para todos; colapsado para todos → abrir para todos.
     (await share(A, 'S'));
     expect(hidden(B)).toEqual(['s1']);
     (await share(A, 'S'));
@@ -203,7 +203,7 @@ describe('Shift+clic: para todos', () => {
     expect(hidden(B)).toEqual(['s1', 't1']);
   });
 
-  it('un clic abre para vos lo colapsado para todos (y queda guardado); colapsar para vos sigue igual', async () => {
+  it('un click abre para vos lo colapsado para todos (y queda guardado); colapsar para vos sigue igual', async () => {
     const { A, B } = two();
     (await share(A, 'S'));
     setCollapsed(view(B), ['S'], false);
@@ -277,8 +277,8 @@ describe('el tooltip del triángulo (Doc_Colapsar.md §3; D226: un renglón por 
     expect(tip(false, false, true, { mac: false })[0]).toMatch(/Ctrl\+Alt\+Enter/);
     const es = (key: Parameters<typeof translate>[1], params?: Record<string, string>) => translate('es', key, params);
     expect(toggleTip(es as never, { collapsed: false, forAll: false }, true, { mac: true, lang: 'es' }).split('\n')).toEqual([
-      '**Clic o ⌘⌥↩**: colapsar solo para vos',
-      '**Shift+clic o ⌘⌥⇧↩**: colapsar para todos',
+      '**Click o ⌘⌥↩**: colapsar solo para vos',
+      '**Shift+click o ⌘⌥⇧↩**: colapsar para todos',
       'Tu vista: abierta. Vista compartida: abierta.',
     ]);
   });

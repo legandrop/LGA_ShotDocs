@@ -1232,7 +1232,7 @@ code {
   background: var(--hover);
 }
 
-/* Con el teclado, la fila con el foco se ve como la elegida con un clic: el fondo y la raya turquesa a la izquierda, sin
+/* Con el teclado, la fila con el foco se ve como la elegida con un click: el fondo y la raya turquesa a la izquierda, sin
    el borde alrededor (D794). Las flechas abren la página al pasar: casi siempre es la misma fila. */
 .tree-row:focus-visible {
   outline: none;
@@ -1409,7 +1409,7 @@ code {
 
 /* Con el mouse encima, el foco de teclado en la fila o en uno de sus botones o el menú ⋯ abierto, los botones aparecen
    y le sacan su lugar al nombre (que se acorta, sin mover su inicio ni el alto). También en la página abierta: en la
-   compu llega al borde como las demás. Es `:focus-visible` y no `:focus-within`: un clic con el mouse (en el triángulo,
+   compu llega al borde como las demás. Es `:focus-visible` y no `:focus-within`: un click con el mouse (en el triángulo,
    en la fila o en un botón) también deja el foco ahí, y los botones no se tienen que quedar cuando el mouse se va. Con
    `:is()` un navegador sin `:has()` se queda con el foco en la fila en vez de descartar toda la regla. */
 .tree-row:hover .row-actions,
@@ -4614,8 +4614,8 @@ code {
 
 /* --- Fotos y videos del Drive (sdmedia://) ------------------------------------------------------- */
 
-/* Con el mouse, el primer clic elige la foto y el segundo la abre en el carrete (Docs/Doc_Imagenes.md): la
-   lupa, solo sobre la foto elegida con el editor con foco (ahí un clic abre) o en solo lectura. */
+/* Con el mouse, el primer click elige la foto y el segundo la abre en el carrete (Docs/Doc_Imagenes.md): la
+   lupa, solo sobre la foto elegida con el editor con foco (ahí un click abre) o en solo lectura. */
 .editor .bn-editor.ProseMirror-focused .ProseMirror-selectednode[data-content-type='image'] img.bn-visual-media,
 .editor .bn-editor[contenteditable='false'] [data-content-type='image'] img.bn-visual-media {
   cursor: zoom-in;
@@ -4623,7 +4623,7 @@ code {
 
 /* La foto elegida se ve elegida (también llegando con las flechas): un contorno del color de acento, en vez
    del recuadro azul de BlockNote. Con `outline`, que no cambia el tamaño de la foto. Solo si se puede editar
-   y el editor tiene el foco (sin foco, el próximo clic la elige de nuevo). */
+   y el editor tiene el foco (sin foco, el próximo click la elige de nuevo). */
 .editor .bn-editor.ProseMirror-focused[contenteditable='true'] .ProseMirror-selectednode[data-content-type='image'] .bn-visual-media-wrapper {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -4849,8 +4849,8 @@ svg.sd-markup text {
   align-items: baseline;
 }
 
-/* Elegida (un clic o las flechas): el mismo contorno que la foto-bloque, en vez del recuadro azul de BlockNote,
-   solo si se puede editar y el editor tiene el foco. La lupa: sobre la elegida (un clic la abre) o en solo
+/* Elegida (un click o las flechas): el mismo contorno que la foto-bloque, en vez del recuadro azul de BlockNote,
+   solo si se puede editar y el editor tiene el foco. La lupa: sobre la elegida (un click la abre) o en solo
    lectura. */
 .editor .bn-block-content .sd-photo.ProseMirror-selectednode::after {
   content: none;
@@ -4866,7 +4866,7 @@ svg.sd-markup text {
   cursor: zoom-in;
 }
 
-/* Adentro de una selección de texto (Shift+flechas, Shift+clic, arrastrar): sin esta marca, una selección de
+/* Adentro de una selección de texto (Shift+flechas, Shift+click, arrastrar): sin esta marca, una selección de
    solo fotos no se ve (el navegador pinta el fondo del texto, no las imágenes). */
 .editor .sd-photo.sd-photo-in-range {
   outline: 2px solid #2383e2;
@@ -4970,7 +4970,7 @@ svg.sd-markup text {
 }
 
 /* Adjuntos (Docs/Doc_Adjuntos.md): la tarjeta de un PDF, un zip… tiene tamaño fijo (su texto no se estira como
-   una foto), sin tiradores; el cursor es una mano (un segundo clic la abre o la baja). La clase `sd-attachment`
+   una foto), sin tiradores; el cursor es una mano (un segundo click la abre o la baja). La clase `sd-attachment`
    la pone la app en la imagen (attachments.ts). Si una versión vieja le puso un ancho o la puso en fila, no
    cuenta. */
 .editor .bn-file-block-content-wrapper:has(img.sd-attachment) {
@@ -7412,7 +7412,7 @@ button.link.danger {
   position: relative;
 }
 
-/* El margen: encima del editor, sin tapar los clics salvo en sus botones. */
+/* El margen: encima del editor, sin tapar los clicks salvo en sus botones. */
 .comment-margin {
   position: absolute;
   inset: 0;
@@ -9249,7 +9249,7 @@ button.primary.danger:hover:not(:disabled) {
 }
 
 /* El borde derecho del encabezado de una columna que se puede agrandar (columnWidths.tsx, D821): arrastrar o ←/→ cambia
-   el ancho, doble clic lo ajusta al contenido. Se ve al pasar por el encabezado. Vale para las tablas y para las grillas
+   el ancho, doble click lo ajusta al contenido. Se ve al pasar por el encabezado. Vale para las tablas y para las grillas
    con `role="columnheader"` del Overview. */
 th > .col-resize,
 [role='columnheader'] > .col-resize {
@@ -10389,7 +10389,7 @@ ins.replace-new {
   gap: 8px;
 }
 
-/* Sin conexión, *Download all* se ve apagado pero explica por qué (aria-disabled: el tooltip y el clic siguen). */
+/* Sin conexión, *Download all* se ve apagado pero explica por qué (aria-disabled: el tooltip y el click siguen). */
 .folder-viewer-actions .button[aria-disabled='true'] {
   opacity: 0.55;
   cursor: not-allowed;
@@ -11306,6 +11306,12 @@ button.folder-row-main:hover {
   resize: none;
   -webkit-user-select: text;
   user-select: text;
+}
+
+/* Vacía, la caja mide al menos lo que ocupa la indicación (13 px): con letra chica se cortaba, a lo ancho y a lo alto. */
+.annotator-text:placeholder-shown {
+  min-width: min(240px, 100%);
+  min-height: 19px;
 }
 
 .annotator-text::placeholder {

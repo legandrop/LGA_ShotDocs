@@ -5,7 +5,7 @@ diga otra cosa.
 
 ## Estado técnico de D-13 y D-18 (v0.206, LF21 parcial)
 
-Dentro de la autorización vigente para que cada workspace conserve su identidad, se implementó el tramo de editor y arranque: anchor propio con clave local sin cambiar el documento, selección normal explícita antes del cliente y guardado local antes de un clic del editor hacia otra cuenta. Es un avance técnico parcial de LF21 A; conserva el registro histórico de B y no añade una decisión de Lega ni completa O1/Request access. Clipboard rico, drag, hashes públicos antiguos, importación/exportación completa y aceptación con cuentas/RLS reales y dispositivos físicos siguen en el roadmap.
+Dentro de la autorización vigente para que cada workspace conserve su identidad, se implementó el tramo de editor y arranque: anchor propio con clave local sin cambiar el documento, selección normal explícita antes del cliente y guardado local antes de un click del editor hacia otra cuenta. Es un avance técnico parcial de LF21 A; conserva el registro histórico de B y no añade una decisión de Lega ni completa O1/Request access. Clipboard rico, drag, hashes públicos antiguos, importación/exportación completa y aceptación con cuentas/RLS reales y dispositivos físicos siguen en el roadmap.
 
 ## Tomadas
 
@@ -47,7 +47,7 @@ Dentro de la autorización vigente para que cada workspace conserve su identidad
 - **D-12 · Proyectos** (2026-09-29). Lo que en Coda es un *doc* acá es un **proyecto**: un árbol de
   páginas propio. Son las filas de `workspaces` (cada usuario tiene los que quiera; el primero arranca
   como "My project" y se renombra; el de Lega es "BRISA"). Se cambia de proyecto sin salir de la página,
-  con un selector arriba de la barra lateral (la opción A de las que se diseñaron): un clic o Ctrl+K (desde
+  con un selector arriba de la barra lateral (la opción A de las que se diseñaron): un click o Ctrl+K (desde
   v0.054, Ctrl/⌘+K abre la búsqueda del proyecto, que también lista los proyectos; ver `Doc_Buscar.md`),
   buscar, flechas y Enter; en el teléfono sube como hoja desde abajo. Crear y renombrar proyectos entra en
   la misma cola que las páginas, así que funciona sin red y un proyecto nuevo sube antes que sus páginas.
@@ -174,7 +174,7 @@ Dentro de la autorización vigente para que cada workspace conserve su identidad
   probar la entrega 2 y rechazarla como estaba). (1) La foto en línea hace **todo** lo que hace la foto-bloque
   (tiradores que imantan a 1/1, 1/2, 1/3 y 1/4; la barra entera: ver, bajar, tamaños, alinear, que en la foto en
   línea alinea su renglón, *Arrange in rows*, comentar, *Replace image*, *Rename image*, *Delete image*; el carrete;
-  primer clic elige y segundo abre; videos y adjuntos como hoy) más lo propio de en línea. El inventario, con lo
+  primer click elige y segundo abre; videos y adjuntos como hoy) más lo propio de en línea. El inventario, con lo
   hecho y lo que falta, en `Doc_Fotos_En_Linea.md`, "Paridad con la foto-bloque". (2) **Sin leyenda:** se saca
   *Edit caption* de la barra, también de la foto-bloque; una leyenda que ya existe se sigue mostrando (no se borra
   ni se esconde), solo no hay botón para crearla. (3) **La barra, por sectores con separador**, igual en las dos:
@@ -221,8 +221,8 @@ Dentro de la autorización vigente para que cada workspace conserve su identidad
   (g) Con permiso quitado se borran las copias; al restaurar un proyecto o devolver el permiso "vuelve como online":
   no se vuelve a bajar solo, se vuelve a marcar si se quiere. (h) Sin internet la app dice claramente "Offline" junto
   con lo pendiente ("Offline · 700 to upload").
-- **D226 · Tooltips con gesto o atajo** (2026-10-03, Lega). Todo tooltip que nombra un gesto (clic, Shift+clic,
-  ⌥/Alt+clic, doble clic, arrastrar) o un atajo de teclado va en renglones, uno por acción: «**gesto o atajo**:
+- **D226 · Tooltips con gesto o atajo** (2026-10-03, Lega). Todo tooltip que nombra un gesto (click, Shift+click,
+  ⌥/Alt+click, doble click, arrastrar) o un atajo de teclado va en renglones, uno por acción: «**gesto o atajo**:
   acción» (*Click or ⌘⌥↩: collapse just for you*). Solo el gesto y el atajo en negrita (blancos); la acción en el gris
   del tooltip. Los atajos salen del registro (`src/ui/shortcuts.ts`) con la forma de cada plataforma (⌘ en la Mac,
   Ctrl en el resto), nunca escritos a mano. En una pantalla táctil, sin atajos de teclado ni gestos de mouse; quien
@@ -439,7 +439,7 @@ Dentro de la autorización vigente para que cada workspace conserve su identidad
   sobre lo guardado y una edición rechazada de antes se reintenta, choca y queda esperando decisión: desde ese cuadro
   no se puede guardar. El aviso lo dice, el cuadro suma *Copy text* y *Cancel* pregunta antes de descartar (solo
   ahí; en los demás cuadros *Cancel* sigue sin preguntar). Van las dos cosas: copiar es la salida que conserva el
-  texto, y la confirmación es lo que impide perderlo por un clic. *Save* no se apaga: si se toca, el error dice lo
+  texto, y la confirmación es lo que impide perderlo por un click. *Save* no se apaga: si se toca, el error dice lo
   mismo. La otra opción: dejar guardar ese texto como una segunda edición apartada (rompe «un solo texto apartado
   por comentario», D326).
 - **D333 · Salir de la cuenta pregunta también por lo rechazado y por las ediciones que esperan decisión**
@@ -737,7 +737,7 @@ Dentro de la autorización vigente para que cada workspace conserve su identidad
 - **D412 · Los 15 días sin reporte se quedan como páginas vacías** (2026-10-08; E4, Lega la puede cambiar). Son días
   planeados; la cabecera del día los va a llenar en vivo. La otra opción: mandarlos a la papelera.
 - **D413 · La base real se toca con la app de desarrollo y el código de la app** (2026-10-08; E4, Lega la puede
-  cambiar). Las marcas con clics en el menú *Type*; el renombre, la limpieza y el Mapa por el gancho de desarrollo
+  cambiar). Las marcas con clicks en el menú *Type*; el renombre, la limpieza y el Mapa por el gancho de desarrollo
   (`__shotdocsDev`), una transacción de Yjs por página, siempre con ensayo antes; la verificación, desde un perfil de
   navegador nuevo que baja todo del servidor. La otra opción: escribir en la base por SQL (salta las reglas de la app).
 - **D414 · FARO pasa a vivo después de E1, E2 y E3 en `main`** (2026-10-08; E4). Sin el motor no hay verificación y sin
@@ -902,7 +902,7 @@ Dentro de la autorización vigente para que cada workspace conserve su identidad
   de la auditoría de E5). Antes iba pegado al link y solo en los días: lo escrito después del link se leía como parte
   del título de la escena.
 - **D451 · Tocar con el teclado cerrado abre el adelanto sin abrir el teclado; un segundo toque sobre el mismo lo cierra y
-  pone el cursor. Con el mouse, el adelanto es solo al pasar: el clic pone el cursor** (2026-10-08; E6). Con el teclado
+  pone el cursor. Con el mouse, el adelanto es solo al pasar: el click pone el cursor** (2026-10-08; E6). Con el teclado
   abierto, tocar solo pone el cursor (C7, B3).
 - **D452 · La barra *Today*: las escenas del plan del día (si no hay plan, las que tienen sección), la locación, la cámara
   si el teléfono saca fotos y el micrófono del dictado; el botón redondo de dictar se esconde mientras está** (2026-10-08;
@@ -916,7 +916,7 @@ Dentro de la autorización vigente para que cada workspace conserve su identidad
   nuevo y el adelanto se abría solo mientras se escribía. Ahora cada tecla desarma el mouse y recién un `pointermove` a
   otra posición lo vuelve a armar; el toque y mantener apretado no cambian.
 - **D456 · Con texto elegido no sale el adelanto del mouse, y uno abierto con el mouse se cierra** (2026-10-09; E6, O4).
-  Con un doble clic sobre un subrayado salían a la vez la barra de formato y el adelanto. Elegir es para dar formato; el
+  Con un doble click sobre un subrayado salían a la vez la barra de formato y el adelanto. Elegir es para dar formato; el
   adelanto vuelve al pasar el mouse con el cursor sin elegir nada. Lo abierto por toque no se toca.
 - **D457 · Lo que una edición de acá toca por dentro de un subrayado se saca hasta la relectura** (2026-10-09; E6, O5).
   Reemplazar con buscar «105_029» por «105_025» dejaba medio segundo el adelanto de 105_029. Escribir pegado a un
@@ -996,7 +996,7 @@ Dentro de la autorización vigente para que cada workspace conserve su identidad
 - **D499 · En la línea de tiempo, los días que se tocarían van juntos, uno al lado del otro** (2026-10-08; E9, O3): se
   mide el ancho de la línea (13 px por punto); cada día sigue siendo su propio link. Un día se suma al grupo si cae antes
   de donde termina el grupo ya dibujado, no solo cerca del día anterior (si no, a 390 px un grupo largo tapaba 2 de 58
-  días). La otra opción (una pastilla con un menú) pide un clic más.
+  días). La otra opción (una pastilla con un menú) pide un click más.
 - **D500 · Los números de *Pending* van separados en el JSON y la fila *Map* usa el total de la pestaña** (2026-10-08;
   E9, O4): `counts.pending`, `duplicates` y `unnumbered`, cada uno el largo de su lista (antes `pending: 8` con
   `pending: []`); la barra lateral y la pestaña dicen el mismo número.
@@ -1122,7 +1122,7 @@ encuentre nada.
 280 caracteres).
 **Las opciones:** A) construirlo ahora; B) dejarlo diseñado en el roadmap; C) descartarlo.
 **Elegí B** porque en FARO la mediana es 1 sección por escena y solo 18 de 117 escenas tienen secciones en dos días o
-más: hoy un clic ya lleva al lugar exacto, abierto y resaltado. Vale la pena cuando un proyecto nuevo junte muchas partes
+más: hoy un click ya lleva al lugar exacto, abierto y resaltado. Vale la pena cuando un proyecto nuevo junte muchas partes
 por escena; con el diseño escrito, construirlo no pide otra etapa de diseño.
 **Si preferís otra:** A, con el diseño de `Doc_Relaciones.md` sección 16: 14–20 h, riesgo medio-bajo (solo lectura).
 
@@ -1139,7 +1139,7 @@ historial ya usan ese camino sin escribir. B pierde el carrete y las anotaciones
 **Las opciones:** A) solo lectura y *Edit in Día 59* al lugar exacto; B) un editor atado al documento del día que muestre
 solo la sección.
 **Elegí A** porque y-prosemirror ata un editor al fragmento entero; mostrar un tramo editable obliga a otro mecanismo de
-vista parcial con colaboración, justo donde se pierden datos. Ir al día es un clic y abre la sección resaltada (D399).
+vista parcial con colaboración, justo donde se pierden datos. Ir al día es un click y abre la sección resaltada (D399).
 **Si preferís otra:** B pide su propio diseño y prueba con dos dispositivos; no entra en R.6b.
 
 ### D587 · Si algún día se escribe, solo copiar y nunca borrar del reporte (regla «si algún día…», no vigente hoy)
@@ -1532,8 +1532,8 @@ el tipo de bloque: borra y crea, y pierde lo que otro escribe en él).
 - **D717 · El aviso solo lo sostiene un mouse o el foco, cada uno por su lado** (2026-10-09; E19, O4). En una pantalla táctil un
   toque emulaba «mouse encima» y retenía el aviso hasta el próximo toque afuera; y el mouse y el foco compartían una bandera.
   Ahora solo cuenta un puntero de tipo mouse (`onPointerEnter`), el foco es otra bandera y soltar uno no libera si el otro sigue.
-  En el teléfono el aviso sigue corriendo, como decían D712 y la ayuda. El foco que deja un clic o un toque en un botón del
-  aviso no lo sostiene (si no, después de *OK* el aviso siguiente quedaba quieto hasta un clic afuera): solo el que llega
+  En el teléfono el aviso sigue corriendo, como decían D712 y la ayuda. El foco que deja un click o un toque en un botón del
+  aviso no lo sostiene (si no, después de *OK* el aviso siguiente quedaba quieto hasta un click afuera): solo el que llega
   con el teclado.
 
 ### D601 · Abrir una página en un dispositivo nuevo no vuelve a registrar las fotos que ya usa
@@ -1835,17 +1835,17 @@ residuo aceptado de esta entrega, con su punto del roadmap. El aviso durante la 
 
 ### D736 · Respuesta inmediata del botón de actualización (2026-10-09)
 **Qué pasaba:** Lega tocó *Update now* en la app instalada con Brave y parecía no hacer nada hasta que recargó más tarde.
-**Elegí:** círculo de actividad y *Updating the app… Please wait* desde el clic; aviso fuera del detalle, botones de
+**Elegí:** círculo de actividad y *Updating the app… Please wait* desde el click; aviso fuera del detalle, botones de
 actualizar y forzar deshabilitados durante el intento y una sola ejecución de cada acción repetida. El estado espera
 también el guardado local antes de recargar y termina al cancelar o fallar. Se conserva la cantidad pendiente. No hay
 porcentaje ficticio ni cambios en los datos, la instalación o la mínima requerida: sigue 0.256.
 
 ### D737 · Expandir las subpáginas al elegir una página (2026-10-09)
-**Pedido de Lega:** un ajuste para desplegar las subpáginas al hacer clic en una página que las contiene.
+**Pedido de Lega:** un ajuste para desplegar las subpáginas al hacer click en una página que las contiene.
 **Elegí:** *Expand subpages* en el menú de la cuenta, *On click* de fábrica y *Manual* como alternativa. Se expande
-el nivel elegido, con todas sus hijas directas; no se abre recursivamente la rama. Enter y Espacio equivalen al clic,
+el nivel elegido, con todas sus hijas directas; no se abre recursivamente la rama. Enter y Espacio equivalen al click,
 las flechas de recorrido no expanden automáticamente y la flecha de plegar sigue funcionando sobre la página activa.
-Otro clic en la misma página la despliega de nuevo. La preferencia sigue a la cuenta, guardada primero localmente; no
+Otro click en la misma página la despliega de nuevo. La preferencia sigue a la cuenta, guardada primero localmente; no
 cambia contenido ni permisos. Una versión vieja puede omitir esta clave, igual que las otras preferencias nuevas.
 La mínima sigue 0.256; no hay esquema nuevo.
 
@@ -1877,11 +1877,11 @@ adelante se olvida. Atrás de la barra las cierra igual que el atrás del navega
 la recorrida tapa la barra: la recorrida pone una copia del ‹ encima, en el mismo lugar, que vuelve igual. Solo donde el ‹ de verdad se vería: no
 con el cajón de páginas abierto (en el teléfono lo tapa) ni si su lugar se cruza con el globito o la barra lateral.
 
-### D742 · Un doble clic no salta dos páginas (2026-10-17)
-**Elegí:** después de un atrás o adelante, otro clic o atajo no hace nada hasta que llegó su vuelta y pasaron 500 ms
-desde el clic (el doble clic de Windows es de hasta 500 ms; si la vuelta no llega, se deja de esperarla a los 2 s).
-Dos clics a 150 ms van una sola página, y dos clics rápidos en la segunda página no sacan la app al sitio anterior.
-Para ir varias páginas atrás alcanza con clics separados por medio segundo. La tecla mantenida (Alt+← o ⌘[ con
+### D742 · Un doble click no salta dos páginas (2026-10-17)
+**Elegí:** después de un atrás o adelante, otro click o atajo no hace nada hasta que llegó su vuelta y pasaron 500 ms
+desde el click (el doble click de Windows es de hasta 500 ms; si la vuelta no llega, se deja de esperarla a los 2 s).
+Dos clicks a 150 ms van una sola página, y dos clicks rápidos en la segunda página no sacan la app al sitio anterior.
+Para ir varias páginas atrás alcanza con clicks separados por medio segundo. La tecla mantenida (Alt+← o ⌘[ con
 repetición) va una sola página: sus repeticiones se frenan siempre y no navegan, así el navegador no sigue yendo atrás
 hasta salir de la app.
 
@@ -1926,7 +1926,7 @@ Una ficha o la escena misma nunca van ahí.
 **Elegí:** por página, la sección de la escena (título, primer renglón y fotos) o el bloque que la nombra o la linkea
 fuera de esa sección, en el orden de la página; tres y «N more». El extracto (110 caracteres, palabras enteras) se
 centra donde el lector de relaciones encontró la escena o su link, nunca en el número de otra escena; en una tabla,
-solo la fila que la nombra como «rótulo: valor». Un clic va con `goToPlace` (sección resaltada).
+solo la fila que la nombra como «rótulo: valor». Un click va con `goToPlace` (sección resaltada).
 
 ### D750 · *Map › Scenes* suma la columna *Pages* (2026-10-17)
 **Elegí:** «N pages» por escena, que despliega la misma lista a lo ancho de la fila. El número sale sin leer texto
@@ -2238,7 +2238,7 @@ comentarios o están compartidas aparte. Los nombres repetidos llevan «· 2», 
 
 ### D786 · Traer los planos de todo el proyecto desde *Pending* (2026-10-26)
 **Decidido** (sin preguntar, como pide Lega): *Overview › Pending* ofrece hacerlo con todas las escenas a la vez, solo al
-dueño o a un admin, con *Stop*. Así FARO y DEMO se pasan con un clic, sin reimportar.
+dueño o a un admin, con *Stop*. Así FARO y DEMO se pasan con un click, sin reimportar.
 
 ### D787 · El turquesa, solo para «estás acá»: links con raya y botones sin relleno (2026-10-26)
 **Pedido de Lega:** el turquesa le gusta en la ruta (el «BLOQUE 1» arriba del título) pero no en los links subrayados
@@ -2295,8 +2295,8 @@ jornadas en cualquier forma). Sacados de FARO y DEMO los 93 que ya estaban. Qued
 día de la semana, otra fecha u otra jornada, como `D43 26.01.27 | TUMA | Lunes` bajo `D44 26.01.27 | TUMA`): Lega
 decidió dejarlos como están (2026-10-27).
 
-### D794 · En la barra, el foco del teclado se ve como el clic, y sin tooltip del nombre (2026-10-27)
-**Pedido de Lega:** al navegar la barra con el teclado, la fila con el foco tenía un borde turquesa alrededor; con un clic
+### D794 · En la barra, el foco del teclado se ve como el click, y sin tooltip del nombre (2026-10-27)
+**Pedido de Lega:** al navegar la barra con el teclado, la fila con el foco tenía un borde turquesa alrededor; con un click
 se ve con el fondo y la raya turquesa a la izquierda, y así tiene que verse siempre. Ahora `.tree-row:focus-visible` usa
 el fondo y la raya de la fila elegida, sin borde, también en las filas del *Overview* de la barra; en alto contraste
 (`forced-colors`) vuelve el borde, porque ahí el sistema descarta la sombra y el fondo. La raya de la elegida y del foco
@@ -2405,7 +2405,7 @@ tres cabeceras dicen lo mismo.
 **Pedido de Lega:** al abrir una página, que quede abierto solo el camino hasta ella y se plieguen las demás ramas, y
 que su fila quede siempre centrada en la barra (en los extremos el desplazamiento se frena y la fila sigue). Más
 adelante, un switch en Settings; por ahora una constante en sí.
-**Quedó así:** `AUTO_COLLAPSE = true` en `treeNav.ts`. Vale para todo lo que abre una página: clic, flechas, link,
+**Quedó así:** `AUTO_COLLAPSE = true` en `treeNav.ts`. Vale para todo lo que abre una página: click, flechas, link,
 búsqueda, atrás y adelante. Lo plegado o desplegado a mano se pisa al abrir otra página. Las ramas de otros proyectos no
 se tocan. El centro es el de la zona que se ve, debajo de los títulos pegados.
 
@@ -2415,7 +2415,7 @@ revés; lo que se despliega en uno pliega el otro, «todo debería funcionar com
 la fila elegida tiene que cambiar enseguida.
 **Quedó así:** ↑/↓ recorren, en el orden en que se ven, los nombres de las partes, los episodios y las filas del *Overview*
 y las filas de *Pages*. Una parte se abre (y se despliega, una sola a la vez), un episodio solo recibe el foco (Enter lo
-despliega), una fila se abre como un clic. Con el colapso automático, lo abierto desde el *Overview* (una vista del
+despliega), una fila se abre como un click. Con el colapso automático, lo abierto desde el *Overview* (una vista del
 mapa o una página de sus listas) pliega todo *Pages* sin moverlo, y una página abierta por otro camino pliega la parte
 abierta del *Overview*. La marca de elegida sigue al foco con la tecla apretada; la página se abre al frenar.
 
@@ -2424,12 +2424,12 @@ abierta del *Overview*. La marca de elegida sigue al foco con la tecla apretada;
 sin desplegar una parte al llegar con las flechas.
 **Quedó así:** las partes y los episodios son carpetas y las filas son páginas. → despliega o pasa al primer hijo; ←
 pliega o sube a la madre. Llegar a una parte con ↑/↓ abre su vista sin desplegarla (la que estaba desplegada sigue así)
-y pliega las demás. Un clic en una parte la despliega solo con *Expand subpages: On click* (D737).
+y pliega las demás. Un click en una parte la despliega solo con *Expand subpages: On click* (D737).
 
-### D808 · Un clic en una parte del Overview deja el foco ahí, y Scenes sin tooltip (2026-10-27)
-**Pedido de Lega:** después de un clic en *Scenes* o *Sets*, ↑/↓ desplazaban la barra y ← → no hacían nada; y el
+### D808 · Un click en una parte del Overview deja el foco ahí, y Scenes sin tooltip (2026-10-27)
+**Pedido de Lega:** después de un click en *Scenes* o *Sets*, ↑/↓ desplazaban la barra y ← → no hacían nada; y el
 tooltip de *Scenes* («Cada escena abre todas las páginas que hablan de ella») no debería existir.
-**Quedó así:** un clic en cualquier lugar de la fila de una parte (el nombre, el hueco, el número o la flecha) deja el
+**Quedó así:** un click en cualquier lugar de la fila de una parte (el nombre, el hueco, el número o la flecha) deja el
 foco en la parte, como una fila de *Pages*. Antes solo el nombre lo tomaba: el resto de la fila dejaba el foco en el
 documento o en el botón de la flecha, y ahí las teclas no eran del árbol. La flecha sale del recorrido con Tab, como en
 *Pages*. *Scenes* queda sin tooltip.
@@ -2437,8 +2437,8 @@ documento o en el botón de la flecha, y ahí las teclas no eran del árbol. La 
 ### D809 · El colapso automático pliega al desplegar, no al moverse (2026-10-27)
 **Pedido de Lega:** bajando con el teclado de un día de *Semana 01* a *Semana 02*, *Semana 01* no se tiene que plegar
 mientras *Semana 02* siga plegada; recién al desplegar otra cosa. A prueba: Lega lo usa y decide si queda o se revierte.
-**Quedó así:** abrir una página que ya se ve en el árbol (las flechas, un clic en *Manual*) no pliega nada. Desplegar
-`X` (→, su flecha, un clic con *On click*, crear o soltar una página adentro) deja abiertas sus madres, `X` y lo que ya
+**Quedó así:** abrir una página que ya se ve en el árbol (las flechas, un click en *Manual*) no pliega nada. Desplegar
+`X` (→, su flecha, un click con *On click*, crear o soltar una página adentro) deja abiertas sus madres, `X` y lo que ya
 estaba abierto adentro de `X`, y pliega lo demás de su proyecto (`collapseForExpand`). Abrir una página de una rama
 plegada (un link, la búsqueda, Atrás) sigue dejando solo su rama (D805). Lo del *Overview* no cambia (D806, D807).
 
@@ -2454,7 +2454,7 @@ Lo que queda: que la página de rodaje en sí se dibuje más rápido (medirlo pr
 **Pedido de Lega:** Ctrl+T abre otro tab adentro de la app, con el mismo proyecto, otro, la misma página u otra, sin
 que se rompa nada.
 **Quedó así:** solo en la app instalada y fuera del teléfono (en un navegador, Ctrl+T es del navegador y la página no
-lo recibe; ahí se usan sus pestañas, D812). Ctrl/⌘+T abre un tab con la página que se ve; Ctrl/⌘+clic, la rueda o
+lo recibe; ahí se usan sus pestañas, D812). Ctrl/⌘+T abre un tab con la página que se ve; Ctrl/⌘+click, la rueda o
 *Open in new tab* del menú lo abren de fondo; Ctrl/⌘+W cierra; Ctrl+Tab / Ctrl+Shift+Tab (⌘⇧] / ⌘⇧[ en la Mac) pasan.
 La barra de tabs aparece recién con dos (con uno la app se ve como siempre). Cada tab tiene su atrás y adelante, su
 proyecto y su desplazamiento, y vuelven al abrir la app. Se ve un tab por vez: el de ahora es la dirección de la
@@ -2534,7 +2534,7 @@ para qué una carpeta de decorados: «tenemos unas locaciones y dentro de las lo
 qué decorados van acá». `Desglose` lo renombró él mismo `Escenas`.
 **Elegimos:** *Preproducción* es Escenas y Locaciones. La carpeta de Escenas (y la de Locaciones) muestra arriba *New
 scene* (*New location*) y una tabla armada sola: foto, número, nombre, locación y decorado. El título de una escena se ve
-partido: el número en gris (un clic lo deja cambiar) y el nombre; se guarda como siempre (`029 | Nombre`). **Un decorado
+partido: el número en gris (un click lo deja cambiar) y el nombre; se guarda como siempre (`029 | Nombre`). **Un decorado
 es una página adentro de su locación**: se crea con *New set* en la cabecera de la locación o con *Create page* al lado
 del decorado que nombra la escena, y se filma en la locación de arriba. Una locación dice qué escenas van ahí en su
 campo *Escenas*; la escena dice su locación en su campo, y una locación escrita que todavía no existe se crea con *Create
@@ -2562,7 +2562,7 @@ público y CC0; Lega dio permiso para bajarlas).
 
 ### D821 · Las tablas: columnas en porcentaje y encabezado pegado (2026-10-28)
 **Elegimos (Lega):** toda tabla que arma la app (la de Escenas y Locaciones, las vistas del *Overview*, *Shots*) deja
-agrandar sus columnas arrastrando el borde del encabezado o con doble clic (se ajusta al contenido), en porcentaje del
+agrandar sus columnas arrastrando el borde del encabezado o con doble click (se ajusta al contenido), en porcentaje del
 ancho para que siga siendo responsive, y su encabezado queda pegado arriba mientras se ve alguna fila, como las carpetas
 de la barra lateral. Las tablas que se escriben en una página no entran (el editor ya deja arrastrar sus bordes).
 
@@ -2583,13 +2583,13 @@ en «Shot at» de Decorados), en las columnas de lugar de *Shots* (con cualquier
 ### D825 · El Panorama está siempre (2026-10-29)
 **Elegimos (Lega):** el *Panorama* se ve en la barra lateral en todo proyecto, también en uno vacío, con todas sus
 partes: Escenas, Locaciones, Decorados, Días de rodaje, *Shots* y *Pending*. Una parte vacía dice 0 (más apagado) y no
-se despliega (un clic abre su vista sin plegar las otras); su vista dice dónde se escribe (*Nueva escena* en Escenas,
+se despliega (un click abre su vista sin plegar las otras); su vista dice dónde se escribe (*Nueva escena* en Escenas,
 *Nueva locación* en Locaciones, los planes y reportes en Rodaje, o *Tipo* en el menú de otra carpeta). Mientras lee, el
 0 no se muestra (D402). Quien ve solo una parte del proyecto (un invitado a una rama) ve solo las partes con algo, y sin
 nada no tiene *Panorama* (D401). Antes se escondía hasta que hubiera algo, y un proyecto nuevo parecía no tenerlo.
 
 ### D824 · La miniatura de una fila se elige en el carrete (2026-10-29)
-**Elegimos (Lega, del canvas «Carrete y miniatura de la fila»):** en la tabla de Escenas o Locaciones, un clic en la foto
+**Elegimos (Lega, del canvas «Carrete y miniatura de la fila»):** en la tabla de Escenas o Locaciones, un click en la foto
 de una fila abre el carrete con las fotos de esa fila. Arriba, *Use as thumbnail* (opción A); abajo, la tira de todas
 las fotos del carrete, más chica que en la opción B, con la miniatura de la fila marcada. La miniatura elegida se guarda
 en la página de la escena o la locación, para todos.
@@ -2597,12 +2597,12 @@ Está desde v0.310: si esa foto deja de estar entre las de la fila, la tabla vue
 la escena o la locación muestra la misma miniatura. Elegirla es de quien puede editar la fila. Detalle en
 `Doc_Carrete.md`, «La miniatura de una fila».
 
-### D826 · Otro clic en la página abierta la pliega (2026-10-29)
-**Pedido de Lega:** si un clic en una página con subpáginas la despliega, otro clic tiene que plegarla.
-**Elegimos:** con *Expand subpages: On click*, un clic en la página que ya está abierta y desplegada la pliega, y el
-siguiente la despliega (reemplaza el «otro clic la despliega de nuevo» de D737). Un clic en una madre desplegada que no
-es la abierta la abre y la deja desplegada. Las partes del *Panorama* hacen lo mismo: otro clic en la abierta la pliega
-sin cambiar de vista. Vale cualquier clic del mouse, también si el sistema lo cuenta como doble clic (en la Mac
+### D826 · Otro click en la página abierta la pliega (2026-10-29)
+**Pedido de Lega:** si un click en una página con subpáginas la despliega, otro click tiene que plegarla.
+**Elegimos:** con *Expand subpages: On click*, un click en la página que ya está abierta y desplegada la pliega, y el
+siguiente la despliega (reemplaza el «otro click la despliega de nuevo» de D737). Un click en una madre desplegada que no
+es la abierta la abre y la deja desplegada. Las partes del *Panorama* hacen lo mismo: otro click en la abierta la pliega
+sin cambiar de vista. Vale cualquier click del mouse, también si el sistema lo cuenta como doble click (en la Mac
 de Lega dura 1,8 s; v0.312). Enter y Espacio solo abren; con *Manual*, nada cambia.
 
 ### D827 · El encabezado pegado también en las tablas de una página, y la paleta de colores de la app (2026-10-29)
@@ -2755,18 +2755,18 @@ plano `FARO_1066_010` en vez de `FARO_101_066_010`, igual que en la post y en Pi
 escena abre con las dos formas. Un inserto es parte de su escena (`1033A-INS` → `101_033A`). DEMO (un largo) no cambia.
 Implementado en v0.319 (`Doc_Relaciones.md`, sección 2).
 
-### D841 · El color de cada proyecto, el punto en los tabs y Ctrl/⌘+clic en la lista de proyectos (2026-11-05)
+### D841 · El color de cada proyecto, el punto en los tabs y Ctrl/⌘+click en la lista de proyectos (2026-11-05)
 **Pedido de Lega:** que se pueda cambiar el color de los proyectos: el recuadro amarillo con dos letras se reemplaza por
 un punto de color que se elige con un buen picker, como el de sus apps de escritorio; cada tab lleva el punto del
 proyecto al que pertenece; el hover de un tab lo pinta entero hasta la cruz (la cruz se marca sola solo con el puntero
-encima); y Ctrl/⌘+clic sobre otro proyecto en la lista lo abre en un tab nuevo, como con las páginas. **Decidido sin
+encima); y Ctrl/⌘+click sobre otro proyecto en la lista lo abre en un tab nuevo, como con las páginas. **Decidido sin
 Lega (lo puede cambiar):** (1) **un círculo**, no un cuadrado (es el punto de los tabs de sus apps de escritorio). (2)
 **Sin elegir, un color de fábrica según el proyecto** (uno de los ocho del picker, siempre el mismo), para que los
 proyectos se distingan desde el primer día; elegir justo ese color lo deja sin elegir. (3) **Lo cambia quien puede
 renombrar el proyecto** y vale para todos los que lo ven (está en la base, no en el dispositivo). (4) El picker es el
 de `LgaColorPickerDialog`: ocho de fábrica, ocho recientes (por dispositivo), *Custom* plegable y abierto de entrada, con
 vista previa en vivo en todos los puntos del proyecto; *Cancel* lo deja como estaba. (5) Los workspaces conservan sus
-dos letras. (6) Ctrl/⌘+clic abre el proyecto **de fondo** (como las páginas) y deja la lista abierta para abrir varios;
+dos letras. (6) Ctrl/⌘+click abre el proyecto **de fondo** (como las páginas) y deja la lista abierta para abrir varios;
 el tab va a la última página vista de ese proyecto o a su inicio. (7) El color elegido sin red queda pendiente **aparte de
 la cola del árbol**, para que una versión anterior de la app abierta en otra pestaña siga arrancando. Detalle:
 `Doc_Navegacion.md`, «Color del proyecto».
@@ -2913,7 +2913,7 @@ quiénes de afuera ya ven la escena se repetía en cada fila con los mismos corr
 avisos quedaban debajo de *Save*. **Decidido:** de tres propuestas (A tabla, B dos paneles con el resumen a la derecha,
 C fichas por locación), **la A**: una tabla con columnas ordenables (número, escena, locación, decorado, INT/EXT,
 páginas de adentro, cuántos de afuera la ven y el estado para la persona), buscador, desplegables de locación y decorado,
-vistas de un clic (*Selected*, *Not selected*, *Seen from outside*, *Can't be shared*), Shift+clic para un rango, el
+vistas de un click (*Selected*, *Not selected*, *Seen from outside*, *Can't be shared*), Shift+click para un rango, el
 aviso de afuera una sola vez arriba de la tabla y el pie fijo con lo que cambia y *Save*. Ícono solo donde ahorra una
 palabra repetida (correo, buscar, ojo y globo de Ver y Comentar, personas de afuera, candado, flechas del orden); texto
 en columnas, vistas y acciones. Color por estado, siempre con su palabra (se suma, se saca, compartida, no se puede).
@@ -3021,6 +3021,13 @@ nada más), y la app salta igual que para quien edita, también sin red. De lo q
 nada; si la ficha era de una escena que no ve pero terminó en una que sí ve, sale su id suelto, sin decir de dónde era.
 **Se descartó** reescribir los links de cada proyecto (son contenido de decenas de páginas, no arregla los que vengan ni
 los de otros proyectos), mandarle a quien lee las filas de la papelera (traen título, padre y ajustes) y preguntar recién
-al hacer clic (no anda sin red). **Decidido en la implementación (reversible):** vale para cualquiera que no recibe la
+al hacer click (no anda sin red). **Decidido en la implementación (reversible):** vale para cualquiera que no recibe la
 papelera, no solo vendors; una unión sin plano (*Merge*) lo lleva a la página que quedó; si la ficha cambió después de
 entrar, quien lee va igual al plano; los links públicos quedan como estaban. Detalle: `Doc_Relaciones.md`, sección 20.1.
+
+### D859 · En castellano se escribe «click», con CK (2026-12-23)
+**Pedido de Lega:** «click» se escribe siempre con CK, en la app, en los recorridos y en todo lo demás. **Quedó:** «click»,
+«clicks», «clickear» y «clickeable» en los textos, los documentos, los comentarios y las pruebas; los gestos compuestos
+igual («Shift+click», «Doble click»). Lo cuida `src/i18n/clickSpelling.test.ts`, que lee los archivos de la app enteros y no
+solo el diccionario, porque hay textos escritos en los recorridos y en algún componente. No se tocaron las migraciones
+aplicadas ni las entradas viejas del changelog.

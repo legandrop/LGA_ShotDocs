@@ -92,7 +92,7 @@ importa para Shot Docs, con dónde está en ese repo:
 | Número | Círculo con número que se autoincrementa (el más alto + 1) | `src/editor/EditorScene.cpp` (`nextNumberedMarkerNumber`) |
 | Lápiz | Puntos suavizados (gaussiano con detección de esquinas); el suavizado viene en 0 por defecto (`smoothing = 0`, campo `smoothingStrength`) | `src/editor/FreehandAnnotation.cpp`, `include/framerev/editor/ToolProperties.h` |
 | Paleta del selector | 8 presets (tonos apagados de interfaz), 8 recientes, *Custom* con HSV y hex | `src/ui/components/LgaColorPickerDialog.cpp` |
-| Guardar | Ctrl+S imagen aplanada (PNG/JPEG); Shift+clic o Ctrl+Alt+S el proyecto `.frproj`; Ctrl+C copia la imagen | `docs/Doc_GuardadoImagenProyecto.md` |
+| Guardar | Ctrl+S imagen aplanada (PNG/JPEG); Shift+click o Ctrl+Alt+S el proyecto `.frproj`; Ctrl+C copia la imagen | `docs/Doc_GuardadoImagenProyecto.md` |
 | Formato `.frproj` (v2) | JSON: `version`, `backgroundImagePng` (base64), `canvasWidth/Height`, `annotations[]` de abajo hacia arriba; cada una con `type` y campos comunes (`posX/Y`, `rectX/Y/W/H`, `rotation`, `strokeColor` `#AARRGGBB`, `strokeWidth`, `strokeOpacity`, `fillColor`, `fillOpacity`, `fillMode`…) más los suyos (`startX…endY`, `points[{x,y}]`, `text`, `fontSize`…). Un `type` desconocido se ignora sin romper | `src/editor/EditorScene.cpp` (`serializeProject`), `src/editor/AnnotationItem.cpp`, `src/editor/AnnotationFactory.cpp` |
 | Entrada desde otra herramienta | `--edit-image <ruta>`: abre un JPG, se anota y Save lo pisa (lo usa Review Pic de HieroTools) | `docs/Doc_GuardadoImagenProyecto.md` |
 
@@ -147,9 +147,9 @@ importa para Shot Docs, con dónde está en ese repo:
   Debajo, la franja de propiedades de la herramienta o de lo elegido: color (8 colores, recientes y *Custom*), grosor
   (barra de 0 a 40 y número), opacidad, relleno, cabeza de flecha, tamaño de letra. La foto entra entera (**F** vuelve a
   encuadrar); la rueda o el pellizco del trackpad amplían, la barra espaciadora apretada mueve.
-- **Dibujar:** arrastrar crea la forma; Shift y Alt como en FrameRev. Text: clic, se escribe, Esc o clic afuera
-  termina. Number: cada clic pone el siguiente.
-- **Editar:** Select (V) elige con clic o recuadro; arrastrar mueve; tiradores para el tamaño y los extremos de la
+- **Dibujar:** arrastrar crea la forma; Shift y Alt como en FrameRev. Text: click, se escribe, Esc o click afuera
+  termina. Number: cada click pone el siguiente.
+- **Editar:** Select (V) elige con click o recuadro; arrastrar mueve; tiradores para el tamaño y los extremos de la
   flecha; Supr/Backspace borra; ⌘/Ctrl+Z y ⌘/Ctrl+Shift+Z (o Ctrl+Y en Windows) deshacen y rehacen **solo lo de esta
   foto en esta sesión** (lo de otros no se deshace). Al cerrarlo, todo lo de esa vez es **un paso** del ⌘/Ctrl+Z de la
   página, en el orden en que editaste (`Doc_Deshacer.md`, sección 19).
@@ -268,7 +268,7 @@ malicioso no cuelga la página). Con prueba en la entrega 1.
 ## 5. Bajar con anotaciones: la copia quemada (AN4)
 
 **E4a (v0.178):** en el carrete de una página del workspace, *Download → With annotations* prepara una foto JPEG/PNG
-con las formas actuales de esa página; otro clic en *Download* guarda el resultado con su nombre y sus dimensiones.
+con las formas actuales de esa página; otro click en *Download* guarda el resultado con su nombre y sus dimensiones.
 Puede usarlo quien ve o comenta, sin poder anotar. *Hide annotations* no cambia esa salida. Se toma una copia de las
 formas al iniciar; cerrar, cambiar de foto/contexto o un original que cambia invalida la preparación. Ningún dibujo,
 original o dato sincronizado cambia. Las barras se describen abajo; no se ofrece en carpetas ni links públicos.
@@ -373,7 +373,7 @@ que también vacía los trazos borrados.
   lo de otro ni el texto de la página. Desde la entrega 3 de `Doc_Deshacer.md` (sección 19), el ⌘/Ctrl+Z de la página
   deshace lo de una vez en el anotador como un paso, después de cerrarlo; con el anotador abierto, sigue el suyo.
 - **Número (Number) a la vez:** el siguiente es "el más alto + 1", como en FrameRev; dos que ponen números a la vez
-  pueden repetir uno. Se renumera a mano (doble clic en el número).
+  pueden repetir uno. Se renumera a mano (doble click en el número).
 - **Orden de apilado a la vez:** dos formas con el mismo `zValue` se ordenan por su `shapeId`, igual en todos los
   dispositivos.
 
@@ -746,8 +746,8 @@ grosor mínimo de pantalla que queda en el PDF (O2) pasó al roadmap.
   rueda apretada) mueve la foto ampliada; la rueda y el pellizco del trackpad amplían; Ctrl/⌘+S solo avisa que se
   guarda solo. Todo en el registro (`shortcuts.ts`, lugar `annotate`, y `carreteAnnotate`) y en la ayuda
   (*Annotate a photo*).
-- **Elegir:** clic, Shift+clic, recuadro; arrastrar mueve (escribe solo `posX`/`posY`); tiradores en las esquinas de
-  rectángulo, elipse y texto y en las puntas de flecha y línea (el lápiz y el número solo se mueven); doble clic en un
+- **Elegir:** click, Shift+click, recuadro; arrastrar mueve (escribe solo `posX`/`posY`); tiradores en las esquinas de
+  rectángulo, elipse y texto y en las puntas de flecha y línea (el lápiz y el número solo se mueven); doble click en un
   texto lo edita y en un número lo renumera.
 - **Escribir al soltar:** mientras se arrastra (dibujar, mover, un tirador, una barra de la franja) la forma vive solo
   en la pantalla; se escribe una transacción al soltar. Escribir un valor igual al que hay no escribe nada (tocar el
@@ -872,7 +872,7 @@ apoyado sobre la foto.
 (si no, el iPhone no abre el teclado); lo escrito se ve en la foto mientras tanto, y *OK* (o un toque afuera, al soltar)
 lo guarda. Un pellizco con el texto abierto no lo cierra.
 
-**Arreglo de paso:** tocar o hacer clic en un tirador sin moverlo cambiaba la forma (llevaba la esquina al punto
+**Arreglo de paso:** tocar o hacer click en un tirador sin moverlo cambiaba la forma (llevaba la esquina al punto
 tocado); ahora no escribe nada. Con el dedo pasaba casi siempre, porque los tiradores son grandes.
 
 **Pruebas:** `annotatorTouch.test.tsx` (18: la regla, un dedo, dos dedos con el zoom medido en el marco, un tercer dedo,

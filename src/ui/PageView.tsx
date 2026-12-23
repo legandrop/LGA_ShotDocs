@@ -283,7 +283,7 @@ function TitleInput({
   const bulk = useRef(false);
   const localTitle = useRef<string | null>(tree.pendingTitleDraft(id)?.fullText ?? null);
   const titleStamp = useRef<object>({});
-  /** Un clic en el número muestra el título entero, para cambiar el número; al salir del campo vuelve a partirse. */
+  /** Un click en el número muestra el título entero, para cambiar el número; al salir del campo vuelve a partirse. */
   const [whole, setWhole] = useState(false);
 
   // Si el título cambia desde otro lado (otro dispositivo, la barra lateral), se muestra salvo que se

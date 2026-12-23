@@ -714,7 +714,7 @@ describe('lo que dejó Esc en la barra (verificación)', () => {
     return editor;
   }
 
-  it('un clic o una tecla en el editor lo olvida: elegir lo mismo después es de la persona (Ctrl+K = link)', async () => {
+  it('un click o una tecla en el editor lo olvida: elegir lo mismo después es de la persona (Ctrl+K = link)', async () => {
     const { host } = await app();
     const editor = await escSelection(host);
     const p = editor.querySelector('p')!;

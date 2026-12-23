@@ -6,7 +6,7 @@
 // antepasados y respeta a medias la barra de arriba). Al llegar desde la búsqueda del proyecto, la página
 // todavía se está acomodando (fotos que bajan, marcas de hoja, lo que se abre de una sección colapsada): por
 // un rato se vuelve a centrar con cada cambio de tamaño, y se deja de hacer apenas la persona desplaza,
-// toca, hace clic o escribe.
+// toca, hace click o escribe.
 
 /** Cuánto se sigue acomodando después de llegar desde la búsqueda del proyecto (si nadie toca nada). */
 export const SETTLE_MS = 4000;
@@ -82,7 +82,7 @@ export function releaseKeeper(owner: Element, stop: () => void): void {
 
 /**
  * Avisa la primera vez que la persona hace algo que dice "yo manejo": desplazar (rueda o trackpad), tocar,
- * hacer clic (también en la barra de desplazamiento), arrastrar o soltar algo, o apretar una tecla. Devuelve
+ * hacer click (también en la barra de desplazamiento), arrastrar o soltar algo, o apretar una tecla. Devuelve
  * cómo dejar de escuchar.
  */
 export function watchUser(owner: Element, onUser: () => void): () => void {
@@ -119,7 +119,7 @@ const frame = (fn: () => void): (() => void) => {
 /**
  * Lleva a la vista lo que da `find` (la coincidencia actual del editor `owner`) en el próximo cuadro. Con
  * `settleMs`, lo vuelve a centrar cada vez que cambia el tamaño de la página, hasta ese tiempo o hasta que la
- * persona desplaza, toca, hace clic o aprieta una tecla. `after` corre después de cada vez (correr la barra si
+ * persona desplaza, toca, hace click o aprieta una tecla. `after` corre después de cada vez (correr la barra si
  * tapa la coincidencia).
  */
 export function keepInView(
@@ -172,7 +172,7 @@ export function keepInView(
   // Las fotos avisan cuando terminan de bajar (por si no cambia el tamaño de lo observado).
   owner.addEventListener('load', schedule, true);
   cleanups.push(() => owner.removeEventListener('load', schedule, true));
-  // La persona manda: desplazar, tocar, hacer clic, soltar algo o una tecla lo corta (y se avisa).
+  // La persona manda: desplazar, tocar, hacer click, soltar algo o una tecla lo corta (y se avisa).
   cleanups.push(
     watchUser(owner, () => {
       stop();

@@ -170,7 +170,7 @@ function useScrollbarReveal(ref: RefObject<HTMLDivElement | null>) {
 
 /**
  * `onBrowse` se llama justo antes de que el árbol abra la página `id` sin que la persona la haya elegido con un
- * clic ni con Enter (las flechas, o plegar una madre de la página abierta): en el teléfono, el cajón sigue
+ * click ni con Enter (las flechas, o plegar una madre de la página abierta): en el teléfono, el cajón sigue
  * abierto para seguir recorriendo el árbol.
  */
 export function Sidebar({ onBrowse }: { onBrowse?: (id: string) => void } = {}) {
@@ -224,7 +224,7 @@ export function Sidebar({ onBrowse }: { onBrowse?: (id: string) => void } = {}) 
     const branch = fromOverview || !activeId ? [] : tree.ancestors(activeId).map((p) => p.id);
     // Lo que no es de este proyecto, o no está en el árbol (otro workspace, algo que todavía no bajó), queda como estaba.
     const outside = (id: string) => tree.get(id)?.workspace_id !== project;
-    // Si la fila ya se ve (sus madres están abiertas: las flechas, un clic en el árbol), no se pliega nada: el colapso
+    // Si la fila ya se ve (sus madres están abiertas: las flechas, un click en el árbol), no se pliega nada: el colapso
     // llega cuando algo se despliega (`expand`, D809). Un link o la búsqueda a una rama cerrada sí la deja sola.
     setExpanded((prev) =>
       !fromOverview && branch.every((id) => prev.has(id)) ? prev : collapseToBranch(prev, branch, fromOverview ? '' : activeId!, outside),
@@ -274,7 +274,7 @@ export function Sidebar({ onBrowse }: { onBrowse?: (id: string) => void } = {}) 
   };
   const rowEls = useRef(new Map<string, HTMLDivElement>());
   const navEl = useRef<HTMLDivElement>(null);
-  // La página que el árbol mismo está por abrir (un clic en su fila, Enter, las flechas, plegar una madre): esa
+  // La página que el árbol mismo está por abrir (un click en su fila, Enter, las flechas, plegar una madre): esa
   // fila ya está a la vista y el árbol no se desplaza. Se anota la página, no un sí o no, como `keepNav` en
   // Workspace.tsx: si esa navegación no llega a cambiar la página, la marca no vale para la siguiente.
   const openedByTree = useRef<string | null>(null);
@@ -294,7 +294,7 @@ export function Sidebar({ onBrowse }: { onBrowse?: (id: string) => void } = {}) 
   };
   const scrollbar = useScrollbarReveal(navEl);
 
-  // Abrir una página desde el árbol sin clic (flechas, plegar una madre de la abierta). Siempre la última
+  // Abrir una página desde el árbol sin click (flechas, plegar una madre de la abierta). Siempre la última
   // versión, para el temporizador de `opener`.
   const browse = useRef<(id: string) => void>(() => undefined);
   browse.current = (id: string) => {
@@ -308,7 +308,7 @@ export function Sidebar({ onBrowse }: { onBrowse?: (id: string) => void } = {}) 
   };
   const [opener] = useState(() => createOpenScheduler((id) => browse.current(id)));
   useEffect(() => () => opener.cancel(), [opener]);
-  // Si la ruta cambia por otro camino (un link, la búsqueda, un clic, la papelera), lo que las flechas iban a
+  // Si la ruta cambia por otro camino (un link, la búsqueda, un click, la papelera), lo que las flechas iban a
   // abrir ya no va. Lo mismo si el foco sale del árbol (el `onBlur` del árbol).
   useEffect(() => opener.cancel(), [route.name, activeId, opener]);
 
@@ -664,15 +664,15 @@ export function Sidebar({ onBrowse }: { onBrowse?: (id: string) => void } = {}) 
           onDragLeave={() => drop?.id === page.id && setDrop(null)}
           onDrop={(e) => onDrop(e, page)}
           onClick={(e) => {
-            // Ctrl/⌘+clic: en un tab nuevo de fondo (en el navegador, en otra pestaña), como un link (D811). Con un link
-            // público no se abre aparte: el clic hace lo de siempre.
+            // Ctrl/⌘+click: en un tab nuevo de fondo (en el navegador, en otra pestaña), como un link (D811). Con un link
+            // público no se abre aparte: el click hace lo de siempre.
             if (modPressed(e) && !e.altKey && !e.shiftKey && openInNewTab(pagePath(page.id))) return;
             // El foco queda en la fila (Safari no lo da solo): las flechas siguen desde acá.
             e.currentTarget.focus({ preventScroll: true });
-            // Con «On click», otro clic en la página abierta y desplegada la pliega (pedido de Lega, D826). Cualquier clic
-            // del mouse, también el segundo de un doble clic: en la Mac de Lega el doble clic dura 1,8 s, y dos clics en
-            // el mismo lugar no plegaban (v0.311). Un clic sin mouse (`detail` 0) solo abre. Lo que las flechas iban a
-            // abrir se cancela, como al abrir: el clic se queda acá.
+            // Con «On click», otro click en la página abierta y desplegada la pliega (pedido de Lega, D826). Cualquier click
+            // del mouse, también el segundo de un doble click: en la Mac de Lega el doble click dura 1,8 s, y dos clicks en
+            // el mismo lugar no plegaban (v0.311). Un click sin mouse (`detail` 0) solo abre. Lo que las flechas iban a
+            // abrir se cancela, como al abrir: el click se queda acá.
             if (expandSubpages === 'onClick' && page.id === activeId && open && children.length > 0 && e.detail > 0) {
               opener.cancel();
               collapse(page.id);
@@ -722,7 +722,7 @@ export function Sidebar({ onBrowse }: { onBrowse?: (id: string) => void } = {}) 
               onDone={(title, byKey) => {
                 setRenaming(null);
                 if (title !== null) void tree.rename(page.id, title);
-                // Con Enter o Esc el foco vuelve a la fila; si se fue con un clic a otro lado, no se lo saca.
+                // Con Enter o Esc el foco vuelve a la fila; si se fue con un click a otro lado, no se lo saca.
                 if (byKey) focusRow(page.id, true);
               }}
             />
@@ -801,7 +801,7 @@ export function Sidebar({ onBrowse }: { onBrowse?: (id: string) => void } = {}) 
 
   /**
    * Una sección (D857): una carpeta de arriba de lo que la persona ve, que ella no ve. Se ve como una carpeta, con su
-   * nombre, y un clic la pliega o la despliega. No se abre, no se arrastra, no recibe nada y no tiene «+» ni ⋯.
+   * nombre, y un click la pliega o la despliega. No se abre, no se arrastra, no recibe nada y no tiene «+» ni ⋯.
    */
   function renderSection(page: PageRow, depth: number, children: PageRow[], open: boolean) {
     const tabIndex = page.id === tabStop ? 0 : -1;

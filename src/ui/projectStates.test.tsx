@@ -143,7 +143,7 @@ describe('selector: archivar', () => {
     expect(server.projects.get(o)?.archived_at).toBeTruthy();
     expect(rowIds().sort()).toEqual([p, q].sort());
 
-    // La lista de archivados: se abre, se desarchiva con un clic.
+    // La lista de archivados: se abre, se desarchiva con un click.
     await act(async () => byText('Archived projects (1)')!.click());
     expect(rowIds()).toEqual([o]);
     expect(document.getElementById(`project-option-${o}`)?.textContent).toMatch(/archived /);

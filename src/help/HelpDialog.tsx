@@ -19,7 +19,7 @@ import { ToursTab } from './ToursTab';
 // arriba el nombre de la app con su versión, quién la hizo y su página; debajo, tres pestañas:
 // - *Tours*: los recorridos con capítulos (ToursTab.tsx). Abre en esta, salvo que haya novedades (*Topics*, donde están)
 //   o que se pida una sección.
-// - *Topics*: las entradas (entries.ts) plegadas: se ve el título y un clic despliega el texto. La búsqueda despliega lo
+// - *Topics*: las entradas (entries.ts) plegadas: se ve el título y un click despliega el texto. La búsqueda despliega lo
 //   que encuentra; las novedades van arriba, desplegadas.
 // - *Shortcuts*: la tabla de atajos, con los rótulos del registro (shortcuts.ts) para la plataforma de este dispositivo.
 // La ventana se agranda desde la esquina y recuerda el tamaño en el dispositivo; en el teléfono va a pantalla completa.
@@ -154,7 +154,7 @@ export function HelpDialog({ section = null, onClose, onTour, onPractice, onShow
               tabIndex={tab === t.id ? 0 : -1}
               className={`help-tab${tab === t.id ? ' selected' : ''}`}
               // El foco va a la pestaña: lo que lo tenía (el campo de buscar de *Topics*) se va con la pestaña de antes, y
-              // con el foco afuera del diálogo Esc ya no lo cerraría (Safari no enfoca un botón al hacer clic).
+              // con el foco afuera del diálogo Esc ya no lo cerraría (Safari no enfoca un botón al hacer click).
               onClick={(e) => {
                 e.currentTarget.focus({ preventScroll: true });
                 setTab(t.id);

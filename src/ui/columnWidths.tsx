@@ -5,7 +5,7 @@ import { tipRows } from './tipRows';
 // Las columnas de las tablas que arma la app (la de Escenas y la de Locaciones de su carpeta, las vistas del Overview), con el
 // ancho en porcentaje del ancho de la tabla (D821): siguen al ancho de la página. Sirve para una `<table>` (con `colgroup`)
 // y para una grilla con `role="row"` (con `template` en `grid-template-columns`). Se cambian arrastrando el borde derecho
-// del encabezado (lo que gana una columna lo pierden las de su derecha) o con ←/→ en ese borde; doble clic ajusta la columna a
+// del encabezado (lo que gana una columna lo pierden las de su derecha) o con ←/→ en ese borde; doble click ajusta la columna a
 // lo más largo que tiene escrito. Se recuerda por tabla en este dispositivo.
 
 export interface ColumnSpec {
@@ -172,7 +172,7 @@ export function useColumnWidths(key: string, cols: readonly ColumnSpec[], table:
         }}
         onPointerDown={(e: PointerEvent<HTMLSpanElement>) => {
           if (e.button !== 0) return;
-          // Sin `preventDefault` acá: si no, el navegador no manda el doble clic. La selección de texto la frena `onMouseDown`.
+          // Sin `preventDefault` acá: si no, el navegador no manda el doble click. La selección de texto la frena `onMouseDown`.
           e.stopPropagation();
           e.currentTarget.setPointerCapture(e.pointerId);
           drag.current = { x: e.clientX, start: widths, i, px: table.current?.getBoundingClientRect().width ?? 1 };

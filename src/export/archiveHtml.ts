@@ -18,7 +18,7 @@ import { hrefOf, relativePath } from './zipLayout';
 // - `.html`: la copia de la vista de impresión de la página (la misma del PDF), en claro, SIN una línea de JavaScript:
 //   sin `<script>`, sin atributos `on…`, sin `javascript:`, sin reproductores. Cada foto se muestra con su vista JPEG
 //   (`Files/_view/…`, que cualquier navegador abre, también la de un HEIC) y es un link al original si está en el zip.
-//   Todo con rutas relativas: se abre con doble clic, sin red. Se imprime con la hoja de la página (`@page`).
+//   Todo con rutas relativas: se abre con doble click, sin red. Se imprime con la hoja de la página (`@page`).
 // - `.md`: el texto en Markdown (la conversión de BlockNote con el esquema de la app), cada foto como
 //   `[![nombre](vista)](original)`, el salto de hoja como `<!-- shotdocs:page-break -->` y los comentarios al final.
 // Los links a otra página del zip van a su `.html` (o `.md`); a una de afuera, solo el texto.
