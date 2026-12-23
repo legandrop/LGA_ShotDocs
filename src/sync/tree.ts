@@ -6,8 +6,9 @@ import { normalizeHex } from '../lib/hexColor';
 import { DB_LIMITS, splitTitle } from '../lib/dbLimits';
 import { contentGap, serverSeqFor } from './clean';
 import { GENERATION_KEY, type LocalDb } from './localDb';
+import { parseMergedLinks } from './mergedLinks';
 import { parseSkeletonRow } from './skeleton';
-import type { FailedOp, PagePatch, PageRow, PageSettings, ProjectRow, QueuedOp, SkeletonRow, TreeOp } from './types';
+import type { FailedOp, MergedLink, MergedLinks, PagePatch, PageRow, PageSettings, ProjectRow, QueuedOp, SkeletonRow, TreeOp } from './types';
 
 export function compareSiblings(a: PageRow, b: PageRow): number {
   if (a.sort_key !== b.sort_key) return a.sort_key < b.sort_key ? -1 : 1;
@@ -36,6 +37,12 @@ const TITLE_REST_KEY = 'titleRests';
  * no conoce la clave, sigue viendo su lista plana.
  */
 const SKELETON_KEY = 'skeleton';
+
+/**
+ * A dónde llevan los links a páginas integradas que la persona no recibe (`{ proyecto: { sig, links } }`, D858): lo último
+ * que contestó `merged_links`. En `meta` por lo mismo que las secciones; así el link anda también sin red.
+ */
+const MERGED_LINKS_KEY = 'mergedLinks';
 
 /** El error de un cambio que toca una sección: nunca entra a la cola (`PageTree.enqueue`). */
 export const SECTION_READ_ONLY = 'A section cannot be changed.';
@@ -266,6 +273,8 @@ export class PageTree {
   private rests: TitleRest[] = [];
   /** Las secciones por proyecto (`setSkeletons`): entran a la vista en `recompute`, nunca a la copia ni a la cola. */
   private skeletons = new Map<string, SkeletonRow[]>();
+  /** Los links a páginas integradas por proyecto (`setMergedLinks`), con la firma de la respuesta. */
+  private merged = new Map<string, { sig: string; links: Map<string, MergedLink> }>();
   private titleDrafts = new Map<string, TitleDraft>();
 
   /** Se llama cuando entra un cambio local a la cola. */
@@ -311,7 +320,7 @@ export class PageTree {
   }
 
   async load(): Promise<void> {
-    const [rows, ops, failed, projects, fresh, rests, colors, favorites, skeletons] = await Promise.all([
+    const [rows, ops, failed, projects, fresh, rests, colors, favorites, skeletons, merged] = await Promise.all([
       this.db.getAll('pages'),
       this.db.getAll('ops'),
       this.db.getAll('failedOps'),
@@ -321,7 +330,16 @@ export class PageTree {
       this.db.get('meta', PROJECT_COLORS_KEY).catch(() => undefined),
       this.db.get('meta', PROJECT_FAVORITES_KEY).catch(() => undefined),
       this.db.get('meta', SKELETON_KEY).catch(() => undefined),
+      this.db.get('meta', MERGED_LINKS_KEY).catch(() => undefined),
     ]);
+    this.merged = new Map(
+      merged && typeof merged === 'object' && !Array.isArray(merged)
+        ? Object.entries(merged as Record<string, unknown>).flatMap(([id, raw]): [string, { sig: string; links: Map<string, MergedLink> }][] => {
+            const got = parseMergedLinks(raw);
+            return got?.links ? [[id, { sig: got.sig, links: new Map(got.links.map((l) => [l.id, l])) }]] : [];
+          })
+        : [],
+    );
     this.skeletons = new Map(
       skeletons && typeof skeletons === 'object' && !Array.isArray(skeletons)
         ? Object.entries(skeletons as Record<string, unknown>).flatMap(([id, list]): [string, SkeletonRow[]][] => {
@@ -1309,6 +1327,46 @@ export class PageTree {
     await this.db.put('meta', Object.fromEntries(next), SKELETON_KEY);
     this.skeletons = next;
     this.recompute();
+  }
+
+  /**
+   * Lo que acaba de contestar la base sobre los links a páginas integradas (`merged_links`, D858), por proyecto: una lista
+   * reemplaza entera la que había; una respuesta sin lista (la misma firma) la deja; `null` la saca (la persona recibe la
+   * papelera). Un proyecto sin respuesta queda como estaba, y el que no está en `projectIds` se va. Se guarda en el
+   * dispositivo: el link anda sin red.
+   */
+  async setMergedLinks(answers: ReadonlyMap<string, MergedLinks | null>, projectIds: readonly string[]): Promise<void> {
+    const keep = new Set(projectIds);
+    const next = new Map([...this.merged].filter(([id]) => keep.has(id) && answers.get(id) !== null));
+    for (const [id, got] of answers) if (keep.has(id) && got?.links) next.set(id, { sig: got.sig, links: new Map(got.links.map((l) => [l.id, l])) });
+    const sigs = (m: typeof next) => JSON.stringify([...m].map(([id, v]) => [id, v.sig]).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+    if (sigs(next) === sigs(this.merged)) return;
+    await this.db.put('meta', Object.fromEntries([...next].map(([id, v]) => [id, { sig: v.sig, links: [...v.links.values()] }])), MERGED_LINKS_KEY);
+    this.merged = next;
+    this.notify();
+  }
+
+  /** La firma de lo que tiene el dispositivo de ese proyecto (`setMergedLinks`), para no volver a bajar lo mismo. */
+  mergedSig(projectId: string): string | null {
+    return this.merged.get(projectId)?.sig ?? null;
+  }
+
+  /**
+   * A dónde lleva un link a una página integrada que la persona no recibe (D858), si ve el destino **ahora**: la lista
+   * guardada puede ser vieja. Con la página a la vista (quien edita, o una que volvió de la papelera), `null`: manda ella.
+   */
+  mergedLink(id: string): MergedLink | null {
+    if (this.view.has(id)) return null;
+    for (const { links } of this.merged.values()) {
+      const link = links.get(id);
+      if (link) return this.view.has(link.into) && !this.isSection(link.into) && !this.isTrashed(link.into) ? link : null;
+    }
+    return null;
+  }
+
+  /** Los links a páginas integradas del proyecto que hoy llevan a algún lado (`mergedLink`). */
+  mergedLinksOf(projectId: string): MergedLink[] {
+    return [...(this.merged.get(projectId)?.links.keys() ?? [])].map((id) => this.mergedLink(id)).filter((l): l is MergedLink => l !== null);
   }
 
   /** Reemplaza la copia local por el árbol completo (y los proyectos) que mandó el servidor. */

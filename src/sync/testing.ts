@@ -22,6 +22,8 @@ import {
   SCENE_SHARES_SCHEMA_VERSION,
   VENDORS_SCHEMA_VERSION,
   VENDOR_TEAM_SCHEMA_VERSION,
+  MERGED_LINKS_SCHEMA_VERSION,
+  type MergedLinksRemote,
   SCENE_LINKS_SCHEMA_VERSION,
   SCENE_LINKS_MAX_LINKS,
   SCENE_LINKS_MAX_SCENES,
@@ -102,6 +104,8 @@ import {
   type PageRow,
   type ProjectRow,
   type ProjectDeleteInfo,
+  type MergedLink,
+  type MergedLinks,
   type SkeletonRow,
   type RemoteUpdate,
   type TrashedProjectRow,
@@ -1423,6 +1427,12 @@ export class FakeServer {
     this.settings = { ...this.settings!, schemaVersion: Math.max(this.settings!.schemaVersion, SCENE_LINKS_SCHEMA_VERSION) };
   }
 
+  /** Prende los links a páginas integradas para quien solo lee: la base en la versión 34 (D858). Después de `enableClean`. */
+  enableMergedLinks(): void {
+    this.enableSceneLinks();
+    this.settings = { ...this.settings!, schemaVersion: Math.max(this.settings!.schemaVersion, MERGED_LINKS_SCHEMA_VERSION) };
+  }
+
   /** Si la base tiene las secciones y lo relacionado (versión 33). */
   sceneLinksOn(): boolean {
     return (this.settings?.schemaVersion ?? 0) >= SCENE_LINKS_SCHEMA_VERSION;
@@ -2240,7 +2250,8 @@ export class FakeRemote
     SnapshotsRemote,
     FilesBySizeRemote,
     SceneSharesRemote,
-    SceneLinksRemote
+    SceneLinksRemote,
+    MergedLinksRemote
 {
   /** La sesión: por defecto, el dueño del workspace. */
   readonly userId: string;
@@ -4086,6 +4097,41 @@ export class FakeRemote
       }
     }
     return [...out.values()];
+  }
+
+  /** Lo que contestó `merged_links`, en orden (para mirar que no se cuele nada y que lo repetido no se vuelva a bajar). */
+  readonly mergedLinksAnswers: MergedLinks[] = [];
+
+  /** `public.merged_links` (20261223120000_enlaces_integrados.sql): solo lo que lleva a una página viva que la sesión ve. */
+  async fetchMergedLinks(projectId: string, sig: string | null): Promise<MergedLinks> {
+    this.server.check();
+    if ((this.server.settings?.schemaVersion ?? 0) < MERGED_LINKS_SCHEMA_VERSION) throw new RemoteError('merged_links does not exist', true, 'PGRST202');
+    const role = this.server.role(this.userId);
+    const links: MergedLink[] = [];
+    if (role && (role === 'guest' || this.server.projectLevel(this.userId, projectId) < 3)) {
+      const pointer = (id: string) => {
+        const row = this.server.pages.get(id);
+        const raw = row?.deleted_at && row.workspace_id === projectId ? row.settings?.merged : undefined;
+        return raw && typeof raw.into === 'string' && typeof raw.seq === 'number' ? raw : undefined;
+      };
+      for (const row of this.server.pages.values()) {
+        const first = pointer(row.id);
+        if (!first || this.server.pageLevel(this.userId, row.id) >= 1) continue;
+        const seen = new Set([row.id]);
+        let into = first.into;
+        while (pointer(into) && !seen.has(into) && seen.size < 5) {
+          seen.add(into);
+          into = pointer(into)!.into;
+        }
+        if (this.server.pages.get(into)?.workspace_id !== projectId || !this.pageAlive(into) || this.server.pageLevel(this.userId, into) < 1) continue;
+        links.push({ id: row.id, into, ...(typeof first.block === 'string' ? { block: first.block } : {}) });
+      }
+    }
+    links.sort((a, b) => (a.id < b.id ? -1 : 1));
+    const now = await sha256Hex(new TextEncoder().encode(JSON.stringify(links)));
+    const answer: MergedLinks = now === sig ? { sig: now } : { sig: now, links };
+    this.mergedLinksAnswers.push(answer);
+    return answer;
   }
 
   private projectLinks(projectId: string): SceneLink[] {

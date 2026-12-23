@@ -53,6 +53,22 @@ export interface SkeletonRow {
 }
 
 /**
+ * A dónde lleva un link a una página integrada en otra que la persona no recibe (está en la papelera): lo contesta
+ * `merged_links` (la base 34, D858) solo si la persona ve `into`. `block`: el plano adentro de esa página (D785).
+ */
+export interface MergedLink {
+  id: string;
+  into: string;
+  block?: string;
+}
+
+/** La respuesta de `merged_links`: la firma y, si no es la que mandó la app, la lista entera. */
+export interface MergedLinks {
+  sig: string;
+  links?: MergedLink[];
+}
+
+/**
  * Ajustes de una página que valen también para las de adentro, salvo que alguna defina los suyos. Cada
  * campo se hereda por separado: el que falta se busca en los ancestros.
  */

@@ -87,12 +87,19 @@ export function PageView({ id, registerTitle }: { id: string; registerTitle?: Re
   const pointer = page && !stay && tree.trashedAncestor(id)?.id === id ? readPointer(page) : null;
   const foldedTo = pointer?.block && (page!.update_seq ?? 0) <= pointer.seq ? mergedTarget(tree, id) : null;
   const foldedBlock = foldedTo ? pointer!.block : undefined;
+  // Quien solo lee no recibe la ficha: la base le dice a dónde lleva, solo si ve ese destino (D858). Una página unida a otra
+  // sin un plano (*Merge*) abre la que quedó: no hay una ficha en la papelera que mostrarle.
+  const elsewhere = page ? null : tree.mergedLink(id);
+  const goTo = foldedBlock ? foldedTo : (elsewhere?.into ?? null);
+  const goBlock = foldedBlock ?? elsewhere?.block;
   useEffect(() => {
-    if (!foldedTo || !foldedBlock) return;
-    searchSession(services).requestResult({ pageId: foldedTo, term: null, blockId: foldedBlock, place: {} });
-    navigate(pagePath(foldedTo), true);
-  }, [foldedTo, foldedBlock, services]);
+    if (!goTo) return;
+    if (goBlock) searchSession(services).requestResult({ pageId: goTo, term: null, blockId: goBlock, place: {} });
+    navigate(pagePath(goTo), true);
+  }, [goTo, goBlock, services]);
 
+  // El instante antes de cambiar de página: sin decir que no existe.
+  if (elsewhere) return <article className="page narrow" />;
   if (!page) {
     return (
       <article className="page narrow">

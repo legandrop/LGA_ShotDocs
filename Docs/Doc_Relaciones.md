@@ -1305,6 +1305,43 @@ marca ya no vale (otra hora de papelera), así que una unida nunca se lee como c
 
 **Decisiones:** D641–D660 (ajustadas), D676–D690 y, de la v0.254, D706–D708 en `Doc_Decisiones.md`.
 
+### 20.1 Los links a una página integrada, para quien solo lee (D858, v0.341)
+
+**El problema.** El salto de un link a la ficha integrada (D785) lo resolvía la app con el puntero de la ficha, que está en
+la papelera. Quien solo lee (Ver o Comentar, un vendor, un artista, un invitado aunque edite) no recibe la papelera
+(`20261009120000_papelera_lectores.sql`): no tenía la fila ni el puntero, y el link decía «esta página no existe o no
+tenés acceso» aunque viera la escena.
+
+**La base** (`20261223120000_enlaces_integrados.sql`, versión 34). `merged_links(p_project, p_sig)` devuelve, de cada
+página de la papelera que la sesión **no** ve y cuyo puntero termina en una página viva que **sí** ve, tres datos: `id`,
+`into` y `block`. Sigue las cadenas como `mergedTarget` (hasta cinco). Lo que lleva a algo que la persona no ve no sale,
+ni se dice que exista; tampoco sale un título, un padre o una fecha. No da ningún permiso ni manda la papelera. El puntero
+lo escribe cualquiera que edita: se valida la forma y el destino se mira con los permisos de quien pregunta. A quien edita
+el proyecto entero (y no es invitado) le contesta vacío: ya tiene la papelera. Lleva una firma: si la app manda la que
+tiene y nada cambió, vuelve sin la lista.
+
+**La app.** `engine.ts` (`fetchMergedLinks`) la pide con las listas, cada minuto, solo para los proyectos donde la persona
+no recibe la papelera, con la base 34 o más y nunca con un link público. `tree.ts` (`setMergedLinks`) la guarda en `meta`:
+anda sin red y en una ventana nueva. `tree.mergedLink(id)` contesta solo si el destino está a la vista **ahora**: si le
+sacan la escena, el link deja de llevar con la primera bajada del árbol, aunque la lista guardada sea vieja. Lo usan
+`PageView` (salta al plano y reemplaza la dirección, como para quien edita; una unión sin plano abre la página que
+quedó), `mergedPages` (el link cuenta para su escena en las relaciones) y el nombre de un tab. Sin destino a la vista, la
+pantalla es la misma que la de una página que no existe, con *Request access* igual.
+
+**Diferencia con quien edita:** si la ficha cambió después de entrar, quien edita abre la ficha (*Pending* la lista) y
+quien solo lee va al plano, lo único que puede ver.
+
+**Lo que no hace:** un link público no salta (`plink_tree` no manda relaciones ni punteros); un link a una página del
+Archivo que la persona no ve sigue cerrado.
+
+**Sin paso en los recorridos:** hace falta un segundo usuario que solo lea y fichas ya integradas, que el documento de
+práctica no tiene; lo explica la ayuda (*Bring a scene’s shots into its page*).
+
+**Pruebas.** `mergedLinks.test.tsx` (la app entera sobre el servidor en memoria: la dueña, un vendor con la escena y sin
+ella, el clic, sin red en una ventana nueva, lo que viaja y lo que se guarda, quién pregunta, perder la escena, una ficha
+restaurada, una base anterior) y `supabase/tests/enlaces_integrados_permisos.sql`. A mano:
+`src/dev/barra-lateral.html?vendor&integradas`.
+
 ## 21. La sección automática *Scenes* y las páginas de cada escena (v0.260)
 
 Pedido de Lega: «una sección automática de escenas, así los usuarios pueden entrar ahí y tener links a todas las páginas

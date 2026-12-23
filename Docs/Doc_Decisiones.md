@@ -3012,3 +3012,15 @@ exista): queda así, dicho en la ayuda de quien comparte, y el ojo del árbol lo
 una foto del índice anterior al último cambio que conoce el dispositivo; (A6) las secciones valen para cualquiera que ve
 un proyecto en parte, también por *Share* de una página; (A7) si otro dispositivo publica distinto una escena, la app
 deja de mandarla por una hora en vez de pisarse. Detalle: `Doc_Compartir_Escenas.md`, secciones 4 y 14.
+
+### D858 · Un link a una ficha integrada le abre el plano también a quien solo lee (2026-12-23)
+**El problema:** las locaciones y los decorados enlazan a fichas de plano que entraron en la página de su escena (D785) y
+están en la papelera. Quien edita llegaba al plano; un vendor no recibe la papelera y veía «esta página no existe».
+**Quedó:** la base le dice a quien no recibe la papelera a dónde llevan **solo** los links cuyo destino ya ve (tres ids,
+nada más), y la app salta igual que para quien edita, también sin red. De lo que lleva a una escena que no ve no se dice
+nada; si la ficha era de una escena que no ve pero terminó en una que sí ve, sale su id suelto, sin decir de dónde era.
+**Se descartó** reescribir los links de cada proyecto (son contenido de decenas de páginas, no arregla los que vengan ni
+los de otros proyectos), mandarle a quien lee las filas de la papelera (traen título, padre y ajustes) y preguntar recién
+al hacer clic (no anda sin red). **Decidido en la implementación (reversible):** vale para cualquiera que no recibe la
+papelera, no solo vendors; una unión sin plano (*Merge*) lo lleva a la página que quedó; si la ficha cambió después de
+entrar, quien lee va igual al plano; los links públicos quedan como estaban. Detalle: `Doc_Relaciones.md`, sección 20.1.

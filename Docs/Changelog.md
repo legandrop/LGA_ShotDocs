@@ -1,5 +1,16 @@
 # Changelog — LGA Shot Docs
 
+v0.341 :
+
+Las locaciones y los decorados enlazan a fichas de plano que se integraron en la página de su escena y quedaron en la
+papelera. A quien edita el link lo lleva al plano; a quien solo lee, como un vendor, le decía «esta página no existe»:
+no recibe la papelera, y el dato de dónde quedó el plano viaja en la ficha. Ahora la base 34 (`merged_links`) le dice a
+dónde llevan solo los links cuyo destino ya ve, con tres ids y ningún título; de lo que lleva a una escena que no ve no
+dice nada. La app lo guarda en el dispositivo y salta al plano igual que para quien edita, también sin red; si le sacan
+la escena, deja de saltar. Pregunta una vez por minuto y, sin cambios, no baja la lista. Para dueños y editores no
+cambia nada. D858 y `Doc_Relaciones.md`, sección 20.1.
+[ v0.341: Links a planos integrados - también le abren el plano a quien solo lee ]
+
 v0.340 :
 
 Un vendor veía sus escenas en una lista plana: ni el día de rodaje, ni el plan, ni la locación. La base solo daba

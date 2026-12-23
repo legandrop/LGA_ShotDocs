@@ -5,9 +5,10 @@
 // suma 120 escenas al episodio 5 y una rama *Preproducción › Decorados* con 80 páginas, para ver qué queda pegado arriba
 // al bajar (D771). `?compartir` abre encima *Share scenes* (v0.331), con dos vendors; DNEG con dos artistas y un correo
 // que sumó su equipo (D854). `?equipo` abre la app como Vera, del equipo de DNEG: su ⋯ del proyecto ofrece *Share all
-// scenes…* y *Share scenes with artists…*. `?vendor` abre un proyecto con la forma de VLLF como Ceci, del vendor «Rojo» con
+// scenes…* y *Share scenes with artists…*. `?vendor` abre un proyecto con la forma de DEMO como Nora, del vendor «Norte» con
 // tres escenas (D857): la barra con las secciones y lo relacionado con sus escenas; `?vendor&comparte`, el mismo proyecto
-// como la dueña con *Share scenes* abierto (la línea «Also sees N related pages…»).
+// como la dueña con *Share scenes* abierto (la línea «Also sees N related pages…»). `?vendor&integradas` lo abre en una
+// locación que enlaza a dos fichas integradas en su escena (D858): el vendor tiene la primera escena y no la segunda.
 import { createRoot } from 'react-dom/client';
 import '@blocknote/core/fonts/inter.css';
 import '@blocknote/mantine/style.css';
@@ -25,7 +26,7 @@ import { mapPath, pagePath } from '../router';
 import { installNavHistory } from '../navHistory';
 import { buildProject } from '../relations/fixtures/proyectoSintetico';
 import { collectSceneLinks } from '../relations/sceneLinksPublisher';
-import { deviceOf, readRelations, VENDOR_EMAIL, VENDOR_USER, vllfWorkspace } from '../relations/sceneLinksFixture';
+import { deviceOf, foldedWorkspace, readRelations, VENDOR_EMAIL, VENDOR_USER, demoWorkspace } from '../relations/sceneLinksFixture';
 
 function services(d: Device, userId: string): Services {
   const config = { url: 'https://znlvpuddswymxpffgvbz.supabase.co', publishableKey: 'sb_publishable_test', name: 'Wanka', localKey: WANKA_LOCAL_KEY, storage: legacyStorageNames(WANKA_LOCAL_KEY) };
@@ -41,23 +42,23 @@ function services(d: Device, userId: string): Services {
 let n = 0;
 const fakePhoto = async () => `0000${String(++n).padStart(4, '0')}-aaaa-4bbb-8ccc-dddddddddddd`;
 
-/** `?vendor`: el proyecto con la forma de VLLF, con lo relacionado publicado como lo haría la app de la dueña. */
-async function vendorMain(asOwner: boolean) {
-  const w = await vllfWorkspace();
+/** `?vendor`: el proyecto con la forma de DEMO, con lo relacionado publicado como lo haría la app de la dueña. */
+async function vendorMain(asOwner: boolean, folded: boolean) {
+  const w = folded ? await foldedWorkspace() : await demoWorkspace();
   const { session, src } = await readRelations(w.owner, w.P);
   const { scenes, links } = collectSceneLinks(src, w.owner.tree);
   await w.owner.remote.setSceneLinks(w.P, scenes, links);
   session.dispose();
-  // Quien edita arma las copias limpias de lo que empezó a verse; después entra Ceci.
+  // Quien edita arma las copias limpias de lo que empezó a verse; después entra Nora.
   await w.owner.engine.syncNow();
-  const ceci = await deviceOf(w.server, VENDOR_USER, VENDOR_EMAIL);
+  const nora = await deviceOf(w.server, VENDOR_USER, VENDOR_EMAIL);
   await w.owner.engine.syncNow();
-  await ceci.engine.syncNow();
-  const who = asOwner ? w.owner : ceci;
+  await nora.engine.syncNow();
+  const who = asOwner ? w.owner : nora;
   const whoId = asOwner ? w.server.ownerId : VENDOR_USER;
   localStorage.setItem(legacyStorageNames(WANKA_LOCAL_KEY).project, JSON.stringify({ [whoId]: w.P }));
   installNavHistory();
-  history.replaceState(null, '', new URLSearchParams(location.search).has('map') ? mapPath() : pagePath(w.ids.s1));
+  history.replaceState(null, '', new URLSearchParams(location.search).has('map') ? mapPath() : pagePath(folded ? w.ids.bar : w.ids.s1));
   createRoot(document.getElementById('root')!).render(
     <>
       <ServicesContext.Provider value={services(who, whoId)}>
@@ -73,7 +74,7 @@ async function vendorMain(asOwner: boolean) {
 async function main() {
   prefs.init();
   const query = new URLSearchParams(location.search);
-  if (query.has('vendor')) return vendorMain(query.has('comparte'));
+  if (query.has('vendor')) return vendorMain(query.has('comparte'), query.has('integradas'));
   const server = new FakeServer();
   // `?compartir`: abre *Share scenes* (v0.331) con la base 31, el interruptor de lo borrado y dos vendors.
   const share = new URLSearchParams(location.search).has('compartir');

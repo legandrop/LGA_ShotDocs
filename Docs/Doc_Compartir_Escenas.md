@@ -1088,6 +1088,9 @@ cargados y N mayor que cero. Al guardar, publica las relaciones sin esperar los 
 
 - **Probarlo con una persona real** y con el proyecto real: hasta entonces vale lo del servidor en memoria y las
   pruebas de la base.
+- **Los links de una locación o un decorado a sus planos** (fichas integradas en su escena) le abren el plano al vendor si
+  tiene esa escena, desde la v0.341 (D858, `Doc_Relaciones.md`, sección 20.1). Si no la tiene, es un link sin acceso como
+  cualquier otro; el texto del link se lee igual, porque es parte de la página que ve.
 - **La demora:** lo relacionado aparece cuando la app de alguien que edita el proyecto entero estuvo abierta con el
   índice completo (hasta 10 minutos después de un cambio, o al guardar en *Share scenes*). Si nadie así abre el proyecto,
   las relaciones quedan como estaban.

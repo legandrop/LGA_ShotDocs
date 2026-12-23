@@ -11,10 +11,10 @@ import { epochBehind, type PageDocs } from './docs';
 import type { PageFiles } from './files';
 import { canAdmit, LINK_EDIT_SCHEMA_VERSION, LinkAdmission } from './linkAdmit';
 import { hasUnsyncedContent, type DocState } from './localDb';
-import { APP_OUTDATED, PROJECT_COLOR_SCHEMA_VERSION, PROJECT_FAVORITES_SCHEMA_VERSION, SCENE_LINKS_SCHEMA_VERSION, SNAPSHOT_SCHEMA_VERSION, type Remote, type SceneLinksRemote } from './remote';
+import { APP_OUTDATED, PROJECT_COLOR_SCHEMA_VERSION, PROJECT_FAVORITES_SCHEMA_VERSION, MERGED_LINKS_SCHEMA_VERSION, SCENE_LINKS_SCHEMA_VERSION, SNAPSHOT_SCHEMA_VERSION, type MergedLinksRemote, type Remote, type SceneLinksRemote } from './remote';
 import { AUTHOR_MISSING } from './types';
 import type { PageTree } from './tree';
-import { errorMessage, isNetworkError, isPermanent, isTimeout, RemoteError, REQUEST_TIMEOUT, type ProjectRow, type QueuedOp, type SkeletonRow, type WorkspaceSettings } from './types';
+import { errorMessage, isNetworkError, isPermanent, isTimeout, RemoteError, REQUEST_TIMEOUT, type MergedLinks, type ProjectRow, type QueuedOp, type SkeletonRow, type WorkspaceSettings } from './types';
 
 export interface SyncStatus {
   /** El último intento de hablar con el servidor tuvo respuesta (aunque fuera un error). */
@@ -774,6 +774,8 @@ export class SyncEngine {
       // Las secciones de los proyectos que la persona ve en parte (D857): con la misma cadencia que las listas, y con el
       // árbol y los proyectos de este ciclo ya puestos (de ahí sale quién ve cada proyecto entero).
       if (lists) await this.fetchSkeletons(projects).catch(() => undefined);
+      // Y a dónde llevan los links a páginas integradas que no recibe porque están en la papelera (D858).
+      if (lists) await this.fetchMergedLinks(projects).catch(() => undefined);
       halt();
 
       let contentError: string | null = null;
@@ -946,6 +948,36 @@ export class SyncEngine {
     }
     if (this.stopped) return;
     await this.tree.setSkeletons(answers, projects.map((p) => p.id));
+  }
+
+  /**
+   * Pide a dónde llevan los links a páginas integradas (`merged_links`, base 34, D858) de cada proyecto donde la persona no
+   * recibe la papelera, y se lo pasa al árbol. De un proyecto que edita entero, nada: tiene la papelera y sus punteros. Un
+   * invitado no la recibe aunque edite. Con una base anterior, sin datos de permisos o con un link público, no se pide. Un
+   * pedido que falla deja lo guardado como estaba.
+   */
+  private async fetchMergedLinks(projects: ProjectRow[]): Promise<void> {
+    const api = this.remote as Partial<MergedLinksRemote>;
+    const access = this.options.access;
+    const snapshot = access?.get() ?? null;
+    if ((this.status.schemaVersion ?? 0) < MERGED_LINKS_SCHEMA_VERSION || typeof api.fetchMergedLinks !== 'function' || !access || !snapshot) return;
+    const perms = new Permissions(this.tree, snapshot, access.userId);
+    if (!perms.role || perms.viaLink) return;
+    const answers = new Map<string, MergedLinks | null>();
+    for (const project of projects) {
+      if (this.stopped) return;
+      if (perms.role !== 'guest' && perms.projectLevel(project.id) >= LEVEL_EDIT) {
+        answers.set(project.id, null);
+        continue;
+      }
+      try {
+        answers.set(project.id, await api.fetchMergedLinks(project.id, this.tree.mergedSig(project.id)));
+      } catch (err) {
+        if (!isNetworkError(err)) console.debug('[integradas] no se pudo preguntar', project.id, errorMessage(err));
+      }
+    }
+    if (this.stopped) return;
+    await this.tree.setMergedLinks(answers, projects.map((p) => p.id));
   }
 
   /**

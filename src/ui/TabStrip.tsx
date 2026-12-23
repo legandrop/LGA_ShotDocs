@@ -61,7 +61,8 @@ export function isPrevTabShortcut(e: KeyLike, mac = IS_MAC): boolean {
 export function tabTitle(tab: Pick<AppTab, 'project'> & { path: string }, tree: PageTree, tr: Translate): string {
   const route = parseRoute(new URL(tab.path, 'http://x').pathname);
   if (route.name === 'page') {
-    const page = tree.get(route.id);
+    // Un tab a una ficha integrada que la persona no recibe (D858) lleva a la página donde quedó: se llama como ella.
+    const page = tree.get(route.id) ?? tree.get(tree.mergedLink(route.id)?.into ?? '');
     return page ? page.title || tr('common.untitled') : tr('tabs.page');
   }
   if (route.name === 'map') return tr('sidebar.map');

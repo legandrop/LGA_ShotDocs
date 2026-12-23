@@ -5,7 +5,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { settled } from '../test/settle';
 import { navigate, pagePath } from '../router';
 import { collectSceneLinks } from '../relations/sceneLinksPublisher';
-import { deviceOf, readRelations, VENDOR_EMAIL, VENDOR_USER, vllfWorkspace } from '../relations/sceneLinksFixture';
+import { deviceOf, readRelations, VENDOR_EMAIL, VENDOR_USER, demoWorkspace } from '../relations/sceneLinksFixture';
 import { ServicesContext, type Services } from '../services';
 import type { SupabaseRemote } from '../sync/remote';
 import type { Device } from '../sync/testing';
@@ -13,7 +13,7 @@ import { legacyStorageNames, WANKA_LOCAL_KEY } from '../workspace';
 import { Shell } from './Workspace';
 
 // La barra lateral de quien ve un proyecto en parte (D857, Docs/Doc_Compartir_Escenas.md, sección 14): un vendor con
-// tres escenas de un proyecto con la forma de VLLF. Las secciones se ven con lo suyo, se pliegan y se despliegan, y no
+// tres escenas de un proyecto con la forma de DEMO. Las secciones se ven con lo suyo, se pliegan y se despliegan, y no
 // se abren ni ofrecen ninguna acción. Con la app de verdad (Shell) contra el servidor en memoria.
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -79,22 +79,22 @@ function services(device: Device): Services {
   } as unknown as Services;
 }
 
-/** La app como Ceci (vendor «Rojo», tres escenas), con lo relacionado ya publicado, abierta en la escena 1. */
+/** La app como Nora (vendor «Norte», tres escenas), con lo relacionado ya publicado, abierta en la escena 1. */
 async function app() {
-  const w = await vllfWorkspace(devices);
+  const w = await demoWorkspace(devices);
   const { session, src } = await readRelations(w.owner, w.P);
   const { scenes, links } = collectSceneLinks(src, w.owner.tree);
   await w.owner.remote.setSceneLinks(w.P, scenes, links);
   session.dispose();
-  const ceci = await deviceOf(w.server, VENDOR_USER, VENDOR_EMAIL, devices);
+  const nora = await deviceOf(w.server, VENDOR_USER, VENDOR_EMAIL, devices);
   history.replaceState(null, '', pagePath(w.ids.s1));
   const host = document.createElement('div');
   document.body.append(host);
   const root = createRoot(host);
   roots.push(root);
-  act(() => root.render(<ServicesContext.Provider value={services(ceci)}><Shell /></ServicesContext.Provider>));
+  act(() => root.render(<ServicesContext.Provider value={services(nora)}><Shell /></ServicesContext.Provider>));
   await wait();
-  return { w, ceci };
+  return { w, nora };
 }
 
 const rows = () => [...document.querySelectorAll<HTMLElement>('[role="tree"] .tree-row')];
@@ -135,12 +135,12 @@ describe('la barra lateral de un vendor: las secciones', () => {
   });
 
   it('una página relacionada con algo adentro que el vendor no ve: sin triángulo y sin «+»', async () => {
-    const { w, ceci } = await app();
+    const { w, nora } = await app();
     // Un decorado ajeno adentro de la locación relacionada: el vendor ve la locación sola (un permiso relacionado no
     // vale para lo de abajo).
     await w.owner.tree.create(w.ids.bar, 'INT. COCINA', w.P);
     await w.owner.engine.syncNow();
-    await act(async () => void (await ceci.engine.syncNow()));
+    await act(async () => void (await nora.engine.syncNow()));
     await wait();
     expect(titles().join()).not.toContain('COCINA');
     const bar = row('Bar Británico');

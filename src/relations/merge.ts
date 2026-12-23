@@ -1,5 +1,5 @@
 import type { IndexedContent } from '../search/projectIndex';
-import type { PageRow } from '../sync/types';
+import type { MergedLink, PageRow } from '../sync/types';
 
 // *Merge* de dos páginas de la misma escena o de dos reportes del mismo día (Docs/Doc_Relaciones.md, sección 20; E16,
 // alcance reducido de la auditoría del plan). Lo puro: el puntero de la página unida, las guardas que se pueden mirar sin
@@ -65,14 +65,18 @@ export function mergedTarget(tree: PointerTree, id: string): string | null {
   return null;
 }
 
-/** Las páginas unidas del proyecto (en la papelera, con un puntero que vale) y a cuál llevan. */
-export function mergedPages(tree: PointerTree & { trashed(projectId?: string): PageRow[] }, projectId: string): Map<string, string> {
+/**
+ * Las páginas unidas del proyecto (en la papelera, con un puntero que vale) y a cuál llevan. Para quien no recibe la
+ * papelera, las que contestó la base (`mergedLinksOf`, D858): solo las que llevan a una página que ve.
+ */
+export function mergedPages(tree: PointerTree & { trashed(projectId?: string): PageRow[]; mergedLinksOf?(projectId: string): MergedLink[] }, projectId: string): Map<string, string> {
   const out = new Map<string, string>();
   for (const row of tree.trashed(projectId)) {
     if (!readPointer(row)) continue;
     const to = mergedTarget(tree, row.id);
     if (to) out.set(row.id, to);
   }
+  for (const link of tree.mergedLinksOf?.(projectId) ?? []) out.set(link.id, link.into);
   return out;
 }
 

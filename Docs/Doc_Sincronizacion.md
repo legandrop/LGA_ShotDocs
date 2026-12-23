@@ -1391,6 +1391,9 @@ y un cuerpo chico, pero se repiten todo el día y entran en el tráfico de salid
 - **Las secciones de quien ve un proyecto en parte** (D857, `Doc_Compartir_Escenas.md`, sección 14) van con las listas:
   `visible_skeleton` se pide en los mismos ciclos, solo con la base 33 o más y solo para los proyectos de los que la
   persona no ve todo (un pedido por cada uno). Quien ve sus proyectos enteros no suma ningún pedido.
+- **Los links a páginas integradas de quien no recibe la papelera** (D858, `Doc_Relaciones.md`, sección 20.1) también:
+  `merged_links`, con la base 34 o más, un pedido por proyecto que la persona no edita entero (o en el que es invitada).
+  Manda la firma de lo guardado; sin cambios, la respuesta es solo la firma.
 - **Lo que se ahorra:** a 10 s son 6 ciclos y unos 30 pedidos por minuto por pestaña. En reposo, unos 8 pedidos por
   minuto a los 2 minutos (unas 4 veces menos) y unos 5 a los 15 minutos (unas 6 veces menos); con la app en uso, unos
   2 pedidos menos de cada 5 por ciclo.

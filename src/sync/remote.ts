@@ -7,6 +7,7 @@ import { THUMB_MAX_BYTES } from '../media/probe';
 import { CLEAN_SCHEMA_VERSION } from './clean';
 import { MAX_FILE_BYTES } from './files';
 import { parseAccess, type AccessSnapshot, type GrantLevel, type Role } from './access';
+import { parseMergedLinks } from './mergedLinks';
 import { parseSkeletonRow } from './skeleton';
 import { afterPair, COUNTED, CountChoice, KeyedList, repeatedRow, wholeList } from './listPages';
 import {
@@ -18,6 +19,7 @@ import {
   type PageRow,
   type PageSettings,
   type ProjectRow,
+  type MergedLinks,
   type SkeletonRow,
   type DueFileRow,
   type MediaFileRow,
@@ -231,6 +233,18 @@ export const VENDOR_TEAM_SCHEMA_VERSION = 32;
  * vendor (20261221120000_vendor_relacionadas.sql, D857): `visible_skeleton`, `scene_links` y sus tres funciones.
  */
 export const SCENE_LINKS_SCHEMA_VERSION = 33;
+
+/**
+ * La versión de la base que dice a dónde llevan los links a páginas integradas para quien no recibe la papelera
+ * (20261223120000_enlaces_integrados.sql, D858): `merged_links`.
+ */
+export const MERGED_LINKS_SCHEMA_VERSION = 34;
+
+/** La función de los links a páginas integradas (D858). Solo con red. */
+export interface MergedLinksRemote {
+  /** Con `sig`, la firma de lo que ya tiene el dispositivo: si nada cambió, la respuesta vuelve sin `links`. */
+  fetchMergedLinks(projectId: string, sig: string | null): Promise<MergedLinks>;
+}
 
 /** Qué es una página relacionada con una escena (`scene_links.kind`). */
 export type SceneLinkKind = 'day' | 'plan' | 'scouting' | 'test' | 'location' | 'set';
@@ -2265,6 +2279,14 @@ export class SupabaseRemote
     if (error) throw toRemoteError(error, status);
     if (!Array.isArray(data)) throw new RemoteError(`visible_skeleton: unexpected answer ${JSON.stringify(data)?.slice(0, 200)}`, true);
     return (data as unknown[]).map(parseSkeletonRow).filter((r): r is SkeletonRow => r !== null);
+  }
+
+  async fetchMergedLinks(projectId: string, sig: string | null): Promise<MergedLinks> {
+    const { data, error, status } = await timed(this.client.rpc('merged_links', { p_project: projectId, p_sig: sig }));
+    if (error) throw toRemoteError(error, status);
+    const got = parseMergedLinks(data);
+    if (!got) throw new RemoteError(`merged_links: unexpected answer ${JSON.stringify(data)?.slice(0, 200)}`, true);
+    return got;
   }
 
   async sceneLinksDigest(projectId: string): Promise<string | null> {
