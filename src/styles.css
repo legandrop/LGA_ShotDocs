@@ -14,6 +14,8 @@
   --border-soft: #efece6;
   --hover: rgba(27, 26, 23, 0.05);
   --active: #e9e5dd;
+  /* Lo elegido en una lista sobre un panel (D861): más marcado que `--hover`; en oscuro, `--active` ahí no se ve. */
+  --chosen: #e9e5dd;
   --accent: #0ea5c4;
   --accent-text: #0c6a7d;
   --focus: rgba(14, 165, 196, 0.35);
@@ -76,6 +78,7 @@
   --border-soft: #242320;
   --hover: rgba(236, 233, 226, 0.05);
   --active: #26251f;
+  --chosen: #33312d;
   --accent: #22d3ee;
   --accent-text: #5fd4e8;
   --focus: rgba(34, 211, 238, 0.3);
@@ -9394,9 +9397,18 @@ th > .col-resize:focus-visible,
   color: var(--text);
 }
 
+/* La elegida (con las flechas o al pasar el mouse): solo el fondo, sin raya a la izquierda (D861). El de una fila elegida
+   de la barra (`--active`) acá casi no se vería en oscuro: el panel es más claro que la barra. */
 .search-option.active {
   background: var(--hover);
-  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+/* En alto contraste el sistema descarta el fondo: ahí la elegida lleva un borde, hacia adentro porque la lista recorta. */
+@media (forced-colors: active) {
+  .search-option.active {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
 }
 
 .search-project-name {

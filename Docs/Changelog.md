@@ -1,5 +1,16 @@
 # Changelog — LGA Shot Docs
 
+v0.345 :
+
+La v0.344 sacó la raya turquesa de la fila elegida de la barra lateral, pero quedaba en otros tres lugares: el resultado
+elegido de la búsqueda, el capítulo elegido de la ayuda y la versión elegida del historial. Lega pidió sacarla de toda la
+app. Ahora lo elegido se marca solo con el fondo. En la ayuda y el historial la raya tapaba un problema: en la ayuda el
+fondo era el mismo que al pasar el mouse, y «Acá quedaste» lo pisaba; en el historial, en oscuro, era más débil que ese.
+Los dos usan un tono nuevo, `--chosen`, que se distingue del panel y deja el texto en 4,5:1 o más; «Acá quedaste» pasa al
+turquesa de texto. En alto contraste, donde no hay fondos, lo elegido lleva un borde. Una prueba recorre todas las hojas
+de estilos para que ninguna selección vuelva a llevar una raya. Los recorridos, la ayuda y el README no la nombraban. D861.
+[ v0.345: Lo elegido, sin raya a la izquierda en toda la app - búsqueda, capítulos de la ayuda y versiones del historial ]
+
 v0.344 :
 
 La fila elegida de la barra lateral llevaba una raya turquesa de 2 px contra el borde izquierdo. Era una sombra

@@ -557,14 +557,24 @@
   background: var(--hover);
 }
 
-.help-chapter.chosen {
-  background: var(--hover);
-  box-shadow: inset 2px 0 0 var(--accent);
-}
-
 /* «Acá quedaste»: la fila resaltada. */
 .help-chapter.here {
   background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+
+/* El elegido: solo el fondo, sin raya a la izquierda (D861). Va después de «Acá quedaste» y también con el mouse encima:
+   si es el mismo capítulo gana este fondo, y que quedaste ahí lo dice su texto. */
+.help-chapter.chosen,
+.help-chapter.chosen:hover:not(:disabled) {
+  background: var(--chosen);
+}
+
+/* En alto contraste el sistema descarta el fondo: el elegido lleva un borde (con el foco se ve el del foco). */
+@media (forced-colors: active) {
+  .help-chapter.chosen:not(:focus-visible) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
 }
 
 .help-chapter.soon {
@@ -583,6 +593,11 @@
   font-family: var(--mono);
   font-size: 11.5px;
   color: var(--muted);
+}
+
+/* En el elegido, el borde de siempre se perdería contra el fondo. */
+.help-chapter.chosen .help-chapter-n:not(.seen) {
+  border-color: var(--faint-2);
 }
 
 /* Visto: el círculo verde con la tilde. */
@@ -621,7 +636,7 @@
 }
 
 .help-chapter.here .help-chapter-state {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 600;
 }
 

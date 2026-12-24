@@ -162,9 +162,18 @@
   background: var(--hover);
 }
 
-.history-session[aria-current='true'] {
-  background: var(--active);
-  box-shadow: inset 3px 0 0 var(--accent);
+/* La elegida: solo el fondo, sin raya a la izquierda (D861), también con el mouse encima. */
+.history-session[aria-current='true'],
+.history-session[aria-current='true']:hover:not(:disabled) {
+  background: var(--chosen);
+}
+
+/* En alto contraste el sistema descarta el fondo: la elegida lleva un borde (con el foco se ve el del foco). */
+@media (forced-colors: active) {
+  .history-session[aria-current='true']:not(:focus-visible) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
 }
 
 .history-time {

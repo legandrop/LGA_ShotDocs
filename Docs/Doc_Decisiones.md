@@ -3040,3 +3040,17 @@ día conserva su color). La fila con el foco del teclado se sigue viendo como la
 raya; en alto contraste (`forced-colors`) sigue el borde. Reemplaza la raya de D794 y D806. **Fuera de este cambio:** la
 opción marcada de la búsqueda, el capítulo elegido de la ayuda y la sesión elegida del historial, que no están en la
 barra.
+
+### D861 · Ninguna selección de la app lleva raya a la izquierda (2026-12-24)
+**Pedido de Lega:** completa D860. Primero pidió sacar la raya turquesa también de la búsqueda y después «en todos lados».
+**Quedó:** lo elegido se marca con el fondo, nunca con una raya a la izquierda, tampoco en una pantalla nueva (lo cuida
+`src/ui/chosenMark.test.ts` en todas las hojas de estilos).
+- **Búsqueda:** el fondo que ya tenía (`--hover`: 1,10:1 contra el panel en claro y 1,14:1 en oscuro; la fila de la barra
+  da 1,12:1 y 1,22:1). Alcanza porque es el único de la lista: el mouse mueve la elegida.
+- **Capítulo elegido de la ayuda y versión elegida del historial:** un tono nuevo, `--chosen` (1,26:1 en claro; en oscuro,
+  1,24:1 en la ayuda y 1,28:1 en el historial), más marcado que el de pasar el mouse, que ahí se ve a la vez. Si el capítulo
+  elegido es donde quedaste, gana este fondo y el texto «Acá quedaste» lo sigue diciendo.
+- **Alto contraste** (`forced-colors`): un borde del color de selección del sistema, porque los fondos se descartan.
+
+**Siguen:** las rayas que no marcan una selección: la cita de un comentario y la de un cambio del asistente, los avisos
+del historial, las notas de lo exportado y la marca de un bloque cambiado.
