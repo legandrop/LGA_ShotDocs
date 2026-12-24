@@ -1,5 +1,17 @@
 # Changelog — LGA Shot Docs
 
+v0.344 :
+
+La fila elegida de la barra lateral llevaba una raya turquesa de 2 px contra el borde izquierdo. Era una sombra
+interna, así que seguía las esquinas redondeadas de la fila y se veía como un paréntesis celeste. A Lega no le gusta y
+pidió sacarla. Ahora la fila elegida se distingue por el fondo y el peso del título, que ya estaban, y en *Pages*
+también por su número en turquesa (el de una escena o un día conserva su color). Se saca de toda la barra: las páginas
+de *Pages*, las partes del *Overview* y las filas de *Scenes*. También de la fila con el foco del teclado, que desde
+D794 se ve igual que la elegida; en alto contraste el foco sigue siendo un borde. La prueba que pedía la raya ahora
+comprueba que no esté. No cambian la búsqueda, los capítulos de la ayuda ni el historial, que usan una marca parecida
+fuera de la barra. Los recorridos, la ayuda y el README no la nombraban. D860.
+[ v0.344: Barra lateral - la fila elegida va sin la raya turquesa de la izquierda ]
+
 v0.343 :
 
 En castellano la app escribía la palabra sin la K en la ayuda, los tooltips, los recorridos y el documento de práctica.

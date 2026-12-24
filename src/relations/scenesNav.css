@@ -104,7 +104,6 @@
   background: var(--active);
   color: var(--text);
   font-weight: 500;
-  box-shadow: inset 2px 0 0 var(--accent-text);
 }
 
 .scene-nav-more {
@@ -131,7 +130,6 @@
   outline: none;
   background: var(--active);
   color: var(--text);
-  box-shadow: inset 2px 0 0 var(--accent-text);
 }
 
 /* Una fila con el foco del teclado se ve como la elegida, igual que en *Pages* (D794). */
@@ -139,7 +137,6 @@
   outline: none;
   background: var(--active);
   color: var(--text);
-  box-shadow: inset 2px 0 0 var(--accent-text);
 }
 
 @media (forced-colors: active) {

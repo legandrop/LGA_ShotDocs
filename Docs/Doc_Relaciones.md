@@ -538,7 +538,7 @@ guarda ni se escribe en un documento.
 la pestaña *Pending* (`pendingSummary`: números que no existen + duplicadas + secciones sin número). Con un link público
 no hay mapa (`/map` lleva a la página compartida). Desde v0.267 (D770) es un título de la barra como *Scenes* y
 *Pages* (`nav-title` en `styles.css`: mayúsculas, oscuro, sin ícono, alineado con los otros dos) y, elegida, se ve como
-una página del árbol (fondo y rayita); no se achica en una barra larga (`flex: none`).
+una página del árbol (el fondo, sin raya: D860); no se achica en una barra larga (`flex: none`).
 
 **Las pestañas** (mismas reglas que la cabecera viva: «filmada» = una sección de un reporte; la locación de un día, la
 de su título, D398; «planeada en» = lo que nombra su desglose, D393):

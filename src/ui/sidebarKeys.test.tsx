@@ -708,7 +708,7 @@ describe('ancho del nombre de la fila', () => {
     }
   });
 
-  it('con el teclado, la fila con el foco se ve como la elegida: fondo y raya a la izquierda, sin borde (D794)', () => {
+  it('con el teclado, la fila con el foco se ve como la elegida: solo el fondo, sin raya ni borde (D794, D860)', () => {
     const css = rowCss();
     const rule = (sel: string) => {
       const at = css.indexOf(`\n${sel} {`);
@@ -719,9 +719,9 @@ describe('ancho del nombre de la fila', () => {
     const active = rule('.tree-row.active');
     expect(focus).toContain('outline: none');
     expect(focus).not.toMatch(/outline: \d/);
-    for (const prop of ['background: var(--active)', 'box-shadow: inset 2px 0 0 var(--accent-text)']) {
-      expect(active).toContain(prop);
-      expect(focus).toContain(prop);
+    for (const r of [focus, active]) {
+      expect(r).toContain('background: var(--active)');
+      expect(r).not.toContain('box-shadow');
     }
   });
 

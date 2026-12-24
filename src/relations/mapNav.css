@@ -82,11 +82,9 @@ a.map-nav-count:focus-visible {
   background: var(--hover);
 }
 
-/* La raya en el turquesa de texto, como la de una fila elegida (D794). */
 .ov-part.on {
   background: var(--active);
   font-weight: 500;
-  box-shadow: inset 2px 0 0 var(--accent-text);
 }
 
 .ov-part .toggle {
@@ -131,7 +129,6 @@ a.map-nav-count:focus-visible {
 .ov-part:has(> .ov-part-name:focus-visible) {
   background: var(--active);
   color: var(--text);
-  box-shadow: inset 2px 0 0 var(--accent-text);
 }
 
 .ov-part-name:focus-visible {

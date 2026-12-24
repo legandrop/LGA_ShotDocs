@@ -3031,3 +3031,12 @@ entrar, quien lee va igual al plano; los links públicos quedan como estaban. De
 igual («Shift+click», «Doble click»). Lo cuida `src/i18n/clickSpelling.test.ts`, que lee los archivos de la app enteros y no
 solo el diccionario, porque hay textos escritos en los recorridos y en algún componente. No se tocaron las migraciones
 aplicadas ni las entradas viejas del changelog.
+
+### D860 · La fila elegida de la barra, sin raya a la izquierda (2026-12-24)
+**Pedido de Lega:** la raya turquesa de la fila elegida, que con las esquinas redondeadas se ve como un paréntesis
+celeste, no va más. **Quedó:** en toda la barra lateral (*Pages*, las partes del *Overview* y *Scenes*) la fila elegida
+se marca con el fondo y el título en peso medio, y en *Pages* además con el número en turquesa (el de una escena o un
+día conserva su color). La fila con el foco del teclado se sigue viendo como la elegida (D794), o sea con el fondo y sin
+raya; en alto contraste (`forced-colors`) sigue el borde. Reemplaza la raya de D794 y D806. **Fuera de este cambio:** la
+opción marcada de la búsqueda, el capítulo elegido de la ayuda y la sesión elegida del historial, que no están en la
+barra.
