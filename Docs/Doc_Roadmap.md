@@ -1965,6 +1965,17 @@ Supabase Auth y PostgREST la escriben literal, y Storage igual lo frena, O9). Pa
     foto volvió, así que la app no lo puede evitar del lado del dispositivo. Mitigación posible, si se quiere: mostrar en
     la papelera de archivos cuándo entró cada uno y no incluir en *Empty* lo que entró en las últimas N horas (o pedir una
     confirmación aparte para eso). Un plazo fijo no lo cubre del todo: un rodaje sin red puede durar días.
+15. **El ícono de Shot Docs en Gmail** (pedido de Lega, 2026-12-26). Que Gmail lo muestre al lado del remitente de los mails (el
+    código para entrar), en lugar de una letra. Salen de `LGA Shot Docs <shotdocs@lega.com.ar>` por Resend, con el
+    SMTP de Supabase (`Doc_Supabase.md`, «Correo propio»). Se arregla con una cuenta gratis de Google hecha con esa
+    misma dirección y el ícono de la app como foto: **no se toca código ni la configuración del correo**. Los pasos
+    están en `docs/Doc_Icono_Remitente_Mail.md` del repo `LGA_Base_QT_C_Py`. **No empezar hasta que esa guía diga que
+    el ícono se vio en un mail real** de la primera app que lo hizo. Antes: comprobar en la administración de Google
+    de `lega.com.ar` que `shotdocs@lega.com.ar` nunca haya sido usuario, alias ni grupo, y no crear un grupo con ella
+    (deja la dirección bloqueada). El reenvío temporal del código va en ese dominio. Lega pone el código, la
+    contraseña y el teléfono de recuperación. Sirve sólo para quien lee en Gmail, y sólo para el workspace de Wanka:
+    cada dueño manda desde su propio dominio. Se cierra cuando el código para entrar llega con el ícono a un Gmail
+    que nunca haya recibido mails de esa dirección.
 
 ### Resueltos adentro del plan
 
