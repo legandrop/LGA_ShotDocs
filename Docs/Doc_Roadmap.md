@@ -1970,7 +1970,9 @@ Supabase Auth y PostgREST la escriben literal, y Storage igual lo frena, O9). Pa
     SMTP de Supabase (`Doc_Supabase.md`, «Correo propio»). Se arregla con una cuenta gratis de Google hecha con esa
     misma dirección y el ícono de la app como foto: **no se toca código ni la configuración del correo**. Los pasos
     están en `docs/Doc_Icono_Remitente_Mail.md` del repo `LGA_Base_QT_C_Py`. **No empezar hasta que esa guía diga que
-    el ícono se vio en un mail real** de la primera app que lo hizo. Antes: comprobar en la administración de Google
+    el ícono se vio en un mail real** de la primera app que lo hizo. Antes, dos comprobaciones. Una: que los mails salgan de verdad de esa
+    dirección, en la cabecera de un código recibido («Mostrar original») y no sólo en la configuración; el dominio
+    `lega.com.ar` sí tiene la firma de Resend en su DNS (2026-12-26). La otra: comprobar en la administración de Google
     de `lega.com.ar` que `shotdocs@lega.com.ar` nunca haya sido usuario, alias ni grupo, y no crear un grupo con ella
     (deja la dirección bloqueada). El reenvío temporal del código va en ese dominio. Lega pone el código, la
     contraseña y el teléfono de recuperación. Sirve sólo para quien lee en Gmail, y sólo para el workspace de Wanka:
