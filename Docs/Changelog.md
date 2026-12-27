@@ -1,5 +1,17 @@
 # Changelog — LGA Shot Docs
 
+v0.347 :
+
+Al ir a una sección o al bloque de un comentario, el fondo arrancaba pegado a la primera letra y cortaba la flechita de
+colapsar. Lega eligió que lleve aire: ahora sobresale 28 px a cada lado, y en el teléfono usa todo el margen. No lo pinta
+cada bloque, porque las fotos de una fila y las listas con sangría se encimarían: es un solo rectángulo detrás de la
+sección, afuera del editor, que no mueve nada ni sale en el PDF. En alto contraste el borde encierra lo mismo. D864.
+Además, donde la barra de desplazamiento no ocupa lugar (iPhone, iPad), las filas de la barra lateral quedaban con 12 px a
+la izquierda y 4 a la derecha, porque el margen contaba con los 8 de esa barra. Ahora se mide lo que ocupa y quedan 12 y
+12. Lo mismo en la ayuda; su lista de recorridos también quedaba despareja en la computadora. D863. Los recorridos, la
+ayuda y el README no lo nombraban.
+[ v0.347: Ir a una sección - el fondo lleva aire a los costados, y la barra lateral el mismo margen a cada lado en el iPhone y el iPad ]
+
 v0.346 :
 
 Al ir a una sección (desde la cabecera de una escena, los planos o los pendientes), su primer bloque llevaba una barra

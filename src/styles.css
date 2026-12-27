@@ -58,6 +58,8 @@
   --doc-size: 16px;
   --page-width: 720px;
   --sidebar-width: 288px;
+  /* Lo que ocupa la barra de desplazamiento fina; se mide al abrir (ui/scrollbarSpace.ts). */
+  --scrollbar-space: 8px;
   --radius: 8px;
   --gutter: 54px;
 
@@ -644,17 +646,31 @@ code {
   display: flex;
   flex-direction: column;
   overflow-x: hidden;
-  overflow-y: auto;
+  /* Siempre con su barra (escondida, abajo): con o sin desplazamiento, el árbol tiene el mismo ancho. No `scrollbar-gutter`:
+     hay navegadores que dicen que lo saben y no reservan nada (D863). */
+  overflow-y: scroll;
   margin: 0 -12px;
-  padding: 0 4px 8px 12px;
-  /* Los 8 px de la barra de desplazamiento siempre reservados: con o sin desplazamiento, el árbol tiene el mismo ancho. */
-  scrollbar-gutter: stable;
+  /* 12 px a cada lado: a la derecha, contando lo que ocupa la barra (ui/scrollbarSpace.ts). */
+  padding: 0 max(0px, calc(12px - var(--scrollbar-space))) 8px 12px;
 }
 
 /* La barra de desplazamiento (pedido de Lega, 2026-10-27): fina (4 px a la vista), apagada, sin flechas, y escondida.
    Aparece al pasar el mouse por su franja o mientras se desplaza (`.show-scrollbar`, Sidebar.tsx), como la de la Mac. */
-.sidebar-scroll::-webkit-scrollbar {
+.sidebar-scroll::-webkit-scrollbar,
+.scrollbar-probe::-webkit-scrollbar {
   width: 8px;
+}
+
+/* Lo que mide cuánto lugar ocupa esa barra (ui/scrollbarSpace.ts): se pone y se saca sin que se vea. */
+.scrollbar-probe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  overflow-y: scroll;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .sidebar-scroll::-webkit-scrollbar-track,
@@ -684,6 +700,10 @@ code {
 
 /* Firefox no tiene las de arriba: la fina del sistema, del mismo color. */
 @supports not selector(::-webkit-scrollbar) {
+  .scrollbar-probe {
+    scrollbar-width: thin;
+  }
+
   .sidebar-scroll {
     scrollbar-width: thin;
     scrollbar-color: transparent transparent;
@@ -7373,7 +7393,7 @@ button.link.danger {
   --question-bg: #fdf6e8;
   --question-border: #f0d2a0;
   --question-accent: #7a4b00;
-  --comment-flash: rgba(14, 165, 196, 0.18);
+  --place-flash: rgba(14, 165, 196, 0.18);
   /* Las menciones (`@lega`): en tinta; la propia, en ámbar (te pide algo). */
   --mention-bg: rgba(27, 26, 23, 0.06);
   --mention-text: #1b1a17;
@@ -7384,7 +7404,7 @@ button.link.danger {
   --question-bg: #2a2418;
   --question-border: #5a4520;
   --question-accent: #f0c35a;
-  --comment-flash: rgba(34, 211, 238, 0.14);
+  --place-flash: rgba(34, 211, 238, 0.14);
   --mention-bg: rgba(236, 233, 226, 0.08);
   --mention-text: #ece9e2;
   --mention-me-bg: rgba(232, 178, 58, 0.26);
@@ -7474,31 +7494,65 @@ button.link.danger {
   color: var(--muted);
 }
 
-/* El bloque al que lleva un hilo, un momento (la decoración va en el bloque de afuera: relations/placeFlash.ts). */
-.editor [data-node-type='blockContainer'].comment-flash > .bn-block-content,
-.editor .bn-block-outer.comment-flash > .bn-block > .bn-block-content {
+/* El lugar al que se llega, un momento: una sección (`rel-flash`) o el bloque de un hilo (`comment-flash`). Un solo fondo
+   detrás de todo, con aire a los costados y sin mover nada (relations/flashBackground.ts, D864). */
+.editor-host.flashing {
+  isolation: isolate;
+}
+
+.place-flash {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
   border-radius: 6px;
+  background-color: transparent;
+}
+
+/* Sin lugar para todo el aire (el teléfono), llega hasta el borde de la página: sin esquinas redondas. */
+.place-flash.full {
+  border-radius: 0;
+}
+
+.rel-flash-bg {
+  animation: rel-flash 2.4s ease-out;
+}
+
+.comment-flash-bg {
   animation: comment-flash 1.8s ease-out;
+}
+
+@keyframes rel-flash {
+  0%,
+  55% {
+    background-color: var(--place-flash);
+  }
+  100% {
+    background-color: transparent;
+  }
 }
 
 @keyframes comment-flash {
   0%,
   40% {
-    background-color: var(--comment-flash);
-    box-shadow: 0 0 0 4px var(--comment-flash);
+    background-color: var(--place-flash);
   }
   100% {
     background-color: transparent;
-    box-shadow: 0 0 0 4px transparent;
   }
 }
 
-/* En alto contraste el sistema descarta el fondo y la sombra: el bloque lleva un borde (D862). */
+@media (prefers-reduced-motion: reduce) {
+  .place-flash {
+    animation: none;
+    background-color: var(--place-flash);
+  }
+}
+
+/* En alto contraste el sistema descarta el fondo: un borde encierra lo mismo (D862). */
 @media (forced-colors: active) {
-  .editor [data-node-type='blockContainer'].comment-flash > .bn-block-content,
-  .editor .bn-block-outer.comment-flash > .bn-block > .bn-block-content {
+  .place-flash {
     outline: 2px solid Highlight;
-    outline-offset: 2px;
+    outline-offset: -2px;
   }
 }
 

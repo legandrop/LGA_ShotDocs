@@ -100,16 +100,14 @@ describe('lo elegido se marca con el fondo, sin raya a la izquierda (D861)', () 
   it('ningún resaltado de llegada la dibuja, tampoco en su animación (D862)', () => {
     const arrived = FILES.flatMap(rulesOf).filter((r) => ARRIVED.test(r.selector));
     const selectors = arrived.map((r) => r.selector);
-    expect(selectors).toEqual(expect.arrayContaining(['.editor .rel-flash > .bn-block > .bn-block-content', '@keyframes rel-flash 0%, 55%', '@keyframes comment-flash 0%, 40%']));
+    expect(selectors).toEqual(expect.arrayContaining(['.place-flash', '.rel-flash-bg', '.comment-flash-bg', '@keyframes rel-flash 0%, 55%', '@keyframes comment-flash 0%, 40%']));
     expect(arrived.filter(leftBar).map((r) => `${r.file}: ${r.selector}`)).toEqual([]);
   });
 
-  it.each([
-    ['relations/liveHeader.css', '.editor .rel-flash-first > .bn-block > .bn-block-content'],
-    ['styles.css', ".editor [data-node-type='blockContainer'].comment-flash > .bn-block-content, .editor .bn-block-outer.comment-flash > .bn-block > .bn-block-content"],
-  ])('%s: en alto contraste, el lugar al que se llega lleva un borde', (file, selector) => {
-    const css = read(file).replace(/\s+/g, ' ');
-    expect(css).toContain(`@media (forced-colors: active) { ${selector} { outline: 2px solid Highlight; outline-offset: 2px; } }`);
+  it('en alto contraste, el lugar al que se llega lleva un borde; con menos movimiento, el fondo quieto', () => {
+    const css = read('styles.css').replace(/\s+/g, ' ');
+    expect(css).toContain('@media (forced-colors: active) { .place-flash { outline: 2px solid Highlight; outline-offset: -2px; } }');
+    expect(css).toContain('@media (prefers-reduced-motion: reduce) { .place-flash { animation: none; background-color: var(--place-flash); } }');
   });
 
   it('en la ayuda, el elegido gana sobre «Acá quedaste» (misma especificidad: va después)', () => {
