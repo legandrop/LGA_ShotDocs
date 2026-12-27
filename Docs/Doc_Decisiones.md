@@ -3063,3 +3063,19 @@ raro; preguntado si la sacaba y dejaba solo el fondo, contestó «Sí, sacala».
 (`forced-colors`), donde no hay fondos, un borde del color de selección del sistema en el primer bloque de la sección, y
 también en el bloque de un comentario, que no tenía ninguna marca. **Siguen:** el contorno de una foto a la que se va, la
 barra de la cita de un comentario y las de los avisos.
+
+### D863 · El mismo margen a cada lado, ocupe lugar o no la barra de desplazamiento (2026-12-26)
+**Pregunta de Lega:** la fila elegida de la barra lateral se veía con más aire a la izquierda que a la derecha. **Era así**
+donde la barra de desplazamiento no ocupa lugar (iPhone, iPad): 12 px y 4; en la computadora, 12 y 12. **Quedó:** 12 y 12 en
+todos lados. El ancho de esa barra se mide al abrir (`src/ui/scrollbarSpace.ts`, `--scrollbar-space`) y se descuenta del
+margen derecho. Se mide porque un navegador puede decir que sabe `scrollbar-gutter` y no reservar nada; por eso mismo la
+lista lleva siempre su barra (`overflow-y: scroll`, escondida) y no cambia de ancho cuando hace falta desplazarse. La ayuda
+usa lo mismo: 24 y 24 en el texto, y 8 y 8 en la lista de recorridos, que en la computadora tenía 8 y 16.
+
+### D864 · El fondo del lugar al que se llega lleva aire a los costados (2026-12-26)
+**Decidido por Lega** entre dos imágenes: «Con aire». Completa D862. **Quedó:** el fondo de una sección, y el del bloque de
+un comentario, sobresale 28 px a cada lado del texto, así la flechita de colapsar queda adentro; donde hay menos margen (el
+teléfono, 20 px) llega hasta el borde de la página. Ni el texto ni las fotos se mueven. Es un solo rectángulo detrás de toda
+la sección (`src/relations/flashBackground.ts`) y no un fondo por bloque: las fotos de una fila, las listas anidadas y las
+tablas dejarían zonas más oscuras, huecos o escalones. Un texto con color de fondo propio conserva el suyo. En alto contraste, un
+borde encierra ese mismo rectángulo (antes, solo el primer bloque).

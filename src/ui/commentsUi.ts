@@ -397,12 +397,8 @@ export function revealBlock(blockId: string): boolean {
   const el = blockElement(blockId);
   if (!el) return false;
   el.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
-  // Con el editor: una decoración (una clase puesta a mano la borraba ProseMirror en menos de 250 ms y no se veía).
-  if (flashBlock(blockId)) return true;
-  el.classList.remove('comment-flash');
-  void el.offsetWidth;
-  el.classList.add('comment-flash');
-  setTimeout(() => el.classList.remove('comment-flash'), 1800);
+  // Con el editor (relations/placeFlash.ts): una clase puesta a mano la borraba ProseMirror en menos de 250 ms y no se veía.
+  flashBlock(blockId);
   return true;
 }
 

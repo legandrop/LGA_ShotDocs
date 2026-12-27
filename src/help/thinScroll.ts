@@ -1,4 +1,5 @@
 import { useEffect, useRef, type MouseEvent } from 'react';
+import { useScrollbarSpace } from '../ui/scrollbarSpace';
 
 // La barra de desplazamiento fina de la barra lateral (styles.css, `.sidebar-scroll`; Sidebar.tsx, `useScrollbarReveal`),
 // para las partes de la ayuda que se desplazan (`.help-scroll`, help.css): escondida, aparece mientras el mouse está en
@@ -11,6 +12,7 @@ const ZONE = 14;
 const LINGER_MS = 900;
 
 export function useThinScroll() {
+  useScrollbarSpace();
   const near = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const el = useRef<HTMLElement | null>(null);

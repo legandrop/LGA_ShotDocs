@@ -142,10 +142,7 @@
 
 /* --- La barra de desplazamiento fina de la barra lateral (styles.css, `.sidebar-scroll`; thinScroll.ts). ----- */
 
-.help-scroll {
-  scrollbar-gutter: stable;
-}
-
+/* Las partes que la llevan usan `overflow-y: scroll` y descuentan su ancho del margen derecho (`--scrollbar-space`, D863). */
 .help-scroll::-webkit-scrollbar {
   width: 8px;
 }
@@ -257,8 +254,8 @@
   position: relative;
   flex: 1;
   min-width: 0;
-  overflow-y: auto;
-  padding: 6px 16px 40px 24px;
+  overflow-y: scroll;
+  padding: 6px max(0px, calc(24px - var(--scrollbar-space))) 40px 24px;
 }
 
 .help-section h3 {
@@ -440,9 +437,9 @@
   flex: none;
   width: 230px;
   margin: 0;
-  padding: 12px 8px;
+  padding: 12px max(0px, calc(8px - var(--scrollbar-space))) 12px 8px;
   list-style: none;
-  overflow-y: auto;
+  overflow-y: scroll;
   border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
@@ -511,8 +508,9 @@
 .help-tour-detail {
   flex: 1;
   min-width: 0;
-  overflow-y: auto;
-  padding: 16px 16px 28px 24px;
+  --help-right: max(0px, calc(24px - var(--scrollbar-space)));
+  overflow-y: scroll;
+  padding: 16px var(--help-right) 28px 24px;
 }
 
 .help-tour-detail h3 {
@@ -661,8 +659,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin: 0 -16px 0 -24px;
-  padding: 10px 16px 10px 24px;
+  margin: 0 calc(-1 * var(--help-right)) 0 -24px;
+  padding: 10px var(--help-right) 10px 24px;
   border-top: 1px solid var(--border-soft);
   background: var(--menu-bg);
 }
@@ -707,7 +705,7 @@
   }
 
   .help-content {
-    padding: 4px 16px 32px;
+    padding: 4px max(0px, calc(16px - var(--scrollbar-space))) 32px 16px;
   }
 
   .help-keys .help-keys-label {

@@ -20,14 +20,12 @@
   --lh-day-bg: #efece6;
   --lh-day-fg: #3a3833;
   --lh-day-line: #dcd7cd;
-  --lh-flash: rgba(14, 165, 196, 0.18);
 }
 
 :root[data-theme='dark'] {
   --lh-day-bg: rgba(236, 233, 226, 0.07);
   --lh-day-fg: #d6d2c9;
   --lh-day-line: rgba(236, 233, 226, 0.16);
-  --lh-flash: rgba(34, 211, 238, 0.14);
 }
 
 .lh {
@@ -925,19 +923,7 @@
   color: var(--muted-2);
 }
 
-/* Ir al lugar exacto: la sección resaltada un momento, solo con el fondo (D862; no toca el documento). */
-.editor .rel-flash > .bn-block > .bn-block-content {
-  animation: rel-flash 2.4s ease-out;
-}
-
-/* En alto contraste el sistema descarta el fondo: el primer bloque de la sección lleva un borde. */
-@media (forced-colors: active) {
-  .editor .rel-flash-first > .bn-block > .bn-block-content {
-    outline: 2px solid Highlight;
-    outline-offset: 2px;
-  }
-}
-
+/* Ir al lugar exacto: la sección entera se resalta con un fondo detrás (`.place-flash`, styles.css). */
 /* Ir a una foto en línea (el carrete de varias páginas, «Go to place»): solo esa foto, con un contorno que se va. */
 .editor .sd-photo.rel-flash-photo {
   outline: 3px solid var(--accent);
@@ -956,24 +942,9 @@
   }
 }
 
-@keyframes rel-flash {
-  0%,
-  55% {
-    background-color: var(--lh-flash);
-  }
-  100% {
-    background-color: transparent;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .editor .sd-photo.rel-flash-photo {
     animation: none;
-  }
-
-  .editor .rel-flash > .bn-block > .bn-block-content {
-    animation: none;
-    background-color: var(--lh-flash);
   }
 }
 

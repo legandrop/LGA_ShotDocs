@@ -324,8 +324,8 @@ section», «No cards») dice «Reading…».
 la página con `place: { endBlockId }` y navegan. El editor de esa página, al estar listo, abre lo colapsado que la
 esconde y el título mismo si está colapsado (para vos, como «Ir al bloque» de los comentarios; `openSection`), lleva
 la vista ahí y resalta la sección entera 2,4 s con una decoración de ProseMirror (`placeFlash.ts`): una clase puesta
-a mano en el DOM se pierde porque ProseMirror vuelve a dibujar el bloque. Se marca solo con el fondo, sin barra a la
-izquierda; en alto contraste, con un borde en el primer bloque (D862). «Ir al bloque» de los comentarios tenía ese problema (la clase
+a mano en el DOM se pierde porque ProseMirror vuelve a dibujar el bloque. Los bloques llevan la clase y el
+fondo es un solo rectángulo detrás de todos, con aire a los costados (`flashBackground.ts`, D862 y D864). «Ir al bloque» de los comentarios tenía ese problema (la clase
 `comment-flash` duraba menos de 250 ms y no se veía): ahora usa la misma decoración con su estilo, por
 `src/ui/flashControl.ts`, que el editor llena al cargarse (la primera carga no trae ProseMirror).
 

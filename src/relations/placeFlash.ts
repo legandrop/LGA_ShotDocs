@@ -5,10 +5,11 @@ import { Decoration, DecorationSet, type EditorView } from '@tiptap/pm/view';
 import { collapseControlFor } from '../ui/collapseControl';
 import { blockElement } from '../ui/commentsUi';
 import { setBlockFlasher } from '../ui/flashControl';
+import { showFlashBackground } from './flashBackground';
 import { takePhotoAim } from './photoTarget';
 
 // El resaltado pasajero de «ir al lugar exacto» (Docs/Doc_Relaciones.md, sección 10): una decoración de ProseMirror sobre
-// los bloques de una sección, que se va sola. Es vista: no toca el documento ni el Y.Doc, no se sincroniza y no sale en
+// los bloques de una sección, que se va sola, y un fondo detrás de todos (flashBackground.ts). Es vista: no toca el documento ni el Y.Doc, no se sincroniza y no sale en
 // el PDF. Una clase puesta a mano en el DOM del editor no sirve: ProseMirror vuelve a dibujar el bloque y la borra.
 
 const key = new PluginKey<DecorationSet>('shotdocs-place-flash');
@@ -45,6 +46,13 @@ export function sectionBlocks(doc: PMNode, startId: string, endId: string | null
 
 /** Cuántos resaltados lleva cada editor: el que vence solo borra si no llegó otro después. */
 const generation = new WeakMap<EditorView, number>();
+/** Cómo sacar el fondo que tiene puesto cada editor. */
+const backgrounds = new WeakMap<EditorView, () => void>();
+
+function clearBackground(view: EditorView): void {
+  backgrounds.get(view)?.();
+  backgrounds.delete(view);
+}
 
 /** La foto en línea (`photo`) con esa dirección dentro de un bloque: su lugar en el documento, o `null`. */
 export function inlinePhotoIn(doc: PMNode, block: { from: number; to: number }, url: string): { from: number; to: number } | null {
@@ -73,12 +81,15 @@ export function flashPlace(startId: string, endId: string | null | undefined, cl
     const photo = photoUrl && endId === undefined ? inlinePhotoIn(view.state.doc, blocks[0], photoUrl) : null;
     const decos = photo
       ? [Decoration.node(photo.from, photo.to, { class: `${cls}-photo` })]
-      : blocks.map((b, i) => Decoration.node(b.from, b.to, { class: i === 0 ? `${cls} ${cls}-first` : cls }));
+      : blocks.map((b) => Decoration.node(b.from, b.to, { class: cls }));
     const n = (generation.get(view) ?? 0) + 1;
     generation.set(view, n);
     view.dispatch(view.state.tr.setMeta(key, DecorationSet.create(view.state.doc, decos)).setMeta('addToHistory', false));
+    clearBackground(view);
+    if (!photo) backgrounds.set(view, showFlashBackground(view, cls));
     setTimeout(() => {
       if (views.has(view) && generation.get(view) === n) {
+        clearBackground(view);
         view.dispatch(view.state.tr.setMeta(key, DecorationSet.empty).setMeta('addToHistory', false));
       }
     }, ms);
@@ -100,7 +111,12 @@ const plugin = new Plugin<DecorationSet>({
   props: { decorations: (state) => key.getState(state) },
   view: (view) => {
     views.add(view);
-    return { destroy: () => views.delete(view) };
+    return {
+      destroy: () => {
+        views.delete(view);
+        clearBackground(view);
+      },
+    };
   },
 });
 

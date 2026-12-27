@@ -269,7 +269,11 @@ describe('la cabecera viva en la app', () => {
     // El editor del día toma el pedido y resalta los bloques de la sección (título, texto y 5 fotos).
     await until(() => host.querySelectorAll('.bn-block-outer.rel-flash').length > 0, 'el resaltado');
     expect(host.querySelectorAll('.bn-block-outer.rel-flash').length).toBe(7);
-    expect(host.querySelectorAll('.bn-block-outer.rel-flash-first').length).toBe(1);
+    // Un solo fondo detrás de todos, afuera del editor (no toca el documento), que se va con el resaltado (D864).
+    expect(host.querySelectorAll('.editor-host.flashing > .place-flash.rel-flash-bg').length).toBe(1);
+    expect(host.querySelector('.bn-editor .place-flash')).toBeNull();
+    await until(() => !host.querySelector('.rel-flash'), 'que se vaya', 100);
+    expect(host.querySelector('.place-flash, .flashing')).toBeNull();
   });
 });
 
@@ -422,7 +426,9 @@ describe('«Ir al bloque» de los comentarios', () => {
     await wait(300);
     const flashed = host.querySelector(`.editor .bn-block-outer.comment-flash[data-id="${id}"]`);
     expect(flashed).not.toBeNull();
+    expect(host.querySelectorAll('.editor-host > .place-flash.comment-flash-bg').length).toBe(1);
     await until(() => !host.querySelector('.editor .comment-flash'), 'que se vaya', 100);
+    expect(host.querySelector('.place-flash')).toBeNull();
   });
 });
 
@@ -481,7 +487,7 @@ describe('los campos de las fichas en la cabecera (E3b)', () => {
     click(qRow.querySelector('.ss-q'));
     expect(location.pathname).toBe(pagePath(built.ids.s027_010));
     await until(() => host.querySelectorAll('.bn-block-outer.rel-flash').length > 0, 'el resaltado de la pregunta');
-    expect(host.querySelector('.bn-block-outer.rel-flash-first')!.textContent).toContain('Consultas');
+    expect(host.querySelector('.bn-block-outer.rel-flash')!.textContent).toContain('Consultas');
     // El decorado lleva a su página.
     await go(built, 's027');
     await until(() => header(host)?.querySelector('.ss-row[data-row="set"] a'), 'la cabecera otra vez');
@@ -619,6 +625,7 @@ describe('ronda de corrección (auditoría de E8)', () => {
     await until(() => host.querySelector(`${sel}.rel-flash-photo`), 'la foto resaltada');
     // Solo esa foto: ni el párrafo ni las otras.
     expect(host.querySelectorAll('.rel-flash-photo').length).toBe(1);
+    expect(host.querySelector('.place-flash')).toBeNull();
     expect(host.querySelectorAll('.bn-block-outer.rel-flash').length).toBe(0);
     // La vista fue a la foto, no al párrafo.
     expect(spy.mock.contexts.some((el) => (el as Element).matches?.(sel))).toBe(true);

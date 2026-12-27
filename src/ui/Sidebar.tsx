@@ -29,6 +29,7 @@ import { confirmOutsideMove, noticeOutsideCreate, useOutsidePage, useOutsideRead
 import { useLinkMode } from '../linkMode';
 import { useSearchSession } from './projectSearchUi';
 import { useIndexProgress } from './relationsUi';
+import { useScrollbarSpace } from './scrollbarSpace';
 import { shortcutLabel } from './shortcuts';
 import { tipRows } from './tipRows';
 import { SyncBadge } from './SyncBadge';
@@ -142,6 +143,7 @@ const SCROLLBAR_LINGER_MS = 900;
  * no redibuja la barra lateral.
  */
 function useScrollbarReveal(ref: RefObject<HTMLDivElement | null>) {
+  useScrollbarSpace();
   const near = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const show = (on: boolean) => ref.current?.classList.toggle('show-scrollbar', on);
