@@ -3054,3 +3054,12 @@ barra.
 
 **Siguen:** las rayas que no marcan una selección: la cita de un comentario y la de un cambio del asistente, los avisos
 del historial, las notas de lo exportado y la marca de un bloque cambiado.
+
+### D862 · El lugar al que se llega se marca con el fondo, sin barra a la izquierda (2026-12-26)
+**Pedido de Lega:** completa D861. Al ir a una sección, la barra turquesa del primer bloque se veía como un borde doble y
+raro; preguntado si la sacaba y dejaba solo el fondo, contestó «Sí, sacala». **Quedó:** el fondo de la sección entera por
+2,4 s, con el tono del resaltado de un comentario (`--lh-flash`: 1,20:1 contra la página en claro y 1,31:1 en oscuro; era
+1,15:1 y 1,25:1). Con menos movimiento (`prefers-reduced-motion`), el mismo fondo, quieto. En alto contraste
+(`forced-colors`), donde no hay fondos, un borde del color de selección del sistema en el primer bloque de la sección, y
+también en el bloque de un comentario, que no tenía ninguna marca. **Siguen:** el contorno de una foto a la que se va, la
+barra de la cita de un comentario y las de los avisos.

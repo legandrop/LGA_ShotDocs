@@ -1,5 +1,16 @@
 # Changelog — LGA Shot Docs
 
+v0.346 :
+
+Al ir a una sección (desde la cabecera de una escena, los planos o los pendientes), su primer bloque llevaba una barra
+turquesa de 3 px a la izquierda, además del fondo que marca la sección entera. Junto al borde de ese fondo se veía como
+una línea doble, y Lega pidió sacarla. La v0.345 no la había encontrado porque era una sombra externa y no marcaba algo
+elegido. Ahora queda solo el fondo, un poco más marcado: el mismo tono que el de ir a un comentario. Además, en alto
+contraste, donde el sistema descarta los fondos, ninguno de los dos dejaba una marca: ahora el lugar lleva un borde. La
+prueba de las rayas también reconoce esa forma y revisa los resaltados de llegada con sus animaciones. El contorno de una
+foto no cambia. Los recorridos, la ayuda y el README no nombraban la barra. D862.
+[ v0.346: Ir a una sección - se marca solo con el fondo, sin la barra turquesa de la izquierda ]
+
 v0.345 :
 
 La v0.344 sacó la raya turquesa de la fila elegida de la barra lateral, pero quedaba en otros tres lugares: el resultado

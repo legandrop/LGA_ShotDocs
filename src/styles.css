@@ -7493,6 +7493,15 @@ button.link.danger {
   }
 }
 
+/* En alto contraste el sistema descarta el fondo y la sombra: el bloque lleva un borde (D862). */
+@media (forced-colors: active) {
+  .editor [data-node-type='blockContainer'].comment-flash > .bn-block-content,
+  .editor .bn-block-outer.comment-flash > .bn-block > .bn-block-content {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
 /* El botón de la barra de arriba. */
 .comments-toggle {
   position: relative;
