@@ -3070,7 +3070,9 @@ donde la barra de desplazamiento no ocupa lugar (iPhone, iPad): 12 px y 4; en la
 todos lados. El ancho de esa barra se mide al abrir (`src/ui/scrollbarSpace.ts`, `--scrollbar-space`) y se descuenta del
 margen derecho. Se mide porque un navegador puede decir que sabe `scrollbar-gutter` y no reservar nada; por eso mismo la
 lista lleva siempre su barra (`overflow-y: scroll`, escondida) y no cambia de ancho cuando hace falta desplazarse. La ayuda
-usa lo mismo: 24 y 24 en el texto, y 8 y 8 en la lista de recorridos, que en la computadora tenía 8 y 16.
+usa lo mismo: 24 y 24 en el texto, y 8 y 8 en la lista de recorridos, que en la computadora tenía 8 y 16. Medido
+en Chromium y WebKit con la barra en 0 (12 y 4 antes, 12 y 12 ahora); falta mirarlo en un iPhone y un iPad de verdad: el
+WebKit de escritorio, con tamaño de teléfono, le da 8 px a la barra cuando la lista se desplaza.
 
 ### D864 · El fondo del lugar al que se llega lleva aire a los costados (2026-12-26)
 **Decidido por Lega** entre dos imágenes: «Con aire». Completa D862. **Quedó:** el fondo de una sección, y el del bloque de
